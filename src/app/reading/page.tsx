@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -22,6 +22,7 @@ import { Progress } from "@/components/ui/progress";
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
+const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
 const readingFocusOptions = [
     { value: "General Life Path", label: "General Life Path", icon: BookOpen },
     { value: "Career & Work", label: "Career & Work", icon: Briefcase },
@@ -31,16 +32,18 @@ const readingFocusOptions = [
 const formSchema = z.object({
   astrologicalSign: z.string().optional(),
   gender: z.string().optional(),
+  religion: z.string().optional(),
   readingFocus: z.string().optional(),
 });
 
-type ReadingStep = 'sign' | 'gender' | 'focus' | 'loading' | 'report';
-type Snippet = { type: 'astrologicalSign' | 'gender' | 'readingFocus', text: string };
+type ReadingStep = 'sign' | 'gender' | 'religion' | 'focus' | 'loading' | 'report';
+type Snippet = { type: 'astrologicalSign' | 'gender' | 'religion' | 'readingFocus', text: string };
 
 const stepConfig = {
-  sign: { next: 'gender' as ReadingStep, progress: 25, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
-  gender: { next: 'focus' as ReadingStep, progress: 50, title: 'Your Gender', icon: User, field: 'gender' as const },
-  focus: { next: 'loading' as ReadingStep, progress: 75, title: 'Reading Focus', icon: Sparkles, field: 'readingFocus' as const },
+  sign: { next: 'gender' as ReadingStep, progress: 20, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
+  gender: { next: 'religion' as ReadingStep, progress: 40, title: 'Your Gender', icon: User, field: 'gender' as const },
+  religion: { next: 'focus' as ReadingStep, progress: 60, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
+  focus: { next: 'loading' as ReadingStep, progress: 80, title: 'Reading Focus', icon: Sparkles, field: 'readingFocus' as const },
   loading: { progress: 90 },
   report: { progress: 100 },
 }
@@ -85,7 +88,7 @@ export default function ReadingPage() {
         contextValue: value,
       });
       setSnippets(prev => [...prev, { type: field, text: result.snippet }]);
-      const nextStep = stepConfig[step as keyof typeof stepConfig]?.next;
+      const nextStep = stepConfig[step as 'sign' | 'gender' | 'religion' | 'focus']?.next;
       if (nextStep) {
         setStep(nextStep);
       }
@@ -112,7 +115,8 @@ export default function ReadingPage() {
   const handlePreviousStep = () => {
     setSnippets(prev => prev.slice(0, prev.length -1));
     if (step === 'gender') setStep('sign');
-    if (step === 'focus') setStep('gender');
+    if (step === 'religion') setStep('gender');
+    if (step === 'focus') setStep('religion');
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -130,6 +134,7 @@ export default function ReadingPage() {
             palmImageUri: palmImageUri,
             astrologicalSign: values.astrologicalSign!,
             gender: values.gender!,
+            religion: values.religion!,
             readingFocus: values.readingFocus!,
             planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
             retrogrades: "Mercury in Retrograde",
@@ -168,9 +173,8 @@ export default function ReadingPage() {
   const renderFormStep = (currentStep: ReadingStep) => {
     if (currentStep === 'report' || currentStep === 'loading') return null;
 
-    const config = stepConfig[currentStep];
-    const lastSnippet = snippets.find(s => s.type === stepConfig[config.next as keyof typeof stepConfig]?.field);
-
+    const config = stepConfig[currentStep as keyof Omit<typeof stepConfig, 'loading' | 'report'>];
+    
     const renderField = () => {
       switch(currentStep) {
         case 'sign':
@@ -209,6 +213,27 @@ export default function ReadingPage() {
                 </FormControl>
                 <SelectContent>
                     {genders.map(gender => <SelectItem key={gender} value={gender}>{gender}</SelectItem>)}
+                </SelectContent>
+                </Select>
+                <FormMessage />
+            </FormItem>
+            )}
+          />
+        case 'religion':
+          return <FormField
+            control={form.control}
+            name="religion"
+            rules={{ required: "Please select an option" }}
+            render={({ field }) => (
+            <FormItem>
+                <Select onValueChange={(value) => onValueChange('religion', value)} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger>
+                    <SelectValue placeholder="Select your belief system..." />
+                    </Trigger>
+                </FormControl>
+                <SelectContent>
+                    {religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                 </SelectContent>
                 </Select>
                 <FormMessage />
@@ -340,7 +365,7 @@ export default function ReadingPage() {
                         </Form>
                     </div>
                 </div>
-                <Progress value={stepConfig[step].progress} className="h-1 rounded-none" />
+                <Progress value={stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>].progress} className="h-1 rounded-none" />
             </Card>
         );
     }

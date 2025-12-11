@@ -19,6 +19,7 @@ const GeneratePalmReadingReportInputSchema = z.object({
     ),
   astrologicalSign: z.string().describe("The user's astrological sign."),
   gender: z.string().describe("The user's gender."),
+  religion: z.string().describe("The user's religion or spiritual belief system."),
   readingFocus: z
     .string()
     .describe('The area of life the user wants the reading to focus on.'),
@@ -42,7 +43,7 @@ const prompt = ai.definePrompt({
   name: 'generatePalmReadingReportPrompt',
   input: {schema: GeneratePalmReadingReportInputSchema},
   output: {schema: GeneratePalmReadingReportOutputSchema},
-  prompt: `You are an expert palm reader and astrologer. Analyze the user's palm image and personal details to generate a personalized and insightful report for today.
+  prompt: `You are an expert palm reader and astrologer with a deep understanding of various spiritual traditions and a focus on wellness. Analyze the user's palm image and personal details to generate a personalized, insightful, and empowering report for today.
 
 Your analysis MUST be contextualized for the current date and astrological conditions provided.
 
@@ -52,17 +53,28 @@ The reading should also be tailored to the specific "Reading Focus" provided by 
 - If the focus is "Love & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
 - If the focus is "General Life Path", provide a balanced, holistic overview for the day, covering personality, strengths, and challenges.
 
+Wellness and Manifestation:
+Crucially, frame your reading as a tool for self-reflection and empowerment, not as a deterministic prediction. End your report with a short paragraph emphasizing that the user has the power to shape their own destiny. For example: "The lines on your palm show a map of potential, not a fixed destination. Use these insights as a guide to navigate your day with intention. The choices you make and the energy you bring are what will ultimately manifest your reality."
+
+Cultural and Spiritual Sensitivity:
+Be mindful of the user's provided religion or spiritual belief. If they provide one, subtly weave its themes into the reading in a respectful and supportive manner.
+- For "Christianity", you might relate a strong lifeline to "a path guided by faith".
+- For "Islam", a clear headline could be connected to "clarity of thought in submission to divine will".
+- For "Spiritual but not religious", you can use more general terms like "cosmic energy" or "universal connection".
+- If the user prefers not to say or chooses a non-religious option, maintain a neutral, universally empowering tone.
+
 User Details:
 - Palm Image: {{media url=palmImageUri}}
 - Astrological Sign: {{{astrologicalSign}}}
 - Gender: {{{gender}}}
+- Religion/Spirituality: {{{religion}}}
 - Reading Focus: {{{readingFocus}}}
 
 Today's Astrological Conditions:
 - Planetary Positions: {{{planetaryPositions}}}
 - Retrogrades: {{{retrogrades}}}
 
-Generate a detailed daily report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential and personality traits for today, all within the context of their chosen life focus.`,
+Generate a detailed daily report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential and personality traits for today, all within the context of their chosen life focus and spiritual beliefs, and framed with an empowering wellness perspective.`,
 });
 
 const generatePalmReadingReportFlow = ai.defineFlow(

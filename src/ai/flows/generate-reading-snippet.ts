@@ -18,9 +18,9 @@ const GenerateReadingSnippetInputSchema = z.object({
       "A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
   contextType: z
-    .enum(['astrologicalSign', 'gender', 'readingFocus'])
+    .enum(['astrologicalSign', 'gender', 'religion', 'readingFocus'])
     .describe('The type of context being provided.'),
-  contextValue: z.string().describe('The value of the context (e.g., "Aries", "Female").'),
+  contextValue: z.string().describe('The value of the context (e.g., "Aries", "Female", "Christianity").'),
 });
 export type GenerateReadingSnippetInput = z.infer<
   typeof GenerateReadingSnippetInputSchema
@@ -51,12 +51,15 @@ Palm Image: {{media url=palmImageUri}}
 Context Type: {{{contextType}}}
 Context Value: {{{contextValue}}}
 
-Analyze the palm in light of this new information and provide a single, intriguing sentence that connects the two. 
+Analyze the palm in light of this new information and provide a single, intriguing sentence that connects the two. The tone should be insightful and respectful.
 
-For example, if the context is Astrological Sign: Aries, you could say: "As an Aries, the strong, clear headline on your palm suggests a mind that is both bold and decisive."
-If the context is Gender: Female, you could say: "The gentle curve of your heart line, combined with your feminine energy, points to a deeply nurturing and compassionate nature."
+For example:
+- If the context is Astrological Sign: Aries, you could say: "As an Aries, the strong, clear headline on your palm suggests a mind that is both bold and decisive."
+- If the context is Gender: Female, you could say: "The gentle curve of your heart line, combined with your feminine energy, points to a deeply nurturing and compassionate nature."
+- If the context is Religion: Christianity, you could say: "The unbroken life line on your palm reflects a strong faith and the steadfast path you walk in your spiritual journey."
+- If the context is Religion: Islam, you could say: "The clarity of your headline suggests a mind aligned with purpose, reflecting a disciplined spiritual path."
 
-The snippet should be short, insightful, and make the user curious to provide more information. It should NOT be a full reading. It must be only one sentence.`,
+The snippet should be short, insightful, and make the user curious to provide more information. It must be only one sentence.`,
 });
 
 const generateReadingSnippetFlow = ai.defineFlow(
