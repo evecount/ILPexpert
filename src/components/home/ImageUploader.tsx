@@ -201,6 +201,7 @@ export default function ImageUploader() {
               Drag & drop your palm image here
             </p>
             <p>or click to browse files</p>
+            <p className="text-sm mt-2 font-semibold">Tip: For the best reading, take a clear photo with your fingers pointing up to the sky!</p>
             <Button variant="outline" className="mt-2 pointer-events-none">
                 <Hand className="mr-2 h-4 w-4" />
                 Choose a File
