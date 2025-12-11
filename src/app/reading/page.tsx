@@ -115,6 +115,10 @@ export default function ReadingPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       hand: undefined,
+      astrologicalSign: "",
+      birthYearSign: "",
+      readingFocus: "",
+      email: "",
       consentToCall: false,
       consentToPolicy: false,
     },
@@ -140,10 +144,11 @@ export default function ReadingPage() {
         }
     }
     setError(errorMessage);
+    setIsSubmitting(false);
   }
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
-    if (!palmImageUri || field === 'consentToPolicy' || field === 'hand' || value === '' || value === undefined) return;
+    if (!palmImageUri || field === 'consentToPolicy' || value === '' || value === undefined) return;
     
     const stepEnum = getStepForField(field);
     if (!stepEnum) return;
@@ -187,16 +192,37 @@ export default function ReadingPage() {
           return;
         }
 
-        form.setValue('hand', hand);
         const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
         setSteps(activeSteps);
         
-        generateSnippet('hand', hand);
+        // Restore form values
+        let lastAnsweredStepIndex = 0;
+        for (const key in data) {
+            if (formSchema.shape.hasOwnProperty(key)) {
+                // @ts-ignore
+                form.setValue(key, data[key], { shouldValidate: true });
+                const step = getStepForField(key as keyof z.infer<typeof formSchema>);
+                if(step && step !== 'contact') {
+                    const stepIndex = activeSteps.indexOf(step);
+                    if (stepIndex > lastAnsweredStepIndex && data[key]) {
+                        lastAnsweredStepIndex = stepIndex;
+                    }
+                }
+            }
+        }
+        
+        // Move to the next step after the last answered one
+        if(lastAnsweredStepIndex < activeSteps.length -1) {
+            setCurrentStepIndex(lastAnsweredStepIndex + 1);
+        } else {
+             setCurrentStepIndex(activeSteps.length - 1); // Go to last step (contact) if all are answered
+        }
+
     } else {
        toast({ variant: "destructive", title: "Missing Information", description: "Please start over from the homepage." });
        router.push('/');
     }
-  }, [firestore]);
+  }, [firestore, form, router, toast]);
 
 
   useEffect(() => {
@@ -254,6 +280,7 @@ export default function ReadingPage() {
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
         setView('report');
+        localStorage.removeItem('palmReadingFormData'); // Clear data after successful submission
     } catch (err) {
       handleAISubmitError(err);
       setView('form');
@@ -521,7 +548,7 @@ export default function ReadingPage() {
                                     <p className="text-lg">{error}</p>
                                 </CardContent>
                                 <CardFooter>
-                                    <Button variant="destructive" onClick={() => setError(null)}>Try Again</Button>
+                                    <Button variant="destructive" onClick={() => {setError(null); setIsSnippetLoading(false);}}>Try Again</Button>
                                 </CardFooter>
                             </Card>
                         </motion.div>
@@ -577,5 +604,6 @@ export default function ReadingPage() {
     </div>
   );
 }
+
 
     
