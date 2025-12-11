@@ -40,24 +40,27 @@ const readingFocusOptions = [
 ];
 
 const formSchema = z.object({
-  hand: z.enum(["Left", "Right"]).optional(),
-  astrologicalSign: z.string().optional(),
-  chineseZodiac: z.string().optional(),
+  hand: z.enum(["Left", "Right"]),
+  astrologicalSign: z.string().min(1),
+  chineseZodiac: z.string().min(1),
   gender: z.string().optional(),
   dependents: z.string().optional(),
   lifeStage: z.string().optional(),
   financialPath: z.string().optional(),
   religion: z.string().optional(),
-  readingFocus: z.string().optional(),
-  email: z.string().email("Please enter a valid email address").optional(),
+  readingFocus: z.string().min(1),
+  email: z.string().email("Please enter a valid email address"),
   phoneNumber: z.string().optional(),
   consentToCall: z.boolean().optional(),
 });
 
-type ReadingStep = 'hand' | 'sign' | 'zodiac' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'contact' | 'loading' | 'report';
-type Snippet = { type: ReadingStep | 'email' | 'consentToCall', text: string };
+type ReadingStep = 'hand' | 'sign' | 'zodiac' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'contact';
+type Snippet = { type: ReadingStep, text: string };
 
-const steps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'gender', 'dependents', 'lifeStage', 'financialPath', 'religion', 'focus', 'contact'];
+const baseSteps: ReadingStep[] = ['sign', 'zodiac', 'focus', 'contact'];
+const leftHandSteps: ReadingStep[] = ['hand', ...baseSteps.slice(0, 1), 'lifeStage', 'religion', ...baseSteps.slice(1)];
+const rightHandSteps: ReadingStep[] = ['hand', ...baseSteps.slice(0, 1), 'dependents', 'financialPath', ...baseSteps.slice(1)];
+
 
 const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> | (keyof z.infer<typeof formSchema>)[] }> = {
   hand: { title: 'Which Hand?', icon: Hand, field: 'hand' },
@@ -67,20 +70,19 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
   dependents: { title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' },
   lifeStage: { title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' },
   financialPath: { title: 'Your Financial Path', icon: PiggyBank, field: 'financialPath' },
-  religion: { title: 'Your Spirituality', icon: HandHeart, field: 'religion' },
+  religion: { title: 'Your Spirituality', icon: HandHeart, field: 'hand' },
   focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
   contact: { title: 'Get Your Full Reading', icon: Mail, field: ['email', 'phoneNumber', 'consentToCall'] },
-  loading: { title: 'Loading', icon: LoaderCircle, field: 'email' }, // not used
-  report: { title: 'Report', icon: BookOpen, field: 'email' }, // not used
 };
 
 
 export default function ReadingPage() {
+  const [steps, setSteps] = useState<ReadingStep[]>(['hand']);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [palmImageUri, setPalmImageUri] = useState<string | null>(null);
   const [fullReport, setFullReport] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isSnippetLoading, setIsSnippetLoading] = useState<ReadingStep | 'email' | 'consentToCall' | null>(null);
+  const [isSnippetLoading, setIsSnippetLoading] = useState<ReadingStep | null>(null);
   const [snippets, setSnippets] = useState<Snippet[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [view, setView] = useState<'form' | 'loading' | 'report'>('form');
@@ -94,19 +96,25 @@ export default function ReadingPage() {
     },
   });
 
-  const getStepForField = (field: keyof z.infer<typeof formSchema>): ReadingStep => {
-    return contextTypeMap[field] || field as ReadingStep;
+  const getStepForField = (field: keyof z.infer<typeof formSchema>): ReadingStep | undefined => {
+    for (const key in stepConfig) {
+        const configField = stepConfig[key as ReadingStep].field;
+        if(Array.isArray(configField) && configField.includes(field)) return key as ReadingStep;
+        if(configField === field) return key as ReadingStep;
+    }
+    return undefined;
   }
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri) return;
     const stepEnum = getStepForField(field);
+    if (!stepEnum) return;
+
     setIsSnippetLoading(stepEnum);
     try {
         const result = await generateReadingSnippet({
             palmImageUri: palmImageUri,
-            // @ts-ignore
-            contextType: field,
+            contextType: stepEnum === 'contact' ? field : stepEnum,
             contextValue: String(value),
         });
         setSnippets(prev => [...prev.filter(s => s.type !== stepEnum), { type: stepEnum, text: result.snippet }]);
@@ -123,39 +131,46 @@ export default function ReadingPage() {
     if (!storedImage) {
       toast({ variant: "destructive", title: "No Image Found", description: "Please upload a palm image first." });
       router.push('/');
-    } else {
-      setPalmImageUri(storedImage);
-    }
+      return;
+    } 
+    setPalmImageUri(storedImage);
 
     // Load saved form data from local storage
     const savedFormData = localStorage.getItem('palmReadingFormData');
-    if (savedFormData && storedImage) {
+    if (savedFormData) {
         const data = JSON.parse(savedFormData);
+        const hand = data.hand;
+        if (hand === 'Left') setSteps(leftHandSteps);
+        else if (hand === 'Right') setSteps(rightHandSteps);
+        
         let lastCompletedStepIndex = -1;
-        for (const [key, value] of Object.entries(data)) {
-            // @ts-ignore
-            if (value && form.getValues(key) !== value) {
-                // @ts-ignore
-                form.setValue(key, value, { shouldValidate: true });
-                // @ts-ignore
-                generateSnippet(key, value);
-                const stepIndex = steps.findIndex(s => {
-                    const configField = stepConfig[s].field;
-                    return Array.isArray(configField) ? configField.includes(key as any) : configField === key;
-                });
-                if (stepIndex > lastCompletedStepIndex) {
-                    lastCompletedStepIndex = stepIndex;
-                }
-            }
+        
+        const processData = async () => {
+          if (hand) {
+             const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
+              for (const [key, value] of Object.entries(data)) {
+                  // @ts-ignore
+                  if (value && form.getValues(key) !== value) {
+                      // @ts-ignore
+                      form.setValue(key, value, { shouldValidate: true });
+                      // @ts-ignore
+                      await generateSnippet(key, value);
+                      const stepIndex = activeSteps.findIndex(s => {
+                          const configField = stepConfig[s].field;
+                          return Array.isArray(configField) ? configField.includes(key as any) : configField === key;
+                      });
+                      if (stepIndex > lastCompletedStepIndex) {
+                          lastCompletedStepIndex = stepIndex;
+                      }
+                  }
+              }
+              const nextStepIndex = lastCompletedStepIndex < activeSteps.length -1 ? lastCompletedStepIndex + 1 : activeSteps.length -1;
+              setCurrentStepIndex(nextStepIndex);
+          }
         }
-        if (lastCompletedStepIndex < steps.length - 1) {
-            setCurrentStepIndex(lastCompletedStepIndex + 1);
-        } else {
-            setCurrentStepIndex(steps.length - 1);
-        }
+        processData();
     }
-
-  }, [router, toast]);
+  }, []);
 
   const handleAISubmitError = (err: unknown) => {
     console.error(err);
@@ -180,18 +195,22 @@ export default function ReadingPage() {
     
     // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
-
+    
     // Save to local storage
     const currentData = form.getValues();
     localStorage.setItem('palmReadingFormData', JSON.stringify(currentData));
     
     const stepEnum = getStepForField(field);
-    
-    setSnippets(prev => prev.filter(s => s.type !== stepEnum));
-    await generateSnippet(field, value);
+    if(stepEnum) {
+        setSnippets(prev => prev.filter(s => s.type !== stepEnum));
+        await generateSnippet(field, value);
+    }
       
-    const currentStep = steps[currentStepIndex];
-    if (isStepCompleted(currentStep) && currentStepIndex < steps.length - 1) {
+    if (field === 'hand') {
+        setSteps(value === 'Left' ? leftHandSteps : rightHandSteps);
+    }
+
+    if (currentStepIndex < steps.length - 1) {
       setCurrentStepIndex(currentStepIndex + 1);
     }
   };
@@ -213,22 +232,12 @@ export default function ReadingPage() {
     
     try {
         const todaysDate = new Date();
-        const reportInput = {
+        const reportInput: z.infer<typeof formSchema> & { palmImageUri: string; currentDate: string } = {
+            ...finalValues,
             palmImageUri: palmImageUri,
-            hand: finalValues.hand!,
-            astrologicalSign: finalValues.astrologicalSign!,
-            chineseZodiac: finalValues.chineseZodiac!,
-            gender: finalValues.gender!,
-            dependents: finalValues.dependents!,
-            lifeStage: finalValues.lifeStage!,
-            financialPath: finalValues.financialPath!,
-            religion: finalValues.religion!,
-            readingFocus: finalValues.readingFocus!,
-            email: finalValues.email!,
-            phoneNumber: finalValues.phoneNumber,
-            consentToCall: finalValues.consentToCall,
             currentDate: todaysDate.toDateString(),
         };
+        
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
         setView('report');
@@ -261,15 +270,14 @@ export default function ReadingPage() {
   const isStepCompleted = (step: ReadingStep) => {
     const field = stepConfig[step].field;
     if (Array.isArray(field)) {
+      // For contact step, only email is mandatory for completion
       if (step === 'contact') {
-        const emailField = field.find(f => f === 'email');
-        // @ts-ignore
+        const emailField = field.find(f => f === 'email') as 'email';
         return !!form.watch(emailField) && form.formState.errors.email === undefined;
       }
-      return field.every(f => form.watch(f) !== undefined && form.watch(f) !== '');
+      return field.every(f => form.watch(f as any) !== undefined && form.watch(f as any) !== '');
     }
-    // @ts-ignore
-    return form.watch(field) !== undefined;
+    return form.watch(field as any) !== undefined && form.watch(field as any) !== '';
   };
 
   const handleBack = (index: number) => {
@@ -281,13 +289,17 @@ export default function ReadingPage() {
             // @ts-ignore
             form.resetField(f);
             const stepEnum = getStepForField(f);
-            setSnippets(prev => prev.filter(s => s.type !== stepEnum));
+            if (stepEnum) setSnippets(prev => prev.filter(s => s.type !== stepEnum));
         });
     } else {
         // @ts-ignore
         form.resetField(field);
         const stepEnum = getStepForField(field);
-        setSnippets(prev => prev.filter(s => s.type !== stepEnum));
+        if (stepEnum) setSnippets(prev => prev.filter(s => s.type !== stepEnum));
+    }
+
+    if (stepToReset === 'hand') {
+        setSteps(['hand']);
     }
 
     const currentData = form.getValues();
@@ -295,21 +307,6 @@ export default function ReadingPage() {
 
     setCurrentStepIndex(index);
   }
-
-  const contextTypeMap: Partial<Record<keyof z.infer<typeof formSchema>, ReadingStep>> = {
-      hand: 'hand',
-      astrologicalSign: 'sign',
-      chineseZodiac: 'zodiac',
-      gender: 'gender',
-      dependents: 'dependents',
-      lifeStage: 'lifeStage',
-      financialPath: 'financialPath',
-      religion: 'religion',
-      readingFocus: 'focus',
-      email: 'contact',
-      phoneNumber: 'contact',
-      consentToCall: 'contact',
-  };
 
   const renderFormStep = (step: ReadingStep, index: number) => {
     const config = stepConfig[step];
@@ -320,8 +317,8 @@ export default function ReadingPage() {
       switch(step) {
         case 'hand':
           return <RadioGroup onValueChange={(v) => handleValueChange('hand', v)} value={form.watch('hand')} className="flex gap-4">
-              <FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="Left" /></FormControl><FormLabel className="font-normal text-lg">Left Hand</FormLabel></FormItem>
-              <FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="Right" /></FormControl><FormLabel className="font-normal text-lg">Right Hand</FormLabel></FormItem>
+              <FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="Left" /></FormControl><FormLabel className="font-normal text-lg">Left Hand (Potential)</FormLabel></FormItem>
+              <FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="Right" /></FormControl><FormLabel className="font-normal text-lg">Right Hand (Action)</FormLabel></FormItem>
           </RadioGroup>;
         case 'sign':
           return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
@@ -428,7 +425,7 @@ export default function ReadingPage() {
               <CardHeader className="text-center bg-muted/30 p-8 rounded-t-lg">
                   <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                   <CardTitle className="font-headline text-4xl">Your Daily Reading</CardTitle>
-                  <CardDescription className="text-lg">An in-depth analysis of your life-path, personality, and potential for today.</CardDescription>
+                  <CardDescription className="text-lg">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</CardDescription>
               </CardHeader>
               <CardContent className="p-8">
                 <div className="prose prose-lg dark:prose-invert max-w-none text-foreground/90 whitespace-pre-wrap font-body">
@@ -446,7 +443,7 @@ export default function ReadingPage() {
       case 'form':
         const completedSteps = steps.slice(0, currentStepIndex).filter(s => isStepCompleted(s)).length;
         const progress = ((completedSteps + (isStepCompleted(steps[currentStepIndex]) ? 1 : 0)) / steps.length) * 100;
-        const allAnswered = form.formState.isValid && !!form.watch('email');
+        const allAnswered = form.formState.isValid;
         
         return (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
@@ -462,7 +459,7 @@ export default function ReadingPage() {
                         <Progress value={progress} className="w-full" />
                         <AnimatePresence>
                         {snippets.map((snippet) => {
-                            const stepInfo = stepConfig[snippet.type as ReadingStep];
+                            const stepInfo = stepConfig[snippet.type];
                             const Icon = stepInfo?.icon || Sparkles;
 
                             return (
@@ -489,7 +486,7 @@ export default function ReadingPage() {
             </div>
             <div className="md:col-span-2 space-y-6">
                 <Form {...form}>
-                    <AnimatePresence>
+                    <AnimatePresence mode="popLayout">
                         {steps.slice(0, currentStepIndex + 1).map((step, index) => renderFormStep(step, index))}
                     </AnimatePresence>
                 </Form>
@@ -534,5 +531,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
-    

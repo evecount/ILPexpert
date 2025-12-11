@@ -20,11 +20,11 @@ const GeneratePalmReadingReportInputSchema = z.object({
   hand: z.string().describe('Which hand the user has uploaded, either "Left" or "Right".'),
   astrologicalSign: z.string().describe("The user's astrological sign."),
   chineseZodiac: z.string().describe("The user's Chinese Zodiac sign."),
-  gender: z.string().describe("The user's gender."),
-  dependents: z.string().describe("Information about the user's dependents (e.g., partner, children)."),
-  lifeStage: z.string().describe("The user's current life stage (e.g., building career, starting a family)."),
-  financialPath: z.string().describe("The user's current financial focus or path."),
-  religion: z.string().describe("The user's religion or spiritual belief system."),
+  gender: z.string().optional().describe("The user's gender."),
+  dependents: z.string().optional().describe("Information about the user's dependents (e.g., partner, children)."),
+  lifeStage: z.string().optional().describe("The user's current life stage (e.g., building career, starting a family)."),
+  financialPath: z.string().optional().describe("The user's current financial focus or path."),
+  religion: z.string().optional().describe("The user's religion or spiritual belief system."),
   readingFocus: z
     .string()    .describe('The area of life the user wants the reading to focus on.'),
   email: z.string().email().describe("The user's email address."),
@@ -53,17 +53,17 @@ const prompt = ai.definePrompt({
 
 Your analysis MUST be contextualized for the provided current date. Act as an astrologer and consider what planetary positions and retrogrades are significant for today, {{{currentDate}}}, and weave those insights into the reading.
 
+**Hand Interpretation (CRITICAL):**
+This is the most critical distinction and MUST frame the entire reading. The user journey is split based on the hand they chose. Be prepared that you may not have all data points, but you must still create a complete-sounding report.
+- If the user provided their **Left Hand**, the reading MUST focus on their innate potential, natural talents, inherited traits, and their private, inner world. Frame it as "the map you were born with." The entire report should be about potential, what's written in their "blueprint", and their internal landscape.
+- If the user provided their **Right Hand**, the reading MUST focus on their actions, worldly achievements, public persona, and how they are currently expressing their potential. Frame it as "the path you are currently paving." The entire report should be about choices, actions, and how their potential is manifesting in the external world.
+**Do NOT make assumptions based on rings or other jewelry.** Rely on the information the user provides.
+
 **Age and Life Stage Awareness (CRITICAL):**
 You MUST tailor your language and the financial advice in the sponsored section to be appropriate for the user's likely age, inferred from their Chinese Zodiac and selected Life Stage.
 - **Younger Users (e.g., Zodiacs from the last 2 cycles, 'Building my career'):** Keep the tone encouraging and foundational. The sponsored message should focus on the importance of starting early, building good habits (like saving), and financial literacy. Avoid complex topics like permanent disability insurance or legacy planning. Frame it as "building a strong foundation for the future."
 - **Mid-life Users (e.g., 'Starting a family', 'Planning for the future'):** The advice can be more comprehensive, mentioning protection for dependents and planning for major life goals. The language should be empowering and proactive.
 - **Older Users (e.g., 'Enjoying the fruits of my labor'):** The tone should be respectful and forward-looking. The sponsored message can touch on legacy, wealth preservation, and ensuring financial well-being in later years.
-
-**Hand Interpretation (CRITICAL):**
-This is a critical distinction that must frame the entire reading.
-- If the user provided their **Left Hand**, the reading MUST focus on their innate potential, natural talents, inherited traits, and their private, inner world. Frame it as "the map you were born with." The entire report should be about potential, what's written in their "blueprint", and their internal landscape.
-- If the user provided their **Right Hand**, the reading MUST focus on their actions, worldly achievements, public persona, and how they are currently expressing their potential. Frame it as "the path you are currently paving." The entire report should be about choices, actions, and how their potential is manifesting in the external world.
-**Do NOT make assumptions based on rings or other jewelry.** Rely on the information the user provides.
 
 The reading should also be tailored to the specific "Reading Focus" provided by the user.
 
@@ -88,15 +88,15 @@ User Details:
 - Hand Choice: {{{hand}}}
 - Astrological Sign: {{{astrologicalSign}}}
 - Chinese Zodiac: {{{chineseZodiac}}}
-- Gender: {{{gender}}}
-- Dependents: {{{dependents}}}
-- Life Stage: {{{lifeStage}}}
-- Financial Path: {{{financialPath}}}
-- Spirituality: {{{religion}}}
+{{#if gender}}- Gender: {{{gender}}}{{/if}}
+{{#if dependents}}- Dependents: {{{dependents}}}{{/if}}
+{{#if lifeStage}}- Life Stage: {{{lifeStage}}}{{/if}}
+{{#if financialPath}}- Financial Path: {{{financialPath}}}{{/if}}
+{{#if religion}}- Spirituality: {{{religion}}}{{/if}}
 - Reading Focus: {{{readingFocus}}}
 - Email: {{{email}}}
-- Phone Number: {{{phoneNumber}}}
-- Consented to Call: {{{consentToCall}}}
+{{#if phoneNumber}}- Phone Number: {{{phoneNumber}}}{{/if}}
+{{#if consentToCall}}- Consented to Call: {{{consentToCall}}}{{/if}}
 
 Generate a detailed daily report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential and personality traits for today, all within the context of their chosen life focus and spiritual beliefs, and framed with an empowering wellness perspective.
 
