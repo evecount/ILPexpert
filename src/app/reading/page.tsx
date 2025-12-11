@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -129,6 +129,19 @@ export default function ReadingPage() {
     return undefined;
   }
 
+  const handleAISubmitError = (err: unknown) => {
+    console.error(err);
+    let errorMessage = 'An unknown error occurred.';
+    if (err instanceof Error) {
+        if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
+            errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
+        } else {
+            errorMessage = `An error occurred while generating your reading. Please try again.`;
+        }
+    }
+    setError(errorMessage);
+  }
+
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || field === 'consentToPolicy' || field === 'hand' || value === '' || value === undefined) return;
     
@@ -137,6 +150,7 @@ export default function ReadingPage() {
 
     setIsSnippetLoading(true);
     setSnippet(null);
+    setError(null);
 
     try {
         const result = await generateReadingSnippet({
@@ -187,7 +201,7 @@ export default function ReadingPage() {
 
   useEffect(() => {
     // When a snippet is generated, show it for a few seconds, then advance.
-    if(snippet && !isSnippetLoading) {
+    if(snippet && !isSnippetLoading && !error) {
         const timer = setTimeout(() => {
             if(currentStepIndex < steps.length -1) {
                 setCurrentStepIndex(prev => prev + 1);
@@ -196,26 +210,7 @@ export default function ReadingPage() {
         }, 3000); // Show for 3 seconds
         return () => clearTimeout(timer);
     }
-  }, [snippet, isSnippetLoading, currentStepIndex, steps.length]);
-
-
-  const handleAISubmitError = (err: unknown) => {
-    console.error(err);
-    let errorMessage = 'An unknown error occurred.';
-    if (err instanceof Error) {
-        if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
-            errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
-        } else {
-            errorMessage = `An error occurred while generating your reading. Please try again.`;
-        }
-    }
-    setError(errorMessage);
-    toast({
-      variant: 'destructive',
-      title: 'Generation Failed',
-      description: 'There was an issue communicating with the AI. Please try again.',
-    });
-  }
+  }, [snippet, isSnippetLoading, currentStepIndex, steps.length, error]);
 
   const handleValueChange = async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || value === '' || value === undefined) return;
@@ -507,6 +502,32 @@ export default function ReadingPage() {
 
             {/* Right side: Question */}
             <div className="relative h-96">
+                 <AnimatePresence>
+                    {error && (
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            className="absolute inset-0 flex items-center justify-center z-20"
+                        >
+                            <Card className="bg-destructive/10 border-destructive border-2 text-destructive-foreground shadow-2xl w-full max-w-md">
+                                <CardHeader>
+                                    <div className="flex items-center gap-3">
+                                        <AlertCircle className="h-6 w-6" />
+                                        <CardTitle>Error</CardTitle>
+                                    </div>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-lg">{error}</p>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button variant="destructive" onClick={() => setError(null)}>Try Again</Button>
+                                </CardFooter>
+                            </Card>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
                 <AnimatePresence mode="wait">
                     {currentStepIndex < steps.length && !allAnswered && (
                         <motion.div
@@ -515,7 +536,7 @@ export default function ReadingPage() {
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -50 }}
                             transition={{ duration: 0.3 }}
-                            className="w-full"
+                            className={cn("w-full", error ? 'blur-sm' : '')}
                         >
                             <Form {...form}>
                                 {renderFormStep(currentStep)}
@@ -547,18 +568,7 @@ export default function ReadingPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-grow container mx-auto px-4 py-8 md:py-16 flex items-center">
-        {error && (
-            <div className="max-w-4xl mx-auto mb-8">
-                <div className="bg-destructive/10 border-l-4 border-destructive text-destructive-foreground p-4" role="alert">
-                    <div className="flex items-center">
-                        <AlertCircle className="h-5 w-5 mr-2" />
-                        <p className="font-bold">Error</p>
-                    </div>
-                    <p>{error}</p>
-                </div>
-            </div>
-        )}
+      <main className="flex-grow container mx-auto px-4 py-8 md:py-16 flex items-center justify-center">
         <div className="w-full">
             {renderContent()}
         </div>
