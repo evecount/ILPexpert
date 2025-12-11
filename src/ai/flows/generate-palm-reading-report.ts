@@ -20,7 +20,7 @@ const GeneratePalmReadingReportInputSchema = z.object({
     ),
   hand: z.string().describe('Which hand the user has uploaded, either "Left" or "Right".'),
   astrologicalSign: z.string().describe("The user's astrological sign."),
-  chineseZodiac: z.string().describe("The user's Chinese Zodiac sign and birth year (e.g., 'Tiger - 1998')."),
+  birthYearSign: z.string().describe("The user's Chinese Zodiac sign and birth year (e.g., 'Tiger - 1998')."),
   gender: z.string().optional().describe("The user's gender."),
   dependents: z.string().optional().describe("Information about the user's dependents (e.g., partner, children)."),
   lifeStage: z.string().optional().describe("The user's current life stage (e.g., building career, starting a family)."),
@@ -45,12 +45,14 @@ export type GeneratePalmReadingReportOutput = z.infer<typeof GeneratePalmReading
 export async function generatePalmReadingReport(
   input: GeneratePalmReadingReportInput
 ): Promise<GeneratePalmReadingReportOutput> {
-  return generatePalmReadingReportFlow(input);
+  // We rename this for the prompt to understand it, but the input schema is correct
+  const promptInput = { ...input, chineseZodiac: input.birthYearSign };
+  return generatePalmReadingReportFlow(promptInput);
 }
 
 const prompt = ai.definePrompt({
   name: 'generatePalmReadingReportPrompt',
-  input: {schema: GeneratePalmReadingReportInputSchema},
+  input: {schema: GeneratePalmReadingReportInputSchema.extend({ chineseZodiac: z.string() }) },
   output: {schema: GeneratePalmReadingReportOutputSchema},
   config: {
     safetySettings: [
@@ -73,7 +75,7 @@ This is the most critical distinction and MUST frame the entire reading. The use
 **Do NOT make assumptions based on rings or other jewelry.** Rely on the information the user provides.
 
 **Age and Life Stage Awareness (CRITICAL):**
-You MUST tailor your language and the financial advice in the sponsored section to be appropriate for the user's likely age, inferred from their `chineseZodiac` field (which contains their birth year) and selected Life Stage.
+You MUST tailor your language and the financial advice in the sponsored section to be appropriate for the user's likely age, inferred from their 'birthYearSign' field (which contains their birth year) and selected Life Stage.
 - **Younger Users (e.g., birth years from the last 2 cycles, 'Building my career'):** Keep the tone encouraging and foundational. The sponsored message should focus on the importance of starting early, building good habits (like saving), and financial literacy. Avoid complex topics like permanent disability insurance or legacy planning. Frame it as "building a strong foundation for the future."
 - **Mid-life Users (e.g., 'Starting a family', 'Planning for the future'):** The advice can be more comprehensive, mentioning protection for dependents and planning for major life goals. The language should be empowering and proactive.
 - **Older Users (e.g., 'Enjoying the fruits of my labor'):** The tone should be respectful and forward-looking. The sponsored message can touch on legacy, wealth preservation, and ensuring financial well-being in later years.
@@ -133,7 +135,7 @@ Short of striking the lottery, a well-planned insurance portfolio is the most re
 const generatePalmReadingReportFlow = ai.defineFlow(
   {
     name: 'generatePalmReadingReportFlow',
-    inputSchema: GeneratePalmReadingReportInputSchema,
+    inputSchema: GeneratePalmReadingReportInputSchema.extend({ chineseZodiac: z.string() }),
     outputSchema: GeneratePalmReadingReportOutputSchema,
   },
   async input => {
