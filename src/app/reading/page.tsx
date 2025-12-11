@@ -12,6 +12,7 @@ import { generatePalmReadingReport } from '@/ai/flows/generate-palm-reading-repo
 import { generateReadingSnippet } from '@/ai/flows/generate-reading-snippet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { GlowingCard } from "@/components/ui/glowing-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
@@ -26,6 +27,7 @@ import { cn } from '@/lib/utils';
 import { useFirestore } from '@/firebase';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import ForesightIcon from '@/components/ui/foresight-icon';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -106,6 +108,7 @@ export default function ReadingPage() {
   const [isSnippetLoading, setIsSnippetLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [view, setView] = useState<'form' | 'loading' | 'report'>('form');
+  const [showForesightModal, setShowForesightModal] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
   const firestore = useFirestore();
@@ -133,6 +136,16 @@ export default function ReadingPage() {
   }
   
   const advanceStep = () => {
+    // Check if the next step is the 'contact' step
+    if (steps[currentStepIndex] === 'focus' && currentStepIndex === steps.length - 2) {
+      setShowForesightModal(true); // Show the modal first
+    } else if (currentStepIndex < steps.length - 1) {
+      setCurrentStepIndex(prev => prev + 1);
+    }
+  };
+
+  const proceedToContactStep = () => {
+    setShowForesightModal(false);
     if (currentStepIndex < steps.length - 1) {
       setCurrentStepIndex(prev => prev + 1);
     }
@@ -142,6 +155,7 @@ export default function ReadingPage() {
     console.error("AI Snippet Generation Failed (Gracefully Handled):", err);
     // Don't show an error to the user, just advance to the next step.
     setIsSnippetLoading(false);
+    advanceStep();
   }
 
   const handleAISubmitError = (err: unknown) => {
@@ -181,10 +195,15 @@ export default function ReadingPage() {
         setSnippet(result.snippet);
     } catch (err) {
         handleAISnippetError(err);
+        return; // Important: return here to stop advancement from happening twice
     } finally {
         setIsSnippetLoading(false);
     }
-  }, [palmImageUri, form, currentStepIndex, steps.length]);
+
+    if(stepEnum !== 'contact') {
+      advanceStep();
+    }
+  }, [palmImageUri, form, currentStepIndex, steps]);
 
 
   useEffect(() => {
@@ -205,7 +224,6 @@ export default function ReadingPage() {
           return;
         }
         
-        // This is a new line that sets the form value for hand from localStorage
         form.setValue('hand', hand);
 
         const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
@@ -257,10 +275,12 @@ export default function ReadingPage() {
     form.setValue(field, value, { shouldValidate: true });
     localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
     
+    generateSnippet(field, value);
+    
+    // Only automatically advance if it's not the contact step fields.
     const step = getStepForField(field);
     if(step !== 'contact') {
-      advanceStep();
-      generateSnippet(field, value);
+        // This is handled by generateSnippet's success now
     } else {
       form.trigger(['email', 'consentToPolicy']);
     }
@@ -495,9 +515,24 @@ export default function ReadingPage() {
         }
         
         return (
+          <>
+          <Dialog open={showForesightModal} onOpenChange={setShowForesightModal}>
+            <DialogContent className="max-w-lg">
+                <DialogHeader className="text-center items-center">
+                  <ForesightIcon className="h-16 w-16 mb-4" />
+                  <DialogTitle className="font-headline text-3xl">Foresight vs. Fortitude</DialogTitle>
+                  <DialogDescription className="text-base text-muted-foreground">
+                    A reading can offer foresight—a map of the terrain ahead. But only you can provide the fortitude to walk the path. Your future is built by the choices you make today.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="flex justify-center p-4">
+                  <Button size="lg" onClick={proceedToContactStep}>Continue</Button>
+                </div>
+            </DialogContent>
+          </Dialog>
+
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
-            {/* Left side: Palm Image and Snippet Overlay */}
-            <div className="relative w-full max-w-md mx-auto md:max-w-none md:aspect-square flex flex-col">
+            <div className="relative w-full max-w-md mx-auto md:max-w-none flex flex-col md:aspect-square">
                 <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20 flex-grow">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
                      <AnimatePresence>
@@ -532,8 +567,7 @@ export default function ReadingPage() {
                 </div>
             </div>
 
-            {/* Right side: Question */}
-            <div className="relative h-auto md:h-full flex items-center min-h-[400px]">
+            <div className="relative h-auto md:min-h-[450px] flex items-center">
                  <AnimatePresence>
                     {error && (
                         <motion.div
@@ -594,6 +628,7 @@ export default function ReadingPage() {
                 </AnimatePresence>
             </div>
           </div>
+          </>
         );
     }
   };
