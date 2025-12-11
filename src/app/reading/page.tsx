@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -199,7 +200,6 @@ export default function ReadingPage() {
         
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
-        localStorage.setItem('fullReport', reportResult.report);
         setView('report');
 
     } catch (err) {
@@ -213,7 +213,7 @@ export default function ReadingPage() {
             }
         }
         setError(errorMessage);
-        setView('form');
+        setView('form'); // Go back to form view on error
     } finally {
         setIsGenerating(false);
     }
@@ -229,18 +229,17 @@ export default function ReadingPage() {
     setSnippet(null);
 
     const isLastQuestion = currentStepIndex === steps.length - 1;
-
-    if (isLastQuestion) {
-        setShowForesightModal(true);
-        setIsSnippetLoading(false);
-        return; // Don't advance step, wait for modal interaction
-    }
-
-
     const stepEnum = Object.keys(stepConfig).find(key => {
         const configField = stepConfig[key as ReadingStep].field;
         return Array.isArray(configField) ? configField.includes(field) : configField === field;
     }) as ReadingStep | undefined;
+    
+    // This logic now correctly triggers the modal ONLY when the last question is being answered.
+    if (isLastQuestion && stepEnum === steps[steps.length - 1]) {
+        setShowForesightModal(true);
+        setIsSnippetLoading(false);
+        return; 
+    }
     
     if (!stepEnum) {
       advanceStep();
@@ -293,23 +292,6 @@ export default function ReadingPage() {
 
   useEffect(() => {
     const storedImage = localStorage.getItem('palmImageUri');
-    const savedReport = localStorage.getItem('fullReport');
-    
-    if (savedReport) {
-      setFullReport(savedReport);
-      setView('report');
-      // We still need form data for the header, so we try to load it
-      const savedFormData = localStorage.getItem('palmReadingFormData');
-      if (savedFormData) {
-        try {
-          const data = JSON.parse(savedFormData);
-          form.reset(data);
-        } catch (e) {
-          console.error("Could not parse form data for report view", e);
-        }
-      }
-      return;
-    }
     
     if (!storedImage) {
       router.push('/');
@@ -424,7 +406,6 @@ export default function ReadingPage() {
   const handleStartNewReading = () => {
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('palmReadingFormData');
-    localStorage.removeItem('fullReport');
     router.push('/');
   }
   
@@ -487,23 +468,21 @@ export default function ReadingPage() {
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto">
-            <GlowingCard>
-              <CardHeader className="text-center bg-muted/30 p-8 rounded-t-lg">
-                  <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
-                  <CardTitle className="font-headline text-4xl">Your Daily Reading</CardTitle>
-                  <CardDescription className="text-lg">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</CardDescription>
-              </CardHeader>
-              <CardContent className="p-8">
-                <div className="prose prose-lg dark:prose-invert max-w-none text-foreground/90 whitespace-pre-wrap font-body">
-                  {fullReport}
-                </div>
-              </CardContent>
-               <CardFooter className="flex-col sm:flex-row gap-4 p-8 justify-center border-t">
-                  <Button onClick={handleCopy} variant="outline"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
-                  <Button onClick={handlePrint} variant="outline"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
-                  <Button onClick={handleStartNewReading}><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
-              </CardFooter>
-            </ GlowingCard>
+            <div className="text-center mb-8">
+                <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
+                <h1 className="font-headline text-4xl text-white">Your Daily Reading</h1>
+                <p className="text-lg text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
+            </div>
+            
+            <div className="prose prose-lg dark:prose-invert max-w-none text-white/90 whitespace-pre-wrap font-body bg-black/30 backdrop-blur-sm p-8 rounded-lg border border-primary/20 shadow-xl">
+              {fullReport}
+            </div>
+          
+            <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
+                <Button onClick={handleCopy} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
+                <Button onClick={handlePrint} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
+                <Button onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground"><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
+            </div>
 
             <AnimatePresence>
             {!subForm.formState.isSubmitSuccessful && (
@@ -625,7 +604,9 @@ export default function ReadingPage() {
                   </DialogDescription>
                 </DialogHeader>
                 <div className="flex justify-center p-4">
-                  <Button size="lg" onClick={() => form.handleSubmit(proceedToReport)()}>Generate My Daily Reading</Button>
+                  <Button size="lg" onClick={form.handleSubmit(proceedToReport)} disabled={isGenerating}>
+                    {isGenerating ? <LoaderCircle className="animate-spin" /> : "Claim Your Full Reading"}
+                  </Button>
                 </div>
             </DialogContent>
           </Dialog>
@@ -687,7 +668,10 @@ export default function ReadingPage() {
                                     <p className="text-lg">{error}</p>
                                 </CardContent>
                                 <CardFooter>
-                                    <Button variant="destructive" onClick={() => {setError(null);}}>Try Again</Button>
+                                    <Button variant="destructive" onClick={() => {
+                                        setError(null);
+                                        setCurrentStepIndex(steps.length -1); // stay on last step
+                                    }}>Try Again</Button>
                                 </CardFooter>
                             </Card>
                         </motion.div>
@@ -709,7 +693,7 @@ export default function ReadingPage() {
                             </Form>
                         </motion.div>
                     )}
-                     {allAnswered && (
+                     {allAnswered && !error &&(
                         <motion.div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
                             <GlowingCard className="text-center">
                                 <CardHeader>
@@ -718,8 +702,8 @@ export default function ReadingPage() {
                                     <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
                                 </CardHeader>
                                 <CardFooter className="justify-center p-6">
-                                    <Button onClick={form.handleSubmit(proceedToReport)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isGenerating}>
-                                        {isGenerating ? <LoaderCircle className="animate-spin" /> : 'Generate My Daily Reading'}
+                                     <Button onClick={() => setShowForesightModal(true)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                                        Generate My Daily Reading
                                     </Button>
                                 </CardFooter>
                             </GlowingCard>
@@ -745,3 +729,4 @@ export default function ReadingPage() {
     </div>
   );
 }
+

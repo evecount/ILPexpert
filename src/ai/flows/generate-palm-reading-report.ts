@@ -45,7 +45,14 @@ export async function generatePalmReadingReport(
   return generatePalmReadingReportFlow(input);
 }
 
-const prompt = ai.definePrompt({
+const generatePalmReadingReportFlow = ai.defineFlow(
+  {
+    name: 'generatePalmReadingReportFlow',
+    inputSchema: GeneratePalmReadingReportInputSchema,
+    outputSchema: GeneratePalmReadingReportOutputSchema,
+  },
+  async input => {
+    const prompt = ai.definePrompt({
   name: 'generatePalmReadingReportPrompt',
   input: {schema: GeneratePalmReadingReportInputSchema },
   output: {schema: GeneratePalmReadingReportOutputSchema},
@@ -130,8 +137,7 @@ This reading is sponsored by professional financial consultants who believe that
 
 If you choose to save this report to your email, you will also have the option for a complimentary consultation to bridge the gap between your aspirations and a concrete financial strategy.
 ---`,
-  },
-  async input => {
+});
     const {output} = await prompt(input);
     return output!;
   }
