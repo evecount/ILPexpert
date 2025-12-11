@@ -321,7 +321,7 @@ export default function ReadingPage() {
             <config.icon className="h-6 w-6 text-accent" />
             <CardTitle className="font-headline text-3xl">{config.title}</CardTitle>
           </div>
-           {snippets.length > 0 && (
+           {snippets.length > 0 && step !== 'hand' && (
             <CardDescription className="italic text-primary">
               <Sparkles className="inline-block h-4 w-4 mr-1" />
               {snippets[snippets.length - 1].text}
@@ -427,5 +427,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
-    
