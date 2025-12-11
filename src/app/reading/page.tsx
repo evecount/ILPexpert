@@ -123,6 +123,19 @@ export default function ReadingPage() {
     },
   });
 
+  useEffect(() => {
+    // Smooth scroll to the current step when it changes
+    if (view === 'form' && currentStepIndex > 0) {
+      // We use a timeout to allow the new element to render before we try to scroll to it
+      setTimeout(() => {
+        const element = document.getElementById(`step-${currentStepIndex}`);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100); // A small delay is often necessary
+    }
+  }, [currentStepIndex, view]);
+
   const getStepForField = (field: keyof z.infer<typeof formSchema>): ReadingStep | undefined => {
     for (const key in stepConfig) {
         const configField = stepConfig[key as ReadingStep].field;
@@ -467,6 +480,7 @@ export default function ReadingPage() {
     
     return (
       <motion.div
+        id={`step-${index}`}
         key={step}
         layout
         initial={{ opacity: 0, y: 30, scale: 0.98 }}
