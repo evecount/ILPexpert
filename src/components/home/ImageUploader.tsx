@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { generateReadingPreview } from '@/ai/flows/generate-reading-preview';
 import { Button } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
 import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -238,7 +239,7 @@ export default function ImageUploader() {
                     </Alert>
                 )}
                 {previewReport && (
-                    <Card className="bg-gradient-to-br from-card to-secondary/30 shadow-md">
+                    <GlowingCard>
                         <CardHeader>
                             <div className="flex items-center gap-3">
                                 <Sparkles className="w-6 h-6 text-accent"/>
@@ -256,7 +257,7 @@ export default function ImageUploader() {
                                 <Share2 className="mr-2 h-5 w-5" /> Share Preview
                             </Button>
                         </CardFooter>
-                    </Card>
+                    </GlowingCard>
                 )}
             </div>
         </div>

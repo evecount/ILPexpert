@@ -10,6 +10,7 @@ import { generatePalmReadingReport } from '@/ai/flows/generate-palm-reading-repo
 import { generateReadingSnippet } from '@/ai/flows/generate-reading-snippet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { GlowingCard } from "@/components/ui/glowing-card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
@@ -118,7 +119,7 @@ export default function ReadingPage() {
   }
 
   const handleValueChange = async (field: keyof z.infer<typeof formSchema>, value: string) => {
-    if (!palmImageUri) return;
+    if (!palmImageUri || !value) return;
     
     form.setValue(field, value, { shouldValidate: true });
     
@@ -252,7 +253,7 @@ export default function ReadingPage() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, type: "spring" }}
       >
-        <Card className="overflow-hidden">
+        <GlowingCard>
           <CardHeader className="flex flex-row items-center justify-between">
             <div className="flex items-center gap-3">
               <config.icon className="h-6 w-6 text-accent" />
@@ -264,7 +265,7 @@ export default function ReadingPage() {
             {renderField()}
             <FormField control={form.control} name={fieldName} render={() => <FormMessage className="mt-2"/>} />
           </CardContent>
-        </Card>
+        </GlowingCard>
       </motion.div>
     );
   }
@@ -283,7 +284,7 @@ export default function ReadingPage() {
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto">
-            <Card className="w-full shadow-2xl">
+            <GlowingCard>
               <CardHeader className="text-center bg-muted/30 p-8 rounded-t-lg">
                   <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                   <CardTitle className="font-headline text-4xl">Your Daily Reading</CardTitle>
@@ -299,7 +300,7 @@ export default function ReadingPage() {
                   <Button onClick={handlePrint} variant="outline"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
                   <Button onClick={() => router.push('/')}>Get Another Reading Tomorrow</Button>
               </CardFooter>
-            </Card>
+            </GlowingCard>
           </motion.div>
         );
       case 'form':
@@ -352,7 +353,7 @@ export default function ReadingPage() {
                 </Form>
                  {allAnswered && (
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                        <Card className="bg-gradient-to-br from-card to-secondary/30 shadow-md text-center p-8">
+                        <GlowingCard className="bg-gradient-to-br from-card to-secondary/30 text-center p-8">
                             <CardHeader>
                                 <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
                                 <CardTitle className="font-headline text-3xl">Ready for Your Reading?</CardTitle>
@@ -361,7 +362,7 @@ export default function ReadingPage() {
                             <CardFooter className="justify-center">
                                 <Button onClick={onSubmit} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
                             </CardFooter>
-                        </Card>
+                        </GlowingCard>
                     </motion.div>
                  )}
             </div>

@@ -3,7 +3,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ImageUploader from '@/components/home/ImageUploader';
-import { Card, CardContent } from '@/components/ui/card';
+import { GlowingCard } from '@/components/ui/glowing-card';
+import { CardContent } from '@/components/ui/card';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
@@ -33,11 +34,11 @@ export default function Home() {
             </div>
         </div>
 
-        <Card className="max-w-4xl mx-auto shadow-xl">
+        <GlowingCard className="max-w-4xl mx-auto">
           <CardContent className="p-6 md:p-10">
             <ImageUploader />
           </CardContent>
-        </Card>
+        </GlowingCard>
       </main>
       <Footer />
     </div>
