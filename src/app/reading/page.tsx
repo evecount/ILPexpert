@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
@@ -14,11 +16,11 @@ import { GlowingCard } from "@/components/ui/glowing-card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw, ShieldQuestion } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw, ShieldQuestion, Check } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Progress } from "@/components/ui/progress";
 import { Input } from '@/components/ui/input';
 import { Checkbox } from "@/components/ui/checkbox"
@@ -55,6 +57,9 @@ const formSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
   phoneNumber: z.string().optional(),
   consentToCall: z.boolean().optional(),
+  consentToPolicy: z.boolean().refine(val => val === true, {
+    message: "You must agree to the terms to receive your report.",
+  }),
 });
 
 type ReadingStep = 'hand' | 'sign' | 'zodiac' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'financialStyle' | 'religion' | 'focus' | 'contact';
@@ -75,7 +80,7 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
   financialStyle: { title: 'Your Financial Style', icon: ShieldQuestion, field: 'financialStyle' },
   religion: { title: 'Your Spirituality', icon: HandHeart, field: 'religion' },
   focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
-  contact: { title: 'Get Your Full Reading', icon: Mail, field: ['email', 'phoneNumber', 'consentToCall'] },
+  contact: { title: 'Get Your Full Reading', icon: Mail, field: ['email', 'phoneNumber', 'consentToCall', 'consentToPolicy'] },
 };
 
 
@@ -96,6 +101,7 @@ export default function ReadingPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       consentToCall: false,
+      consentToPolicy: false,
     },
   });
 
@@ -109,7 +115,7 @@ export default function ReadingPage() {
   }
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
-    if (!palmImageUri) return;
+    if (!palmImageUri || field === 'consentToPolicy') return;
     const stepEnum = getStepForField(field);
     if (!stepEnum) return;
 
@@ -273,10 +279,11 @@ export default function ReadingPage() {
   const isStepCompleted = (step: ReadingStep) => {
     const field = stepConfig[step].field;
     if (Array.isArray(field)) {
-      // For contact step, only email is mandatory for completion
+      // For contact step, email and policy consent are mandatory for completion
       if (step === 'contact') {
         const emailField = field.find(f => f === 'email') as 'email';
-        return !!form.watch(emailField) && form.formState.errors.email === undefined;
+        const policyField = field.find(f => f === 'consentToPolicy') as 'consentToPolicy';
+        return !!form.watch(emailField) && !!form.watch(policyField) && form.formState.errors.email === undefined;
       }
       return field.every(f => form.watch(f as any) !== undefined && form.watch(f as any) !== '');
     }
@@ -338,7 +345,7 @@ export default function ReadingPage() {
                           <RadioGroupItem value="Left" className="sr-only" />
                         </FormControl>
                         <FormLabel className={cn(
-                          "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all",
+                          "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
                           field.value === 'Left'
                             ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
                             : "border-border bg-card/50 hover:bg-card hover:border-accent"
@@ -352,7 +359,7 @@ export default function ReadingPage() {
                           <RadioGroupItem value="Right" className="sr-only" />
                         </FormControl>
                         <FormLabel className={cn(
-                          "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all",
+                          "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
                           field.value === 'Right'
                             ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
                             : "border-border bg-card/50 hover:bg-card hover:border-accent"
@@ -392,12 +399,31 @@ export default function ReadingPage() {
                     <FormField control={form.control} name="email" render={({ field }) => (
                         <FormItem>
                             <FormLabel className="flex items-center gap-2 text-base"><Mail className="w-4 h-4 text-muted-foreground"/> Email Address</FormLabel>
+                             <FormDescription>Your full report will be sent here.</FormDescription>
                             <FormControl>
                                 <Input {...field} onBlur={(e) => { field.onBlur(); handleValueChange('email', e.target.value); }} placeholder="your.email@example.com" />
                             </FormControl>
                              <FormMessage />
                         </FormItem>
                     )} />
+
+                    <FormField control={form.control} name="consentToPolicy" render={({ field }) => (
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
+                          <FormControl>
+                              <Checkbox checked={field.value} onCheckedChange={(checked) => { field.onChange(checked); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues())) }}/>
+                          </FormControl>
+                          <div className="space-y-1 leading-none">
+                              <FormLabel>
+                                  I agree to the <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>.
+                              </FormLabel>
+                              <FormDescription>
+                                  By checking this box, you consent to us processing your information to generate and email you your personalized report.
+                              </FormDescription>
+                               <FormMessage />
+                          </div>
+                      </FormItem>
+                    )} />
+
                     <FormField control={form.control} name="consentToCall" render={({ field }) => (
                       <FormItem>
                         <FormControl>
@@ -601,3 +627,5 @@ export default function ReadingPage() {
     </div>
   );
 }
+
+    
