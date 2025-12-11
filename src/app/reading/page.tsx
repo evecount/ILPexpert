@@ -180,16 +180,69 @@ export default function ReadingPage() {
     advanceStep();
   };
 
+  const getInstantSnippet = (type: 'astrologicalSign' | 'birthYearSign', value: string): string => {
+    const astroSnippets: Record<string, string> = {
+      "Aries": "An Aries... That fire is evident in the strong, assertive lines of your palm.",
+      "Taurus": "Taurus, the steady. Your life line shows a deep-rooted desire for security and beauty.",
+      "Gemini": "A Gemini, I see. The twin paths in your hand suggest a mind that thrives on curiosity and connection.",
+      "Cancer": "As a Cancer, the gentle curve of your heart line speaks of a deeply nurturing soul.",
+      "Leo": "Leo... a natural leader. Your head line shows a flair for the dramatic and a generous spirit.",
+      "Virgo": "Virgo, the analyst. The intricate details of your palm reveal a mind that seeks order and purpose.",
+      "Libra": "A Libra... Your hand shows a life built around a quest for balance and harmony.",
+      "Scorpio": "Scorpio's intensity is written here. Your fate line runs deep, suggesting a life of passion and transformation.",
+      "Sagittarius": "The Archer... Your long, straight head line points to a life of adventure and truth-seeking.",
+      "Capricorn": "Capricorn's ambition is clear. The lines climb steadily upwards, a testament to your resilience.",
+      "Aquarius": "An Aquarius... The unusual patterns here speak of a true original, a mind ahead of its time.",
+      "Pisces": "Pisces, the mystic. Your finely woven lines show a deep connection to the currents of emotion and intuition.",
+    };
+    
+    const zodiacSnippets: Record<string, string> = {
+        "Rat": "Born in the year of the Rat, your palm shows a cleverness and resourcefulness in navigating life's challenges.",
+        "Ox": "The strength of the Ox is clear in the steady, grounded foundation of your palm.",
+        "Tiger": "A Tiger's courage... Your bold life line suggests a journey filled with passion and daring.",
+        "Rabbit": "Year of the Rabbit... The gentle, graceful lines here speak of a life guided by diplomacy and kindness.",
+        "Dragon": "The Dragon's power is undeniable. The energy in your palm suggests a destiny larger than life.",
+        "Snake": "Born in the year of the Snake, your hand reveals a natural wisdom and an intuitive grasp of life's mysteries.",
+        "Horse": "The free spirit of the Horse is written in the open, sweeping lines of your palm, yearning for adventure.",
+        "Goat": "Year of the Goat... a gentle soul. Your hand suggests a creative spirit and a need for harmony.",
+        "Monkey": "The Monkey's cleverness is evident. Your palm is full of complex lines, showing a quick and inventive mind.",
+        "Rooster": "A Rooster's confidence shines through. Your head line is clear and direct, suggesting a decisive nature.",
+        "Dog": "The loyalty of the Dog is a powerful force. Your heart line shows a deep capacity for devotion.",
+        "Pig": "Born in the year of the Pig, your palm suggests a generous spirit and an appreciation for the good things in life.",
+    };
+
+    if (type === 'astrologicalSign') {
+        return astroSnippets[value] || "An interesting choice... it adds a new layer to your story.";
+    }
+    if (type === 'birthYearSign') {
+        const sign = value.split(' - ')[0];
+        return zodiacSnippets[sign] || "Your birth year tells a story of its time, adding to the richness of your path.";
+    }
+    return "A fascinating detail, adding more depth to your reading.";
+  };
+
+
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || value === '' || value === undefined) {
       return;
     }
     
-    // Check if we are about to advance to the contact step
+    setIsSnippetLoading(true);
+    setSnippet(null);
+
     const isLastQuestion = currentStepIndex === steps.length - 2;
+
+    if (field === 'astrologicalSign' || field === 'birthYearSign') {
+        const instantSnippet = getInstantSnippet(field, String(value));
+        setSnippet(instantSnippet);
+        setIsSnippetLoading(false);
+        advanceStep();
+        return;
+    }
+
     if (isLastQuestion) {
         setShowForesightModal(true);
-        // We don't advance the step here; the modal button will do it.
+        setIsSnippetLoading(false);
         return;
     }
 
@@ -201,11 +254,10 @@ export default function ReadingPage() {
     
     if (!stepEnum) {
       advanceStep();
+      setIsSnippetLoading(false);
       return;
     }
 
-    setIsSnippetLoading(true);
-    setSnippet(null);
 
     const journeySoFar = form.getValues();
     const input: GenerateReadingSnippetInput = {
@@ -233,6 +285,8 @@ export default function ReadingPage() {
         setSnippet(result.snippet);
     } catch (err) {
         console.error("Snippet generation failed:", err);
+        // Fallback to a generic snippet if AI fails
+        setSnippet("A fascinating detail, adding more depth to your reading.");
     } finally {
         setIsSnippetLoading(false);
         advanceStep();
@@ -249,6 +303,24 @@ export default function ReadingPage() {
 
   useEffect(() => {
     const storedImage = localStorage.getItem('palmImageUri');
+    const savedReport = localStorage.getItem('fullReport');
+    
+    if (savedReport) {
+      setFullReport(savedReport);
+      setView('report');
+      // We still need form data for the header, so we try to load it
+      const savedFormData = localStorage.getItem('palmReadingFormData');
+      if (savedFormData) {
+        try {
+          const data = JSON.parse(savedFormData);
+          form.reset(data);
+        } catch (e) {
+          // It's okay if this fails, the report is the main thing.
+        }
+      }
+      return;
+    }
+    
     if (!storedImage) {
       router.push('/');
       return;
@@ -266,7 +338,7 @@ export default function ReadingPage() {
               return;
             }
             
-            form.setValue('hand', hand);
+            form.reset(data);
 
             const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
             setSteps(activeSteps);
@@ -280,11 +352,9 @@ export default function ReadingPage() {
                 let allFieldsInStepAnswered = true;
                 for (const field of fields) {
                     const value = data[field as keyof typeof data];
-                    if (value) {
-                        form.setValue(field, value, { shouldValidate: true });
-                    }
                     if (!value && field !== 'gender' && field !== 'religion' && field !== 'dependents' && field !== 'lifeStage' && field !== 'financialPath' && field !== 'financialStyle' && field !== 'phoneNumber' && field !== 'consentToCall' && field !== 'consentToPolicy') {
                         allFieldsInStepAnswered = false;
+                        break;
                     }
                 }
 
@@ -341,8 +411,10 @@ export default function ReadingPage() {
           userId: user.uid,
           submittedAt: serverTimestamp(),
         };
-        const readingsCollection = collection(firestore, 'users', user.uid, 'readings');
-        addDocumentNonBlocking(readingsCollection, submissionData);
+        if (firestore && user?.uid) {
+            const readingsCollection = collection(firestore, 'users', user.uid, 'readings');
+            addDocumentNonBlocking(readingsCollection, submissionData);
+        }
 
         const todaysDate = new Date();
         const reportInput = {
@@ -353,9 +425,9 @@ export default function ReadingPage() {
         
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
+        localStorage.setItem('fullReport', reportResult.report);
         setView('report');
-        localStorage.removeItem('palmReadingFormData');
-        localStorage.removeItem('palmImageUri');
+
     } catch (err) {
       console.error("AI Report Generation Failed:", err);
       let errorMessage = 'An unknown error occurred.';
@@ -389,6 +461,7 @@ export default function ReadingPage() {
   const handleStartNewReading = () => {
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('palmReadingFormData');
+    localStorage.removeItem('fullReport');
     router.push('/');
   }
   
@@ -694,8 +767,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
-
-    
-
-    
