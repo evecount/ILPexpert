@@ -18,7 +18,7 @@ const GenerateReadingSnippetInputSchema = z.object({
       "A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
   contextType: z
-    .enum(['hand', 'astrologicalSign', 'gender', 'religion', 'readingFocus', 'dependents', 'lifeStage', 'financialPath', 'email'])
+    .enum(['hand', 'astrologicalSign', 'gender', 'religion', 'readingFocus', 'dependents', 'lifeStage', 'financialPath', 'email', 'phoneNumber', 'consentToCall'])
     .describe('The type of context being provided.'),
   contextValue: z.string().describe('The value of the context (e.g., "Left Hand", "Aries", "Female", "Christianity").'),
 });
@@ -64,6 +64,7 @@ For example:
 - If context is Religion (Christianity): "The unbroken life line on your palm reflects a strong faith and the steadfast path you walk in your spiritual journey."
 - If context is Reading Focus (My Heart & Relationships): "By focusing on your heart, you're asking to understand the deepest connections written in your palm."
 - If context is email (any email address): "Your destiny is being written. Your full reading will arrive in your inbox shortly."
+- If context is consentToCall (true): "Thank you. By opening this door, you invite new conversations about securing your journey."
 
 The snippet must be short, insightful, and make the user curious to provide more information. It must be only one sentence.`,
 });

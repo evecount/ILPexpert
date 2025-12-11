@@ -25,9 +25,10 @@ const GeneratePalmReadingReportInputSchema = z.object({
   financialPath: z.string().describe("The user's current financial focus or path."),
   religion: z.string().describe("The user's religion or spiritual belief system."),
   readingFocus: z
-    .string()
-    .describe('The area of life the user wants the reading to focus on.'),
+    .string()    .describe('The area of life the user wants the reading to focus on.'),
   email: z.string().email().describe("The user's email address."),
+  phoneNumber: z.string().optional().describe("The user's phone number."),
+  consentToCall: z.boolean().optional().describe("Whether the user has consented to be called."),
   planetaryPositions: z.string().describe('The current positions of the planets for today\'s date.'),
   retrogrades: z.string().describe('Information about any planets in retrograde for today.'),
 });
@@ -86,6 +87,8 @@ User Details:
 - Spirituality: {{{religion}}}
 - Reading Focus: {{{readingFocus}}}
 - Email: {{{email}}}
+- Phone Number: {{{phoneNumber}}}
+- Consented to Call: {{{consentToCall}}}
 
 Today's Astrological Conditions:
 - Planetary Positions: {{{planetaryPositions}}}

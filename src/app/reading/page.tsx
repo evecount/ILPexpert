@@ -14,13 +14,14 @@ import { GlowingCard } from "@/components/ui/glowing-card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Progress } from "@/components/ui/progress";
 import { Input } from '@/components/ui/input';
+import { Checkbox } from "@/components/ui/checkbox"
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -47,14 +48,16 @@ const formSchema = z.object({
   religion: z.string().optional(),
   readingFocus: z.string().optional(),
   email: z.string().email("Please enter a valid email address").optional(),
+  phoneNumber: z.string().optional(),
+  consentToCall: z.boolean().optional(),
 });
 
-type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'email' | 'loading' | 'report';
-type Snippet = { type: ReadingStep, text: string };
+type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'contact' | 'loading' | 'report';
+type Snippet = { type: ReadingStep | 'email' | 'consentToCall', text: string };
 
-const steps: ReadingStep[] = ['hand', 'sign', 'gender', 'dependents', 'lifeStage', 'financialPath', 'religion', 'focus', 'email'];
+const steps: ReadingStep[] = ['hand', 'sign', 'gender', 'dependents', 'lifeStage', 'financialPath', 'religion', 'focus', 'contact'];
 
-const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> }> = {
+const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> | (keyof z.infer<typeof formSchema>)[] }> = {
   hand: { title: 'Which Hand?', icon: Hand, field: 'hand' },
   sign: { title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' },
   gender: { title: 'Your Gender', icon: User, field: 'gender' },
@@ -63,7 +66,7 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
   financialPath: { title: 'Your Financial Path', icon: PiggyBank, field: 'financialPath' },
   religion: { title: 'Your Spirituality', icon: HandHeart, field: 'religion' },
   focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
-  email: { title: 'Get Your Full Reading', icon: Mail, field: 'email' },
+  contact: { title: 'Get Your Full Reading', icon: Mail, field: ['email', 'phoneNumber', 'consentToCall'] },
   loading: { title: 'Loading', icon: LoaderCircle, field: 'email' }, // not used
   report: { title: 'Report', icon: BookOpen, field: 'email' }, // not used
 };
@@ -74,7 +77,7 @@ export default function ReadingPage() {
   const [palmImageUri, setPalmImageUri] = useState<string | null>(null);
   const [fullReport, setFullReport] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isSnippetLoading, setIsSnippetLoading] = useState<ReadingStep | null>(null);
+  const [isSnippetLoading, setIsSnippetLoading] = useState<ReadingStep | 'email' | 'consentToCall' | null>(null);
   const [snippets, setSnippets] = useState<Snippet[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [view, setView] = useState<'form' | 'loading' | 'report'>('form');
@@ -83,7 +86,9 @@ export default function ReadingPage() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {},
+    defaultValues: {
+      consentToCall: false,
+    },
   });
 
   useEffect(() => {
@@ -118,9 +123,10 @@ export default function ReadingPage() {
     });
   }
 
-  const handleValueChange = async (field: keyof z.infer<typeof formSchema>, value: string) => {
-    if (!palmImageUri || !value) return;
+  const handleValueChange = async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
+    if (!palmImageUri || value === '' || value === undefined) return;
     
+    // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
     
     const stepEnum = field as ReadingStep;
@@ -132,11 +138,15 @@ export default function ReadingPage() {
       const result = await generateReadingSnippet({
         palmImageUri: palmImageUri,
         contextType: stepEnum,
-        contextValue: value,
+        contextValue: String(value),
       });
+      // @ts-ignore
       setSnippets(prev => [...prev, { type: stepEnum, text: result.snippet }]);
       
-      if (currentStepIndex < steps.length - 1) {
+      const currentStep = steps[currentStepIndex];
+      const isCompleted = isStepCompleted(currentStep);
+
+      if (isCompleted && currentStepIndex < steps.length - 1) {
         setCurrentStepIndex(currentStepIndex + 1);
       }
       
@@ -149,11 +159,11 @@ export default function ReadingPage() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const finalValues = form.getValues();
-    if (!palmImageUri || Object.values(finalValues).some(v => v === undefined)) {
+    if (!palmImageUri || !finalValues.email ) {
         toast({
             variant: "destructive",
             title: "Incomplete Information",
-            description: "Please answer all questions before generating the report.",
+            description: "Please provide your email address to receive the report.",
         });
         return;
     }
@@ -164,7 +174,7 @@ export default function ReadingPage() {
     
     try {
         const todaysDate = new Date();
-        const reportInput = {
+        const reportInput: GeneratePalmReadingReportInput = {
             palmImageUri: palmImageUri,
             hand: finalValues.hand!,
             astrologicalSign: finalValues.astrologicalSign!,
@@ -175,6 +185,8 @@ export default function ReadingPage() {
             religion: finalValues.religion!,
             readingFocus: finalValues.readingFocus!,
             email: finalValues.email!,
+            phoneNumber: finalValues.phoneNumber,
+            consentToCall: finalValues.consentToCall,
             planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
             retrogrades: "Mercury in Retrograde",
         };
@@ -200,19 +212,38 @@ export default function ReadingPage() {
       });
     }
   }
+  
+  const isStepCompleted = (step: ReadingStep) => {
+    const field = stepConfig[step].field;
+    if (Array.isArray(field)) {
+      return field.every(f => form.watch(f) !== undefined && form.watch(f) !== '');
+    }
+    return form.watch(field as keyof z.infer<typeof formSchema>) !== undefined;
+  };
 
   const handleBack = (index: number) => {
     const stepToReset = steps[index];
     const field = stepConfig[stepToReset].field;
-    form.resetField(field);
-    setSnippets(prev => prev.filter(s => s.type !== stepToReset));
+    
+    if (Array.isArray(field)) {
+        field.forEach(f => {
+            // @ts-ignore
+            form.resetField(f);
+            // @ts-ignore
+            setSnippets(prev => prev.filter(s => s.type !== f));
+        });
+    } else {
+        // @ts-ignore
+        form.resetField(field);
+        setSnippets(prev => prev.filter(s => s.type !== stepToReset));
+    }
     setCurrentStepIndex(index);
   }
 
   const renderFormStep = (step: ReadingStep, index: number) => {
     const config = stepConfig[step];
-    const fieldName = config.field;
-    const isCompleted = form.watch(fieldName) !== undefined;
+    const fieldName = Array.isArray(config.field) ? config.field[0] : config.field;
+    const isCompleted = isStepCompleted(step);
 
     const renderField = () => {
       switch(step) {
@@ -235,12 +266,48 @@ export default function ReadingPage() {
           return <Select onValueChange={(v) => handleValueChange('religion', v)} value={form.watch('religion')}><SelectTrigger><SelectValue placeholder="Select your belief system..." /></SelectTrigger><SelectContent>{religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'focus':
           return <Select onValueChange={(v) => handleValueChange('readingFocus', v)} value={form.watch('readingFocus')}><SelectTrigger><SelectValue placeholder="Choose a focus..." /></SelectTrigger><SelectContent>{readingFocusOptions.map(opt => <SelectItem key={opt.value} value={opt.value}><div className="flex items-center gap-2"><opt.icon className="h-4 w-4 text-muted-foreground" /><span>{opt.label}</span></div></SelectItem>)}</SelectContent></Select>;
-        case 'email':
-          return <FormField control={form.control} name="email" render={({ field }) => (
-            <div className="flex gap-2">
-              <Input {...field} onBlur={(e) => { field.onBlur(); handleValueChange('email', e.target.value); }} placeholder="your.email@example.com" />
-            </div>
-          )} />;
+        case 'contact':
+            return (
+                <div className="space-y-6">
+                    <FormField control={form.control} name="email" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="flex items-center gap-2 text-base"><Mail className="w-4 h-4 text-muted-foreground"/> Email Address</FormLabel>
+                            <FormControl>
+                                <Input {...field} onBlur={(e) => { field.onBlur(); handleValueChange('email', e.target.value); }} placeholder="your.email@example.com" />
+                            </FormControl>
+                             <FormMessage />
+                        </FormItem>
+                    )} />
+                    <div className="space-y-4 rounded-lg border border-accent/20 bg-accent/5 p-4">
+                      <FormField control={form.control} name="consentToCall" render={({ field }) => (
+                          <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                              <FormControl>
+                                  <Checkbox checked={field.value} onCheckedChange={(checked) => {field.onChange(checked); handleValueChange('consentToCall', !!checked)}}/>
+                              </FormControl>
+                              <div className="space-y-1 leading-none">
+                                  <FormLabel>I would like a complimentary financial consultation.</FormLabel>
+                                  <FormDescription>
+                                      By checking this, you agree to be contacted via phone to schedule a meeting. You'll also qualify for special events related to wellness and financial literacy.
+                                  </FormDescription>
+                              </div>
+                          </FormItem>
+                      )} />
+                      {form.watch('consentToCall') && (
+                          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
+                              <FormField control={form.control} name="phoneNumber" render={({ field }) => (
+                                  <FormItem>
+                                      <FormLabel className="flex items-center gap-2"><Phone className="w-4 h-4 text-muted-foreground"/> Phone Number</FormLabel>
+                                      <FormControl>
+                                        <Input {...field} placeholder="+65 1234 5678" />
+                                      </FormControl>
+                                      <FormMessage />
+                                  </FormItem>
+                              )} />
+                          </motion.div>
+                      )}
+                    </div>
+                </div>
+            );
         default: return null;
       }
     }
@@ -263,7 +330,7 @@ export default function ReadingPage() {
           </CardHeader>
           <CardContent>
             {renderField()}
-            <FormField control={form.control} name={fieldName} render={() => <FormMessage className="mt-2"/>} />
+            <FormField control={form.control} name={fieldName as any} render={() => <FormMessage className="mt-2"/>} />
           </CardContent>
         </GlowingCard>
       </motion.div>
@@ -304,9 +371,9 @@ export default function ReadingPage() {
           </motion.div>
         );
       case 'form':
-        const completedSteps = steps.filter(step => form.watch(stepConfig[step].field) !== undefined).length;
+        const completedSteps = steps.slice(0, currentStepIndex + 1).filter(isStepCompleted).length;
         const progress = (completedSteps / steps.length) * 100;
-        const allAnswered = completedSteps === steps.length;
+        const allAnswered = form.formState.isValid && form.watch('email') !== undefined;
         
         return (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
@@ -322,7 +389,12 @@ export default function ReadingPage() {
                         <Progress value={progress} className="w-full" />
                         <AnimatePresence>
                         {snippets.map((snippet) => {
-                            const Icon = stepConfig[snippet.type]?.icon || Sparkles;
+                            const step = Object.values(stepConfig).find(s => {
+                                if (Array.isArray(s.field)) return s.field.includes(snippet.type as any);
+                                return s.field === snippet.type;
+                            });
+                            const Icon = step?.icon || Sparkles;
+
                             return (
                                 <motion.div
                                     key={snippet.type}
@@ -360,7 +432,7 @@ export default function ReadingPage() {
                                 <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
                             </CardHeader>
                             <CardFooter className="justify-center">
-                                <Button onClick={onSubmit} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
+                                <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
                             </CardFooter>
                         </GlowingCard>
                     </motion.div>
