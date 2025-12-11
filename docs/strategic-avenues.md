@@ -22,9 +22,9 @@ This document outlines the key strategic pillars that define the PalmReaderAI ap
 
 -   **Core Principle:** Create a polished, interactive journey that feels like a premium experience, not a tedious form.
 -   **Key Actions:**
-    -   Replaced standard radio buttons and checkboxes with large, accessible, button-like components for a better mobile experience.
-    -   Designed a split-path user journey based on the chosen hand, reducing user fatigue and making the experience more dynamic.
-    -   The UI provides immediate, AI-generated feedback (snippets) after each user input, creating a rewarding and engaging feedback loop.
+    -   **Split-Path Journey:** By creating shorter, distinct question paths for the left ("potential") and right ("action") hands, we significantly reduce user fatigue and increase completion rates. This makes the experience feel more dynamic and personalized.
+    -   **Rewarding Feedback Loop:** The UI provides immediate, AI-generated snippets after each user input, creating an engaging feedback loop that encourages continued interaction.
+    -   **Accessible Design:** Replaced standard radio buttons with large, accessible, button-like components to improve the mobile experience and usability for users with motor impairments.
 
 ### 4. Business Goal
 
@@ -36,17 +36,17 @@ This document outlines the key strategic pillars that define the PalmReaderAI ap
 
 ### 5. Business Intelligence
 
--   **Core Principle:** Recognize that the data gathered is more than lead information—it is rich, qualitative business intelligence.
+-   **Core Principle:** Recognize that the data gathered from the two-path journey is rich, qualitative business intelligence, not just lead information.
 -   **Key Actions:**
     -   The questionnaire captures a prospect's mindset (`financialStyle`), life context (`lifeStage`, `dependents`), and priorities (`financialPath`) *before* the first conversation.
     -   This pre-qualification provides financial planners with an unprecedented level of insight, allowing for hyper-personalized, empathetic, and effective initial contact that builds immediate rapport.
 
 ### 6. Age-Appropriate Content
 
--  **Core Principle:** Ensure all content, especially financial sponsorship messages, is tailored and appropriate for the user's life stage.
--  **Key Actions:**
-   -   Implemented an intelligent `birthYearSign` selector that captures both the user's Chinese Zodiac and their birth year without being overly intrusive.
-   -   Instructed the AI to use this specific information to adjust the tone and focus of its generated content, making the advice more relevant and responsible.
+-   **Core Principle:** Ensure all content, especially financial sponsorship messages, is tailored and appropriate for the user's life stage.
+-   **Key Actions:**
+    -   Implemented an intelligent `birthYearSign` selector that captures both the user's Chinese Zodiac and their birth year without being overly intrusive.
+    -   Instructed the AI to use this specific information to adjust the tone and focus of its generated content, making the advice more relevant and responsible.
 
 ### 7. Content Safety
 
@@ -57,8 +57,7 @@ This document outlines the key strategic pillars that define the PalmReaderAI ap
 
 ### 8. Accessibility
 
--  **Core Principle:** Strive to make the application usable and enjoyable for a wide range of users, including those with different abilities.
--  **Key Actions:**
-   -   Designed the primary user interface with large, clearly-labeled, button-like components instead of small, standard radio inputs, improving usability for mobile users and those with motor impairments.
-   -   Ensured a logical flow and clear visual hierarchy throughout the application journey.
-
+-   **Core Principle:** Strive to make the application usable and enjoyable for a wide range of users, including those with different abilities.
+-   **Key Actions:**
+    -   Designed the primary user interface with large, clearly-labeled, button-like components instead of small, standard radio inputs, improving usability for mobile users and those with motor impairments.
+    -   Ensured a logical flow and clear visual hierarchy throughout the application journey.
