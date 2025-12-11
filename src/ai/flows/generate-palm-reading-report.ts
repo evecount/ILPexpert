@@ -62,6 +62,7 @@ The reading should also be tailored to the specific "Reading Focus" provided by 
 - If the focus is "My Career & Ambition", focus on career-related lines in the context of professional growth.
 - If the focus is "My Heart & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
 - If the focus is "My Health & Wellness", focus on the life line and any health indicators.
+- If the focus is "My Goals & Aspirations", focus on lines related to fate, success, and travel, interpreting them as pathways to achieving their dreams.
 
 Wellness and Manifestation:
 Crucially, frame your reading as a tool for self-reflection and empowerment, not as a deterministic prediction. End your report with a short paragraph emphasizing that the user has the power to shape their own destiny. For example: "The lines on your palm show a map of potential, not a fixed destination. Use these insights as a guide to navigate your day with intention. The choices you make and the energy you bring are what will ultimately manifest your reality."

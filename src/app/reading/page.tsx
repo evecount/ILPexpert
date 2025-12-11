@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -32,6 +32,7 @@ const readingFocusOptions = [
     { value: "My Career & Ambition", label: "My Career & Ambition", icon: Briefcase },
     { value: "My Heart & Relationships", label: "My Heart & Relationships", icon: Heart },
     { value: "My Health & Wellness", label: "My Health & Wellness", icon: Star },
+    { value: "My Goals & Aspirations", label: "My Goals & Aspirations", icon: Target },
 ];
 
 const formSchema = z.object({
