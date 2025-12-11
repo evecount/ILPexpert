@@ -59,7 +59,6 @@ const readingFocusOptions = [
     { value: "My Goals & Aspirations", label: "My Goals & Aspirations", icon: Target },
 ];
 
-// Hand is now required because it's set on the previous page
 const formSchema = z.object({
   hand: z.enum(["Left", "Right"]),
   astrologicalSign: z.string().min(1, "Please select your astrological sign."),
@@ -80,11 +79,9 @@ const formSchema = z.object({
 });
 
 type ReadingStep = 'sign' | 'birthYearSign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'financialStyle' | 'religion' | 'focus' | 'contact';
-type Snippet = { type: ReadingStep, text: string };
 
 const leftHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'lifeStage', 'religion', 'focus', 'contact'];
 const rightHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'dependents', 'financialPath', 'financialStyle', 'focus', 'contact'];
-
 
 const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> | (keyof z.infer<typeof formSchema>)[] }> = {
   sign: { title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' },
@@ -106,8 +103,8 @@ export default function ReadingPage() {
   const [palmImageUri, setPalmImageUri] = useState<string | null>(null);
   const [fullReport, setFullReport] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isSnippetLoading, setIsSnippetLoading] = useState<ReadingStep | null>(null);
-  const [snippets, setSnippets] = useState<Snippet[]>([]);
+  const [snippet, setSnippet] = useState<string | null>(null);
+  const [isSnippetLoading, setIsSnippetLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [view, setView] = useState<'form' | 'loading' | 'report'>('form');
   const router = useRouter();
@@ -117,23 +114,11 @@ export default function ReadingPage() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      hand: undefined, // Will be set from localStorage
+      hand: undefined,
       consentToCall: false,
       consentToPolicy: false,
     },
   });
-
-  useEffect(() => {
-    // Smooth scroll to the current step when it changes
-    if (view === 'form' && currentStepIndex > 0) {
-      setTimeout(() => {
-        const element = document.getElementById(`step-${currentStepIndex}`);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }, 100);
-    }
-  }, [currentStepIndex, view]);
 
   const getStepForField = (field: keyof z.infer<typeof formSchema>): ReadingStep | undefined => {
     for (const key in stepConfig) {
@@ -145,30 +130,27 @@ export default function ReadingPage() {
   }
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
-    if (!palmImageUri || field === 'consentToPolicy' || field === 'hand') return;
+    if (!palmImageUri || field === 'consentToPolicy' || field === 'hand' || value === '' || value === undefined) return;
+    
     const stepEnum = getStepForField(field);
     if (!stepEnum) return;
 
-    const contextType = snippets.length === 0 ? 'hand' : stepEnum;
-    const contextValue = snippets.length === 0 ? form.getValues('hand') : String(value);
+    setIsSnippetLoading(true);
+    setSnippet(null);
 
-    if (contextType === 'hand' && snippets.length > 0) return;
-
-    setIsSnippetLoading(stepEnum);
     try {
         const result = await generateReadingSnippet({
             palmImageUri: palmImageUri,
-            contextType: contextType === 'contact' ? field : contextType,
-            contextValue: String(contextValue),
+            contextType: stepEnum === 'contact' ? field : stepEnum,
+            contextValue: String(value),
         });
-        const newSnippetType = snippets.length === 0 ? 'sign' : stepEnum;
-        setSnippets(prev => [...prev.filter(s => s.type !== newSnippetType), { type: newSnippetType, text: result.snippet }]);
+        setSnippet(result.snippet);
     } catch (err) {
         handleAISubmitError(err);
     } finally {
-        setIsSnippetLoading(null);
+        setIsSnippetLoading(false);
     }
-  }, [palmImageUri, form, snippets]);
+  }, [palmImageUri, form]);
 
 
   useEffect(() => {
@@ -195,36 +177,27 @@ export default function ReadingPage() {
         const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
         setSteps(activeSteps);
         
-        let lastCompletedStepIndex = -1;
-        
-        const processData = async () => {
-          if (hand) {
-              for (const [key, value] of Object.entries(data)) {
-                  // @ts-ignore
-                  if (value && form.getValues(key) !== value && key !== 'hand') {
-                      // @ts-ignore
-                      form.setValue(key, value, { shouldValidate: true });
-                      // @ts-ignore
-                      await generateSnippet(key, value);
-                      const stepIndex = activeSteps.findIndex(s => {
-                          const configField = stepConfig[s].field;
-                          return Array.isArray(configField) ? configField.includes(key as any) : configField === key;
-                      });
-                      if (stepIndex > lastCompletedStepIndex) {
-                          lastCompletedStepIndex = stepIndex;
-                      }
-                  }
-              }
-              const nextStepIndex = lastCompletedStepIndex < activeSteps.length -1 ? lastCompletedStepIndex + 1 : activeSteps.length -1;
-              setCurrentStepIndex(nextStepIndex);
-          }
-        }
-        processData();
+        generateSnippet('hand', hand);
     } else {
        toast({ variant: "destructive", title: "Missing Information", description: "Please start over from the homepage." });
        router.push('/');
     }
   }, [firestore]);
+
+
+  useEffect(() => {
+    // When a snippet is generated, show it for a few seconds, then advance.
+    if(snippet && !isSnippetLoading) {
+        const timer = setTimeout(() => {
+            if(currentStepIndex < steps.length -1) {
+                setCurrentStepIndex(prev => prev + 1);
+            }
+            setSnippet(null); // Clear snippet to hide the modal
+        }, 3000); // Show for 3 seconds
+        return () => clearTimeout(timer);
+    }
+  }, [snippet, isSnippetLoading, currentStepIndex, steps.length]);
+
 
   const handleAISubmitError = (err: unknown) => {
     console.error(err);
@@ -249,24 +222,13 @@ export default function ReadingPage() {
     
     // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
+    localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
     
-    const currentData = form.getValues();
-    localStorage.setItem('palmReadingFormData', JSON.stringify(currentData));
-    
-    const stepEnum = getStepForField(field);
-    if(stepEnum) {
-        setSnippets(prev => prev.filter(s => s.type !== stepEnum));
-        await generateSnippet(field, value);
-    }
-      
-    if (currentStepIndex < steps.length - 1) {
-      setCurrentStepIndex(currentStepIndex + 1);
-    }
+    await generateSnippet(field, value);
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const finalValues = form.getValues();
-    if (!palmImageUri || !finalValues.email ) {
+    if (!palmImageUri || !values.email ) {
         toast({
             variant: "destructive",
             title: "Incomplete Information",
@@ -281,7 +243,7 @@ export default function ReadingPage() {
     
     try {
         const submissionData = {
-          ...finalValues,
+          ...values,
           submittedAt: serverTimestamp(),
         };
         const submissionsCollection = collection(firestore, 'readingSubmissions');
@@ -289,7 +251,7 @@ export default function ReadingPage() {
 
         const todaysDate = new Date();
         const reportInput = {
-            ...finalValues,
+            ...values,
             palmImageUri: palmImageUri,
             currentDate: todaysDate.toDateString(),
         };
@@ -323,78 +285,13 @@ export default function ReadingPage() {
     router.push('/');
   }
   
-  const isStepCompleted = (step: ReadingStep) => {
-    const field = stepConfig[step].field;
-    if (Array.isArray(field)) {
-      if (step === 'contact') {
-        const emailField = field.find(f => f === 'email') as 'email';
-        const policyField = field.find(f => f === 'consentToPolicy') as 'consentToPolicy';
-        return !!form.watch(emailField) && !!form.watch(policyField) && form.formState.errors.email === undefined;
-      }
-      return field.every(f => form.watch(f as any) !== undefined && form.watch(f as any) !== '');
-    }
-    const value = form.watch(field as any);
-    return value !== undefined && value !== '' && form.formState.errors[field as any] === undefined;
-  };
+  const currentStep = steps[currentStepIndex];
+  const progress = ((currentStepIndex + 1) / steps.length) * 100;
+  const allAnswered = form.formState.isValid;
 
-  const handleBack = (index: number) => {
-    const stepToReset = steps[index];
-    const field = stepConfig[stepToReset].field;
-    
-    if (Array.isArray(field)) {
-        field.forEach(f => {
-            // @ts-ignore
-            form.resetField(f);
-            const stepEnum = getStepForField(f);
-            if (stepEnum) setSnippets(prev => prev.filter(s => s.type !== stepEnum));
-        });
-    } else {
-        // @ts-ignore
-        form.resetField(field);
-        const stepEnum = getStepForField(field);
-        if (stepEnum) setSnippets(prev => prev.filter(s => s.type !== stepEnum));
-    }
-
-    const currentData = form.getValues();
-    localStorage.setItem('palmReadingFormData', JSON.stringify(currentData));
-
-    setCurrentStepIndex(index);
-  }
-
-  const renderSnippet = (step: ReadingStep) => {
-    const snippet = snippets.find(s => s.type === step);
-    if (!snippet && isSnippetLoading !== step) return null;
-
-    return (
-      <motion.div
-        layout
-        initial={{ opacity: 0, y: -10, height: 0 }}
-        animate={{ opacity: 1, y: 0, height: 'auto' }}
-        exit={{ opacity: 0, y: 10, height: 0 }}
-        transition={{ duration: 0.4, type: 'spring' }}
-        className="my-4"
-      >
-        <Card className="bg-muted/50 border-accent/20 border-l-4">
-          <CardContent className="p-4">
-            <div className="flex items-start gap-3">
-              <Sparkles className="w-5 h-5 text-accent shrink-0 mt-1" />
-              {isSnippetLoading === step ? (
-                 <div className="flex items-center gap-2 text-muted-foreground text-sm"><LoaderCircle className="w-4 h-4 animate-spin" /> Fetching insight...</div>
-              ) : (
-                <p className="italic text-muted-foreground">{snippet?.text}</p>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    );
-  };
-
-
-  const renderFormStep = (step: ReadingStep, index: number) => {
+  const renderFormStep = (step: ReadingStep) => {
     if (!step) return null;
     const config = stepConfig[step];
-    const isCompleted = isStepCompleted(step);
 
     const renderField = () => {
       switch(step) {
@@ -502,30 +399,17 @@ export default function ReadingPage() {
     }
     
     return (
-      <div id={`step-${index}`}>
-        <motion.div
-            key={step}
-            layout
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, x: -50}}
-            transition={{ duration: 0.5, type: "spring" }}
-        >
-            <Card className="shadow-lg overflow-hidden bg-card/70 backdrop-blur-sm">
+        <Card className="shadow-lg overflow-hidden bg-card/70 backdrop-blur-sm w-full">
             <CardHeader className="flex flex-row items-center justify-between bg-muted/30 p-4">
                 <div className="flex items-center gap-3">
                 <config.icon className="h-6 w-6 text-accent" />
                 <CardTitle className="font-headline text-2xl">{config.title}</CardTitle>
                 </div>
-                {isCompleted && index < steps.length - 1 && <Button variant="ghost" size="sm" onClick={() => handleBack(index)}>Change</Button>}
             </CardHeader>
             <CardContent className="p-6">
                 {renderField()}
             </CardContent>
-            </Card>
-        </motion.div>
-        {isCompleted && renderSnippet(step)}
-      </div>
+        </Card>
     );
   }
 
@@ -571,36 +455,77 @@ export default function ReadingPage() {
                  </div>
             )
         }
-        const completedSteps = steps.slice(0, currentStepIndex).filter(s => isStepCompleted(s)).length;
-        const progress = ((completedSteps + (isStepCompleted(steps[currentStepIndex]) ? 1 : 0)) / steps.length) * 100;
-        const allAnswered = form.formState.isValid;
         
         return (
-          <div className="max-w-2xl mx-auto">
-              <div className="sticky top-8 z-20 mb-8">
-                <Card className="bg-card/70 backdrop-blur-sm shadow-xl">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl">Your Journey So Far</CardTitle>
-                        <CardDescription>Reading your {form.getValues('hand')} hand. Progress: {Math.round(progress)}%</CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex items-center gap-6">
-                        <div className="relative aspect-square w-24 rounded-lg overflow-hidden shadow-lg border-2 border-primary/20 shrink-0">
-                            {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
-                        </div>
-                        <div className="w-full">
-                           <Progress value={progress} className="w-full" />
-                        </div>
-                    </CardContent>
-                </Card>
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+            {/* Left side: Palm Image and Snippet Overlay */}
+            <div className="relative w-full aspect-[4/5] max-w-md mx-auto">
+                <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
+                    {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
+                </div>
+                
+                <AnimatePresence>
+                    {(snippet || isSnippetLoading) && (
+                        <motion.div
+                            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                            transition={{ duration: 0.4, type: 'spring' }}
+                            className="absolute inset-0 flex items-center justify-center p-4"
+                        >
+                            <Card className="bg-card/80 backdrop-blur-lg shadow-2xl w-full max-w-sm">
+                                <CardContent className="p-6">
+                                    <div className="flex items-center gap-4 text-center flex-col">
+                                        {isSnippetLoading ? (
+                                            <>
+                                                <LoaderCircle className="w-8 h-8 animate-spin text-accent" />
+                                                <p className="italic text-muted-foreground">The mystic considers...</p>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Sparkles className="w-8 h-8 text-accent" />
+                                                <p className="italic text-lg text-foreground">{snippet}</p>
+                                            </>
+                                        )}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
+                {/* Progress Bar */}
+                <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <Card className="bg-card/70 backdrop-blur-sm">
+                        <CardContent className="p-4">
+                             <Progress value={progress} className="w-full" />
+                             <p className="text-center text-sm text-muted-foreground mt-2">Step {currentStepIndex + 1} of {steps.length}</p>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
-            <div className="space-y-6">
-                <Form {...form}>
-                    <AnimatePresence mode="popLayout">
-                        {steps.slice(0, currentStepIndex + 1).map((step, index) => renderFormStep(step, index))}
-                    </AnimatePresence>
-                </Form>
+
+            {/* Right side: Question */}
+            <div className="relative h-96">
+                <AnimatePresence mode="wait">
+                    {currentStepIndex < steps.length && !allAnswered && (
+                        <motion.div
+                            key={currentStepIndex}
+                            initial={{ opacity: 0, x: 50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -50 }}
+                            transition={{ duration: 0.3 }}
+                            className="w-full"
+                        >
+                            <Form {...form}>
+                                {renderFormStep(currentStep)}
+                            </Form>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
                  {allAnswered && (
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="absolute inset-0 flex items-center justify-center">
                         <GlowingCard className="text-center p-8">
                             <CardHeader>
                                 <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
@@ -622,7 +547,7 @@ export default function ReadingPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
+      <main className="flex-grow container mx-auto px-4 py-8 md:py-16 flex items-center">
         {error && (
             <div className="max-w-4xl mx-auto mb-8">
                 <div className="bg-destructive/10 border-l-4 border-destructive text-destructive-foreground p-4" role="alert">
@@ -634,10 +559,13 @@ export default function ReadingPage() {
                 </div>
             </div>
         )}
-        {renderContent()}
+        <div className="w-full">
+            {renderContent()}
+        </div>
       </main>
       <Footer />
     </div>
   );
 }
 
+    
