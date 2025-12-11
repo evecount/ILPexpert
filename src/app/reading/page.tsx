@@ -167,10 +167,7 @@ export default function ReadingPage() {
   });
   
   const advanceStep = () => {
-    // Check if the next step is the 'contact' step
-    if (steps[currentStepIndex] === 'focus' && currentStepIndex === steps.length - 2) {
-      setShowForesightModal(true); // Show the modal first
-    } else if (currentStepIndex < steps.length - 1) {
+    if (currentStepIndex < steps.length - 1) {
       setCurrentStepIndex(prev => prev + 1);
     }
   };
@@ -184,9 +181,17 @@ export default function ReadingPage() {
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || value === '' || value === undefined) {
-      advanceStep();
       return;
     }
+    
+    // Check if we are about to advance to the contact step
+    const isLastQuestion = currentStepIndex === steps.length - 2;
+    if (isLastQuestion) {
+        setShowForesightModal(true);
+        // We don't advance the step here; the modal button will do it.
+        return;
+    }
+
 
     const stepEnum = Object.keys(stepConfig).find(key => {
         const configField = stepConfig[key as ReadingStep].field;
@@ -225,13 +230,10 @@ export default function ReadingPage() {
         const result = await generateReadingSnippet(input);
         setSnippet(result.snippet);
     } catch (err) {
-        // Fallback already handled inside generateReadingSnippet
         console.error("Snippet generation failed:", err);
     } finally {
         setIsSnippetLoading(false);
-        if (field !== 'consentToPolicy') { // Don't advance step on policy consent check
-          advanceStep();
-        }
+        advanceStep();
     }
   }, [palmImageUri, form, steps, currentStepIndex]);
 
@@ -310,8 +312,6 @@ export default function ReadingPage() {
     const isContactField = stepConfig['contact'].field.includes(field as any);
     if (!isContactField || field === 'consentToCall') {
        generateSnippet(field, value);
-    } else {
-       advanceStep();
     }
   };
   
@@ -579,7 +579,7 @@ export default function ReadingPage() {
                      <AnimatePresence>
                         {(snippet || isSnippetLoading) && (
                             <motion.div
-                                key={snippet} // This will re-trigger animation when snippet changes
+                                key={snippet}
                                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: -20, scale: 0.95 }}
@@ -688,5 +688,7 @@ export default function ReadingPage() {
   );
 }
 
+
+    
 
     
