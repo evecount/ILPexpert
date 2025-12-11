@@ -8,7 +8,7 @@ import { generateReadingPreview } from '@/ai/flows/generate-reading-preview';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight } from 'lucide-react';
+import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function ImageUploader() {
@@ -134,6 +134,36 @@ export default function ImageUploader() {
     }
   }
 
+  const handleShare = async () => {
+    if (!previewReport) return;
+
+    const shareData = {
+      title: 'My Palm Reading Glimpse',
+      text: `${previewReport}\n\nI got a free palm reading glimpse! See yours:`,
+      url: window.location.href,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        toast({
+          title: 'Shared Successfully!',
+          description: 'Your reading preview has been shared.',
+        });
+      } catch (error) {
+        // This can happen if the user cancels the share dialog
+        console.log('Share was cancelled or failed', error);
+      }
+    } else {
+      // Fallback for browsers that don't support Web Share API
+      navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+      toast({
+        title: 'Copied to Clipboard',
+        description: 'Your reading preview has been copied. You can now paste it to share!',
+      });
+    }
+  };
+
   return (
     <div className="w-full">
       {!imagePreview && (
@@ -218,9 +248,12 @@ export default function ImageUploader() {
                         <CardContent>
                             <p className="text-lg leading-relaxed">{previewReport}</p>
                         </CardContent>
-                        <CardFooter>
-                            <Button size="lg" className="w-full md:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading}>
+                        <CardFooter className="flex-col sm:flex-row gap-2">
+                           <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading}>
                                 Get My Full Reading <ArrowRight className="ml-2 h-5 w-5" />
+                            </Button>
+                            <Button size="lg" variant="outline" className="w-full sm:w-auto" onClick={handleShare}>
+                                <Share2 className="mr-2 h-5 w-5" /> Share Preview
                             </Button>
                         </CardFooter>
                     </Card>
