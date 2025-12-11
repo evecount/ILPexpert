@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview Generates a short, contextual snippet for a palm reading.
+ * @fileOverview Generates a short, contextual snippet for a palm reading based on the cumulative user journey.
  *
  * - generateReadingSnippet - A function that generates the snippet.
  * - GenerateReadingSnippetInput - The input type for the function.
@@ -18,10 +18,27 @@ const GenerateReadingSnippetInputSchema = z.object({
     .describe(
       "A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
-  contextType: z
-    .enum(['hand', 'astrologicalSign', 'birthYearSign', 'gender', 'religion', 'readingFocus', 'dependents', 'lifeStage', 'financialPath', 'financialStyle', 'email', 'phoneNumber', 'consentToCall'])
-    .describe('The type of context being provided.'),
-  contextValue: z.string().describe('The value of the context (e.g., "Left Hand", "Aries", "Female", "Christianity").'),
+  newlyAddedContext: z.object({
+    type: z
+    .enum(['hand', 'astrologicalSign', 'birthYearSign', 'gender', 'religion', 'readingFocus', 'dependents', 'lifeStage', 'financialPath', 'financialStyle', 'email', 'phoneNumber', 'consentToCall', 'consentToPolicy'])
+    .describe('The type of the piece of information most recently added by the user.'),
+    value: z.string().describe('The value of that new piece of information.'),
+  }),
+  journeySoFar: z.object({
+      hand: z.enum(["Left", "Right"]).optional(),
+      astrologicalSign: z.string().optional(),
+      birthYearSign: z.string().optional(),
+      gender: z.string().optional(),
+      dependents: z.string().optional(),
+      lifeStage: z.string().optional(),
+      financialPath: z.string().optional(),
+      financialStyle: z.string().optional(),
+      religion: z.string().optional(),
+      readingFocus: z.string().optional(),
+      email: z.string().email().optional(),
+      consentToCall: z.boolean().optional(),
+      consentToPolicy: z.boolean().optional(),
+  }).describe('All the information the user has provided up to this point in their journey.'),
 });
 export type GenerateReadingSnippetInput = z.infer<
   typeof GenerateReadingSnippetInputSchema
@@ -54,30 +71,45 @@ const prompt = ai.definePrompt({
       },
     ],
   },
-  prompt: `You are an expert palm reader. A user has provided an image of their palm and one piece of personal information. 
-  
-Palm Image: {{media url=palmImageUri}}
-Context Type: {{{contextType}}}
-Context Value: {{{contextValue}}}
+  prompt: `You are an expert palm reader and storyteller. A user is on a journey of self-discovery. At each step, they provide one new piece of information. Your task is to provide a single, intriguing, insightful sentence that connects this *new* piece of information to the *cumulative story* you are building about them from the palm image and all the data gathered so far.
 
-Analyze the palm in light of this new information and provide a single, intriguing sentence that connects the two. The tone should be insightful and respectful.
+The tone should be insightful, respectful, and a little bit mystical. Make the user feel seen and understood.
 
-For example:
-- If context is Hand (Left): "Reading your left hand reveals the innate potential you were born with, a blueprint of your inner self."
-- If context is Hand (Right): "Your right hand shows the story of your actions and choices, a testament to the path you are actively forging."
-- If context is Astrological Sign (Aries): "As an Aries, the strong, clear headline on your palm suggests a mind that is both bold and decisive."
-- If context is birthYearSign (Tiger - 1998): "Being a Tiger born in 1998, the energy in your palm suggests a natural-born leader, courageous and confident in your pursuits."
-- If context is Gender (Female): "The gentle curve of your heart line, combined with your feminine energy, points to a deeply nurturing and compassionate nature."
-- If context is Dependents (My children): "The well-defined family ring on your thumb speaks to the deep love and protective instinct you hold for your children."
-- If context is Life Stage (Building my career): "The upward-reaching branches from your life line signal a period of growth and ambition as you build your career."
-- If context is Financial Path (Fortifying My Foundations): "Your focus on building a strong foundation is reflected in the clear and stable structure of your palm, a sign of prudence and inner strength."
-- If context is Financial Style (The Daring Pioneer): "This bold financial style is mirrored in the adventurous lines of your palm, suggesting a journey of high risk and high reward."
-- If context is Religion (Christianity): "The unbroken life line on your palm reflects a strong faith and the steadfast path you walk in your spiritual journey."
-- If context is Reading Focus (My Heart & Relationships): "By focusing on your heart, you're asking to understand the deepest connections written in your palm."
-- If context is email (any email address): "Your destiny is being written. Your full reading will arrive in your inbox shortly."
-- If context is consentToCall (true): "Thank you. By opening this door, you invite new conversations about securing your journey."
+**CRITICAL INSTRUCTION:** Your response MUST be a single sentence. It should build upon the previous context, not just repeat it.
 
-The snippet must be short, insightful, and make the user curious to provide more information. It must be only one sentence.`,
+**Context:**
+- Palm Image: {{media url=palmImageUri}}
+- The user's journey so far:
+{{#if journeySoFar.hand}}  - Hand Choice: {{{journeySoFar.hand}}} (Left is potential, Right is action){{/if}}
+{{#if journeySoFar.astrologicalSign}}  - Astrological Sign: {{{journeySoFar.astrologicalSign}}}{{/if}}
+{{#if journeySoFar.birthYearSign}}  - Birth Year & Sign: {{{journeySoFar.birthYearSign}}}{{/if}}
+{{#if journeySoFar.lifeStage}}  - Life Stage: {{{journeySoFar.lifeStage}}}{{/if}}
+{{#if journeySoFar.dependents}}  - Dependents: {{{journeySoFar.dependents}}}{{/if}}
+{{#if journeySoFar.financialPath}}  - Financial Path: {{{journeySoFar.financialPath}}}{{/if}}
+{{#if journeySoFar.financialStyle}}  - Financial Style: {{{journeySoFar.financialStyle}}}{{/if}}
+{{#if journeySoFar.religion}}  - Spirituality: {{{journeySoFar.religion}}}{{/if}}
+{{#if journeySoFar.readingFocus}}  - Chosen Focus: {{{journeySoFar.readingFocus}}}{{/if}}
+
+- **The NEW information just added by the user:**
+  - Type: {{{newlyAddedContext.type}}}
+  - Value: {{{newlyAddedContext.value}}}
+
+**Your Task:**
+Based on all the information above, look at the palm image through the lens of the complete "journey so far" and the "newly added information". Generate one single, insightful sentence that weaves this new piece of context into the unfolding narrative.
+
+**Example Scenarios:**
+- **Scenario 1:** The user has already chosen their Left Hand and now selects "Aries".
+  - *Good response:* "Choosing the Left Hand revealed your innate potential, and now, seeing you are an Aries, I notice the bold, decisive energy in your Head Line."
+- **Scenario 2:** The user, an Aries who chose their Left Hand, now selects "Tiger - 1998".
+  - *Good response:* "That Aries fire, combined with the courageous spirit of a Tiger, is clearly reflected in the deep and unwavering path of your Life Line."
+- **Scenario 3:** A user has already provided several details and now selects "My Heart & Relationships" as their focus.
+  - *Good response:* "With all we've learned, turning your focus to your Heart Line now allows us to see how your inner strength shapes your deepest connections."
+- **Scenario 4:** User provides their email address.
+  - *Good response:* "Your destiny is being written; the complete story of your journey will arrive in your inbox shortly."
+- **Scenario 5:** User consents to a call.
+  - *Good response:* "By opening this door, you invite new conversations that can help fortify the bold path we see in your palm."
+
+Generate the snippet now. It must be a single sentence.`,
 });
 
 const generateReadingSnippetFlow = ai.defineFlow(
@@ -91,5 +123,3 @@ const generateReadingSnippetFlow = ai.defineFlow(
     return output!;
   }
 );
-
-    

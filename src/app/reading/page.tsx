@@ -32,44 +32,6 @@ import ForesightIcon from '@/components/ui/foresight-icon';
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 
-const getAstrologicalSnippet = (sign: string): string => {
-    const snippets: { [key: string]: string } = {
-        "Aries": "As an Aries, your palm's strong lines suggest a natural leader, full of courage and a pioneering spirit.",
-        "Taurus": "The grounded and stable shape of your hand reflects your Taurean nature, valuing security and sensual pleasures.",
-        "Gemini": "For a Gemini, the complex network of lines on your palm indicates a mind that is curious, communicative, and always learning.",
-        "Cancer": "As a Cancer, the gentle curve of your heart line speaks to a deeply nurturing and protective soul.",
-        "Leo": "The radiant star-like pattern at the base of your fingers is a hallmark of Leo's creative and charismatic energy.",
-        "Virgo": "A Virgo's palm often shows clear, well-defined lines, mirroring your analytical mind and attention to detail.",
-        "Libra": "The balanced and symmetrical nature of your hand reflects your Libran pursuit of harmony, beauty, and justice.",
-        "Scorpio": "For a Scorpio, the deep and intense lines on your palm hint at a passionate nature and a powerful, transformative journey.",
-        "Sagittarius": "The long, straight path of your life line is characteristic of a Sagittarius—adventurous, optimistic, and always seeking truth.",
-        "Capricorn": "As a Capricorn, the strong structure of your hand points to your disciplined nature and ambition to build a lasting legacy.",
-        "Aquarius": "The unusual and unique line formations on your palm are a sign of the Aquarian spirit—innovative, independent, and humanitarian.",
-        "Pisces": "For a Pisces, the fine, web-like lines across your palm reveal a deeply intuitive and compassionate connection to the world."
-    };
-    return snippets[sign] || "Your astrological sign brings a unique cosmic energy to your reading.";
-};
-
-const getBirthYearSnippet = (birthYearSign: string): string => {
-    const zodiac = birthYearSign.split(' - ')[0];
-    const snippets: { [key: string]: string } = {
-        "Rat": "Born in the year of the Rat, your palm suggests a clever and resourceful nature, quick to spot opportunities.",
-        "Ox": "As an Ox, the steady and robust lines of your hand speak to your diligent, dependable, and powerful character.",
-        "Tiger": "A Tiger's palm often shows bold, dynamic lines, reflecting your courageous, competitive, and confident spirit.",
-        "Rabbit": "The gentle and graceful lines on your hand are characteristic of the Rabbit—kind, elegant, and vigilant.",
-        "Dragon": "Born a Dragon, the powerful and energetic patterns in your palm signify ambition, charisma, and success.",
-        "Snake": "The fine, intricate lines on a Snake's palm hint at an intuitive, wise, and enigmatic personality.",
-        "Horse": "As a Horse, the active and free-flowing lines of your hand reveal a love for freedom and a tireless spirit.",
-        "Goat": "The soft and artistic lines of your palm reflect the gentle, compassionate, and creative soul of the Goat.",
-        "Monkey": "A Monkey's palm is full of clever, intersecting lines, mirroring your sharp wit and playful, inventive mind.",
-        "Rooster": "The clear and direct lines on your hand are a sign of the Rooster—observant, hardworking, and decisive.",
-        "Dog": "Born in the year of the Dog, the loyal and honest lines of your palm speak to a faithful and just nature.",
-        "Pig": "The full and rounded features of a Pig's palm suggest a compassionate, generous, and diligent character."
-    };
-    return snippets[zodiac] || "Your birth year gives you a special connection to the wisdom of the Eastern Zodiac.";
-};
-
-
 const generateZodiacYears = () => {
   const currentYear = new Date().getFullYear();
   const zodiacs = ["Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"];
@@ -231,7 +193,6 @@ export default function ReadingPage() {
 
   const handleAISnippetError = (err: unknown) => {
     console.error("AI Snippet Generation Failed (Gracefully Handled):", err);
-    // Don't show an error to the user, just advance to the next step.
     setIsSnippetLoading(false);
   }
 
@@ -264,24 +225,18 @@ export default function ReadingPage() {
         value = String(value);
     }
 
-    // Use pre-defined snippets for astrological and birth year signs
-    if (stepEnum === 'sign') {
-        setSnippet(getAstrologicalSnippet(value));
-        return;
-    }
-    if (stepEnum === 'birthYearSign') {
-        setSnippet(getBirthYearSnippet(value));
-        return;
-    }
-
     setIsSnippetLoading(true);
     setError(null);
 
     try {
+        const journeySoFar = form.getValues();
         const result = await generateReadingSnippet({
             palmImageUri: palmImageUri,
-            contextType: stepEnum === 'contact' ? field : stepEnum,
-            contextValue: String(value),
+            newlyAddedContext: {
+                type: stepEnum === 'contact' ? field : stepEnum,
+                value: String(value),
+            },
+            journeySoFar: journeySoFar
         });
         setSnippet(result.snippet);
     } catch (err) {
@@ -291,7 +246,7 @@ export default function ReadingPage() {
         setIsSnippetLoading(false);
     }
     
-  }, [palmImageUri, form, currentStepIndex, steps]);
+  }, [palmImageUri, form]);
 
 
   useEffect(() => {
@@ -727,5 +682,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
-    
