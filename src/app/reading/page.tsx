@@ -22,6 +22,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Progress } from "@/components/ui/progress";
 import { Input } from '@/components/ui/input';
 import { Checkbox } from "@/components/ui/checkbox"
+import { cn } from '@/lib/utils';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -41,17 +42,17 @@ const readingFocusOptions = [
 ];
 
 const formSchema = z.object({
-  hand: z.enum(["Left", "Right"]),
-  astrologicalSign: z.string().min(1),
-  chineseZodiac: z.string().min(1),
+  hand: z.enum(["Left", "Right"], { required_error: "Please select which hand to read."}),
+  astrologicalSign: z.string().min(1, "Please select your astrological sign."),
+  chineseZodiac: z.string().min(1, "Please select your Chinese Zodiac sign."),
   gender: z.string().optional(),
   dependents: z.string().optional(),
   lifeStage: z.string().optional(),
   financialPath: z.string().optional(),
   financialStyle: z.string().optional(),
   religion: z.string().optional(),
-  readingFocus: z.string().min(1),
-  email: z.string().email("Please enter a valid email address"),
+  readingFocus: z.string().min(1, "Please select a focus for your reading."),
+  email: z.string().email("Please enter a valid email address."),
   phoneNumber: z.string().optional(),
   consentToCall: z.boolean().optional(),
 });
@@ -59,13 +60,12 @@ const formSchema = z.object({
 type ReadingStep = 'hand' | 'sign' | 'zodiac' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'financialStyle' | 'religion' | 'focus' | 'contact';
 type Snippet = { type: ReadingStep, text: string };
 
-const baseSteps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'focus', 'contact'];
 const leftHandSteps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'lifeStage', 'religion', 'focus', 'contact'];
 const rightHandSteps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'dependents', 'financialPath', 'financialStyle', 'focus', 'contact'];
 
 
 const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> | (keyof z.infer<typeof formSchema>)[] }> = {
-  hand: { title: 'Which Hand?', icon: Hand, field: 'hand' },
+  hand: { title: 'Which Hand Reveals Your Story?', icon: Hand, field: 'hand' },
   sign: { title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' },
   zodiac: { title: 'Your Chinese Zodiac', icon: PawPrint, field: 'chineseZodiac' },
   gender: { title: 'Your Gender', icon: User, field: 'gender' },
@@ -280,7 +280,8 @@ export default function ReadingPage() {
       }
       return field.every(f => form.watch(f as any) !== undefined && form.watch(f as any) !== '');
     }
-    return form.watch(field as any) !== undefined && form.watch(field as any) !== '';
+    const value = form.watch(field as any);
+    return value !== undefined && value !== '' && form.formState.errors[field as any] === undefined;
   };
 
   const handleBack = (index: number) => {
@@ -303,6 +304,7 @@ export default function ReadingPage() {
 
     if (stepToReset === 'hand') {
         setSteps(['hand']);
+        setSnippets([]);
     }
 
     const currentData = form.getValues();
@@ -319,28 +321,71 @@ export default function ReadingPage() {
     const renderField = () => {
       switch(step) {
         case 'hand':
-          return <RadioGroup onValueChange={(v) => handleValueChange('hand', v)} value={form.watch('hand')} className="flex gap-4">
-              <FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="Left" /></FormControl><FormLabel className="font-normal text-lg">Left Hand (Potential)</FormLabel></FormItem>
-              <FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="Right" /></FormControl><FormLabel className="font-normal text-lg">Right Hand (Action)</FormLabel></FormItem>
-          </RadioGroup>;
+          return (
+            <FormField
+              control={form.control}
+              name="hand"
+              render={({ field }) => (
+                <FormItem className="space-y-4">
+                  <FormControl>
+                    <RadioGroup
+                      onValueChange={(value) => handleValueChange('hand', value)}
+                      defaultValue={field.value}
+                      className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                    >
+                      <FormItem>
+                        <FormControl>
+                          <RadioGroupItem value="Left" className="sr-only" />
+                        </FormControl>
+                        <FormLabel className={cn(
+                          "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all",
+                          field.value === 'Left'
+                            ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
+                            : "border-border bg-card/50 hover:bg-card hover:border-accent"
+                        )}>
+                          <span className="font-headline text-2xl mb-2">The Left Hand</span>
+                          <span className="text-center text-sm font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
+                        </FormLabel>
+                      </FormItem>
+                       <FormItem>
+                        <FormControl>
+                          <RadioGroupItem value="Right" className="sr-only" />
+                        </FormControl>
+                        <FormLabel className={cn(
+                          "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all",
+                          field.value === 'Right'
+                            ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
+                            : "border-border bg-card/50 hover:bg-card hover:border-accent"
+                        )}>
+                          <span className="font-headline text-2xl mb-2">The Right Hand</span>
+                          <span className="text-center text-sm font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
+                        </FormLabel>
+                      </FormItem>
+                    </RadioGroup>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          )
         case 'sign':
-          return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
         case 'zodiac':
-          return <Select onValueChange={(v) => handleValueChange('chineseZodiac', v)} value={form.watch('chineseZodiac')}><SelectTrigger><SelectValue placeholder="Select your zodiac animal..." /></SelectTrigger><SelectContent>{chineseZodiacs.map(z => <SelectItem key={z} value={z}>{z}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('chineseZodiac', v)} value={form.watch('chineseZodiac')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your zodiac animal..." /></SelectTrigger><SelectContent>{chineseZodiacs.map(z => <SelectItem key={z} value={z}>{z}</SelectItem>)}</SelectContent></Select>;
         case 'gender':
-          return <Select onValueChange={(v) => handleValueChange('gender', v)} value={form.watch('gender')}><SelectTrigger><SelectValue placeholder="Select your gender..." /></SelectTrigger><SelectContent>{genders.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('gender', v)} value={form.watch('gender')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your gender..." /></SelectTrigger><SelectContent>{genders.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select>;
         case 'dependents':
-          return <Select onValueChange={(v) => handleValueChange('dependents', v)} value={form.watch('dependents')}><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{dependentsOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('dependents', v)} value={form.watch('dependents')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{dependentsOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'lifeStage':
-          return <Select onValueChange={(v) => handleValueChange('lifeStage', v)} value={form.watch('lifeStage')}><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('lifeStage', v)} value={form.watch('lifeStage')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'financialPath':
-          return <Select onValueChange={(v) => handleValueChange('financialPath', v)} value={form.watch('financialPath')}><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('financialPath', v)} value={form.watch('financialPath')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'financialStyle':
-            return <Select onValueChange={(v) => handleValueChange('financialStyle', v)} value={form.watch('financialStyle')}><SelectTrigger><SelectValue placeholder="Select your financial style..." /></SelectTrigger><SelectContent>{financialStyleOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+            return <Select onValueChange={(v) => handleValueChange('financialStyle', v)} value={form.watch('financialStyle')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your financial style..." /></SelectTrigger><SelectContent>{financialStyleOptions.map(item => <SelectItem key={item} value={item}><span className="whitespace-normal">{item}</span></SelectItem>)}</SelectContent></Select>;
         case 'religion':
-          return <Select onValueChange={(v) => handleValueChange('religion', v)} value={form.watch('religion')}><SelectTrigger><SelectValue placeholder="Select your belief system..." /></SelectTrigger><SelectContent>{religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('religion', v)} value={form.watch('religion')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your belief system..." /></SelectTrigger><SelectContent>{religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'focus':
-          return <Select onValueChange={(v) => handleValueChange('readingFocus', v)} value={form.watch('readingFocus')}><SelectTrigger><SelectValue placeholder="Choose a focus..." /></SelectTrigger><SelectContent>{readingFocusOptions.map(opt => <SelectItem key={opt.value} value={opt.value}><div className="flex items-center gap-2"><opt.icon className="h-4 w-4 text-muted-foreground" /><span>{opt.label}</span></div></SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('readingFocus', v)} value={form.watch('readingFocus')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Choose a focus..." /></SelectTrigger><SelectContent>{readingFocusOptions.map(opt => <SelectItem key={opt.value} value={opt.value}><div className="flex items-center gap-2"><opt.icon className="h-4 w-4 text-muted-foreground" /><span>{opt.label}</span></div></SelectItem>)}</SelectContent></Select>;
         case 'contact':
             return (
                 <div className="space-y-6">
@@ -353,34 +398,54 @@ export default function ReadingPage() {
                              <FormMessage />
                         </FormItem>
                     )} />
-                    <div className="space-y-4 rounded-lg border border-accent/20 bg-accent/5 p-4">
-                      <FormField control={form.control} name="consentToCall" render={({ field }) => (
-                          <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                              <FormControl>
-                                  <Checkbox checked={field.value} onCheckedChange={(checked) => {field.onChange(checked); handleValueChange('consentToCall', !!checked)}}/>
-                              </FormControl>
-                              <div className="space-y-1 leading-none">
-                                  <FormLabel>I would like a complimentary financial consultation.</FormLabel>
-                                  <FormDescription>
-                                      By checking this, you agree to be contacted via phone to schedule a meeting. You'll also qualify for special events related to wellness and financial literacy.
-                                  </FormDescription>
-                              </div>
-                          </FormItem>
-                      )} />
-                      {form.watch('consentToCall') && (
-                          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-                              <FormField control={form.control} name="phoneNumber" render={({ field }) => (
-                                  <FormItem>
-                                      <FormLabel className="flex items-center gap-2"><Phone className="w-4 h-4 text-muted-foreground"/> Phone Number</FormLabel>
-                                      <FormControl>
-                                        <Input {...field} placeholder="+65 1234 5678" onBlur={(e) => { field.onBlur(); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues())); }} />
-                                      </FormControl>
-                                      <FormMessage />
-                                  </FormItem>
-                              )} />
-                          </motion.div>
-                      )}
-                    </div>
+                    <FormField control={form.control} name="consentToCall" render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value}
+                            onCheckedChange={(checked) => {field.onChange(checked); handleValueChange('consentToCall', !!checked)}}
+                            id="consentToCall"
+                            className="sr-only"
+                          />
+                        </FormControl>
+                        <FormLabel
+                          htmlFor="consentToCall"
+                          className={cn(
+                            "flex p-4 rounded-lg border-2 cursor-pointer transition-all items-start gap-4",
+                             field.value
+                              ? "border-primary bg-primary/10 text-primary-foreground shadow-md"
+                              : "border-border bg-card/50 hover:bg-card hover:border-accent"
+                          )}
+                        >
+                          <div className={cn(
+                            "flex items-center justify-center h-6 w-6 rounded-md border mt-1 shrink-0",
+                             field.value ? "bg-primary border-primary-foreground" : "bg-card border-border"
+                          )}>
+                           {field.value && <Check className="h-4 w-4 text-primary-foreground"/>}
+                          </div>
+                          <div className="space-y-1 leading-none">
+                              <span className="font-semibold text-base text-foreground">I would like a complimentary financial consultation.</span>
+                              <FormDescription className="text-sm">
+                                  By checking this, you agree to be contacted via phone to schedule a meeting. You'll also qualify for special events related to wellness and financial literacy.
+                              </FormDescription>
+                          </div>
+                        </FormLabel>
+                      </FormItem>
+                    )} />
+                    
+                    {form.watch('consentToCall') && (
+                        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg">
+                            <FormField control={form.control} name="phoneNumber" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel className="flex items-center gap-2"><Phone className="w-4 h-4 text-muted-foreground"/> Phone Number</FormLabel>
+                                    <FormControl>
+                                      <Input {...field} placeholder="+65 1234 5678" onBlur={(e) => { field.onBlur(); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues())); }} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )} />
+                        </motion.div>
+                    )}
                 </div>
             );
         default: return null;
@@ -393,21 +458,21 @@ export default function ReadingPage() {
         layout
         initial={{ opacity: 0, y: 30, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, x: -50}}
         transition={{ duration: 0.5, type: "spring" }}
       >
-        <GlowingCard>
-          <CardHeader className="flex flex-row items-center justify-between">
+        <Card className="shadow-lg overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between bg-muted/30 p-4">
             <div className="flex items-center gap-3">
               <config.icon className="h-6 w-6 text-accent" />
               <CardTitle className="font-headline text-2xl">{config.title}</CardTitle>
             </div>
             {isCompleted && index < steps.length - 1 && <Button variant="ghost" size="sm" onClick={() => handleBack(index)}>Change</Button>}
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-6">
             {renderField()}
-            <FormField control={form.control} name={fieldName as any} render={() => <FormMessage className="mt-2"/>} />
           </CardContent>
-        </GlowingCard>
+        </Card>
       </motion.div>
     );
   }
