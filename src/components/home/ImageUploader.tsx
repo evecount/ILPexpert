@@ -68,32 +68,34 @@ export default function ImageUploader() {
         setPreviewReport(null);
         setIsPreviewable(false);
 
-        const result = await generateReadingPreview({ palmImage: processedDataUrl });
-        
-        setPreviewReport(result.report);
-        setIsPreviewable(result.isPreviewable);
-        
-        if (result.isPreviewable) {
-          setPalmImage(processedDataUrl);
-        } else {
-          setPalmImage(null);
+        try {
+          const result = await generateReadingPreview({ palmImage: processedDataUrl });
+          setPreviewReport(result.report);
+          setIsPreviewable(result.isPreviewable);
+          if (result.isPreviewable) {
+            setPalmImage(processedDataUrl);
+          } else {
+            setPalmImage(null);
+          }
+        } catch (aiError) {
+            // Non-blocking failure for AI preview.
+            console.error("AI Preview Generation Failed (Gracefully Handled):", aiError);
+            setPreviewReport("Your palm is ready for analysis. Proceed to the next step to begin your journey.");
+            setIsPreviewable(true); // Allow user to proceed.
+            setPalmImage(processedDataUrl); // Assume the image is fine.
         }
         
       } catch (err) {
         console.error(err);
-        let errorMessage = 'An unknown error occurred.';
+        let errorMessage = 'An unknown error occurred while processing the image.';
         if (err instanceof Error) {
-          if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
-            errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
-          } else {
-            errorMessage = `Failed to generate preview. ${err.message}`;
-          }
+            errorMessage = `Failed to process image. ${err.message}`;
         }
         setError(errorMessage);
         toast({
           variant: 'destructive',
-          title: 'Analysis Failed',
-          description: 'There was an issue preparing your image or generating the preview.',
+          title: 'Image Processing Failed',
+          description: 'There was an issue preparing your image.',
         });
       } finally {
         setIsLoading(false);
