@@ -97,6 +97,46 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
   contact: { title: 'Get Your Full Reading', icon: Mail, field: ['email', 'phoneNumber', 'consentToCall', 'consentToPolicy'] },
 };
 
+const AnimatedWords = () => {
+    const words = ["Fortune", "Foresight", "Fortitude"];
+    const radius = 80;
+    return (
+        <div className="relative w-48 h-48 flex items-center justify-center">
+            <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+                className="absolute w-full h-full"
+            >
+                {words.map((word, i) => {
+                    const angle = (i / words.length) * 2 * Math.PI;
+                    const x = radius * Math.cos(angle);
+                    const y = radius * Math.sin(angle);
+                    return (
+                        <motion.div
+                            key={word}
+                            className="absolute font-headline text-lg"
+                            style={{
+                                top: '50%',
+                                left: '50%',
+                                x: '-50%',
+                                y: '-50%',
+                                originX: '50%',
+                                originY: '50%',
+                            }}
+                             initial={{ transform: `translate(${x}px, ${y}px) rotate(0deg)` }}
+                             animate={{ transform: `translate(${x}px, ${y}px) rotate(360deg)` }}
+                             transition={{ repeat: Infinity, duration: 20, ease: "linear", delay: i * (20/words.length) }}
+                        >
+                            {word}
+                        </motion.div>
+                    );
+                })}
+            </motion.div>
+            <ForesightIcon className="h-24 w-24" />
+        </div>
+    );
+};
+
 
 export default function ReadingPage() {
   const [steps, setSteps] = useState<ReadingStep[]>([]);
@@ -175,15 +215,18 @@ export default function ReadingPage() {
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || field === 'consentToPolicy' || value === '' || value === undefined) {
+      advanceStep();
       return;
     }
     
     const stepEnum = getStepForField(field);
     if (!stepEnum) {
+      advanceStep();
       return;
     }
 
     setIsSnippetLoading(true);
+    setSnippet(null); // Clear previous snippet while new one is loading
     setError(null);
 
     try {
@@ -195,14 +238,13 @@ export default function ReadingPage() {
         setSnippet(result.snippet);
     } catch (err) {
         handleAISnippetError(err);
-        return; // Important: return here to stop advancement from happening twice
+        return; 
     } finally {
         setIsSnippetLoading(false);
     }
-
-    if(stepEnum !== 'contact') {
-      advanceStep();
-    }
+    
+    advanceStep();
+    
   }, [palmImageUri, form, currentStepIndex, steps]);
 
 
@@ -276,14 +318,6 @@ export default function ReadingPage() {
     localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
     
     generateSnippet(field, value);
-    
-    // Only automatically advance if it's not the contact step fields.
-    const step = getStepForField(field);
-    if(step !== 'contact') {
-        // This is handled by generateSnippet's success now
-    } else {
-      form.trigger(['email', 'consentToPolicy']);
-    }
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -380,7 +414,7 @@ export default function ReadingPage() {
                             <FormLabel className="flex items-center gap-2 text-base"><Mail className="w-4 h-4 text-muted-foreground"/> Email Address</FormLabel>
                              <FormDescription>Your full report will be sent here.</FormDescription>
                             <FormControl>
-                                <Input {...field} onBlur={(e) => { field.onBlur(); handleValueChange('email', e.target.value); }} placeholder="your.email@example.com" />
+                                <Input {...field} onBlur={(e) => { field.onBlur(); generateSnippet('email', e.target.value); }} placeholder="your.email@example.com" />
                             </FormControl>
                              <FormMessage />
                         </FormItem>
@@ -408,7 +442,7 @@ export default function ReadingPage() {
                         <FormControl>
                           <Checkbox
                             checked={field.value}
-                            onCheckedChange={(checked) => {handleValueChange('consentToCall', !!checked)}}
+                            onCheckedChange={(checked) => {generateSnippet('consentToCall', !!checked); field.onChange(checked); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));}}
                             id="consentToCall"
                             className="sr-only"
                           />
@@ -517,31 +551,32 @@ export default function ReadingPage() {
         return (
           <>
           <Dialog open={showForesightModal} onOpenChange={setShowForesightModal}>
-            <DialogContent className="max-w-lg">
-                <DialogHeader className="text-center items-center">
-                  <ForesightIcon className="h-16 w-16 mb-4" />
-                  <DialogTitle className="font-headline text-3xl">Foresight vs. Fortitude</DialogTitle>
-                  <DialogDescription className="text-base text-muted-foreground">
-                    A reading can offer foresight—a map of the terrain ahead. But only you can provide the fortitude to walk the path. Your future is built by the choices you make today.
+            <DialogContent className="max-w-lg bg-card/80 backdrop-blur-xl">
+                <DialogHeader className="text-center items-center pt-8">
+                  <AnimatedWords />
+                  <DialogTitle className="font-headline text-3xl mt-4">The Pillars of Destiny</DialogTitle>
+                  <DialogDescription className="text-base text-muted-foreground max-w-sm mx-auto">
+                    A reading offers foresight, but only you can provide the fortitude to seek your fortune. Your future is built by the choices you make today.
                   </DialogDescription>
                 </DialogHeader>
                 <div className="flex justify-center p-4">
-                  <Button size="lg" onClick={proceedToContactStep}>Continue</Button>
+                  <Button size="lg" onClick={proceedToContactStep}>Continue to Final Step</Button>
                 </div>
             </DialogContent>
           </Dialog>
 
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
-            <div className="relative w-full max-w-md mx-auto md:max-w-none flex flex-col md:aspect-square">
-                <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20 flex-grow">
+            <div className="w-full max-w-md mx-auto md:max-w-none flex flex-col items-center gap-4">
+                <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
-                     <AnimatePresence>
+                    <AnimatePresence>
                         {(snippet || isSnippetLoading) && (
                             <motion.div
+                                key={snippet}
                                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                                transition={{ duration: 0.4, type: 'spring' }}
+                                transition={{ duration: 0.5, type: 'spring' }}
                                 className="absolute inset-0 flex items-center justify-center p-4"
                             >
                                 <Card className="bg-card/80 backdrop-blur-lg shadow-2xl w-full max-w-sm">
@@ -567,7 +602,7 @@ export default function ReadingPage() {
                 </div>
             </div>
 
-            <div className="relative h-auto md:min-h-[450px] flex items-center">
+            <div className="relative md:min-h-[450px] flex items-center">
                  <AnimatePresence>
                     {error && (
                         <motion.div
@@ -645,3 +680,4 @@ export default function ReadingPage() {
     </div>
   );
 }
+
