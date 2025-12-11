@@ -152,7 +152,7 @@ export default function ReadingPage() {
     console.error("AI Report Generation Failed:", err);
     let errorMessage = 'An unknown error occurred.';
     if (err instanceof Error) {
-        if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
+        if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded') || err.message.includes('429')) {
             errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
         } else {
             errorMessage = `An error occurred while generating your reading. Please try again.`;
@@ -216,6 +216,9 @@ export default function ReadingPage() {
           router.push('/');
           return;
         }
+        
+        // This is a new line that sets the form value for hand from localStorage
+        form.setValue('hand', hand);
 
         const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
         setSteps(activeSteps);
@@ -263,14 +266,14 @@ export default function ReadingPage() {
 
   useEffect(() => {
     // When a snippet is generated, show it for a few seconds, then advance.
-    if(snippet && !isSnippetLoading) {
+    if(snippet) {
         setIsSnippetLoading(false); // Make sure it's false
         const timer = setTimeout(() => {
             advanceStep();
         }, 3000); // Show for 3 seconds
         return () => clearTimeout(timer);
     }
-  }, [snippet, isSnippetLoading]);
+  }, [snippet]);
 
   const handleValueChange = (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || value === '' || value === undefined) return;
@@ -321,6 +324,7 @@ export default function ReadingPage() {
         setFullReport(reportResult.report);
         setView('report');
         localStorage.removeItem('palmReadingFormData'); // Clear data after successful submission
+        localStorage.removeItem('palmImageUri'); // Also clear image
     } catch (err) {
       handleAISubmitError(err);
     } finally {
@@ -618,7 +622,9 @@ export default function ReadingPage() {
                                     <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
                                 </CardHeader>
                                 <CardFooter className="justify-center p-6">
-                                    <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
+                                    <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isSubmitting}>
+                                        {isSubmitting ? <LoaderCircle className="animate-spin" /> : 'Generate My Daily Reading'}
+                                    </Button>
                                 </CardFooter>
                             </GlowingCard>
                         </motion.div>
