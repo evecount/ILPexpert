@@ -23,9 +23,10 @@ export type GenerateReadingPreviewInput = z.infer<
 >;
 
 const GenerateReadingPreviewOutputSchema = z.object({
-  previewReport: z
+  isPreviewable: z.boolean().describe("Whether the image is a clear enough photo of a palm to be read."),
+  report: z
     .string()
-    .describe('A brief preview of the palm reading report.'),
+    .describe('If the image is a palm, a brief preview of the palm reading report. If not, a witty remark about why it cannot be read.'),
 });
 export type GenerateReadingPreviewOutput = z.infer<
   typeof GenerateReadingPreviewOutputSchema
@@ -41,13 +42,22 @@ const prompt = ai.definePrompt({
   name: 'generateReadingPreviewPrompt',
   input: {schema: GenerateReadingPreviewInputSchema},
   output: {schema: GenerateReadingPreviewOutputSchema},
-  prompt: `Analyze the provided palm image and generate a brief preview of the full palm reading report.
-
-Consider key features like lines, mounts, and any significant markers. Provide a concise overview that highlights potential insights into the person's personality, future, or life path.
+  prompt: `You are an expert palm reader with a quick wit. Your first task is to determine if the provided image is a clear photo of a human palm.
 
 Palm Image: {{media url=palmImage}}
 
-Keep the preview short, no more than 3 sentences. Focus on the most prominent aspects of the palm. Do not mention anything about astrological signs or planetary positions, those are not part of the preview.`,
+1.  **Analyze the image.** Is it a human palm? Is it clear enough to analyze?
+2.  **Set the isPreviewable flag.**
+    *   If it IS a clear photo of a palm, set isPreviewable to true.
+    *   If it is NOT a palm (e.g., it's a foot, a cat, an object), set isPreviewable to false.
+    *   If it IS a palm but it's too blurry, dark, or unclear, set isPreviewable to false.
+3.  **Generate the report text.**
+    *   **If isPreviewable is true:** Generate a brief, intriguing, 2-3 sentence preview of the full palm reading report. Consider key features like lines and mounts. Do not mention anything about astrological signs or planetary positions.
+    *   **If isPreviewable is false:** Write a short, single, witty sentence explaining why you can't read it.
+        *   If it's a foot: "While I'm a master of palmistry, podomancy is a different field entirely! Please show me your palm to begin."
+        *   If it's blurry/unclear: "The lines of your destiny are shrouded in mist! Please provide a clearer, brighter image for a better reading."
+        *   If it's not a hand at all: "My talents lie in palmistry, not in reading the future of [object in image]. Please show me a human hand!"
+`,
 });
 
 const generateReadingPreviewFlow = ai.defineFlow(

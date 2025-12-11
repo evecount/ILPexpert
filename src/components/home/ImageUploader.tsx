@@ -18,6 +18,7 @@ export default function ImageUploader() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [previewReport, setPreviewReport] = useState<string | null>(null);
+  const [isPreviewable, setIsPreviewable] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -57,13 +58,22 @@ export default function ImageUploader() {
       try {
         const processedDataUrl = await processImage(originalDataUrl);
         setImagePreview(processedDataUrl);
-        setPalmImage(processedDataUrl);
         
         setIsLoading(true);
         setPreviewReport(null);
+        setIsPreviewable(false);
 
         const result = await generateReadingPreview({ palmImage: processedDataUrl });
-        setPreviewReport(result.previewReport);
+        
+        setPreviewReport(result.report);
+        setIsPreviewable(result.isPreviewable);
+        
+        if (result.isPreviewable) {
+          setPalmImage(processedDataUrl);
+        } else {
+          setPalmImage(null);
+        }
+        
       } catch (err) {
         console.error(err);
         let errorMessage = 'An unknown error occurred.';
@@ -123,6 +133,7 @@ export default function ImageUploader() {
     setPreviewReport(null);
     setError(null);
     setIsLoading(false);
+    setIsPreviewable(false);
     if(fileInputRef.current) {
         fileInputRef.current.value = "";
     }
@@ -250,7 +261,7 @@ export default function ImageUploader() {
                             <p className="text-lg leading-relaxed">{previewReport}</p>
                         </CardContent>
                         <CardFooter className="flex-col sm:flex-row gap-2">
-                           <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading}>
+                           <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading} disabled={!isPreviewable}>
                                 Get My Full Reading <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
                             <Button size="lg" variant="outline" className="w-full sm:w-auto" onClick={handleShare}>
