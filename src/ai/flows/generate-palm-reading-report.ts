@@ -125,9 +125,9 @@ After you have written the complete palm reading report, including the wellness 
 ---
 **From Insight to Action: Protecting Your Path**
 
-Your palm shows a unique journey, a life story full of potential and possibilities. Just as you care for your well-being, it's wise to protect the path you're on. While we can't predict the future, we can prepare for it, ensuring our journey is secure for ourselves and our loved ones.
+Your palm shows a unique journey, a life story full of potential and possibilities. Just as you care for your well-being, it's wise to protect the path you're on. While no one can predict the future, you can prepare for it, ensuring your journey is secure for yourself and those you love.
 
-This reading is sponsored by professionals who believe that a secure future is the foundation for a fulfilling life. They specialize in helping people build a financial safety net, so you can pursue your destiny with confidence. Did you know that financial experts recommend specific levels of protection against critical illness or disability?
+This reading is sponsored by professionals who believe that a secure future is the foundation for a fulfilling life. They specialize in helping people build a financial safety net, so they can pursue their destiny with confidence. Did you know that financial experts recommend specific levels of protection against critical illness or disability?
 
 Short of striking the lottery, a well-planned portfolio is the most reliable way to safeguard your future against life's unexpected turns.
 
@@ -146,3 +146,5 @@ const generatePalmReadingReportFlow = ai.defineFlow(
     return output!;
   }
 );
+
+    
