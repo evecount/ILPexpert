@@ -24,10 +24,11 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
-import { useFirestore } from '@/firebase';
+import { useAuth, useFirebase, useUser } from '@/firebase';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -151,7 +152,9 @@ export default function ReadingPage() {
   const [showForesightModal, setShowForesightModal] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
-  const firestore = useFirestore();
+  const { firestore, auth } = useFirebase();
+  const { user } = useUser();
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -174,9 +177,7 @@ export default function ReadingPage() {
 
   const proceedToContactStep = () => {
     setShowForesightModal(false);
-    if (currentStepIndex < steps.length - 1) {
-      setCurrentStepIndex(prev => prev + 1);
-    }
+    advanceStep();
   };
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
@@ -204,6 +205,7 @@ export default function ReadingPage() {
     }
 
     setIsSnippetLoading(true);
+    setSnippet(null);
 
     const journeySoFar = form.getValues();
     const input: GenerateReadingSnippetInput = {
@@ -236,6 +238,14 @@ export default function ReadingPage() {
         advanceStep();
     }
   }, [palmImageUri, form, steps, currentStepIndex]);
+
+  useEffect(() => {
+    // Silently sign in the user anonymously if they are not already signed in.
+    if (auth && !user) {
+      initiateAnonymousSignIn(auth);
+    }
+  }, [auth, user]);
+
 
   useEffect(() => {
     const storedImage = localStorage.getItem('palmImageUri');
@@ -308,19 +318,15 @@ export default function ReadingPage() {
     form.setValue(field, value, { shouldValidate: true });
     localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
     
-    // Do not generate snippet on the final contact step fields, except for consentToCall
-    const isContactField = stepConfig['contact'].field.includes(field as any);
-    if (!isContactField || field === 'consentToCall') {
-       generateSnippet(field, value);
-    }
+    generateSnippet(field, value);
   };
   
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!palmImageUri || !values.email ) {
+    if (!palmImageUri || !values.email || !user?.uid) {
         toast({
             variant: "destructive",
             title: "Incomplete Information",
-            description: "Please provide your email address to receive the report.",
+            description: "Could not submit reading. Ensure you are signed in and have provided your email.",
         });
         return;
     }
@@ -332,10 +338,11 @@ export default function ReadingPage() {
     try {
         const submissionData = {
           ...values,
+          userId: user.uid,
           submittedAt: serverTimestamp(),
         };
-        const submissionsCollection = collection(firestore, 'readingSubmissions');
-        addDocumentNonBlocking(submissionsCollection, submissionData);
+        const readingsCollection = collection(firestore, 'users', user.uid, 'readings');
+        addDocumentNonBlocking(readingsCollection, submissionData);
 
         const todaysDate = new Date();
         const reportInput = {

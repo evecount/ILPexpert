@@ -152,6 +152,7 @@
       "type": "object",
       "description": "Represents a completed user submission for a palm reading.",
       "properties": {
+        "userId": { "type": "string", "description": "The ID of the user who made the submission."},
         "hand": { "type": "string" },
         "astrologicalSign": { "type": "string" },
         "birthYearSign": { "type": "string" },
@@ -167,7 +168,7 @@
         "consentToCall": { "type": "boolean" },
         "submittedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["hand", "astrologicalSign", "birthYearSign", "readingFocus", "email", "submittedAt"]
+      "required": ["userId", "hand", "astrologicalSign", "birthYearSign", "readingFocus", "email", "submittedAt"]
     }
   },
   "auth": {
@@ -179,17 +180,21 @@
   "firestore": {
     "structure": [
       {
-        "path": "/readingSubmissions/{submissionId}",
+        "path": "/users/{userId}/readings/{readingId}",
         "definition": {
           "entityName": "ReadingSubmission",
           "schema": {
             "$ref": "#/backend/entities/ReadingSubmission"
           },
-          "description": "Stores each completed palm reading submission. This collection is write-only for users to prevent data leakage. Only backend processes should have read access.",
+          "description": "Stores each completed palm reading submission for a specific user. This ensures that each user's data is isolated and allows for a clear history of all their readings.",
           "params": [
             {
-              "name": "submissionId",
-              "description": "The unique identifier for the submission."
+              "name": "userId",
+              "description": "The unique identifier for the user, typically from Firebase Auth."
+            },
+            {
+              "name": "readingId",
+              "description": "The unique identifier for the specific reading submission."
             }
           ]
         }

@@ -3,46 +3,53 @@
  *
  * Core Philosophy:
  * The security model is built on the principle that users have exclusive control over their own data.
- * All sensitive information, including user profiles, palm images, readings, and payments, is
- * private and cannot be accessed, viewed, or modified by any other user.
+ * All sensitive information, including user profiles and reading submissions, is private and can only
+ * be created and read by the user who owns it.
  *
  * Data Structure:
- * Data is hierarchically organized under a top-level `users` collection. Each user's data,
- * including their palm images, readings, and payments, is stored in dedicated subcollections
- * under their unique user document (e.g., `/users/{userId}/palmImages/{imageId}`). This path-based
- * ownership is the cornerstone of the security model.
+ * All user-specific data is stored under a user's unique document in the `users` collection.
+ * For example, a user's reading submissions are stored at `/users/{userId}/readings/{readingId}`.
+ * This path-based ownership is the cornerstone of our security model.
  *
  * Key Security Decisions:
  * - Strict Ownership: All rules verify that the authenticated user's ID (`request.auth.uid`)
  *   matches the `userId` in the document path. This prevents any cross-user data access.
- * - No User Enumeration: Listing documents from the top-level `/users` collection is explicitly
+ * - Create-Only for Readings: Users can add new readings to their own sub-collection but cannot
+ *   update or delete them, ensuring an immutable history of their submissions. They can read
+ *   their own readings.
+ * - No User Enumeration: Listing documents from the top-level `users` collection is explicitly
  *   disallowed to protect user privacy and prevent scraping of user profiles.
  * - Deny by Default: Any operation not explicitly permitted by a rule is automatically denied.
- * - Relational Integrity: On document creation, rules ensure that internal ID fields (like `userId`
- *   on a PalmImage) match the IDs in the document path, creating a secure and consistent link.
- *   These IDs are enforced as immutable on update.
+ * - Relational Integrity on Create: The rules ensure that the `userId` field within a new `reading`
+ *   document matches the `userId` in the path, creating a secure and consistent link to the owner.
  *
- * Denormalization for Authorization:
- * This ruleset leverages the Firestore path as the primary source of truth for authorization.
- * By nesting all user-specific data under `/users/{userId}`, we can write simple, fast, and
- * highly secure rules like `request.auth.uid == userId`. This avoids slow and costly `get()`
- * calls to other documents for authorization checks.
- *
- * Structural Segregation:
- * The data model naturally segregates each user's data into their own private data tree.
- * There are no collections that mix public and private data, simplifying security logic
- * and ensuring that list operations are inherently secure.
+ * This structure simplifies security logic and makes the rules fast, secure, and easy to understand.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ------------------------------------------------------------------------
-    // Public, write-only collection for submissions.
-    // ------------------------------------------------------------------------
-    match /readingSubmissions/{submissionId} {
-      allow read, update, delete: if false;
-      allow create: if true;
+    // The top-level 'users' collection can't be listed by anyone.
+    match /users/{userId} {
+      allow read, write: if false;
+
+      // A user can create, read, update, and delete their own user profile document.
+      // (Assuming a user profile document is stored directly under /users/{userId})
+      // allow read, update, delete: if request.auth.uid == userId;
+      // allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
+
+      // Rules for the 'readings' sub-collection
+      match /readings/{readingId} {
+        // A user can read any of their own reading documents.
+        allow read: if request.auth.uid == userId;
+        
+        // A user can create a new reading document in their own sub-collection.
+        // We enforce that the 'userId' field inside the new document matches their auth uid.
+        allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
+        
+        // Users are not allowed to update or delete their past readings to maintain history.
+        allow update, delete: if false;
+      }
     }
   }
 }
