@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -18,7 +19,7 @@ const GenerateReadingSnippetInputSchema = z.object({
       "A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
   contextType: z
-    .enum(['hand', 'astrologicalSign', 'chineseZodiac', 'gender', 'religion', 'readingFocus', 'dependents', 'lifeStage', 'financialPath', 'financialStyle', 'email', 'phoneNumber', 'consentToCall'])
+    .enum(['hand', 'astrologicalSign', 'birthYearSign', 'gender', 'religion', 'readingFocus', 'dependents', 'lifeStage', 'financialPath', 'financialStyle', 'email', 'phoneNumber', 'consentToCall'])
     .describe('The type of context being provided.'),
   contextValue: z.string().describe('The value of the context (e.g., "Left Hand", "Aries", "Female", "Christianity").'),
 });
@@ -65,7 +66,7 @@ For example:
 - If context is Hand (Left): "Reading your left hand reveals the innate potential you were born with, a blueprint of your inner self."
 - If context is Hand (Right): "Your right hand shows the story of your actions and choices, a testament to the path you are actively forging."
 - If context is Astrological Sign (Aries): "As an Aries, the strong, clear headline on your palm suggests a mind that is both bold and decisive."
-- If context is Chinese Zodiac (Tiger): "Being a Tiger, the energy in your palm suggests a natural-born leader, courageous and confident in your pursuits."
+- If context is birthYearSign (Tiger - 1998): "Being a Tiger born in 1998, the energy in your palm suggests a natural-born leader, courageous and confident in your pursuits."
 - If context is Gender (Female): "The gentle curve of your heart line, combined with your feminine energy, points to a deeply nurturing and compassionate nature."
 - If context is Dependents (My children): "The well-defined family ring on your thumb speaks to the deep love and protective instinct you hold for your children."
 - If context is Life Stage (Building my career): "The upward-reaching branches from your life line signal a period of growth and ambition as you build your career."
@@ -90,3 +91,5 @@ const generateReadingSnippetFlow = ai.defineFlow(
     return output!;
   }
 );
+
+    

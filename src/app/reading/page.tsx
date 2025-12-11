@@ -28,7 +28,21 @@ import { cn } from '@/lib/utils';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
-const chineseZodiacs = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
+
+const generateZodiacYears = () => {
+  const currentYear = new Date().getFullYear();
+  const zodiacs = ["Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"];
+  const startYear = currentYear - 18; // Start from 18 years ago
+  const years = [];
+  for (let i = 0; i < 50; i++) { // Generate for the past 50 years
+    const year = startYear - i;
+    const zodiac = zodiacs[(year - 4) % 12];
+    years.push({ label: `${zodiac} - ${year}`, value: `${zodiac} - ${year}` });
+  }
+  return years;
+};
+const birthYearSignOptions = generateZodiacYears();
+
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
 const dependentsOptions = ["Just myself for now", "My partner", "My children", "My family & loved ones"];
 const lifeStageOptions = ["Building my career", "Starting a family", "Planning for the future", "Enjoying the fruits of my labor"];
@@ -46,7 +60,7 @@ const readingFocusOptions = [
 const formSchema = z.object({
   hand: z.enum(["Left", "Right"], { required_error: "Please select which hand to read."}),
   astrologicalSign: z.string().min(1, "Please select your astrological sign."),
-  chineseZodiac: z.string().min(1, "Please select your Chinese Zodiac sign."),
+  birthYearSign: z.string().min(1, "Please select your birth year and sign."),
   gender: z.string().optional(),
   dependents: z.string().optional(),
   lifeStage: z.string().optional(),
@@ -62,17 +76,17 @@ const formSchema = z.object({
   }),
 });
 
-type ReadingStep = 'hand' | 'sign' | 'zodiac' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'financialStyle' | 'religion' | 'focus' | 'contact';
+type ReadingStep = 'hand' | 'sign' | 'birthYearSign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'financialStyle' | 'religion' | 'focus' | 'contact';
 type Snippet = { type: ReadingStep, text: string };
 
-const leftHandSteps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'lifeStage', 'religion', 'focus', 'contact'];
-const rightHandSteps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'dependents', 'financialPath', 'financialStyle', 'focus', 'contact'];
+const leftHandSteps: ReadingStep[] = ['hand', 'sign', 'birthYearSign', 'lifeStage', 'religion', 'focus', 'contact'];
+const rightHandSteps: ReadingStep[] = ['hand', 'sign', 'birthYearSign', 'dependents', 'financialPath', 'financialStyle', 'focus', 'contact'];
 
 
 const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> | (keyof z.infer<typeof formSchema>)[] }> = {
   hand: { title: 'Which Hand Reveals Your Story?', icon: Hand, field: 'hand' },
   sign: { title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' },
-  zodiac: { title: 'Your Chinese Zodiac', icon: PawPrint, field: 'chineseZodiac' },
+  birthYearSign: { title: 'Your Birth Year & Sign', icon: PawPrint, field: 'birthYearSign' },
   gender: { title: 'Your Gender', icon: User, field: 'gender' },
   dependents: { title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' },
   lifeStage: { title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' },
@@ -241,12 +255,14 @@ export default function ReadingPage() {
     
     try {
         const todaysDate = new Date();
-        const reportInput: z.infer<typeof formSchema> & { palmImageUri: string; currentDate: string } = {
+        const reportInput = {
             ...finalValues,
             palmImageUri: palmImageUri,
             currentDate: todaysDate.toDateString(),
+            chineseZodiac: finalValues.birthYearSign, // Pass birthYearSign as chineseZodiac
         };
         
+        // @ts-ignore
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
         setView('report');
@@ -377,8 +393,8 @@ export default function ReadingPage() {
           )
         case 'sign':
           return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
-        case 'zodiac':
-          return <Select onValueChange={(v) => handleValueChange('chineseZodiac', v)} value={form.watch('chineseZodiac')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your zodiac animal..." /></SelectTrigger><SelectContent>{chineseZodiacs.map(z => <SelectItem key={z} value={z}>{z}</SelectItem>)}</SelectContent></Select>;
+        case 'birthYearSign':
+          return <Select onValueChange={(v) => handleValueChange('birthYearSign', v)} value={form.watch('birthYearSign')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your birth year and sign..." /></SelectTrigger><SelectContent>{birthYearSignOptions.map(z => <SelectItem key={z.value} value={z.value}>{z.label}</SelectItem>)}</SelectContent></Select>;
         case 'gender':
           return <Select onValueChange={(v) => handleValueChange('gender', v)} value={form.watch('gender')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your gender..." /></SelectTrigger><SelectContent>{genders.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select>;
         case 'dependents':
@@ -627,5 +643,7 @@ export default function ReadingPage() {
     </div>
   );
 }
+
+    
 
     
