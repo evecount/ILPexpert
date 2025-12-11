@@ -22,6 +22,27 @@ export default function ImageUploader() {
   const router = useRouter();
   const { toast } = useToast();
 
+  const processImage = (dataUrl: string): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const img = new window.Image();
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        if (ctx) {
+          ctx.filter = 'grayscale(100%) contrast(200%)';
+          ctx.drawImage(img, 0, 0);
+          resolve(canvas.toDataURL(img.src.startsWith('data:image/png') ? 'image/png' : 'image/jpeg'));
+        } else {
+          reject('Could not get canvas context');
+        }
+      };
+      img.onerror = reject;
+      img.src = dataUrl;
+    });
+  };
+
   const handleFileSelect = (file: File) => {
     if (!file.type.startsWith('image/')) {
       setError('Please select an image file.');
@@ -30,27 +51,26 @@ export default function ImageUploader() {
     setError(null);
     const reader = new FileReader();
     reader.onload = async (e) => {
-      const dataUrl = e.target?.result as string;
-      setImagePreview(dataUrl);
+      const originalDataUrl = e.target?.result as string;
       
-      const base64Data = dataUrl.split(',')[1];
-      const mimeType = dataUrl.match(/:(.*?);/)?.[1] || 'image/jpeg';
-      const palmDataUri = `data:${mimeType};base64,${base64Data}`;
-      setPalmImage(palmDataUri);
-
-      setIsLoading(true);
-      setPreviewReport(null);
       try {
-        const result = await generateReadingPreview({ palmImage: palmDataUri });
+        const processedDataUrl = await processImage(originalDataUrl);
+        setImagePreview(processedDataUrl);
+        setPalmImage(processedDataUrl);
+        
+        setIsLoading(true);
+        setPreviewReport(null);
+
+        const result = await generateReadingPreview({ palmImage: processedDataUrl });
         setPreviewReport(result.previewReport);
       } catch (err) {
         console.error(err);
         const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred.';
-        setError(`Failed to generate preview. ${errorMessage}`);
+        setError(`Failed to process image or generate preview. ${errorMessage}`);
         toast({
           variant: 'destructive',
           title: 'Analysis Failed',
-          description: `There was an issue generating your preview. ${errorMessage}`,
+          description: `There was an issue preparing your image or generating the preview.`,
         });
       } finally {
         setIsLoading(false);
