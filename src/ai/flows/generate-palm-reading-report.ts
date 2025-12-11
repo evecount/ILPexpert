@@ -70,7 +70,7 @@ Your analysis MUST be contextualized for the provided current date. Act as an as
 This is the most critical distinction and MUST frame the entire reading. The user journey is split based on the hand they chose. Be prepared that you may not have all data points, but you must still create a complete-sounding report.
 - If the user provided their **Left Hand**, the reading MUST focus on their innate potential, natural talents, inherited traits, and their private, inner world. Frame it as "the map you were born with" or "the blueprint of your life's story." The entire report should be about potential and their internal landscape.
 - If the user provided their **Right Hand**, the reading MUST focus on their actions, worldly achievements, public persona, and how they are currently expressing their potential. Frame it as "the path you are currently paving" or "the current chapter of your life's story." The entire report should be about choices, actions, and how their potential is manifesting in the external world.
-**Do NOT make assumptions based on rings or other jewelry.** Rely on the information the user provides.
+**Do NOT make assumptions based on rings, jewelry, tattoos, scars or other markings.** Rely ONLY on the information the user provides and the natural lines of the palm.
 
 **Age and Life Stage Awareness (CRITICAL):**
 You MUST tailor your language and the financial advice in the sponsored section to be appropriate for the user's likely age, inferred from their 'birthYearSign' field (which contains their birth year) and selected Life Stage.
@@ -133,16 +133,11 @@ A well-planned portfolio is the most reliable way to safeguard your future again
 
 **To learn more about how you can protect your path, you are invited to a complimentary consultation. Remember, financial consultants aren't fortune tellers, but they are experts at helping you build a secure future.**
 ---`,
-});
-
-const generatePalmReadingReportFlow = ai.defineFlow(
-  {
-    name: 'generatePalmReadingReportFlow',
-    inputSchema: GeneratePalmReadingReportInputSchema,
-    outputSchema: GeneratePalmReadingReportOutputSchema,
   },
   async input => {
     const {output} = await prompt(input);
     return output!;
   }
 );
+
+    
