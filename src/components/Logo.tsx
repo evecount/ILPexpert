@@ -9,20 +9,31 @@ const Logo = (props: React.SVGProps<SVGSVGElement>) => (
     xmlns="http://www.w3.org/2000/svg"
     {...props}
   >
-    <path
-      d="M68.5 95.5H31.5C26.8056 95.5 23 91.6944 23 87V59C23 54.3056 26.8056 50.5 31.5 50.5H34c.8284 0 1.5-.6716 1.5-1.5V25.5C35.5 20.2533 39.7533 16 45 16h6c5.2467 0 9.5 4.2533 9.5 9.5V49c0 .8284.6716 1.5 1.5 1.5h6.5c4.6944 0 8.5 3.8056 8.5 8.5V87c0 4.6944-3.8056 8.5-8.5 8.5z"
+    {/* Thumb */}
+    <path 
+      d="M45,88 C42,88 40,86 40,83 L40,65 C40,62 42,60 45,60 L58,60 C61,60 63,62 63,65 C63,69 60,72 56,72 L48,72"
       stroke="hsl(var(--primary))"
       strokeWidth={8}
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <path
-      d="M48 4.5L52.5 13.5L63 15L55.5 22.5L57.5 33L48 28L38.5 33L40.5 22.5L33 15L43.5 13.5L48 4.5Z"
-      fill="hsl(var(--accent))"
+    {/* Index Finger */}
+    <path 
+      d="M68,88 C65,88 63,86 63,83 L63,45 C63,38 70,35 74,39 C82,47 78,63 68,60"
       stroke="hsl(var(--primary))"
-      strokeWidth={5}
+      strokeWidth={8}
       strokeLinecap="round"
       strokeLinejoin="round"
+    />
+    {/* Heart Sparkle */}
+    <path 
+      d="M78 28 C 77 24, 83 24, 82 28 C 81 32, 79 32, 78 28 Z"
+      fill="hsl(var(--accent))"
+    />
+     <path 
+      d="M88 20 C 87 18, 91 18, 90 20 C 89 22, 89 22, 88 20 Z"
+      fill="hsl(var(--accent))"
+      opacity="0.7"
     />
   </svg>
 );
