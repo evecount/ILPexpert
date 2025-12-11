@@ -58,9 +58,9 @@ This is a critical distinction.
 
 The reading should also be tailored to the specific "Reading Focus" provided by the user.
 
-- If the focus is "My Path & Purpose", interpret the lines and hand shape in the context of today's opportunities and challenges related to ambition, success, and work ethic.
-- If the focus is "My Heart & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
+- If the focus is "My Purpose", interpret the lines and hand shape in the context of today's opportunities and challenges related to ambition, success, and work ethic.
 - If the focus is "My Career & Ambition", focus on career-related lines in the context of professional growth.
+- If the focus is "My Heart & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
 - If the focus is "My Health & Wellness", focus on the life line and any health indicators.
 
 Wellness and Manifestation:

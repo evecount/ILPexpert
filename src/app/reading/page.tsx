@@ -28,7 +28,7 @@ const lifeStageOptions = ["Building my career", "Starting a family", "Planning f
 const financialPathOptions = ["Seeking Stability & Security", "Building & Growing My Wealth", "Feeling Secure & Content", "Managing Debts & Obligations"];
 const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
 const readingFocusOptions = [
-    { value: "My Path & Purpose", label: "My Path & Purpose", icon: BookOpen },
+    { value: "My Purpose", label: "My Purpose", icon: BookOpen },
     { value: "My Career & Ambition", label: "My Career & Ambition", icon: Briefcase },
     { value: "My Heart & Relationships", label: "My Heart & Relationships", icon: Heart },
     { value: "My Health & Wellness", label: "My Health & Wellness", icon: Star },
