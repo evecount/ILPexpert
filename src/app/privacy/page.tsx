@@ -36,20 +36,28 @@ export default function PrivacyPolicyPage() {
               <li><strong>Personal Details for Reading Context:</strong>
                 <ul>
                   <li>Which hand you provided (Left or Right)</li>
-                  <li>Your Astrological Sign</li>
+                  <li>Your Astrological Sign (e.g., Aries, Taurus)</li>
+                  <li>Your Chinese Zodiac Sign (e.g., Tiger, Rabbit), used to infer an age range for generating age-appropriate content.</li>
                   <li>Your Gender</li>
                   <li>Your Religion or Spiritual Beliefs</li>
                 </ul>
               </li>
-              <li><strong>Life & Financial Context (KYC Information):</strong>
+              <li><strong>Life & Financial Context ("Soft KYC" Information):</strong>
                 <ul>
                   <li>Your dependents ("Who Shares Your Journey?")</li>
                   <li>Your current life stage ("Your Current Chapter")</li>
                   <li>Your financial outlook ("Your Financial Path")</li>
+                  <li>Your financial style/risk tolerance ("Your Financial Style")</li>
                   <li>The area of life you wish to focus on for the reading</li>
                 </ul>
               </li>
-              <li><strong>Contact Information:</strong> Your email address, which we collect to deliver your final, detailed report.</li>
+              <li><strong>Contact Information:</strong>
+                <ul>
+                  <li>Your email address, which we collect to deliver your final, detailed report.</li>
+                  <li>Your phone number (optional), collected only if you consent to a complimentary financial consultation.</li>
+                </ul>
+              </li>
+              <li><strong>Consent:</strong> Explicit consent to be contacted by phone for a consultation.</li>
             </ul>
 
             <h3>3. How We Use Your Data</h3>
@@ -58,30 +66,31 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul>
               <li><strong>To Generate Your Reading:</strong> Your palm image and all contextual information are sent to a third-party Generative AI model (such as Google's Gemini) to analyze the data and generate your unique palm reading preview, snippets, and final report.</li>
-              <li><strong>To Personalize the Experience:</strong> Each piece of information you provide allows us to generate a small, personalized insight in return, making the experience interactive and relevant to you.</li>
+              <li><strong>To Personalize the Experience:</strong> Each piece of information you provide allows us to generate a small, personalized insight in return, making the experience interactive and relevant to you. The Chinese Zodiac sign is specifically used to ensure the financial and life advice provided is age-appropriate.</li>
               <li><strong>To Deliver Your Report:</strong> We use your email address solely to send you the full, completed palm reading report.</li>
-              <li><strong>To Provide a Sponsored Message:</strong> As disclosed in the final report, your reading is sponsored by a financial consultancy. The final section of your report contains a message from them, and the contextual information you provide helps make this message relevant. This may lead to an offer for a complimentary, no-obligation consultation with a financial consultant.</li>
+              <li><strong>To Arrange a Consultation:</strong> If you provide your phone number and explicitly consent, that information will be used by our sponsoring partner to contact you to schedule a complimentary, no-obligation consultation.</li>
+              <li><strong>To Provide a Sponsored Message:</strong> As disclosed in the final report, your reading is sponsored by a financial consultancy. The contextual information you provide helps make the sponsored message in the report relevant to your life stage and financial outlook.</li>
             </ul>
 
             <h3>4. Data Sharing and Third Parties</h3>
             <ul>
               <li><strong>Generative AI Provider:</strong> As mentioned, we use a third-party AI service to generate the content of your reading. The data you provide is processed by this service. We do not control their data handling policies beyond our service agreement with them.</li>
-              <li><strong>Sponsoring Financial Consultancy:</strong> By using this service and providing your email, you acknowledge that your reading is sponsored and that you may be contacted for a complimentary consultation.</li>
+              <li><strong>Sponsoring Financial Consultancy:</strong> By using this service and providing your contact information with consent, you acknowledge that your reading is sponsored and that you may be contacted for a complimentary consultation. Your details (such as name, email, phone number, and the contextual answers you provided) will be shared with the sponsoring consultancy for this purpose.</li>
             </ul>
 
             <h3>5. Data Storage and Security</h3>
             <p>
-              We take reasonable steps to protect your data. The image of your palm is stored temporarily in your browser's local storage to facilitate the multi-step reading process and is cleared when you get a new reading or close the session. We do not permanently store your palm images or full reports on our servers after the session.
+              We take reasonable steps to protect your data. The image of your palm and your form answers are stored temporarily in your browser's local storage to facilitate the multi-step reading process and to remember your progress if you return later. This data is stored on your device and is not held on our servers between sessions. The data is cleared when you start a new reading or clear your browser data.
             </p>
             
             <h3>6. Your Rights and Choices</h3>
             <p>
-              You are not required to provide any personal data to us. However, if you choose not to, we will be unable to provide you with a palm reading. You can stop the process at any time. We do not currently offer a method to delete data after a report has been generated and emailed, as it is not stored in a user-specific account.
+              You are not required to provide any personal data to us. However, if you choose not to, we will be unable to provide you with a palm reading. You can stop the process at any time. Providing your phone number and consenting to a call are entirely optional.
             </p>
 
             <h3>7. Children's Privacy</h3>
             <p>
-              Our service is not intended for individuals under the age of 18. We do not knowingly collect personal data from children.
+              Our service is not intended for individuals under the age of 18. We do not knowingly collect personal data from children. The use of the Chinese Zodiac sign is a measure to provide age-appropriate content and discourage use by very young individuals.
             </p>
 
             <h3>8. Changes to This Privacy Policy</h3>
