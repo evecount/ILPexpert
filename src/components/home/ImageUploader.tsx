@@ -206,29 +206,29 @@ export default function ImageUploader() {
           <RadioGroup
             onValueChange={(value: 'Left' | 'Right') => setSelectedHand(value)}
             value={selectedHand || ''}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            className="grid grid-cols-2 gap-4 md:gap-6"
           >
             <Label htmlFor="hand-left" className={cn(
-                "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
+                "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
                 selectedHand === 'Left'
                   ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
                   : "border-border bg-card/50 hover:bg-card hover:border-accent"
               )}>
               <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
-              <Hand className="w-12 h-12 mb-4 text-primary" />
-              <span className="font-headline text-2xl mb-2">The Left Hand</span>
-              <span className="text-center text-sm font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
+              <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary" />
+              <span className="font-headline text-xl md:text-2xl mb-2">The Left Hand</span>
+              <span className="text-center text-xs md:text-sm font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
             </Label>
              <Label htmlFor="hand-right" className={cn(
-                "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
+                "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
                 selectedHand === 'Right'
                   ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
                   : "border-border bg-card/50 hover:bg-card hover:border-accent"
               )}>
               <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
-              <Hand className="w-12 h-12 mb-4 text-primary transform -scale-x-100" />
-              <span className="font-headline text-2xl mb-2">The Right Hand</span>
-              <span className="text-center text-sm font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
+              <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary transform -scale-x-100" />
+              <span className="font-headline text-xl md:text-2xl mb-2">The Right Hand</span>
+              <span className="text-center text-xs md:text-sm font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
             </Label>
           </RadioGroup>
 
