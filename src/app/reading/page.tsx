@@ -132,7 +132,18 @@ export default function ReadingPage() {
     // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
     
-    const stepEnum = field === 'chineseZodiac' ? 'zodiac' : field as ReadingStep;
+    const contextTypeMap: Partial<Record<keyof z.infer<typeof formSchema>, ReadingStep>> = {
+      astrologicalSign: 'sign',
+      chineseZodiac: 'zodiac',
+      dependents: 'dependents',
+      lifeStage: 'lifeStage',
+      financialPath: 'financialPath',
+      religion: 'religion',
+      readingFocus: 'focus',
+      email: 'contact',
+      consentToCall: 'contact',
+    };
+    const stepEnum = contextTypeMap[field] || field as ReadingStep;
     
     setSnippets(prev => prev.filter(s => s.type !== stepEnum));
     setIsSnippetLoading(stepEnum);
@@ -140,11 +151,12 @@ export default function ReadingPage() {
     try {
       const result = await generateReadingSnippet({
         palmImageUri: palmImageUri,
+        // @ts-ignore
         contextType: field,
         contextValue: String(value),
       });
       // @ts-ignore
-      setSnippets(prev => [...prev, { type: stepEnum, text: result.snippet }]);
+      setSnippets(prev => [...prev.filter(s => s.type !== stepEnum), { type: stepEnum, text: result.snippet }]);
       
       const currentStep = steps[currentStepIndex];
       const isCompleted = isStepCompleted(currentStep);
@@ -191,8 +203,7 @@ export default function ReadingPage() {
             email: finalValues.email!,
             phoneNumber: finalValues.phoneNumber,
             consentToCall: finalValues.consentToCall,
-            planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
-            retrogrades: "Mercury in Retrograde",
+            currentDate: todaysDate.toDateString(),
         };
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
@@ -220,6 +231,12 @@ export default function ReadingPage() {
   const isStepCompleted = (step: ReadingStep) => {
     const field = stepConfig[step].field;
     if (Array.isArray(field)) {
+      // For contact step, only email is mandatory for completion check
+      if (step === 'contact') {
+        const emailField = field.find(f => f === 'email');
+        // @ts-ignore
+        return form.watch(emailField) !== undefined && form.watch(emailField) !== '';
+      }
       return field.every(f => form.watch(f) !== undefined && form.watch(f) !== '');
     }
     return form.watch(field as keyof z.infer<typeof formSchema>) !== undefined;
@@ -233,16 +250,33 @@ export default function ReadingPage() {
         field.forEach(f => {
             // @ts-ignore
             form.resetField(f);
+            const stepEnum = contextTypeMap[f] || f;
             // @ts-ignore
-            setSnippets(prev => prev.filter(s => s.type !== f));
+            setSnippets(prev => prev.filter(s => s.type !== stepEnum));
         });
     } else {
         // @ts-ignore
         form.resetField(field);
-        setSnippets(prev => prev.filter(s => s.type !== stepToReset));
+        const stepEnum = contextTypeMap[field] || field;
+        setSnippets(prev => prev.filter(s => s.type !== stepEnum));
     }
     setCurrentStepIndex(index);
   }
+
+  const contextTypeMap: Partial<Record<keyof z.infer<typeof formSchema>, ReadingStep>> = {
+      hand: 'hand',
+      astrologicalSign: 'sign',
+      chineseZodiac: 'zodiac',
+      gender: 'gender',
+      dependents: 'dependents',
+      lifeStage: 'lifeStage',
+      financialPath: 'financialPath',
+      religion: 'religion',
+      readingFocus: 'focus',
+      email: 'contact',
+      phoneNumber: 'contact',
+      consentToCall: 'contact',
+  };
 
   const renderFormStep = (step: ReadingStep, index: number) => {
     const config = stepConfig[step];
@@ -332,7 +366,7 @@ export default function ReadingPage() {
               <config.icon className="h-6 w-6 text-accent" />
               <CardTitle className="font-headline text-2xl">{config.title}</CardTitle>
             </div>
-            {isCompleted && <Button variant="ghost" size="sm" onClick={() => handleBack(index)}>Change</Button>}
+            {isCompleted && index < steps.length - 1 && <Button variant="ghost" size="sm" onClick={() => handleBack(index)}>Change</Button>}
           </CardHeader>
           <CardContent>
             {renderField()}
@@ -379,7 +413,7 @@ export default function ReadingPage() {
       case 'form':
         const completedSteps = steps.slice(0, currentStepIndex + 1).filter(isStepCompleted).length;
         const progress = (completedSteps / steps.length) * 100;
-        const allAnswered = form.formState.isValid && form.watch('email') !== undefined;
+        const allAnswered = form.formState.isValid && form.watch('email') !== undefined && form.watch('email') !== '';
         
         return (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
@@ -395,13 +429,8 @@ export default function ReadingPage() {
                         <Progress value={progress} className="w-full" />
                         <AnimatePresence>
                         {snippets.map((snippet) => {
-                            const step = Object.values(stepConfig).find(s => {
-                                if (Array.isArray(s.field)) return s.field.includes(snippet.type as any);
-                                // A bit of a hack for zodiac
-                                if (s.field === 'chineseZodiac' && snippet.type === 'zodiac') return true;
-                                return s.field === snippet.type;
-                            });
-                            const Icon = step?.icon || Sparkles;
+                            const stepInfo = stepConfig[snippet.type as ReadingStep];
+                            const Icon = stepInfo?.icon || Sparkles;
 
                             return (
                                 <motion.div

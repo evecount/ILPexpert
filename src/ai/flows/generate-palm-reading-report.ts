@@ -30,8 +30,7 @@ const GeneratePalmReadingReportInputSchema = z.object({
   email: z.string().email().describe("The user's email address."),
   phoneNumber: z.string().optional().describe("The user's phone number."),
   consentToCall: z.boolean().optional().describe("Whether the user has consented to be called."),
-  planetaryPositions: z.string().describe('The current positions of the planets for today\'s date.'),
-  retrogrades: z.string().describe('Information about any planets in retrograde for today.'),
+  currentDate: z.string().describe("The current date for which to generate the reading."),
 });
 export type GeneratePalmReadingReportInput = z.infer<typeof GeneratePalmReadingReportInputSchema>;
 
@@ -50,9 +49,9 @@ const prompt = ai.definePrompt({
   name: 'generatePalmReadingReportPrompt',
   input: {schema: GeneratePalmReadingReportInputSchema},
   output: {schema: GeneratePalmReadingReportOutputSchema},
-  prompt: `You are an expert palm reader and astrologer with a deep understanding of various spiritual traditions and a focus on wellness. Analyze the user's palm image and personal details to generate a personalized, insightful, and empowering report for today.
+  prompt: `You are an expert palm reader and astrologer with a deep understanding of various spiritual traditions and a focus on wellness. Your task is to generate a personalized, insightful, and empowering DAILY report for the user.
 
-Your analysis MUST be contextualized for the current date and astrological conditions provided.
+Your analysis MUST be contextualized for the provided current date. Act as an astrologer and consider what planetary positions and retrogrades are significant for today, {{{currentDate}}}, and weave those insights into the reading.
 
 **Hand Interpretation:**
 This is a critical distinction.
@@ -91,10 +90,6 @@ User Details:
 - Email: {{{email}}}
 - Phone Number: {{{phoneNumber}}}
 - Consented to Call: {{{consentToCall}}}
-
-Today's Astrological Conditions:
-- Planetary Positions: {{{planetaryPositions}}}
-- Retrogrades: {{{retrogrades}}}
 
 Generate a detailed daily report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential and personality traits for today, all within the context of their chosen life focus and spiritual beliefs, and framed with an empowering wellness perspective.
 
