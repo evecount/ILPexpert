@@ -98,8 +98,8 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
   gender: { title: 'Your Gender', icon: User, field: 'gender' },
   dependents: { title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' },
   lifeStage: { title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' },
-  financialPath: { title: 'Your Financial Path', icon: PiggyBank, field: 'financialPath' },
-  financialStyle: { title: 'Your Financial Style', icon: ShieldQuestion, field: 'financialStyle' },
+  financialPath: { title: 'Your Path to Abundance', icon: PiggyBank, field: 'financialPath' },
+  financialStyle: { title: 'Your Approach to Fortune', icon: ShieldQuestion, field: 'financialStyle' },
   religion: { title: 'Your Spirituality', icon: HandHeart, field: 'religion' },
   focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
 };
@@ -136,10 +136,14 @@ const AnimatedWords = () => {
 };
 
 const parseMarkdown = (markdown: string) => {
-    return markdown
+    let html = markdown
       .replace(/^## (.*$)/gim, '<h2>$1</h2>') // H2
       .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>') // Bold
-      .replace(/\n/g, '<br />'); // New lines
+      
+    // Handle the sponsored section specifically to ensure it gets styled
+    html = html.replace(/<div class="sponsored-section">/g, '<div class="sponsored-section">');
+      
+    return html.replace(/\n/g, '<br />'); // New lines
 };
 
 
@@ -172,7 +176,7 @@ export default function ReadingPage() {
     },
   });
 
-  const subForm = useSubForm<z.infer<typeof submissionFormSchema>>({
+  const subForm = useForm<z.infer<typeof submissionFormSchema>>({
     resolver: zodResolver(submissionFormSchema),
     defaultValues: {
       email: "",
@@ -504,7 +508,7 @@ export default function ReadingPage() {
                 <p className="text-lg text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
             </div>
             
-             <div className="prose prose-lg dark:prose-invert max-w-none"
+            <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-white/80"
                  dangerouslySetInnerHTML={{ __html: processedReport }} />
 
             <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
