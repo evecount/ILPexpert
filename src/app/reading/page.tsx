@@ -126,13 +126,12 @@ export default function ReadingPage() {
   useEffect(() => {
     // Smooth scroll to the current step when it changes
     if (view === 'form' && currentStepIndex > 0) {
-      // We use a timeout to allow the new element to render before we try to scroll to it
       setTimeout(() => {
         const element = document.getElementById(`step-${currentStepIndex}`);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
-      }, 100); // A small delay is often necessary
+      }, 100);
     }
   }, [currentStepIndex, view]);
 
@@ -150,11 +149,9 @@ export default function ReadingPage() {
     const stepEnum = getStepForField(field);
     if (!stepEnum) return;
 
-    // Use 'hand' for the very first snippet to introduce the reading type
     const contextType = snippets.length === 0 ? 'hand' : stepEnum;
     const contextValue = snippets.length === 0 ? form.getValues('hand') : String(value);
 
-    // Don't generate a snippet for hand if it's not the first one
     if (contextType === 'hand' && snippets.length > 0) return;
 
     setIsSnippetLoading(stepEnum);
@@ -183,7 +180,6 @@ export default function ReadingPage() {
     } 
     setPalmImageUri(storedImage);
 
-    // Load saved form data from local storage
     const savedFormData = localStorage.getItem('palmReadingFormData');
     if (savedFormData) {
         const data = JSON.parse(savedFormData);
@@ -196,14 +192,13 @@ export default function ReadingPage() {
         }
 
         form.setValue('hand', hand);
-        if (hand === 'Left') setSteps(leftHandSteps);
-        else if (hand === 'Right') setSteps(rightHandSteps);
+        const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
+        setSteps(activeSteps);
         
         let lastCompletedStepIndex = -1;
         
         const processData = async () => {
           if (hand) {
-             const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
               for (const [key, value] of Object.entries(data)) {
                   // @ts-ignore
                   if (value && form.getValues(key) !== value && key !== 'hand') {
@@ -255,7 +250,6 @@ export default function ReadingPage() {
     // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
     
-    // Save to local storage
     const currentData = form.getValues();
     localStorage.setItem('palmReadingFormData', JSON.stringify(currentData));
     
@@ -332,7 +326,6 @@ export default function ReadingPage() {
   const isStepCompleted = (step: ReadingStep) => {
     const field = stepConfig[step].field;
     if (Array.isArray(field)) {
-      // For contact step, email and policy consent are mandatory for completion
       if (step === 'contact') {
         const emailField = field.find(f => f === 'email') as 'email';
         const policyField = field.find(f => f === 'consentToPolicy') as 'consentToPolicy';
@@ -367,6 +360,36 @@ export default function ReadingPage() {
 
     setCurrentStepIndex(index);
   }
+
+  const renderSnippet = (step: ReadingStep) => {
+    const snippet = snippets.find(s => s.type === step);
+    if (!snippet && isSnippetLoading !== step) return null;
+
+    return (
+      <motion.div
+        layout
+        initial={{ opacity: 0, y: -10, height: 0 }}
+        animate={{ opacity: 1, y: 0, height: 'auto' }}
+        exit={{ opacity: 0, y: 10, height: 0 }}
+        transition={{ duration: 0.4, type: 'spring' }}
+        className="my-4"
+      >
+        <Card className="bg-muted/50 border-accent/20 border-l-4">
+          <CardContent className="p-4">
+            <div className="flex items-start gap-3">
+              <Sparkles className="w-5 h-5 text-accent shrink-0 mt-1" />
+              {isSnippetLoading === step ? (
+                 <div className="flex items-center gap-2 text-muted-foreground text-sm"><LoaderCircle className="w-4 h-4 animate-spin" /> Fetching insight...</div>
+              ) : (
+                <p className="italic text-muted-foreground">{snippet?.text}</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+    );
+  };
+
 
   const renderFormStep = (step: ReadingStep, index: number) => {
     if (!step) return null;
@@ -479,28 +502,30 @@ export default function ReadingPage() {
     }
     
     return (
-      <motion.div
-        id={`step-${index}`}
-        key={step}
-        layout
-        initial={{ opacity: 0, y: 30, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, x: -50}}
-        transition={{ duration: 0.5, type: "spring" }}
-      >
-        <Card className="shadow-lg overflow-hidden bg-card/70 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center justify-between bg-muted/30 p-4">
-            <div className="flex items-center gap-3">
-              <config.icon className="h-6 w-6 text-accent" />
-              <CardTitle className="font-headline text-2xl">{config.title}</CardTitle>
-            </div>
-            {isCompleted && index < steps.length - 1 && <Button variant="ghost" size="sm" onClick={() => handleBack(index)}>Change</Button>}
-          </CardHeader>
-          <CardContent className="p-6">
-            {renderField()}
-          </CardContent>
-        </Card>
-      </motion.div>
+      <div id={`step-${index}`}>
+        <motion.div
+            key={step}
+            layout
+            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -50}}
+            transition={{ duration: 0.5, type: "spring" }}
+        >
+            <Card className="shadow-lg overflow-hidden bg-card/70 backdrop-blur-sm">
+            <CardHeader className="flex flex-row items-center justify-between bg-muted/30 p-4">
+                <div className="flex items-center gap-3">
+                <config.icon className="h-6 w-6 text-accent" />
+                <CardTitle className="font-headline text-2xl">{config.title}</CardTitle>
+                </div>
+                {isCompleted && index < steps.length - 1 && <Button variant="ghost" size="sm" onClick={() => handleBack(index)}>Change</Button>}
+            </CardHeader>
+            <CardContent className="p-6">
+                {renderField()}
+            </CardContent>
+            </Card>
+        </motion.div>
+        {isCompleted && renderSnippet(step)}
+      </div>
     );
   }
 
@@ -551,8 +576,24 @@ export default function ReadingPage() {
         const allAnswered = form.formState.isValid;
         
         return (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-            <div className="md:col-span-2 space-y-6">
+          <div className="max-w-2xl mx-auto">
+              <div className="sticky top-8 z-20 mb-8">
+                <Card className="bg-card/70 backdrop-blur-sm shadow-xl">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl">Your Journey So Far</CardTitle>
+                        <CardDescription>Reading your {form.getValues('hand')} hand. Progress: {Math.round(progress)}%</CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex items-center gap-6">
+                        <div className="relative aspect-square w-24 rounded-lg overflow-hidden shadow-lg border-2 border-primary/20 shrink-0">
+                            {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
+                        </div>
+                        <div className="w-full">
+                           <Progress value={progress} className="w-full" />
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+            <div className="space-y-6">
                 <Form {...form}>
                     <AnimatePresence mode="popLayout">
                         {steps.slice(0, currentStepIndex + 1).map((step, index) => renderFormStep(step, index))}
@@ -573,45 +614,7 @@ export default function ReadingPage() {
                     </motion.div>
                  )}
             </div>
-            <div className="md:col-span-1 md:sticky top-24 self-start">
-                <Card className="bg-card/70 backdrop-blur-sm">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl">Your Journey So Far</CardTitle>
-                        <CardDescription>Reading your {form.getValues('hand')} hand.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="relative aspect-square w-full max-w-xs mx-auto rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
-                            {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
-                        </div>
-                        <Progress value={progress} className="w-full" />
-                        <AnimatePresence>
-                        {snippets.map((snippet) => {
-                            const stepInfo = stepConfig[snippet.type];
-                            const Icon = stepInfo?.icon || Sparkles;
-
-                            return (
-                                <motion.div
-                                    key={snippet.type}
-                                    layout
-                                    initial={{ opacity: 0, y: -10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, x: -10 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="text-sm p-3 bg-muted/50 rounded-md flex gap-3 items-start"
-                                >
-                                    <Icon className="w-4 h-4 mt-0.5 text-accent shrink-0" />
-                                    <p className="italic">{snippet.text}</p>
-                                </motion.div>
-                            )
-                        })}
-                        </AnimatePresence>
-                         {isSnippetLoading && (
-                            <div className="flex items-center gap-2 text-muted-foreground"><LoaderCircle className="w-4 h-4 animate-spin" /> Fetching insight...</div>
-                        )}
-                    </CardContent>
-                </Card>
-            </div>
-        </div>
+          </div>
         );
     }
   };
@@ -637,3 +640,4 @@ export default function ReadingPage() {
     </div>
   );
 }
+
