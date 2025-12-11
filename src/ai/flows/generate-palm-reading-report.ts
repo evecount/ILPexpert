@@ -24,6 +24,7 @@ const GeneratePalmReadingReportInputSchema = z.object({
   dependents: z.string().optional().describe("Information about the user's dependents (e.g., partner, children)."),
   lifeStage: z.string().optional().describe("The user's current life stage (e.g., building career, starting a family)."),
   financialPath: z.string().optional().describe("The user's current financial focus or path."),
+  financialStyle: z.string().optional().describe("The user's financial risk tolerance style."),
   religion: z.string().optional().describe("The user's religion or spiritual belief system."),
   readingFocus: z
     .string()    .describe('The area of life the user wants the reading to focus on.'),
@@ -100,6 +101,7 @@ User Details:
 {{#if dependents}}- Dependents: {{{dependents}}}{{/if}}
 {{#if lifeStage}}- Life Stage: {{{lifeStage}}}{{/if}}
 {{#if financialPath}}- Financial Path: {{{financialPath}}}{{/if}}
+{{#if financialStyle}}- Financial Style: {{{financialStyle}}}{{/if}}
 {{#if religion}}- Spirituality: {{{religion}}}{{/if}}
 - Reading Focus: {{{readingFocus}}}
 - Email: {{{email}}}

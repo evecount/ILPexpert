@@ -14,7 +14,7 @@ import { GlowingCard } from "@/components/ui/glowing-card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw, ShieldQuestion } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -30,6 +30,7 @@ const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
 const dependentsOptions = ["Just myself for now", "My partner", "My children", "My family & loved ones"];
 const lifeStageOptions = ["Building my career", "Starting a family", "Planning for the future", "Enjoying the fruits of my labor"];
 const financialPathOptions = ["Fortifying My Foundations", "Cultivating Growth & Opportunity", "Designing My Legacy", "Engineering Financial Freedom"];
+const financialStyleOptions = ["The Steady Guardian (I prioritize safety and stability)", "The Balanced Builder (I'm comfortable with moderate risk for steady growth)", "The Daring Pioneer (I embrace higher risks for greater potential returns)"];
 const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
 const readingFocusOptions = [
     { value: "My Purpose", label: "My Purpose", icon: BookOpen },
@@ -47,6 +48,7 @@ const formSchema = z.object({
   dependents: z.string().optional(),
   lifeStage: z.string().optional(),
   financialPath: z.string().optional(),
+  financialStyle: z.string().optional(),
   religion: z.string().optional(),
   readingFocus: z.string().min(1),
   email: z.string().email("Please enter a valid email address"),
@@ -54,12 +56,12 @@ const formSchema = z.object({
   consentToCall: z.boolean().optional(),
 });
 
-type ReadingStep = 'hand' | 'sign' | 'zodiac' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'contact';
+type ReadingStep = 'hand' | 'sign' | 'zodiac' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'financialStyle' | 'religion' | 'focus' | 'contact';
 type Snippet = { type: ReadingStep, text: string };
 
-const baseSteps: ReadingStep[] = ['sign', 'zodiac', 'focus', 'contact'];
-const leftHandSteps: ReadingStep[] = ['hand', ...baseSteps.slice(0, 1), 'lifeStage', 'religion', ...baseSteps.slice(1)];
-const rightHandSteps: ReadingStep[] = ['hand', ...baseSteps.slice(0, 1), 'dependents', 'financialPath', ...baseSteps.slice(1)];
+const baseSteps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'focus', 'contact'];
+const leftHandSteps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'lifeStage', 'religion', 'focus', 'contact'];
+const rightHandSteps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'dependents', 'financialPath', 'financialStyle', 'focus', 'contact'];
 
 
 const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> | (keyof z.infer<typeof formSchema>)[] }> = {
@@ -70,7 +72,8 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
   dependents: { title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' },
   lifeStage: { title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' },
   financialPath: { title: 'Your Financial Path', icon: PiggyBank, field: 'financialPath' },
-  religion: { title: 'Your Spirituality', icon: HandHeart, field: 'hand' },
+  financialStyle: { title: 'Your Financial Style', icon: ShieldQuestion, field: 'financialStyle' },
+  religion: { title: 'Your Spirituality', icon: HandHeart, field: 'religion' },
   focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
   contact: { title: 'Get Your Full Reading', icon: Mail, field: ['email', 'phoneNumber', 'consentToCall'] },
 };
@@ -332,6 +335,8 @@ export default function ReadingPage() {
           return <Select onValueChange={(v) => handleValueChange('lifeStage', v)} value={form.watch('lifeStage')}><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'financialPath':
           return <Select onValueChange={(v) => handleValueChange('financialPath', v)} value={form.watch('financialPath')}><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+        case 'financialStyle':
+            return <Select onValueChange={(v) => handleValueChange('financialStyle', v)} value={form.watch('financialStyle')}><SelectTrigger><SelectValue placeholder="Select your financial style..." /></SelectTrigger><SelectContent>{financialStyleOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'religion':
           return <Select onValueChange={(v) => handleValueChange('religion', v)} value={form.watch('religion')}><SelectTrigger><SelectValue placeholder="Select your belief system..." /></SelectTrigger><SelectContent>{religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'focus':

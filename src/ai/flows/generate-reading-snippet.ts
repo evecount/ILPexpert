@@ -18,7 +18,7 @@ const GenerateReadingSnippetInputSchema = z.object({
       "A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
   contextType: z
-    .enum(['hand', 'astrologicalSign', 'chineseZodiac', 'gender', 'religion', 'readingFocus', 'dependents', 'lifeStage', 'financialPath', 'email', 'phoneNumber', 'consentToCall'])
+    .enum(['hand', 'astrologicalSign', 'chineseZodiac', 'gender', 'religion', 'readingFocus', 'dependents', 'lifeStage', 'financialPath', 'financialStyle', 'email', 'phoneNumber', 'consentToCall'])
     .describe('The type of context being provided.'),
   contextValue: z.string().describe('The value of the context (e.g., "Left Hand", "Aries", "Female", "Christianity").'),
 });
@@ -70,6 +70,7 @@ For example:
 - If context is Dependents (My children): "The well-defined family ring on your thumb speaks to the deep love and protective instinct you hold for your children."
 - If context is Life Stage (Building my career): "The upward-reaching branches from your life line signal a period of growth and ambition as you build your career."
 - If context is Financial Path (Fortifying My Foundations): "Your focus on building a strong foundation is reflected in the clear and stable structure of your palm, a sign of prudence and inner strength."
+- If context is Financial Style (The Daring Pioneer): "This bold financial style is mirrored in the adventurous lines of your palm, suggesting a journey of high risk and high reward."
 - If context is Religion (Christianity): "The unbroken life line on your palm reflects a strong faith and the steadfast path you walk in your spiritual journey."
 - If context is Reading Focus (My Heart & Relationships): "By focusing on your heart, you're asking to understand the deepest connections written in your palm."
 - If context is email (any email address): "Your destiny is being written. Your full reading will arrive in your inbox shortly."
