@@ -54,7 +54,7 @@ Palm Image: {{media url=palmImage}}
 3.  **Generate the report text.**
     *   **If isPreviewable is true:** Generate a brief, intriguing, 2-3 sentence preview of the full palm reading report. Consider key features like lines and mounts. Do not mention anything about astrological signs or planetary positions.
     *   **If isPreviewable is false:** Write a short, single, witty sentence explaining why you can't read it.
-        *   If it's a foot: "While I'm a master of palmistry, podomancy is a different field entirely! Please show me your palm to begin."
+        *   If it's a foot: "My skills are in reading palms, not soles! Please show me your hand to begin."
         *   If it's blurry/unclear: "The lines of your destiny are shrouded in mist! Please provide a clearer, brighter image for a better reading."
         *   If it's not a hand at all: "My talents lie in palmistry, not in reading the future of [object in image]. Please show me a human hand!"
 `,
