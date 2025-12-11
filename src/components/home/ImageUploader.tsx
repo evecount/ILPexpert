@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, type DragEvent } from 'react';
@@ -78,11 +79,10 @@ export default function ImageUploader() {
             setPalmImage(null);
           }
         } catch (aiError) {
-            // Non-blocking failure for AI preview.
             console.error("AI Preview Generation Failed (Gracefully Handled):", aiError);
             setPreviewReport("Your palm is ready for analysis. Proceed to the next step to begin your journey.");
-            setIsPreviewable(true); // Allow user to proceed.
-            setPalmImage(processedDataUrl); // Assume the image is fine.
+            setIsPreviewable(true); 
+            setPalmImage(processedDataUrl);
         }
         
       } catch (err) {

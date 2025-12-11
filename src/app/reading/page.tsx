@@ -245,49 +245,54 @@ export default function ReadingPage() {
 
     const savedFormData = localStorage.getItem('palmReadingFormData');
     if (savedFormData) {
-        const data = JSON.parse(savedFormData);
-        const hand = data.hand;
-        
-        if (!hand) {
-          router.push('/');
-          return;
-        }
-        
-        form.setValue('hand', hand);
-
-        const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
-        setSteps(activeSteps);
-        
-        let lastAnsweredStepIndex = -1;
-        for(let i = 0; i < activeSteps.length; i++) {
-            const step = activeSteps[i];
-            const config = stepConfig[step];
-            const fields = Array.isArray(config.field) ? config.field : [config.field];
+        try {
+            const data = JSON.parse(savedFormData);
+            const hand = data.hand;
             
-            let allFieldsInStepAnswered = true;
-            for (const field of fields) {
-                const value = data[field as keyof typeof data];
-                if (value) {
-                    form.setValue(field, value, { shouldValidate: true });
+            if (!hand) {
+              router.push('/');
+              return;
+            }
+            
+            form.setValue('hand', hand);
+
+            const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
+            setSteps(activeSteps);
+            
+            let lastAnsweredStepIndex = -1;
+            for(let i = 0; i < activeSteps.length; i++) {
+                const step = activeSteps[i];
+                const config = stepConfig[step];
+                const fields = Array.isArray(config.field) ? config.field : [config.field];
+                
+                let allFieldsInStepAnswered = true;
+                for (const field of fields) {
+                    const value = data[field as keyof typeof data];
+                    if (value) {
+                        form.setValue(field, value, { shouldValidate: true });
+                    }
+                    if (!value && field !== 'gender' && field !== 'religion' && field !== 'dependents' && field !== 'lifeStage' && field !== 'financialPath' && field !== 'financialStyle' && field !== 'phoneNumber' && field !== 'consentToCall' && field !== 'consentToPolicy') {
+                        allFieldsInStepAnswered = false;
+                    }
                 }
-                if (!value && field !== 'gender' && field !== 'religion' && field !== 'dependents' && field !== 'lifeStage' && field !== 'financialPath' && field !== 'financialStyle' && field !== 'phoneNumber' && field !== 'consentToCall' && field !== 'consentToPolicy') {
-                    allFieldsInStepAnswered = false;
+
+                if (allFieldsInStepAnswered) {
+                    lastAnsweredStepIndex = i;
+                } else {
+                    break;
                 }
             }
-
-            if (allFieldsInStepAnswered) {
-                lastAnsweredStepIndex = i;
+            
+            if (lastAnsweredStepIndex < activeSteps.length - 1) {
+                setCurrentStepIndex(lastAnsweredStepIndex + 1);
             } else {
-                break;
+                 setCurrentStepIndex(activeSteps.length - 1);
             }
+        } catch (e) {
+            console.error("Failed to parse saved form data", e);
+            localStorage.removeItem('palmReadingFormData');
+            router.push('/');
         }
-        
-        if (lastAnsweredStepIndex < activeSteps.length - 1) {
-            setCurrentStepIndex(lastAnsweredStepIndex + 1);
-        } else {
-             setCurrentStepIndex(activeSteps.length - 1);
-        }
-
     } else {
        router.push('/');
     }
@@ -301,7 +306,13 @@ export default function ReadingPage() {
     form.setValue(field, value, { shouldValidate: true });
     localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
     
-    generateSnippet(field, value);
+    // Do not generate snippet on the final contact step fields, except for consentToCall
+    const isContactField = stepConfig['contact'].field.includes(field as any);
+    if (!isContactField || field === 'consentToCall') {
+       generateSnippet(field, value);
+    } else {
+       advanceStep();
+    }
   };
   
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -409,7 +420,7 @@ export default function ReadingPage() {
                             <FormLabel className="flex items-center gap-2 text-base"><Mail className="w-4 h-4 text-muted-foreground"/> Email Address</FormLabel>
                              <FormDescription>Your full report will be sent here.</FormDescription>
                             <FormControl>
-                                <Input {...field} onBlur={(e) => { field.onBlur(); handleValueChange('email', e.target.value); }} placeholder="your.email@example.com" />
+                                <Input {...field} onBlur={(e) => { field.onBlur(); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues())); }} placeholder="your.email@example.com" />
                             </FormControl>
                              <FormMessage />
                         </FormItem>
@@ -418,7 +429,7 @@ export default function ReadingPage() {
                     <FormField control={form.control} name="consentToPolicy" render={({ field }) => (
                       <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow bg-card/70 backdrop-blur-sm">
                           <FormControl>
-                              <Checkbox checked={field.value} onCheckedChange={(checked) => { handleValueChange('consentToPolicy', !!checked); }}/>
+                              <Checkbox checked={field.value} onCheckedChange={(checked) => { field.onChange(checked); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues())); }}/>
                           </FormControl>
                           <div className="space-y-1 leading-none">
                               <FormLabel>
@@ -437,7 +448,7 @@ export default function ReadingPage() {
                         <FormControl>
                           <Checkbox
                             checked={field.value}
-                            onCheckedChange={(checked) => {handleValueChange('consentToCall', !!checked); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));}}
+                            onCheckedChange={(checked) => {handleValueChange('consentToCall', !!checked);}}
                             id="consentToCall"
                             className="sr-only"
                           />
