@@ -2,7 +2,6 @@
 
 import { useState, useRef, type DragEvent } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { generateReadingPreview } from '@/ai/flows/generate-reading-preview';
 import { Button } from '@/components/ui/button';
@@ -150,9 +149,9 @@ export default function ImageUploader() {
     if (!previewReport) return;
 
     const shareData = {
-      title: 'My Palm Reading Glimpse',
-      text: `${previewReport}\n\nI got a free palm reading glimpse! See yours:`,
-      url: window.location.href,
+      title: 'PalmReaderAI - My Reading Glimpse',
+      text: `${previewReport}\n\nI just got a free AI palm reading glimpse! See what your future holds:`,
+      url: window.location.origin,
     };
 
     if (navigator.share) {
@@ -163,15 +162,15 @@ export default function ImageUploader() {
           description: 'Your reading preview has been shared.',
         });
       } catch (error) {
-        // This can happen if the user cancels the share dialog
+        // This can happen if the user cancels the share dialog, so we can safely ignore it.
         console.log('Share was cancelled or failed', error);
       }
     } else {
-      // Fallback for browsers that don't support Web Share API
+      // Fallback for browsers that don't support the Web Share API (e.g., most desktop browsers)
       navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
       toast({
-        title: 'Copied to Clipboard',
-        description: 'Your reading preview has been copied. You can now paste it to share!',
+        title: 'Copied to Clipboard!',
+        description: 'Your reading preview is ready to paste and share.',
       });
     }
   };
