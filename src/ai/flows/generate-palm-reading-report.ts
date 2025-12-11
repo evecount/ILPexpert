@@ -27,7 +27,8 @@ const GeneratePalmReadingReportInputSchema = z.object({
   financialStyle: z.string().optional().describe("The user's financial risk tolerance style."),
   religion: z.string().optional().describe("The user's religion or spiritual belief system."),
   readingFocus: z
-    .string()    .describe('The area of life the user wants the reading to focus on.'),
+    .string()
+    .describe('The area of life the user wants the reading to focus on.'),
   email: z.string().email().describe("The user's email address."),
   phoneNumber: z.string().optional().describe("The user's phone number."),
   consentToCall: z.boolean().optional().describe("Whether the user has consented to be called."),
@@ -126,7 +127,6 @@ Short of striking the lottery, a well-planned insurance portfolio is the most re
 
 **To learn more about how you can protect your path, please contact us for a complimentary consultation. Remember, financial consultants aren't fortune tellers, but they are experts at helping you build a secure future.**
 ---`,
-  },
 });
 
 const generatePalmReadingReportFlow = ai.defineFlow(
