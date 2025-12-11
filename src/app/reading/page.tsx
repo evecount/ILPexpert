@@ -286,7 +286,7 @@ export default function ReadingPage() {
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Choose a focus..." />
-                    </Trigger>
+                    </SelectTrigger>
                   </FormControl>
                   <SelectContent>
                     {readingFocusOptions.map(opt => (
