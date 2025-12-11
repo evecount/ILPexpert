@@ -22,7 +22,7 @@ const GlowingCard = React.forwardRef<
         }}
       />
     </div>
-    <div className="relative z-10 w-full h-full bg-card rounded-[calc(var(--radius)-2px)]">
+    <div className="relative z-10 w-full h-full bg-card/70 backdrop-blur-sm rounded-[calc(var(--radius)-2px)]">
       {children}
     </div>
   </div>
@@ -30,3 +30,5 @@ const GlowingCard = React.forwardRef<
 GlowingCard.displayName = "GlowingCard"
 
 export { GlowingCard, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
+
+    

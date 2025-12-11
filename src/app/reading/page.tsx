@@ -21,7 +21,7 @@ import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Progress } from "@/components/ui/progress";
-import { Input } from '@/components/ui/input';
+import { Input } from "@/components/ui/input';
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
 import { useFirestore } from '@/firebase';
@@ -395,7 +395,7 @@ export default function ReadingPage() {
                     )} />
 
                     <FormField control={form.control} name="consentToPolicy" render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow bg-card/70 backdrop-blur-sm">
                           <FormControl>
                               <Checkbox checked={field.value} onCheckedChange={(checked) => { field.onChange(checked); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues())) }}/>
                           </FormControl>
@@ -424,7 +424,7 @@ export default function ReadingPage() {
                         <FormLabel
                           htmlFor="consentToCall"
                           className={cn(
-                            "flex p-4 rounded-lg border-2 cursor-pointer transition-all items-start gap-4",
+                            "flex p-4 rounded-lg border-2 cursor-pointer transition-all items-start gap-4 bg-card/70 backdrop-blur-sm",
                              field.value
                               ? "border-primary bg-primary/10 text-primary-foreground shadow-md"
                               : "border-border bg-card/50 hover:bg-card hover:border-accent"
@@ -474,7 +474,7 @@ export default function ReadingPage() {
         exit={{ opacity: 0, x: -50}}
         transition={{ duration: 0.5, type: "spring" }}
       >
-        <Card className="shadow-lg overflow-hidden">
+        <Card className="shadow-lg overflow-hidden bg-card/70 backdrop-blur-sm">
           <CardHeader className="flex flex-row items-center justify-between bg-muted/30 p-4">
             <div className="flex items-center gap-3">
               <config.icon className="h-6 w-6 text-accent" />
@@ -539,7 +539,7 @@ export default function ReadingPage() {
         return (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             <div className="md:col-span-1 md:sticky top-24 self-start">
-                <Card>
+                <Card className="bg-card/70 backdrop-blur-sm">
                     <CardHeader>
                         <CardTitle className="font-headline text-2xl">Your Journey So Far</CardTitle>
                         <CardDescription>Reading your {form.getValues('hand')} hand.</CardDescription>
@@ -584,7 +584,7 @@ export default function ReadingPage() {
                 </Form>
                  {allAnswered && (
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                        <GlowingCard className="bg-gradient-to-br from-card to-secondary/30 text-center p-8">
+                        <GlowingCard className="text-center p-8">
                             <CardHeader>
                                 <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
                                 <CardTitle className="font-headline text-3xl">Ready for Your Reading?</CardTitle>
@@ -623,3 +623,5 @@ export default function ReadingPage() {
     </div>
   );
 }
+
+    
