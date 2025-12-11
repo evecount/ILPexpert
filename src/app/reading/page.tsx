@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, CreditCard, Calendar, Lock } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, CreditCard, Calendar, Lock, User, Briefcase, Heart } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -20,9 +20,17 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Separator } from '@/components/ui/separator';
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
+const readingFocusOptions = [
+    { value: "General Life Path", label: "General Life Path", icon: Sparkles },
+    { value: "Career & Work", label: "Career & Work", icon: Briefcase },
+    { value: "Love & Relationships", label: "Love & Relationships", icon: Heart },
+];
 
 const formSchema = z.object({
   astrologicalSign: z.string({ required_error: "Please select your astrological sign." }),
+  gender: z.string({ required_error: "Please select your gender." }),
+  readingFocus: z.string({ required_error: "Please select a reading focus." }),
   cardName: z.string().min(2, "Name is too short."),
   cardNumber: z.string().length(16, "Card number must be 16 digits."),
   expiryDate: z.string().regex(/^(0[1-9]|1[0-2])\/\d{2}$/, "Invalid expiry date format (MM/YY)."),
@@ -76,6 +84,8 @@ export default function ReadingPage() {
       const input = {
         palmImageUri: palmImageUri,
         astrologicalSign: values.astrologicalSign,
+        gender: values.gender,
+        readingFocus: values.readingFocus,
         planetaryPositions: "Mars in Aries, Venus in Taurus", // Placeholder data
         retrogrades: "Mercury in Retrograde", // Placeholder data
       };
@@ -113,22 +123,75 @@ export default function ReadingPage() {
                         <Image src={palmImageUri} alt="Your palm" width={150} height={150} className="rounded-lg mx-auto border-2 shadow-md" />
                       </div>
                     )}
-                    <div className="w-full sm:w-2/3">
-                      <FormField
+                    <div className="w-full sm:w-2/3 space-y-6">
+                        <FormField
+                            control={form.control}
+                            name="astrologicalSign"
+                            render={({ field }) => (
+                            <FormItem>
+                                <FormLabel className="text-lg">Your Astrological Sign</FormLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger>
+                                    <SelectValue placeholder="Select your sign..." />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    {astrologicalSigns.map(sign => (
+                                    <SelectItem key={sign} value={sign}>{sign}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                                </Select>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="gender"
+                            render={({ field }) => (
+                            <FormItem>
+                                <FormLabel className="text-lg">Your Gender</FormLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger>
+                                    <SelectValue placeholder="Select your gender..." />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    {genders.map(gender => (
+                                    <SelectItem key={gender} value={gender}>{gender}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                                </Select>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
+                    </div>
+                  </div>
+                  <Separator />
+                   <FormField
                         control={form.control}
-                        name="astrologicalSign"
+                        name="readingFocus"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-lg">Your Astrological Sign</FormLabel>
+                            <FormLabel className="text-lg">Reading Focus</FormLabel>
+                            <FormDescription>Select an area of your life to focus the reading on.</FormDescription>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger>
-                                  <SelectValue placeholder="Select your sign..." />
+                                  <SelectValue placeholder="Choose a focus..." />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                {astrologicalSigns.map(sign => (
-                                  <SelectItem key={sign} value={sign}>{sign}</SelectItem>
+                                {readingFocusOptions.map(opt => (
+                                  <SelectItem key={opt.value} value={opt.value}>
+                                    <div className="flex items-center gap-2">
+                                        <opt.icon className="h-4 w-4 text-muted-foreground" />
+                                        <span>{opt.label}</span>
+                                    </div>
+                                  </SelectItem>
                                 ))}
                               </SelectContent>
                             </Select>
@@ -136,8 +199,6 @@ export default function ReadingPage() {
                           </FormItem>
                         )}
                       />
-                    </div>
-                  </div>
                   <Separator />
                   <div>
                     <h3 className="text-lg font-semibold mb-2">Payment Details</h3>

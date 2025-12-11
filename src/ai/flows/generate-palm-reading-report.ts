@@ -18,6 +18,10 @@ const GeneratePalmReadingReportInputSchema = z.object({
       "A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
   astrologicalSign: z.string().describe('The user\'s astrological sign.'),
+  gender: z.string().describe('The user\'s gender.'),
+  readingFocus: z
+    .string()
+    .describe('The area of life the user wants the reading to focus on.'),
   planetaryPositions: z.string().describe('The positions of the planets.'),
   retrogrades: z.string().describe('Information about any planets in retrograde.'),
 });
@@ -38,14 +42,23 @@ const prompt = ai.definePrompt({
   name: 'generatePalmReadingReportPrompt',
   input: {schema: GeneratePalmReadingReportInputSchema},
   output: {schema: GeneratePalmReadingReportOutputSchema},
-  prompt: `You are an expert palm reader and astrologer. Analyze the user's palm image, astrological sign, planetary positions, and retrogrades to generate a personalized and insightful report.
+  prompt: `You are an expert palm reader and astrologer. Analyze the user's palm image, astrological sign, gender, and chosen life focus to generate a personalized and insightful report.
 
-Palm Image: {{media url=palmImageUri}}
-Astrological Sign: {{{astrologicalSign}}}
-Planetary Positions: {{{planetaryPositions}}}
-Retrogrades: {{{retrogrades}}}
+Your analysis should be tailored to the specific "Reading Focus" provided by the user.
 
-Generate a detailed report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential future and personality traits.`,
+- If the focus is "Career & Work", interpret the lines and hand shape in the context of ambition, success, work ethic, and ideal career paths.
+- If the focus is "Love & Relationships", focus on the heart line, relationship indicators, and emotional tendencies.
+- If the focus is "General Life Path", provide a balanced, holistic overview of their personality, strengths, challenges, and destiny.
+
+User Details:
+- Palm Image: {{media url=palmImageUri}}
+- Astrological Sign: {{{astrologicalSign}}}
+- Gender: {{{gender}}}
+- Reading Focus: {{{readingFocus}}}
+- Planetary Positions: {{{planetaryPositions}}}
+- Retrogrades: {{{retrogrades}}}
+
+Generate a detailed report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential future and personality traits, all within the context of their chosen life focus.`,
 });
 
 const generatePalmReadingReportFlow = ai.defineFlow(
