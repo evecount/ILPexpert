@@ -132,9 +132,24 @@ export default function ReadingPage() {
     }
     return undefined;
   }
+  
+  const advanceStep = () => {
+    if (currentStepIndex < steps.length - 1) {
+      setCurrentStepIndex(prev => prev + 1);
+    }
+    setSnippet(null); // Clear snippet to hide the modal
+  };
+
+  const handleAISnippetError = (err: unknown) => {
+    console.error("AI Snippet Generation Failed (Gracefully Handled):", err);
+    // Don't show an error to the user, just advance to the next step.
+    setIsSnippetLoading(false);
+    setSnippet(null);
+    advanceStep(); 
+  }
 
   const handleAISubmitError = (err: unknown) => {
-    console.error(err);
+    console.error("AI Report Generation Failed:", err);
     let errorMessage = 'An unknown error occurred.';
     if (err instanceof Error) {
         if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
@@ -145,13 +160,23 @@ export default function ReadingPage() {
     }
     setError(errorMessage);
     setIsSubmitting(false);
+    setView('form');
   }
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
-    if (!palmImageUri || field === 'consentToPolicy' || value === '' || value === undefined) return;
+    if (!palmImageUri || field === 'consentToPolicy' || value === '' || value === undefined) {
+        // If we don't call the AI, just advance the step directly.
+        if (currentStepIndex < steps.length - 1 && field !== 'email' && field !== 'phoneNumber' && field !== 'consentToCall' && field !== 'consentToPolicy') {
+            advanceStep();
+        }
+        return;
+    }
     
     const stepEnum = getStepForField(field);
-    if (!stepEnum) return;
+    if (!stepEnum) {
+        advanceStep();
+        return;
+    }
 
     setIsSnippetLoading(true);
     setSnippet(null);
@@ -165,11 +190,11 @@ export default function ReadingPage() {
         });
         setSnippet(result.snippet);
     } catch (err) {
-        handleAISubmitError(err);
+        handleAISnippetError(err);
     } finally {
-        setIsSnippetLoading(false);
+        // We don't set loading to false here because the useEffect handles it
     }
-  }, [palmImageUri, form]);
+  }, [palmImageUri, form, currentStepIndex, steps.length]);
 
 
   useEffect(() => {
@@ -195,27 +220,38 @@ export default function ReadingPage() {
         const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
         setSteps(activeSteps);
         
-        // Restore form values
-        let lastAnsweredStepIndex = 0;
-        for (const key in data) {
-            if (formSchema.shape.hasOwnProperty(key)) {
+        let lastAnsweredStepIndex = -1;
+        // Restore form values and find the last answered step
+        for(let i = 0; i < activeSteps.length; i++) {
+            const step = activeSteps[i];
+            const config = stepConfig[step];
+            const fields = Array.isArray(config.field) ? config.field : [config.field];
+            
+            let allFieldsInStepAnswered = true;
+            for (const field of fields) {
                 // @ts-ignore
-                form.setValue(key, data[key], { shouldValidate: true });
-                const step = getStepForField(key as keyof z.infer<typeof formSchema>);
-                if(step && step !== 'contact') {
-                    const stepIndex = activeSteps.indexOf(step);
-                    if (stepIndex > lastAnsweredStepIndex && data[key]) {
-                        lastAnsweredStepIndex = stepIndex;
-                    }
+                const value = data[field];
+                if (value) {
+                    // @ts-ignore
+                    form.setValue(field, value, { shouldValidate: true });
                 }
+                if (!value && field !== 'gender' && field !== 'religion' && field !== 'dependents' && field !== 'lifeStage' && field !== 'financialPath' && field !== 'financialStyle' && field !== 'phoneNumber' && field !== 'consentToCall') {
+                    allFieldsInStepAnswered = false;
+                }
+            }
+
+            if (allFieldsInStepAnswered) {
+                lastAnsweredStepIndex = i;
+            } else {
+                break; // Stop when we find the first step that isn't fully answered
             }
         }
         
-        // Move to the next step after the last answered one
-        if(lastAnsweredStepIndex < activeSteps.length -1) {
+        // Move to the next step after the last fully answered one
+        if (lastAnsweredStepIndex < activeSteps.length - 1) {
             setCurrentStepIndex(lastAnsweredStepIndex + 1);
         } else {
-             setCurrentStepIndex(activeSteps.length - 1); // Go to last step (contact) if all are answered
+             setCurrentStepIndex(activeSteps.length - 1); // Or stay on the last step
         }
 
     } else {
@@ -227,25 +263,29 @@ export default function ReadingPage() {
 
   useEffect(() => {
     // When a snippet is generated, show it for a few seconds, then advance.
-    if(snippet && !isSnippetLoading && !error) {
+    if(snippet && !isSnippetLoading) {
+        setIsSnippetLoading(false); // Make sure it's false
         const timer = setTimeout(() => {
-            if(currentStepIndex < steps.length -1) {
-                setCurrentStepIndex(prev => prev + 1);
-            }
-            setSnippet(null); // Clear snippet to hide the modal
+            advanceStep();
         }, 3000); // Show for 3 seconds
         return () => clearTimeout(timer);
     }
-  }, [snippet, isSnippetLoading, currentStepIndex, steps.length, error]);
+  }, [snippet, isSnippetLoading]);
 
-  const handleValueChange = async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
+  const handleValueChange = (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || value === '' || value === undefined) return;
     
     // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
     localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
     
-    await generateSnippet(field, value);
+    // For non-contact steps, generate snippet. For contact, just validate.
+    const step = getStepForField(field);
+    if(step !== 'contact') {
+      generateSnippet(field, value);
+    } else {
+      form.trigger(['email', 'consentToPolicy']);
+    }
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -283,7 +323,6 @@ export default function ReadingPage() {
         localStorage.removeItem('palmReadingFormData'); // Clear data after successful submission
     } catch (err) {
       handleAISubmitError(err);
-      setView('form');
     } finally {
         setIsSubmitting(false);
     }
@@ -308,7 +347,7 @@ export default function ReadingPage() {
   }
   
   const currentStep = steps[currentStepIndex];
-  const progress = ((currentStepIndex + 1) / steps.length) * 100;
+  const progress = ((currentStepIndex + 1) / (steps.length || 1)) * 100;
   const allAnswered = form.formState.isValid;
 
   const renderFormStep = (step: ReadingStep) => {
@@ -352,7 +391,7 @@ export default function ReadingPage() {
                     <FormField control={form.control} name="consentToPolicy" render={({ field }) => (
                       <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow bg-card/70 backdrop-blur-sm">
                           <FormControl>
-                              <Checkbox checked={field.value} onCheckedChange={(checked) => { field.onChange(checked); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues())) }}/>
+                              <Checkbox checked={field.value} onCheckedChange={(checked) => { handleValueChange('consentToPolicy', !!checked); }}/>
                           </FormControl>
                           <div className="space-y-1 leading-none">
                               <FormLabel>
@@ -371,7 +410,7 @@ export default function ReadingPage() {
                         <FormControl>
                           <Checkbox
                             checked={field.value}
-                            onCheckedChange={(checked) => {field.onChange(checked); handleValueChange('consentToCall', !!checked)}}
+                            onCheckedChange={(checked) => {handleValueChange('consentToCall', !!checked)}}
                             id="consentToCall"
                             className="sr-only"
                           />
@@ -528,7 +567,7 @@ export default function ReadingPage() {
             </div>
 
             {/* Right side: Question */}
-            <div className="relative h-96">
+            <div className="relative h-96 flex items-center">
                  <AnimatePresence>
                     {error && (
                         <motion.div
@@ -548,7 +587,7 @@ export default function ReadingPage() {
                                     <p className="text-lg">{error}</p>
                                 </CardContent>
                                 <CardFooter>
-                                    <Button variant="destructive" onClick={() => {setError(null); setIsSnippetLoading(false);}}>Try Again</Button>
+                                    <Button variant="destructive" onClick={() => {setError(null);}}>Try Again</Button>
                                 </CardFooter>
                             </Card>
                         </motion.div>
@@ -563,29 +602,28 @@ export default function ReadingPage() {
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -50 }}
                             transition={{ duration: 0.3 }}
-                            className={cn("w-full", error ? 'blur-sm' : '')}
+                            className={cn("w-full", error ? 'blur-sm pointer-events-none' : '')}
                         >
                             <Form {...form}>
                                 {renderFormStep(currentStep)}
                             </Form>
                         </motion.div>
                     )}
+                     {allAnswered && (
+                        <motion.div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
+                            <GlowingCard className="text-center">
+                                <CardHeader>
+                                    <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
+                                    <CardTitle className="font-headline text-3xl">Ready for Your Reading?</CardTitle>
+                                    <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
+                                </CardHeader>
+                                <CardFooter className="justify-center p-6">
+                                    <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
+                                </CardFooter>
+                            </GlowingCard>
+                        </motion.div>
+                     )}
                 </AnimatePresence>
-
-                 {allAnswered && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="absolute inset-0 flex items-center justify-center">
-                        <GlowingCard className="text-center p-8">
-                            <CardHeader>
-                                <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
-                                <CardTitle className="font-headline text-3xl">Ready for Your Reading?</CardTitle>
-                                <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
-                            </CardHeader>
-                            <CardFooter className="justify-center">
-                                <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
-                            </CardFooter>
-                        </GlowingCard>
-                    </motion.div>
-                 )}
             </div>
           </div>
         );
@@ -604,6 +642,5 @@ export default function ReadingPage() {
     </div>
   );
 }
-
 
     
