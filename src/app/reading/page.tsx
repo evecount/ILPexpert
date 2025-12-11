@@ -14,7 +14,7 @@ import { GlowingCard } from "@/components/ui/glowing-card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -25,6 +25,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+const chineseZodiacs = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
 const dependentsOptions = ["Just myself for now", "My partner", "My children", "My family & loved ones"];
 const lifeStageOptions = ["Building my career", "Starting a family", "Planning for the future", "Enjoying the fruits of my labor"];
@@ -41,6 +42,7 @@ const readingFocusOptions = [
 const formSchema = z.object({
   hand: z.enum(["Left", "Right"]).optional(),
   astrologicalSign: z.string().optional(),
+  chineseZodiac: z.string().optional(),
   gender: z.string().optional(),
   dependents: z.string().optional(),
   lifeStage: z.string().optional(),
@@ -52,14 +54,15 @@ const formSchema = z.object({
   consentToCall: z.boolean().optional(),
 });
 
-type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'contact' | 'loading' | 'report';
+type ReadingStep = 'hand' | 'sign' | 'zodiac' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'contact' | 'loading' | 'report';
 type Snippet = { type: ReadingStep | 'email' | 'consentToCall', text: string };
 
-const steps: ReadingStep[] = ['hand', 'sign', 'gender', 'dependents', 'lifeStage', 'financialPath', 'religion', 'focus', 'contact'];
+const steps: ReadingStep[] = ['hand', 'sign', 'zodiac', 'gender', 'dependents', 'lifeStage', 'financialPath', 'religion', 'focus', 'contact'];
 
 const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> | (keyof z.infer<typeof formSchema>)[] }> = {
   hand: { title: 'Which Hand?', icon: Hand, field: 'hand' },
   sign: { title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' },
+  zodiac: { title: 'Your Chinese Zodiac', icon: PawPrint, field: 'chineseZodiac' },
   gender: { title: 'Your Gender', icon: User, field: 'gender' },
   dependents: { title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' },
   lifeStage: { title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' },
@@ -129,7 +132,7 @@ export default function ReadingPage() {
     // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
     
-    const stepEnum = field as ReadingStep;
+    const stepEnum = field === 'chineseZodiac' ? 'zodiac' : field as ReadingStep;
     
     setSnippets(prev => prev.filter(s => s.type !== stepEnum));
     setIsSnippetLoading(stepEnum);
@@ -137,7 +140,7 @@ export default function ReadingPage() {
     try {
       const result = await generateReadingSnippet({
         palmImageUri: palmImageUri,
-        contextType: stepEnum,
+        contextType: field,
         contextValue: String(value),
       });
       // @ts-ignore
@@ -174,10 +177,11 @@ export default function ReadingPage() {
     
     try {
         const todaysDate = new Date();
-        const reportInput: GeneratePalmReadingReportInput = {
+        const reportInput = {
             palmImageUri: palmImageUri,
             hand: finalValues.hand!,
             astrologicalSign: finalValues.astrologicalSign!,
+            chineseZodiac: finalValues.chineseZodiac!,
             gender: finalValues.gender!,
             dependents: finalValues.dependents!,
             lifeStage: finalValues.lifeStage!,
@@ -254,6 +258,8 @@ export default function ReadingPage() {
           </RadioGroup>;
         case 'sign':
           return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
+        case 'zodiac':
+          return <Select onValueChange={(v) => handleValueChange('chineseZodiac', v)} value={form.watch('chineseZodiac')}><SelectTrigger><SelectValue placeholder="Select your zodiac animal..." /></SelectTrigger><SelectContent>{chineseZodiacs.map(z => <SelectItem key={z} value={z}>{z}</SelectItem>)}</SelectContent></Select>;
         case 'gender':
           return <Select onValueChange={(v) => handleValueChange('gender', v)} value={form.watch('gender')}><SelectTrigger><SelectValue placeholder="Select your gender..." /></SelectTrigger><SelectContent>{genders.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select>;
         case 'dependents':
@@ -391,6 +397,8 @@ export default function ReadingPage() {
                         {snippets.map((snippet) => {
                             const step = Object.values(stepConfig).find(s => {
                                 if (Array.isArray(s.field)) return s.field.includes(snippet.type as any);
+                                // A bit of a hack for zodiac
+                                if (s.field === 'chineseZodiac' && snippet.type === 'zodiac') return true;
                                 return s.field === snippet.type;
                             });
                             const Icon = step?.icon || Sparkles;
