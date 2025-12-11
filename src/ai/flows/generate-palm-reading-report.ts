@@ -90,10 +90,10 @@ The reading should also be tailored to the specific "Reading Focus" provided by 
 - If the focus is "My Health & Wellness", focus on the Life Line. Frame this positively around vitality, energy, and life's journey. Do NOT diagnose or predict illnesses.
 - If the focus is "My Goals & Aspirations", interpret the Head and Life lines together. A strong Head Line shows the ability to plan, and a clear Life Line shows the energy to pursue those plans.
 
-Wellness and Manifestation (CRITICAL):
-Crucially, frame your reading as a tool for self-reflection and empowerment, not as a deterministic prediction. End your report with a short paragraph emphasizing that the user has the power to shape their own destiny. For example: "The lines on your palm show a map of potential, not a fixed destination. This is your story, and you hold the pen. Use these insights as a guide to navigate your day with intention. The choices you make and the energy you bring are what will ultimately write your future."
+**Future Projection & Empowerment (CRITICAL):**
+This is not about making scary predictions. It's about reinforcing the good choices the user is already making. Based on their current life stage, financial style, and goals, you should paint an empowering, positive vision of their future 10-20 years down the line. Frame this future as the natural outcome of them continuing on their current positive path. The tone must be encouraging and aspirational.
 
-Cultural and Spiritual Sensitivity:
+**Cultural and Spiritual Sensitivity:**
 Be mindful of the user's provided religion or spiritual belief. If they provide one, subtly weave its themes into the reading in a respectful and supportive manner.
 - For "Christianity", you might relate a strong lifeline to "a path guided by faith".
 - For "Islam", a clear headline could be connected to "clarity of thought in submission to divine will".
@@ -116,22 +116,24 @@ User Details:
 {{#if phoneNumber}}- Phone Number: {{{phoneNumber}}}{{/if}}
 {{#if consentToCall}}- Consented to Call: {{{consentToCall}}}{{/if}}
 
-Generate a detailed daily report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential and personality traits for today, all within the context of their chosen life focus and spiritual beliefs, and framed with an empowering wellness perspective.
+Generate a detailed daily report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential and personality traits for today. Weave in the aspirational future vision, all within the context of their chosen life focus and spiritual beliefs, and framed with an empowering wellness perspective.
 
 **Important Final Section: The Bridge to Practicality**
 
-After you have written the complete palm reading report, including the wellness and manifestation paragraph, you MUST append the following section exactly as written, without any modifications. However, you MUST ensure the messaging within this section is age-appropriate as per the instructions above.
+After you have written the complete palm reading report, including the future projection and empowerment sections, you MUST append the following section exactly as written, without any modifications. However, you MUST ensure the messaging within this section is age-appropriate as per the instructions above.
 
 ---
-**From Insight to Action: Protecting Your Path**
+**From Foresight to Fortitude: Securing Your Future**
 
-Your palm shows a unique journey, a life story full of potential and possibilities. Just as you care for your well-being, it's wise to protect the path you're on. While no one can predict the future, you can prepare for it, ensuring your journey is secure for yourself and those you love.
+Your palm shows a unique journey, a life story full of potential. The reading you've just received is a form of **foresight**—a tool for entertainment and self-reflection to inspire you on your path.
 
-This reading is sponsored by professionals who believe that a secure future is the foundation for a fulfilling life. They specialize in helping people build a financial safety net, so they can pursue their destiny with confidence.
+However, building the future you envision requires **fortitude**—the strength and wisdom to make sound, real-world choices. While a palm reading offers a magical perspective, a financial plan provides a practical one.
 
-A well-planned portfolio is the most reliable way to safeguard your future against life's unexpected turns.
+This reading is sponsored by professional financial consultants who believe that a secure future is the foundation for a fulfilling life.
 
-**To learn more about how you can protect your path, you are invited to a complimentary consultation. Remember, financial consultants aren't fortune tellers, but they are experts at helping you build a secure future.**
+**A financial consultant is not a fortune teller.** Their advice is based on expertise, data, and proven strategies—not mysticism. They are here to provide accuracy and help you build a reliable plan to achieve your goals.
+
+If you chose to provide your contact details, you are invited to a complimentary consultation to bridge the gap between your aspirations and a concrete financial strategy.
 ---`,
   },
   async input => {
@@ -139,5 +141,3 @@ A well-planned portfolio is the most reliable way to safeguard your future again
     return output!;
   }
 );
-
-    
