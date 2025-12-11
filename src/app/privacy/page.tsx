@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
                   <li>Your phone number (optional), collected only if you consent to a complimentary financial consultation.</li>
                 </ul>
               </li>
-              <li><strong>Consent:</strong> Explicit consent to be contacted by phone for a consultation.</li>
+              <li><strong>Consent:</strong> Explicit consent to our privacy policy and to be contacted by phone for a consultation.</li>
             </ul>
              <p className="mt-4 font-semibold">
               We explicitly do not request, store, or process any medical information or health data. Even if a user selects "My Health & Wellness" as a reading focus, the generated content is framed around general concepts like vitality and life energy, not medical diagnoses or health status.
@@ -86,14 +86,21 @@ export default function PrivacyPolicyPage() {
               <li><strong>Sponsoring Financial Consultancy:</strong> By using this service and providing your contact information with consent, you acknowledge that your reading is sponsored and that you may be contacted for a complimentary consultation. Your details (such as name, email, phone number, and the contextual answers you provided) will be shared with the sponsoring consultancy for this purpose.</li>
             </ul>
 
-            <h3>6. Data Storage and Security</h3>
+            <h3>6. Data Storage and Security: Your Privacy Comes First</h3>
             <p>
-              We take reasonable steps to protect your data. The image of your palm and your form answers are stored temporarily in your browser's local storage to facilitate the multi-step reading process and to remember your progress if you return later. This data is stored on your device and is not held on our servers between sessions. The data is cleared when you start a new reading or clear your browser data.
+              We have designed PalmReaderAI with your privacy as a top priority. Your palm image and the answers you provide are **stored temporarily in your browser's local storage**, not on our servers. This has two key benefits for you:
+            </p>
+            <ul>
+                <li><strong>It's Private:</strong> Your information stays on your device. We only receive your information when you complete the journey and submit the form to generate your final report.</li>
+                <li><strong>It Encourages a Daily Ritual:</strong> Because we don't save your session on our servers, each visit is a fresh start. This design choice turns your reading into a daily moment of reflection, encouraging you to come back each day for new insights.</li>
+            </ul>
+            <p>
+              This locally stored data is automatically cleared when you start a new reading or if you clear your browser's cache.
             </p>
             
             <h3>7. Your Rights and Choices</h3>
             <p>
-              You are not required to provide any personal data to us. However, if you choose not to, we will be unable to provide you with a palm reading. You can stop the process at any time. Providing your phone number and consenting to a call are entirely optional.
+              You are not required to provide any personal data to us. However, if you choose not to, we will be unable to provide you with a palm reading. You must explicitly agree to this privacy policy to receive your final report via email. Providing your phone number and consenting to a call are entirely optional.
             </p>
 
             <h3>8. Children's Privacy</h3>
