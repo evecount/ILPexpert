@@ -45,13 +45,12 @@ export type GeneratePalmReadingReportOutput = z.infer<typeof GeneratePalmReading
 export async function generatePalmReadingReport(
   input: GeneratePalmReadingReportInput
 ): Promise<GeneratePalmReadingReportOutput> {
-  const promptInput = { ...input, chineseZodiac: input.birthYearSign };
-  return generatePalmReadingReportFlow(promptInput);
+  return generatePalmReadingReportFlow(input);
 }
 
 const prompt = ai.definePrompt({
   name: 'generatePalmReadingReportPrompt',
-  input: {schema: GeneratePalmReadingReportInputSchema.extend({ chineseZodiac: z.string() }) },
+  input: {schema: GeneratePalmReadingReportInputSchema },
   output: {schema: GeneratePalmReadingReportOutputSchema},
   config: {
     safetySettings: [
@@ -79,12 +78,17 @@ You MUST tailor your language and the financial advice in the sponsored section 
 - **Mid-life Users (e.g., 'Starting a family', 'Planning for the future'):** The advice can be more comprehensive, mentioning protection for dependents and planning for major life goals. The language should be empowering and proactive.
 - **Older Users (e.g., 'Enjoying the fruits of my labor'):** The tone should be respectful and forward-looking. The sponsored message can touch on legacy, wealth preservation, and ensuring financial well-being in later years.
 
+**Palmistry Rigor (CRITICAL):**
+The reading must be grounded in the principles of palmistry. You should explicitly mention the user's chosen focus and connect it to the relevant lines on their palm.
+- **Heart Line:** Relates to emotions, relationships, and the heart's capacity. A deep, clear line suggests emotional stability and warmth.
+- **Head Line:** Relates to intellect, communication style, and beliefs. A straight line suggests practicality; a curved line suggests creativity.
+- **Life Line:** Relates to vitality, life path, and major events. A strong, long line suggests a robust life force. It does NOT predict lifespan.
+
 The reading should also be tailored to the specific "Reading Focus" provided by the user. You should explicitly mention their chosen focus, for example: "With your focus on {{{readingFocus}}}, let's see what your palm reveals for your day ahead..."
-- If the focus is "My Purpose", interpret the lines and hand shape in the context of today's opportunities and challenges related to ambition, success, and work ethic.
-- If the focus is "My Career & Ambition", focus on career-related lines in the context of professional growth.
-- If the focus is "My Heart & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
-- If the focus is "My Health & Wellness", focus on the life line and any health indicators. Frame this positively around vitality and life energy, do NOT diagnose or predict illnesses.
-- If the focus is "My Goals & Aspirations", focus on lines related to fate, success, and travel, interpreting them as pathways to achieving their dreams.
+- If the focus is "My Purpose" or "My Career & Ambition", analyze the Head Line for intellectual approach and look for any vertical lines (Fate/Career lines) that indicate drive and direction.
+- If the focus is "My Heart & Relationships", focus primarily on the Heart Line. Analyze its length, depth, and curvature to discuss emotional style and relational potential.
+- If the focus is "My Health & Wellness", focus on the Life Line. Frame this positively around vitality, energy, and life's journey. Do NOT diagnose or predict illnesses.
+- If the focus is "My Goals & Aspirations", interpret the Head and Life lines together. A strong Head Line shows the ability to plan, and a clear Life Line shows the energy to pursue those plans.
 
 Wellness and Manifestation (CRITICAL):
 Crucially, frame your reading as a tool for self-reflection and empowerment, not as a deterministic prediction. End your report with a short paragraph emphasizing that the user has the power to shape their own destiny. For example: "The lines on your palm show a map of potential, not a fixed destination. This is your story, and you hold the pen. Use these insights as a guide to navigate your day with intention. The choices you make and the energy you bring are what will ultimately write your future."
@@ -100,7 +104,7 @@ User Details:
 - Palm Image: {{media url=palmImageUri}}
 - Hand Choice: {{{hand}}}
 - Astrological Sign: {{{astrologicalSign}}}
-- Chinese Zodiac & Birth Year: {{{chineseZodiac}}}
+- Chinese Zodiac & Birth Year: {{{birthYearSign}}}
 {{#if gender}}- Gender: {{{gender}}}{{/if}}
 {{#if dependents}}- Dependents: {{{dependents}}}{{/if}}
 {{#if lifeStage}}- Life Stage: {{{lifeStage}}}{{/if}}
@@ -134,7 +138,7 @@ Short of striking the lottery, a well-planned insurance portfolio is the most re
 const generatePalmReadingReportFlow = ai.defineFlow(
   {
     name: 'generatePalmReadingReportFlow',
-    inputSchema: GeneratePalmReadingReportInputSchema.extend({ chineseZodiac: z.string() }),
+    inputSchema: GeneratePalmReadingReportInputSchema,
     outputSchema: GeneratePalmReadingReportOutputSchema,
   },
   async input => {
