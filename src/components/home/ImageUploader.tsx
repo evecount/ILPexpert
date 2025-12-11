@@ -1,0 +1,206 @@
+"use client";
+
+import { useState, useRef, type DragEvent } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { generateReadingPreview } from '@/ai/flows/generate-reading-preview';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
+export default function ImageUploader() {
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [palmImage, setPalmImage] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [previewReport, setPreviewReport] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleFileSelect = (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      setError('Please select an image file.');
+      return;
+    }
+    setError(null);
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      const dataUrl = e.target?.result as string;
+      setImagePreview(dataUrl);
+      
+      const base64Data = dataUrl.split(',')[1];
+      const mimeType = dataUrl.match(/:(.*?);/)?.[1] || 'image/jpeg';
+      const palmDataUri = `data:${mimeType};base64,${base64Data}`;
+      setPalmImage(palmDataUri);
+
+      setIsLoading(true);
+      setPreviewReport(null);
+      try {
+        const result = await generateReadingPreview({ palmImage: palmDataUri });
+        setPreviewReport(result.previewReport);
+      } catch (err) {
+        console.error(err);
+        const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred.';
+        setError(`Failed to generate preview. ${errorMessage}`);
+        toast({
+          variant: 'destructive',
+          title: 'Analysis Failed',
+          description: `There was an issue generating your preview. ${errorMessage}`,
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  };
+
+  const onDragOver = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const onDragLeave = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+  };
+
+  const onDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  };
+
+  const openFileDialog = () => {
+    fileInputRef.current?.click();
+  };
+
+  const resetUploader = () => {
+    setImagePreview(null);
+    setPalmImage(null);
+    setPreviewReport(null);
+    setError(null);
+    setIsLoading(false);
+    if(fileInputRef.current) {
+        fileInputRef.current.value = "";
+    }
+  };
+  
+  const handleGetFullReading = () => {
+    if (palmImage) {
+      localStorage.setItem('palmImageUri', palmImage);
+      router.push('/reading');
+    }
+  }
+
+  return (
+    <div className="w-full">
+      {!imagePreview && (
+        <div
+          className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors duration-300 ${isDragging ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50 hover:bg-muted'}`}
+          onDragOver={onDragOver}
+          onDragLeave={onDragLeave}
+          onDrop={onDrop}
+          onClick={openFileDialog}
+          role="button"
+          aria-label="Upload palm image"
+        >
+          <input
+            type="file"
+            ref={fileInputRef}
+            onChange={onFileChange}
+            className="hidden"
+            accept="image/*"
+          />
+          <div className="flex flex-col items-center gap-4 text-muted-foreground">
+            <UploadCloud className="w-12 h-12 text-primary" />
+            <p className="font-headline text-xl font-semibold text-foreground">
+              Drag & drop your palm image here
+            </p>
+            <p>or click to browse files</p>
+            <Button variant="outline" className="mt-2 pointer-events-none">
+                <Hand className="mr-2 h-4 w-4" />
+                Choose a File
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {imagePreview && (
+        <div className="flex flex-col md:flex-row gap-8 items-start">
+            <div className="w-full md:w-1/3">
+                <h3 className="font-headline text-2xl mb-4">Your Palm</h3>
+                <div className="relative aspect-square w-full max-w-sm mx-auto rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
+                    <Image
+                    src={imagePreview}
+                    alt="Palm preview"
+                    fill
+                    className="object-cover"
+                    />
+                    <Button
+                    variant="destructive"
+                    size="icon"
+                    className="absolute top-2 right-2 rounded-full h-8 w-8 z-10"
+                    onClick={resetUploader}
+                    >
+                    <X className="h-4 w-4" />
+                    <span className="sr-only">Remove image</span>
+                    </Button>
+                </div>
+            </div>
+
+            <div className="w-full md:w-2/3">
+                <h3 className="font-headline text-2xl mb-4">Your Free Glimpse</h3>
+                {isLoading && (
+                    <div className="flex items-center justify-center p-12 text-center border rounded-lg bg-muted/50">
+                        <div className="flex flex-col items-center gap-4">
+                            <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
+                            <p className="text-muted-foreground">Our AI mystic is gazing into your palm...</p>
+                        </div>
+                    </div>
+                )}
+                {error && (
+                    <Alert variant="destructive">
+                        <Sparkles className="h-4 w-4" />
+                        <AlertTitle>An Error Occurred</AlertTitle>
+                        <AlertDescription>{error}</AlertDescription>
+                    </Alert>
+                )}
+                {previewReport && (
+                    <Card className="bg-gradient-to-br from-card to-secondary/30 shadow-md">
+                        <CardHeader>
+                            <div className="flex items-center gap-3">
+                                <Sparkles className="w-6 h-6 text-accent"/>
+                                <CardTitle className="font-headline text-2xl">A Peek into Your Destiny</CardTitle>
+                            </div>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-lg leading-relaxed">{previewReport}</p>
+                        </CardContent>
+                        <CardFooter>
+                            <Button size="lg" className="w-full md:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading}>
+                                Get My Full Reading <ArrowRight className="ml-2 h-5 w-5" />
+                            </Button>
+                        </CardFooter>
+                    </Card>
+                )}
+            </div>
+        </div>
+      )}
+    </div>
+  );
+}
