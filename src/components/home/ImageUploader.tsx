@@ -215,6 +215,7 @@ export default function ImageUploader() {
                   : "border-border bg-card/50 hover:bg-card hover:border-accent"
               )}>
               <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
+              <Hand className="w-12 h-12 mb-4 text-primary" />
               <span className="font-headline text-2xl mb-2">The Left Hand</span>
               <span className="text-center text-sm font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
             </Label>
@@ -225,6 +226,7 @@ export default function ImageUploader() {
                   : "border-border bg-card/50 hover:bg-card hover:border-accent"
               )}>
               <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
+              <Hand className="w-12 h-12 mb-4 text-primary transform -scale-x-100" />
               <span className="font-headline text-2xl mb-2">The Right Hand</span>
               <span className="text-center text-sm font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
             </Label>
