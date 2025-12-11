@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -148,6 +148,20 @@ export default function ReadingPage() {
       setStep('focus');
     } finally {
         setIsSnippetLoading(false);
+    }
+  }
+
+  const handlePrint = () => {
+    window.print();
+  }
+
+  const handleCopy = () => {
+    if (fullReport) {
+      navigator.clipboard.writeText(fullReport);
+      toast({
+        title: "Copied to Clipboard",
+        description: "Your reading has been copied.",
+      });
     }
   }
 
@@ -296,7 +310,13 @@ export default function ReadingPage() {
                   {fullReport}
                 </div>
               </CardContent>
-               <CardFooter className="p-8 justify-center">
+               <CardFooter className="flex-col sm:flex-row gap-4 p-8 justify-center border-t">
+                  <Button onClick={handleCopy} variant="outline">
+                    <Copy className="mr-2 h-4 w-4" /> Copy Report
+                  </Button>
+                  <Button onClick={handlePrint} variant="outline">
+                    <Printer className="mr-2 h-4 w-4" /> Print / Save PDF
+                  </Button>
                   <Button onClick={() => router.push('/')}>Get Another Reading Tomorrow</Button>
               </CardFooter>
             </Card>
