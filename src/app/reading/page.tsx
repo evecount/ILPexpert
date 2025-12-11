@@ -100,40 +100,31 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
 
 const AnimatedWords = () => {
     const words = ["Fortune", "Foresight", "Fortitude"];
-    const radius = 80;
+    
     return (
         <div className="relative w-48 h-48 flex items-center justify-center">
-            <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-                className="absolute w-full h-full"
-            >
-                {words.map((word, i) => {
-                    const angle = (i / words.length) * 2 * Math.PI;
-                    const x = radius * Math.cos(angle);
-                    const y = radius * Math.sin(angle);
-                    return (
-                        <motion.div
-                            key={word}
-                            className="absolute font-headline text-lg"
-                            style={{
-                                top: '50%',
-                                left: '50%',
-                                x: '-50%',
-                                y: '-50%',
-                                originX: '50%',
-                                originY: '50%',
-                            }}
-                             initial={{ transform: `translate(${x}px, ${y}px) rotate(0deg)` }}
-                             animate={{ transform: `translate(${x}px, ${y}px) rotate(360deg)` }}
-                             transition={{ repeat: Infinity, duration: 20, ease: "linear", delay: i * (20/words.length) }}
-                        >
-                            {word}
-                        </motion.div>
-                    );
-                })}
-            </motion.div>
-            <ForesightIcon className="h-24 w-24" />
+             <ForesightIcon className="h-24 w-24" />
+             {words.map((word, i) => (
+                <motion.div
+                    key={word}
+                    className="absolute font-headline text-lg"
+                    initial={{ opacity: 0, x: 0, y: 0 }}
+                    animate={{
+                        opacity: [0, 1, 1, 0],
+                        x: [0, (i-1)*60, (i-1)*-60, 0],
+                        y: [0, (i-1.5)*-50, (i-1.5)*50, 0],
+                    }}
+                    transition={{
+                        duration: 6 + i*2, // faster and slower
+                        ease: "easeInOut",
+                        repeat: Infinity,
+                        repeatType: "mirror", // "bouncing" effect
+                        delay: i * 1.5,
+                    }}
+                >
+                    {word}
+                </motion.div>
+            ))}
         </div>
     );
 };
@@ -621,7 +612,7 @@ export default function ReadingPage() {
                   <Button onClick={handlePrint} variant="outline"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
                   <Button onClick={handleStartNewReading}><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
               </CardFooter>
-            </GlowingCard>
+            </ GlowingCard>
           </motion.div>
         );
       case 'form':
