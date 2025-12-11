@@ -42,6 +42,14 @@ const prompt = ai.definePrompt({
   name: 'generateReadingPreviewPrompt',
   input: {schema: GenerateReadingPreviewInputSchema},
   output: {schema: GenerateReadingPreviewOutputSchema},
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+        threshold: 'BLOCK_LOW_AND_ABOVE',
+      },
+    ],
+  },
   prompt: `You are an expert palm reader with a quick wit. Your first task is to determine if the provided image is a clear photo of a human palm.
 
 Palm Image: {{media url=palmImage}}

@@ -49,6 +49,14 @@ const prompt = ai.definePrompt({
   name: 'generatePalmReadingReportPrompt',
   input: {schema: GeneratePalmReadingReportInputSchema},
   output: {schema: GeneratePalmReadingReportOutputSchema},
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+        threshold: 'BLOCK_LOW_AND_ABOVE',
+      },
+    ],
+  },
   prompt: `You are an expert palm reader and astrologer with a deep understanding of various spiritual traditions and a focus on wellness. Your task is to generate a personalized, insightful, and empowering DAILY report for the user.
 
 Your analysis MUST be contextualized for the provided current date. Act as an astrologer and consider what planetary positions and retrogrades are significant for today, {{{currentDate}}}, and weave those insights into the reading.

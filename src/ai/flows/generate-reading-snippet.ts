@@ -45,6 +45,14 @@ const prompt = ai.definePrompt({
   name: 'generateReadingSnippetPrompt',
   input: {schema: GenerateReadingSnippetInputSchema},
   output: {schema: GenerateReadingSnippetOutputSchema},
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+        threshold: 'BLOCK_LOW_AND_ABOVE',
+      },
+    ],
+  },
   prompt: `You are an expert palm reader. A user has provided an image of their palm and one piece of personal information. 
   
 Palm Image: {{media url=palmImageUri}}
