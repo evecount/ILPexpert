@@ -10,9 +10,10 @@ import { generatePalmReadingReport } from '@/ai/flows/generate-palm-reading-repo
 import { generateReadingSnippet } from '@/ai/flows/generate-reading-snippet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -24,24 +25,27 @@ const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo"
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
 const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
 const readingFocusOptions = [
-    { value: "General Life Path", label: "General Life Path", icon: BookOpen },
-    { value: "Career & Work", label: "Career & Work", icon: Briefcase },
-    { value: "Love & Relationships", label: "Love & Relationships", icon: Heart },
+    { value: "My Path & Purpose", label: "My Path & Purpose", icon: BookOpen },
+    { value: "My Career & Ambition", label: "My Career & Ambition", icon: Briefcase },
+    { value: "My Heart & Relationships", label: "My Heart & Relationships", icon: Heart },
+    { value: "My Health & Wellness", label: "My Health & Wellness", icon: Star },
 ];
 
 const formSchema = z.object({
+  hand: z.string().optional(),
   astrologicalSign: z.string().optional(),
   gender: z.string().optional(),
   religion: z.string().optional(),
   readingFocus: z.string().optional(),
 });
 
-type ReadingStep = 'sign' | 'gender' | 'religion' | 'focus' | 'loading' | 'report';
-type Snippet = { type: 'astrologicalSign' | 'gender' | 'religion' | 'readingFocus', text: string };
+type ReadingStep = 'hand' | 'sign' | 'gender' | 'religion' | 'focus' | 'loading' | 'report';
+type Snippet = { type: 'hand' |'astrologicalSign' | 'gender' | 'religion' | 'readingFocus', text: string };
 
 const stepConfig = {
-  sign: { next: 'gender' as ReadingStep, progress: 20, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
-  gender: { next: 'religion' as ReadingStep, progress: 40, title: 'Your Gender', icon: User, field: 'gender' as const },
+  hand: { next: 'sign' as ReadingStep, progress: 15, title: 'Which Hand?', icon: Hand, field: 'hand' as const },
+  sign: { next: 'gender' as ReadingStep, progress: 30, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
+  gender: { next: 'religion' as ReadingStep, progress: 45, title: 'Your Gender', icon: User, field: 'gender' as const },
   religion: { next: 'focus' as ReadingStep, progress: 60, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
   focus: { next: 'loading' as ReadingStep, progress: 80, title: 'Reading Focus', icon: Sparkles, field: 'readingFocus' as const },
   loading: { progress: 90 },
@@ -49,7 +53,7 @@ const stepConfig = {
 }
 
 export default function ReadingPage() {
-  const [step, setStep] = useState<ReadingStep>('sign');
+  const [step, setStep] = useState<ReadingStep>('hand');
   const [palmImageUri, setPalmImageUri] = useState<string | null>(null);
   const [fullReport, setFullReport] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -88,7 +92,7 @@ export default function ReadingPage() {
         contextValue: value,
       });
       setSnippets(prev => [...prev, { type: field, text: result.snippet }]);
-      const nextStep = stepConfig[step as 'sign' | 'gender' | 'religion' | 'focus']?.next;
+      const nextStep = stepConfig[step as 'hand' | 'sign' | 'gender' | 'religion' | 'focus']?.next;
       if (nextStep) {
         setStep(nextStep);
       }
@@ -114,6 +118,7 @@ export default function ReadingPage() {
 
   const handlePreviousStep = () => {
     setSnippets(prev => prev.slice(0, prev.length -1));
+    if (step === 'sign') setStep('hand');
     if (step === 'gender') setStep('sign');
     if (step === 'religion') setStep('gender');
     if (step === 'focus') setStep('religion');
@@ -132,6 +137,7 @@ export default function ReadingPage() {
         const todaysDate = new Date();
         const reportInput = {
             palmImageUri: palmImageUri,
+            hand: values.hand!,
             astrologicalSign: values.astrologicalSign!,
             gender: values.gender!,
             religion: values.religion!,
@@ -177,6 +183,35 @@ export default function ReadingPage() {
     
     const renderField = () => {
       switch(currentStep) {
+        case 'hand':
+          return <FormField
+            control={form.control}
+            name="hand"
+            rules={{ required: "Please select which hand" }}
+            render={({ field }) => (
+            <FormItem>
+                <RadioGroup onValueChange={(value) => onValueChange('hand', value)} defaultValue={field.value} className="flex gap-4">
+                  <FormItem className="flex items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="Left" />
+                    </FormControl>
+                    <FormLabel className="font-normal text-lg">
+                      Left Hand
+                    </FormLabel>
+                  </FormItem>
+                   <FormItem className="flex items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="Right" />
+                    </FormControl>
+                    <FormLabel className="font-normal text-lg">
+                      Right Hand
+                    </FormLabel>
+                  </FormItem>
+                </RadioGroup>
+                <FormMessage />
+            </FormItem>
+            )}
+          />
         case 'sign':
           return <FormField
             control={form.control}
@@ -299,7 +334,7 @@ export default function ReadingPage() {
           ) : renderField()}
         </CardContent>
         <CardFooter className="flex justify-between">
-          <Button variant="outline" onClick={handlePreviousStep} disabled={currentStep === 'sign' || isSnippetLoading}>
+          <Button variant="outline" onClick={handlePreviousStep} disabled={currentStep === 'hand' || isSnippetLoading}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Back
           </Button>
           {currentStep === 'focus' && (

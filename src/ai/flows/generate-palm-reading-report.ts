@@ -17,6 +17,7 @@ const GeneratePalmReadingReportInputSchema = z.object({
     .describe(
       "A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
+  hand: z.string().describe('Which hand the user has uploaded, either "Left" or "Right".'),
   astrologicalSign: z.string().describe("The user's astrological sign."),
   gender: z.string().describe("The user's gender."),
   religion: z.string().describe("The user's religion or spiritual belief system."),
@@ -47,11 +48,17 @@ const prompt = ai.definePrompt({
 
 Your analysis MUST be contextualized for the current date and astrological conditions provided.
 
+**Hand Interpretation:**
+This is a critical distinction.
+- If the user provided their **Left Hand**, the reading should focus on their innate potential, natural talents, inherited traits, and their private, inner world. Frame it as "the map you were born with."
+- If the user provided their **Right Hand**, the reading should focus on their actions, worldly achievements, public persona, and how they are currently expressing their potential. Frame it as "the path you are currently paving."
+
 The reading should also be tailored to the specific "Reading Focus" provided by the user.
 
-- If the focus is "Career & Work", interpret the lines and hand shape in the context of today's opportunities and challenges related to ambition, success, and work ethic.
-- If the focus is "Love & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
-- If the focus is "General Life Path", provide a balanced, holistic overview for the day, covering personality, strengths, and challenges.
+- If the focus is "My Path & Purpose", interpret the lines and hand shape in the context of today's opportunities and challenges related to ambition, success, and work ethic.
+- If the focus is "My Heart & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
+- If the focus is "My Career & Ambition", focus on career-related lines in the context of professional growth.
+- If the focus is "My Health & Wellness", focus on the life line and any health indicators.
 
 Wellness and Manifestation:
 Crucially, frame your reading as a tool for self-reflection and empowerment, not as a deterministic prediction. End your report with a short paragraph emphasizing that the user has the power to shape their own destiny. For example: "The lines on your palm show a map of potential, not a fixed destination. Use these insights as a guide to navigate your day with intention. The choices you make and the energy you bring are what will ultimately manifest your reality."
@@ -65,9 +72,10 @@ Be mindful of the user's provided religion or spiritual belief. If they provide 
 
 User Details:
 - Palm Image: {{media url=palmImageUri}}
+- Hand Choice: {{{hand}}}
 - Astrological Sign: {{{astrologicalSign}}}
 - Gender: {{{gender}}}
-- Religion/Spirituality: {{{religion}}}
+- Spirituality: {{{religion}}}
 - Reading Focus: {{{readingFocus}}}
 
 Today's Astrological Conditions:
