@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -133,6 +133,13 @@ const AnimatedWords = () => {
             ))}
         </div>
     );
+};
+
+const parseMarkdown = (markdown: string) => {
+    return markdown
+      .replace(/^## (.*$)/gim, '<h2>$1</h2>') // H2
+      .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>') // Bold
+      .replace(/\n/g, '<br />'); // New lines
 };
 
 
@@ -293,17 +300,31 @@ export default function ReadingPage() {
 
   useEffect(() => {
     const storedImage = localStorage.getItem('palmImageUri');
-    
+    const storedReport = localStorage.getItem('fullReport');
+    const storedFormData = localStorage.getItem('palmReadingFormData');
+
+    if (storedReport && storedFormData) {
+        try {
+            setFullReport(storedReport);
+            const data = JSON.parse(storedFormData);
+            form.reset(data);
+            setView('report');
+        } catch (e) {
+            localStorage.clear();
+            router.push('/');
+        }
+        return;
+    }
+
     if (!storedImage) {
       router.push('/');
       return;
     } 
     setPalmImageUri(storedImage);
 
-    const savedFormData = localStorage.getItem('palmReadingFormData');
-    if (savedFormData) {
+    if (storedFormData) {
         try {
-            const data = JSON.parse(savedFormData);
+            const data = JSON.parse(storedFormData);
             const hand = data.hand;
             
             if (!hand) {
@@ -333,7 +354,7 @@ export default function ReadingPage() {
             if (lastAnsweredStepIndex < activeSteps.length - 1) {
                 setCurrentStepIndex(lastAnsweredStepIndex + 1);
             } else {
-                 setCurrentStepIndex(activeSteps.length - 1);
+                 setCurrentStepIndex(activeSteps.length);
             }
         } catch (e) {
             console.error("Failed to parse saved form data", e);
@@ -344,6 +365,12 @@ export default function ReadingPage() {
        router.push('/');
     }
   }, [firestore, form, router]);
+
+  useEffect(() => {
+    if (fullReport) {
+      localStorage.setItem('fullReport', fullReport);
+    }
+  }, [fullReport]);
 
 
   const handleValueChange = (field: keyof z.infer<typeof readingFormSchema>, value: string | boolean) => {
@@ -389,7 +416,7 @@ export default function ReadingPage() {
     });
     
     // Disable the form after submission
-    subForm.reset(submissionValues);
+    subForm.reset(submissionValues, { keepValues: true });
   }
 
   const handlePrint = () => window.print();
@@ -407,11 +434,13 @@ export default function ReadingPage() {
   const handleStartNewReading = () => {
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('palmReadingFormData');
+    localStorage.removeItem('fullReport');
     router.push('/');
   }
   
   const currentStep = steps[currentStepIndex];
-  const allAnswered = form.formState.isValid;
+  const allAnswered = form.formState.isValid && currentStepIndex === steps.length;
+  const processedReport = useMemo(() => fullReport ? parseMarkdown(fullReport) : '', [fullReport]);
 
   const renderFormStep = (step: ReadingStep) => {
     if (!step) return null;
@@ -475,10 +504,9 @@ export default function ReadingPage() {
                 <p className="text-lg text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
             </div>
             
-            <div className="prose prose-lg dark:prose-invert max-w-none text-white/90 whitespace-pre-wrap font-body p-8 rounded-lg">
-              {fullReport}
-            </div>
-          
+            <div className="prose prose-lg dark:prose-invert max-w-none text-white/90 font-body p-8 rounded-lg"
+                 dangerouslySetInnerHTML={{ __html: processedReport }} />
+
             <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
                 <Button onClick={handleCopy} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
                 <Button onClick={handlePrint} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
@@ -569,8 +597,8 @@ export default function ReadingPage() {
                             </motion.div>
                         )}
                         <div className="flex justify-end">
-                          <Button type="submit" size="lg" disabled={isSubmitting}>
-                              {isSubmitting ? <LoaderCircle className="animate-spin" /> : <>Save and Send <Send className="ml-2 h-4 w-4" /></>}
+                          <Button type="submit" size="lg" disabled={isSubmitting || subForm.formState.isSubmitSuccessful}>
+                              {isSubmitting ? <LoaderCircle className="animate-spin" /> : subForm.formState.isSubmitSuccessful ? <><CheckCircle className="mr-2"/> Submitted</> : <>Save and Send <Send className="ml-2 h-4 w-4" /></>}
                           </Button>
                         </div>
                     </form>
@@ -730,3 +758,5 @@ export default function ReadingPage() {
     </div>
   );
 }
+
+    

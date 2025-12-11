@@ -67,4 +67,10 @@
       transform: rotate(360deg);
     }
   }
+
+  .sponsored-section {
+    @apply italic text-foreground/70;
+  }
 }
+
+    

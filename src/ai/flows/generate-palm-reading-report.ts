@@ -35,7 +35,7 @@ const GeneratePalmReadingReportInputSchema = z.object({
 export type GeneratePalmReadingReportInput = z.infer<typeof GeneratePalmReadingReportInputSchema>;
 
 const GeneratePalmReadingReportOutputSchema = z.object({
-  report: z.string().describe('The generated palm reading report.'),
+  report: z.string().describe('The generated palm reading report in Markdown format.'),
 });
 export type GeneratePalmReadingReportOutput = z.infer<typeof GeneratePalmReadingReportOutputSchema>;
 
@@ -66,7 +66,7 @@ const generatePalmReadingReportFlow = ai.defineFlow(
   },
   prompt: `You are a master storyteller, an expert palm reader, and a wise astrologer. Your task is to weave a single, cohesive, and enjoyable narrative for the user, like a chapter from their life's story. This is a personalized, insightful, and empowering DAILY report for today, {{{currentDate}}}.
 
-This is not a deterministic prediction of the future. You are interpreting the user's "life story" as written in their hand, combined with their choices and astrological fingerprint. Frame all analysis as an interpretation of potential, personality, and life paths. It's a tool for self-reflection, not a promise of what will be. Make it a longer, enjoyable read.
+This is not a deterministic prediction of the future. You are interpreting the user's "life story" as written in their hand, combined with their choices and astrological fingerprint. Frame all analysis as an interpretation of potential, personality, and life paths. It's a tool for self-reflection, not a promise of what will be. Make it a longer, enjoyable read, using Markdown for formatting (e.g., ## for headings, ** for bold).
 
 Your analysis MUST be contextualized for the provided current date. Act as an astrologer and consider what planetary positions and retrogrades are significant for today and weave those insights into the reading.
 
@@ -122,7 +122,9 @@ Generate a long-form, detailed, and enjoyable daily report that reads like a sto
 
 **Important Final Section: The Bridge to Practicality**
 
-After you have written the complete palm reading story, append the following section exactly as written, without any modifications. However, you MUST ensure the messaging within this section is age-appropriate as per the instructions above.
+After you have written the complete palm reading story, append the following section, wrapped in a div with the class "sponsored-section".
+
+<div class="sponsored-section">
 
 ---
 **From Foresight to Fortitude: Securing Your Future**
@@ -136,9 +138,12 @@ This reading is sponsored by professional financial consultants who believe that
 **A financial consultant is not a fortune teller.** Their advice is based on expertise, data, and proven strategies—not mysticism. They are here to provide accuracy and help you build a reliable plan to achieve your goals.
 
 If you choose to save this report to your email, you will also have the option for a complimentary consultation to bridge the gap between your aspirations and a concrete financial strategy.
+</div>
 ---`,
 });
     const {output} = await prompt(input);
     return output!;
   }
 );
+
+    
