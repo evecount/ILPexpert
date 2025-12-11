@@ -193,7 +193,10 @@ export default function ReadingPage() {
 
   const handleAISnippetError = (err: unknown) => {
     console.error("AI Snippet Generation Failed (Gracefully Handled):", err);
+    // The snippet generation failed, but we don't want to block the user.
+    // We will just advance to the next step without showing a new snippet.
     setIsSnippetLoading(false);
+    advanceStep();
   }
 
   const handleAISubmitError = (err: unknown) => {
@@ -213,11 +216,13 @@ export default function ReadingPage() {
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || field === 'consentToPolicy' || value === '' || value === undefined) {
+      advanceStep();
       return;
     }
     
     const stepEnum = getStepForField(field);
     if (!stepEnum) {
+      advanceStep();
       return;
     }
 
@@ -240,10 +245,11 @@ export default function ReadingPage() {
         });
         setSnippet(result.snippet);
     } catch (err) {
-        handleAISnippetError(err);
-        return; 
+        // This is the fallback for snippet generation. It will be handled gracefully.
+        console.error("AI Snippet Generation Failed (Gracefully Handled):", err);
     } finally {
         setIsSnippetLoading(false);
+        advanceStep();
     }
     
   }, [palmImageUri, form]);
@@ -319,7 +325,6 @@ export default function ReadingPage() {
     localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
     
     generateSnippet(field, value);
-    advanceStep();
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {

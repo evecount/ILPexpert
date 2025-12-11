@@ -56,11 +56,24 @@ export type GenerateReadingSnippetOutput = z.infer<
 export async function generateReadingSnippet(
   input: GenerateReadingSnippetInput
 ): Promise<GenerateReadingSnippetOutput> {
-  return generateReadingSnippetFlow(input);
+  // Primary (Ambitious) Attempt: Use full cumulative context
+  try {
+    const fullContextResult = await cumulativeSnippetFlow(input);
+    return fullContextResult;
+  } catch (error) {
+    console.warn("Cumulative snippet generation failed, falling back to simple snippet.", error);
+    // Fallback (Reliable) Attempt: Use only the most recent context
+    const fallbackResult = await simpleSnippetFlow({
+        palmImageUri: input.palmImageUri,
+        newlyAddedContext: input.newlyAddedContext,
+    });
+    return fallbackResult;
+  }
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateReadingSnippetPrompt',
+// Prompt for the ambitious, cumulative context flow
+const cumulativePrompt = ai.definePrompt({
+  name: 'generateCumulativeReadingSnippetPrompt',
   input: {schema: GenerateReadingSnippetInputSchema},
   output: {schema: GenerateReadingSnippetOutputSchema},
   config: {
@@ -73,7 +86,7 @@ const prompt = ai.definePrompt({
   },
   prompt: `You are an expert palm reader and storyteller. A user is on a journey of self-discovery. At each step, they provide one new piece of information. Your task is to provide a single, intriguing, insightful sentence that connects this *new* piece of information to the *cumulative story* you are building about them from the palm image and all the data gathered so far.
 
-The tone should be insightful, respectful, and a little bit mystical. Make the user feel seen and understood.
+The tone should be insightful, respectful, and a little bit mystical. Make the user feel seen and understood. The most important factor is the user's palm; all other information should be interpreted through the lens of what you see in their hand.
 
 **CRITICAL INSTRUCTION:** Your response MUST be a single sentence. It should build upon the previous context, not just repeat it.
 
@@ -106,20 +119,79 @@ Based on all the information above, look at the palm image through the lens of t
   - *Good response:* "With all we've learned, turning your focus to your Heart Line now allows us to see how your inner strength shapes your deepest connections."
 - **Scenario 4:** User provides their email address.
   - *Good response:* "Your destiny is being written; the complete story of your journey will arrive in your inbox shortly."
-- **Scenario 5:** User consents to a call.
-  - *Good response:* "By opening this door, you invite new conversations that can help fortify the bold path we see in your palm."
 
 Generate the snippet now. It must be a single sentence.`,
 });
 
-const generateReadingSnippetFlow = ai.defineFlow(
+const cumulativeSnippetFlow = ai.defineFlow(
   {
-    name: 'generateReadingSnippetFlow',
+    name: 'cumulativeSnippetFlow',
     inputSchema: GenerateReadingSnippetInputSchema,
     outputSchema: GenerateReadingSnippetOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await cumulativePrompt(input);
+    return output!;
+  }
+);
+
+
+// Schema for the simple, fallback flow
+const SimpleSnippetInputSchema = z.object({
+  palmImageUri: z
+    .string()
+    .describe(
+      "A photo of a palm, as a data URI."
+    ),
+  newlyAddedContext: z.object({
+    type: z.string().describe('The type of the piece of information added by the user.'),
+    value: z.string().describe('The value of that new piece of information.'),
+  }),
+});
+
+// Prompt for the simple, fallback flow
+const simplePrompt = ai.definePrompt({
+    name: 'generateSimpleReadingSnippetPrompt',
+    input: { schema: SimpleSnippetInputSchema },
+    output: { schema: GenerateReadingSnippetOutputSchema },
+    config: {
+        safetySettings: [
+            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+        ],
+    },
+    prompt: `You are an expert palm reader. Your task is to provide a single, insightful sentence that connects a new piece of user information to what you can see in their palm image.
+
+**CRITICAL INSTRUCTION:** Your response MUST be a single sentence.
+
+**Context:**
+- Palm Image: {{media url=palmImageUri}}
+- **The new information just added by the user:**
+  - Type: {{{newlyAddedContext.type}}}
+  - Value: {{{newlyAddedContext.value}}}
+
+**Your Task:**
+Look at the palm image and generate one insightful sentence connecting the new information to a feature in the palm.
+
+**Example Scenarios:**
+- **New Info:** Astrological Sign - "Aries"
+  - *Good response:* "As an Aries, the boldness in your Head Line is immediately apparent."
+- **New Info:** Reading Focus - "My Heart & Relationships"
+  - *Good response:* "Focusing on relationships brings our attention to the deep and clear Heart Line visible in your palm."
+- **New Info:** Email provided
+  - *Good response:* "Thank you. Your full report, drawn from the lines of your palm, will be sent to you shortly."
+
+Generate the snippet now. It must be a single sentence.`,
+});
+
+
+const simpleSnippetFlow = ai.defineFlow(
+  {
+    name: 'simpleSnippetFlow',
+    inputSchema: SimpleSnippetInputSchema,
+    outputSchema: GenerateReadingSnippetOutputSchema,
+  },
+  async input => {
+    const {output} = await simplePrompt(input);
     return output!;
   }
 );
