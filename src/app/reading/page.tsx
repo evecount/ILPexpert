@@ -25,7 +25,7 @@ const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo"
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
 const dependentsOptions = ["Just myself for now", "My partner", "My children", "My family & loved ones"];
 const lifeStageOptions = ["Building my career", "Starting a family", "Planning for the future", "Enjoying the fruits of my labor"];
-const financialPathOptions = ["Seeking Stability & Security", "Building & Growing My Wealth", "Feeling Secure & Content", "Managing Debts & Obligations"];
+const financialPathOptions = ["Fortifying My Foundations", "Cultivating Growth & Opportunity", "Designing My Legacy", "Engineering Financial Freedom"];
 const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
 const readingFocusOptions = [
     { value: "My Purpose", label: "My Purpose", icon: BookOpen },
@@ -114,7 +114,7 @@ export default function ReadingPage() {
     if (!palmImageUri) return;
 
     // The new fields don't have a snippet generation logic, so we just move to the next step
-    if (field === 'dependents' || field === 'lifeStage' || field === 'financialPath') {
+    if (field === 'dependents' || field === 'lifeStage') {
       const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>]?.next;
       if (nextStep) {
         setStep(nextStep);
@@ -163,7 +163,7 @@ export default function ReadingPage() {
     if (step === 'dependents') goBack('gender', true);
     if (step === 'lifeStage') goBack('dependents', false);
     if (step === 'financialPath') goBack('lifeStage', false);
-    if (step === 'religion') goBack('financialPath', false);
+    if (step === 'religion') goBack('financialPath', true);
     if (step === 'focus') goBack('religion', true);
   };
 

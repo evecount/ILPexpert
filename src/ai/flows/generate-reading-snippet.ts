@@ -59,7 +59,7 @@ For example:
 - If the context is Astrological Sign: Aries, you could say: "As an Aries, the strong, clear headline on your palm suggests a mind that is both bold and decisive."
 - If the context is Gender: Female, you could say: "The gentle curve of your heart line, combined with your feminine energy, points to a deeply nurturing and compassionate nature."
 - If the context is Religion: Christianity, you could say: "The unbroken life line on your palm reflects a strong faith and the steadfast path you walk in your spiritual journey."
-- If the context is Religion: Islam, you could say: "The clarity of your headline suggests a mind aligned with purpose, reflecting a disciplined spiritual path."
+- If the context is Financial Path: Fortifying My Foundations, you could say: "Your focus on building a strong foundation is reflected in the clear and stable structure of your palm, a sign of prudence and inner strength."
 
 The snippet should be short, insightful, and make the user curious to provide more information. It must be only one sentence.`,
 });
