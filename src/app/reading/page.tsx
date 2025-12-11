@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -25,6 +25,7 @@ const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo"
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
 const dependentsOptions = ["Just myself for now", "My partner", "My children", "My family & loved ones"];
 const lifeStageOptions = ["Building my career", "Starting a family", "Planning for the future", "Enjoying the fruits of my labor"];
+const financialPathOptions = ["Seeking Stability & Security", "Building & Growing My Wealth", "Feeling Secure & Content", "Managing Debts & Obligations"];
 const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
 const readingFocusOptions = [
     { value: "My Path & Purpose", label: "My Path & Purpose", icon: BookOpen },
@@ -39,22 +40,24 @@ const formSchema = z.object({
   gender: z.string().min(1, "Please select your gender"),
   dependents: z.string().min(1, "Please select an option"),
   lifeStage: z.string().min(1, "Please select an option"),
+  financialPath: z.string().min(1, "Please select an option"),
   religion: z.string().min(1, "Please select an option"),
   readingFocus: z.string().min(1, "Please select a focus"),
 });
 
-type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'religion' | 'focus' | 'loading' | 'report';
-type Snippet = { type: 'hand' | 'astrologicalSign' | 'gender' | 'dependents' | 'lifeStage' | 'religion' | 'readingFocus', text: string };
+type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'loading' | 'report';
+type Snippet = { type: 'hand' | 'astrologicalSign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'readingFocus', text: string };
 
 const stepConfig = {
   hand: { next: 'sign' as ReadingStep, progress: 10, title: 'Which Hand?', icon: Hand, field: 'hand' as const },
   sign: { next: 'gender' as ReadingStep, progress: 20, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
   gender: { next: 'dependents' as ReadingStep, progress: 30, title: 'Your Gender', icon: User, field: 'gender' as const },
   dependents: { next: 'lifeStage' as ReadingStep, progress: 40, title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' as const },
-  lifeStage: { next: 'religion' as ReadingStep, progress: 50, title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' as const },
-  religion: { next: 'focus' as ReadingStep, progress: 65, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
-  focus: { next: 'loading' as ReadingStep, progress: 80, title: 'Which aspect of your life is on your mind today?', icon: Sparkles, field: 'readingFocus' as const },
-  loading: { progress: 90 },
+  lifeStage: { next: 'financialPath' as ReadingStep, progress: 50, title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' as const },
+  financialPath: { next: 'religion' as ReadingStep, progress: 60, title: 'Your Financial Path', icon: PiggyBank, field: 'financialPath' as const },
+  religion: { next: 'focus' as ReadingStep, progress: 70, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
+  focus: { next: 'loading' as ReadingStep, progress: 85, title: 'Which aspect of your life is on your mind today?', icon: Sparkles, field: 'readingFocus' as const },
+  loading: { progress: 95 },
   report: { progress: 100 },
 }
 
@@ -110,7 +113,7 @@ export default function ReadingPage() {
     if (!palmImageUri) return;
 
     // The new fields don't have a snippet generation logic, so we just move to the next step
-    if (field === 'dependents' || field === 'lifeStage') {
+    if (field === 'dependents' || field === 'lifeStage' || field === 'financialPath') {
       const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>]?.next;
       if (nextStep) {
         setStep(nextStep);
@@ -158,7 +161,8 @@ export default function ReadingPage() {
     if (step === 'gender') goBack('sign', true);
     if (step === 'dependents') goBack('gender', true);
     if (step === 'lifeStage') goBack('dependents', false);
-    if (step === 'religion') goBack('lifeStage', false);
+    if (step === 'financialPath') goBack('lifeStage', false);
+    if (step === 'religion') goBack('financialPath', false);
     if (step === 'focus') goBack('religion', true);
   };
 
@@ -180,6 +184,7 @@ export default function ReadingPage() {
             gender: values.gender,
             dependents: values.dependents,
             lifeStage: values.lifeStage,
+            financialPath: values.financialPath,
             religion: values.religion,
             readingFocus: values.readingFocus,
             planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
@@ -319,6 +324,26 @@ export default function ReadingPage() {
                 </FormControl>
                 <SelectContent>
                     {lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
+                </SelectContent>
+                </Select>
+                <FormMessage />
+            </FormItem>
+            )}
+          />
+        case 'financialPath':
+            return <FormField
+            control={form.control}
+            name="financialPath"
+            render={({ field }) => (
+            <FormItem>
+                <Select onValueChange={(value) => onValueChange('financialPath', value)} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger>
+                    <SelectValue placeholder="Select an answer..." />
+                    </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                 </SelectContent>
                 </Select>
                 <FormMessage />
