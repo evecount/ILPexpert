@@ -13,12 +13,13 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Progress } from "@/components/ui/progress";
+import { Input } from '@/components/ui/input';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -44,10 +45,11 @@ const formSchema = z.object({
   financialPath: z.string().min(1, "Please select an option"),
   religion: z.string().min(1, "Please select an option"),
   readingFocus: z.string().min(1, "Please select a focus"),
+  email: z.string().email("Please enter a valid email address"),
 });
 
-type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'loading' | 'report';
-type Snippet = { type: 'hand' | 'astrologicalSign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'readingFocus', text: string };
+type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'email' | 'loading' | 'report';
+type Snippet = { type: 'hand' | 'astrologicalSign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'readingFocus' | 'email', text: string };
 
 const stepConfig = {
   hand: { next: 'sign' as ReadingStep, progress: 10, title: 'Which Hand?', icon: Hand, field: 'hand' as const },
@@ -57,7 +59,8 @@ const stepConfig = {
   lifeStage: { next: 'financialPath' as ReadingStep, progress: 50, title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' as const },
   financialPath: { next: 'religion' as ReadingStep, progress: 60, title: 'Your Financial Path', icon: PiggyBank, field: 'financialPath' as const },
   religion: { next: 'focus' as ReadingStep, progress: 70, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
-  focus: { next: 'loading' as ReadingStep, progress: 85, title: 'Which aspect of your life is on your mind today?', icon: Sparkles, field: 'readingFocus' as const },
+  focus: { next: 'email' as ReadingStep, progress: 80, title: 'Which aspect of your life is on your mind today?', icon: Sparkles, field: 'readingFocus' as const },
+  email: { next: 'loading' as ReadingStep, progress: 90, title: 'Where should we send your reading?', icon: Mail, field: 'email' as const },
   loading: { progress: 95 },
   report: { progress: 100 },
 }
@@ -115,7 +118,7 @@ export default function ReadingPage() {
 
     // The new fields don't have a snippet generation logic, so we just move to the next step
     if (field === 'dependents' || field === 'lifeStage') {
-      const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>]?.next;
+      const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report' | 'email'>]?.next;
       if (nextStep) {
         setStep(nextStep);
       }
@@ -145,7 +148,15 @@ export default function ReadingPage() {
     form.setValue(field, value);
     const isValid = await form.trigger(field);
     if(isValid) {
-      await handleSnippetAndNextStep(field, value);
+        if(field === 'readingFocus' || field === 'email') {
+             // For focus and email, we don't auto-advance, we wait for the submit button
+            const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>]?.next;
+            if (nextStep && field === 'readingFocus') {
+                setStep(nextStep);
+            }
+        } else {
+            await handleSnippetAndNextStep(field, value);
+        }
     }
   };
 
@@ -165,16 +176,17 @@ export default function ReadingPage() {
     if (step === 'financialPath') goBack('lifeStage', false);
     if (step === 'religion') goBack('financialPath', true);
     if (step === 'focus') goBack('religion', true);
+    if (step === 'email') goBack('focus', true);
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const isFocusValid = await form.trigger('readingFocus');
-    if(!isFocusValid || !palmImageUri) return;
+    const isEmailValid = await form.trigger('email');
+    if(!isEmailValid || !palmImageUri) return;
 
     setIsSnippetLoading(true);
     try {
-        const result = await generateReadingSnippet({ palmImageUri, contextType: 'readingFocus', contextValue: values.readingFocus });
-        setSnippets(prev => [...prev, { type: 'readingFocus', text: result.snippet }]);
+        const result = await generateReadingSnippet({ palmImageUri, contextType: 'email', contextValue: values.email });
+        setSnippets(prev => [...prev, { type: 'email', text: result.snippet }]);
         setStep('loading');
         setError(null);
         const todaysDate = new Date();
@@ -188,6 +200,7 @@ export default function ReadingPage() {
             financialPath: values.financialPath,
             religion: values.religion,
             readingFocus: values.readingFocus,
+            email: values.email,
             planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
             retrogrades: "Mercury in Retrograde",
         };
@@ -195,7 +208,7 @@ export default function ReadingPage() {
         setFullReport(reportResult.report);
         setStep('report');
     } catch (err) {
-      handleAISubmitError(err, 'focus');
+      handleAISubmitError(err, 'email');
     } finally {
         setIsSnippetLoading(false);
     }
@@ -377,7 +390,7 @@ export default function ReadingPage() {
             name="readingFocus"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={(value) => onValueChange('readingFocus', value)} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Choose a focus..." />
@@ -396,6 +409,17 @@ export default function ReadingPage() {
                 </Select>
                 <FormMessage />
               </FormItem>
+            )}
+          />
+        case 'email':
+          return <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+            <FormItem>
+                <Input {...field} placeholder="your.email@example.com" />
+                <FormMessage />
+            </FormItem>
             )}
           />
         default: return null;
@@ -432,7 +456,7 @@ export default function ReadingPage() {
           <Button variant="outline" onClick={handlePreviousStep} disabled={currentStep === 'hand' || isSnippetLoading}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Back
           </Button>
-          {currentStep === 'focus' && (
+          {currentStep === 'email' && (
              <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isSnippetLoading}>Generate My Daily Reading</Button>
           )}
         </CardFooter>

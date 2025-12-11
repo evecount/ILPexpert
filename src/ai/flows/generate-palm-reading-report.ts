@@ -27,6 +27,7 @@ const GeneratePalmReadingReportInputSchema = z.object({
   readingFocus: z
     .string()
     .describe('The area of life the user wants the reading to focus on.'),
+  email: z.string().email().describe("The user's email address."),
   planetaryPositions: z.string().describe('The current positions of the planets for today\'s date.'),
   retrogrades: z.string().describe('Information about any planets in retrograde for today.'),
 });
@@ -84,6 +85,7 @@ User Details:
 - Financial Path: {{{financialPath}}}
 - Spirituality: {{{religion}}}
 - Reading Focus: {{{readingFocus}}}
+- Email: {{{email}}}
 
 Today's Astrological Conditions:
 - Planetary Positions: {{{planetaryPositions}}}
@@ -104,7 +106,7 @@ This reading is sponsored by professionals who believe in protecting your life's
 
 Short of striking the lottery, a well-planned insurance portfolio is the most reliable way to safeguard your and your family's future against life's unexpected turns.
 
-**To learn more about how you can protect your path, please contact us for a complimentary consultation.**
+**To learn more about how you can protect your path, please contact us for a complimentary consultation. Remember, financial consultants aren't fortune tellers, but they are experts at helping you build a secure future.**
 ---`,
 });
 
