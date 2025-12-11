@@ -67,7 +67,7 @@ const readingFormSchema = z.object({
   hand: z.enum(["Left", "Right"]),
   astrologicalSign: z.string().min(1, "Please select your astrological sign."),
   birthYearSign: z.string().min(1, "Please select your birth year and sign."),
-  gender: z.string().optional(),
+  gender: z.string().min(1, "Please select your gender."),
   dependents: z.string().optional(),
   lifeStage: z.string().optional(),
   financialPath: z.string().optional(),
@@ -89,8 +89,8 @@ const submissionFormSchema = z.object({
 
 type ReadingStep = 'sign' | 'birthYearSign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'financialStyle' | 'religion' | 'focus';
 
-const leftHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'lifeStage', 'religion', 'focus'];
-const rightHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'dependents', 'financialPath', 'financialStyle', 'focus'];
+const leftHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'gender', 'lifeStage', 'religion', 'focus'];
+const rightHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'gender', 'dependents', 'financialPath', 'financialStyle', 'focus'];
 
 const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof readingFormSchema> }> = {
   sign: { title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' },
@@ -160,6 +160,7 @@ export default function ReadingPage() {
       hand: undefined,
       astrologicalSign: "",
       birthYearSign: "",
+      gender: "",
       readingFocus: "",
     },
   });
@@ -729,4 +730,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
