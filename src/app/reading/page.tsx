@@ -187,8 +187,8 @@ export default function ReadingPage() {
                 <Select onValueChange={(value) => onValueChange('astrologicalSign', value)} defaultValue={field.value}>
                 <FormControl>
                     <SelectTrigger>
-                    <SelectValue placeholder="Select your sign..." />
-                    </Trigger>
+                        <SelectValue placeholder="Select your sign..." />
+                    </SelectTrigger>
                 </FormControl>
                 <SelectContent>
                     {astrologicalSigns.map(sign => <SelectItem key={sign} value={sign}>{sign}</SelectItem>)}
@@ -209,7 +209,7 @@ export default function ReadingPage() {
                 <FormControl>
                     <SelectTrigger>
                     <SelectValue placeholder="Select your gender..." />
-                    </Trigger>
+                    </SelectTrigger>
                 </FormControl>
                 <SelectContent>
                     {genders.map(gender => <SelectItem key={gender} value={gender}>{gender}</SelectItem>)}
@@ -230,7 +230,7 @@ export default function ReadingPage() {
                 <FormControl>
                     <SelectTrigger>
                     <SelectValue placeholder="Select your belief system..." />
-                    </Trigger>
+                    </SelectTrigger>
                 </FormControl>
                 <SelectContent>
                     {religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
