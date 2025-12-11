@@ -32,22 +32,22 @@ const readingFocusOptions = [
 ];
 
 const formSchema = z.object({
-  hand: z.string().optional(),
-  astrologicalSign: z.string().optional(),
-  gender: z.string().optional(),
-  religion: z.string().optional(),
-  readingFocus: z.string().optional(),
+  hand: z.enum(["Left", "Right"]),
+  astrologicalSign: z.string().min(1, "Please select your sign"),
+  gender: z.string().min(1, "Please select your gender"),
+  religion: z.string().min(1, "Please select an option"),
+  readingFocus: z.string().min(1, "Please select a focus"),
 });
 
 type ReadingStep = 'hand' | 'sign' | 'gender' | 'religion' | 'focus' | 'loading' | 'report';
-type Snippet = { type: 'hand' |'astrologicalSign' | 'gender' | 'religion' | 'readingFocus', text: string };
+type Snippet = { type: 'hand' | 'astrologicalSign' | 'gender' | 'religion' | 'readingFocus', text: string };
 
 const stepConfig = {
   hand: { next: 'sign' as ReadingStep, progress: 15, title: 'Which Hand?', icon: Hand, field: 'hand' as const },
   sign: { next: 'gender' as ReadingStep, progress: 30, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
   gender: { next: 'religion' as ReadingStep, progress: 45, title: 'Your Gender', icon: User, field: 'gender' as const },
   religion: { next: 'focus' as ReadingStep, progress: 60, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
-  focus: { next: 'loading' as ReadingStep, progress: 80, title: 'Reading Focus', icon: Sparkles, field: 'readingFocus' as const },
+  focus: { next: 'loading' as ReadingStep, progress: 80, title: 'Which aspect of your life is on your mind today?', icon: Sparkles, field: 'readingFocus' as const },
   loading: { progress: 90 },
   report: { progress: 100 },
 }
@@ -80,6 +80,25 @@ export default function ReadingPage() {
       setPalmImageUri(storedImage);
     }
   }, [router, toast]);
+  
+  const handleAISubmitError = (err: unknown, fallbackStep: ReadingStep) => {
+    console.error(err);
+    let errorMessage = 'An unknown error occurred.';
+    if (err instanceof Error) {
+      if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
+        errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
+      } else {
+        errorMessage = `An error occurred while generating your reading. ${err.message}`;
+      }
+    }
+    setError(errorMessage);
+    toast({
+      variant: 'destructive',
+      title: 'Generation Failed',
+      description: 'There was an issue communicating with the AI. Please try again.',
+    });
+    setStep(fallbackStep);
+  }
 
   const handleSnippetAndNextStep = async (field: keyof z.infer<typeof formSchema>, value: string) => {
     if (!palmImageUri) return;
@@ -97,12 +116,7 @@ export default function ReadingPage() {
         setStep(nextStep);
       }
     } catch (err) {
-      console.error(err);
-      toast({
-        variant: 'destructive',
-        title: 'Snippet Generation Failed',
-        description: 'Could not generate the insight. Please try again.',
-      });
+       handleAISubmitError(err, step as ReadingStep);
     } finally {
       setIsSnippetLoading(false);
     }
@@ -130,18 +144,18 @@ export default function ReadingPage() {
 
     setIsSnippetLoading(true);
     try {
-        const result = await generateReadingSnippet({ palmImageUri, contextType: 'readingFocus', contextValue: values.readingFocus! });
+        const result = await generateReadingSnippet({ palmImageUri, contextType: 'readingFocus', contextValue: values.readingFocus });
         setSnippets(prev => [...prev, { type: 'readingFocus', text: result.snippet }]);
         setStep('loading');
         setError(null);
         const todaysDate = new Date();
         const reportInput = {
             palmImageUri: palmImageUri,
-            hand: values.hand!,
-            astrologicalSign: values.astrologicalSign!,
-            gender: values.gender!,
-            religion: values.religion!,
-            readingFocus: values.readingFocus!,
+            hand: values.hand,
+            astrologicalSign: values.astrologicalSign,
+            gender: values.gender,
+            religion: values.religion,
+            readingFocus: values.readingFocus,
             planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
             retrogrades: "Mercury in Retrograde",
         };
@@ -149,14 +163,7 @@ export default function ReadingPage() {
         setFullReport(reportResult.report);
         setStep('report');
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred.';
-      setError(`Failed to generate the report. ${errorMessage}`);
-      toast({
-        variant: 'destructive',
-        title: 'Report Generation Failed',
-        description: `There was an issue generating your report. Please try again.`,
-      });
-      setStep('focus');
+      handleAISubmitError(err, 'focus');
     } finally {
         setIsSnippetLoading(false);
     }
@@ -187,7 +194,6 @@ export default function ReadingPage() {
           return <FormField
             control={form.control}
             name="hand"
-            rules={{ required: "Please select which hand" }}
             render={({ field }) => (
             <FormItem>
                 <RadioGroup onValueChange={(value) => onValueChange('hand', value)} defaultValue={field.value} className="flex gap-4">
@@ -216,7 +222,6 @@ export default function ReadingPage() {
           return <FormField
             control={form.control}
             name="astrologicalSign"
-            rules={{ required: "Please select your sign" }}
             render={({ field }) => (
             <FormItem>
                 <Select onValueChange={(value) => onValueChange('astrologicalSign', value)} defaultValue={field.value}>
@@ -237,7 +242,6 @@ export default function ReadingPage() {
           return <FormField
             control={form.control}
             name="gender"
-            rules={{ required: "Please select your gender" }}
             render={({ field }) => (
             <FormItem>
                 <Select onValueChange={(value) => onValueChange('gender', value)} defaultValue={field.value}>
@@ -258,7 +262,6 @@ export default function ReadingPage() {
           return <FormField
             control={form.control}
             name="religion"
-            rules={{ required: "Please select an option" }}
             render={({ field }) => (
             <FormItem>
                 <Select onValueChange={(value) => onValueChange('religion', value)} defaultValue={field.value}>
@@ -279,7 +282,6 @@ export default function ReadingPage() {
           return <FormField
             control={form.control}
             name="readingFocus"
-            rules={{ required: "Please select a focus" }}
             render={({ field }) => (
               <FormItem>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -321,7 +323,7 @@ export default function ReadingPage() {
             <config.icon className="h-6 w-6 text-accent" />
             <CardTitle className="font-headline text-3xl">{config.title}</CardTitle>
           </div>
-           {snippets.length > 0 && step !== 'hand' && (
+           {snippets.length > 0 && (
             <CardDescription className="italic text-primary">
               <Sparkles className="inline-block h-4 w-4 mr-1" />
               {snippets[snippets.length - 1].text}
@@ -338,7 +340,7 @@ export default function ReadingPage() {
             <ArrowLeft className="mr-2 h-4 w-4" /> Back
           </Button>
           {currentStep === 'focus' && (
-             <Button onClick={() => form.handleSubmit(onSubmit)()} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isSnippetLoading}>Generate My Daily Reading</Button>
+             <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isSnippetLoading}>Generate My Daily Reading</Button>
           )}
         </CardFooter>
       </motion.div>

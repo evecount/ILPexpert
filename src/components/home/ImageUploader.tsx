@@ -65,12 +65,19 @@ export default function ImageUploader() {
         setPreviewReport(result.previewReport);
       } catch (err) {
         console.error(err);
-        const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred.';
-        setError(`Failed to process image or generate preview. ${errorMessage}`);
+        let errorMessage = 'An unknown error occurred.';
+        if (err instanceof Error) {
+          if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
+            errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
+          } else {
+            errorMessage = `Failed to generate preview. ${err.message}`;
+          }
+        }
+        setError(errorMessage);
         toast({
           variant: 'destructive',
           title: 'Analysis Failed',
-          description: `There was an issue preparing your image or generating the preview.`,
+          description: 'There was an issue preparing your image or generating the preview.',
         });
       } finally {
         setIsLoading(false);
