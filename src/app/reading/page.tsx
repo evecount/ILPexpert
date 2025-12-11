@@ -25,6 +25,9 @@ import { Progress } from "@/components/ui/progress";
 import { Input } from '@/components/ui/input';
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
+import { useFirestore } from '@/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -110,6 +113,7 @@ export default function ReadingPage() {
   const [view, setView] = useState<'form' | 'loading' | 'report'>('form');
   const router = useRouter();
   const { toast } = useToast();
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -193,7 +197,7 @@ export default function ReadingPage() {
         }
         processData();
     }
-  }, []);
+  }, [firestore]);
 
   const handleAISubmitError = (err: unknown) => {
     console.error(err);
@@ -254,15 +258,20 @@ export default function ReadingPage() {
     setError(null);
     
     try {
+        const submissionData = {
+          ...finalValues,
+          submittedAt: serverTimestamp(),
+        };
+        const submissionsCollection = collection(firestore, 'readingSubmissions');
+        addDocumentNonBlocking(submissionsCollection, submissionData);
+
         const todaysDate = new Date();
         const reportInput = {
             ...finalValues,
             palmImageUri: palmImageUri,
             currentDate: todaysDate.toDateString(),
-            chineseZodiac: finalValues.birthYearSign, // Pass birthYearSign as chineseZodiac
         };
         
-        // @ts-ignore
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
         setView('report');
@@ -643,7 +652,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
-    
-
-    

@@ -145,6 +145,29 @@
         "paymentMethod",
         "transactionId"
       ]
+    },
+    "ReadingSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReadingSubmission",
+      "type": "object",
+      "description": "Represents a completed user submission for a palm reading.",
+      "properties": {
+        "hand": { "type": "string" },
+        "astrologicalSign": { "type": "string" },
+        "birthYearSign": { "type": "string" },
+        "gender": { "type": "string" },
+        "dependents": { "type": "string" },
+        "lifeStage": { "type": "string" },
+        "financialPath": { "type": "string" },
+        "financialStyle": { "type": "string" },
+        "religion": { "type": "string" },
+        "readingFocus": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phoneNumber": { "type": "string" },
+        "consentToCall": { "type": "boolean" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hand", "astrologicalSign", "birthYearSign", "readingFocus", "email", "submittedAt"]
     }
   },
   "auth": {
@@ -156,82 +179,21 @@
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}",
+        "path": "/readingSubmissions/{submissionId}",
         "definition": {
-          "entityName": "User",
+          "entityName": "ReadingSubmission",
           "schema": {
-            "$ref": "#/backend/entities/User"
+            "$ref": "#/backend/entities/ReadingSubmission"
           },
-          "description": "Stores user profiles.  User data is accessible only to the user themselves.",
+          "description": "Stores each completed palm reading submission. This collection is write-only for users to prevent data leakage. Only backend processes should have read access.",
           "params": [
             {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/palmImages/{palmImageId}",
-        "definition": {
-          "entityName": "PalmImage",
-          "schema": {
-            "$ref": "#/backend/entities/PalmImage"
-          },
-          "description": "Stores palm images uploaded by each user. Accessible only to the user who uploaded them.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "palmImageId",
-              "description": "The unique identifier for the palm image."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/palmReadings/{palmReadingId}",
-        "definition": {
-          "entityName": "PalmReading",
-          "schema": {
-            "$ref": "#/backend/entities/PalmReading"
-          },
-          "description": "Stores palm reading reports generated for each user's uploaded images. Accessible only to the user who owns the image and reading.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "palmReadingId",
-              "description": "The unique identifier for the palm reading."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/payments/{paymentId}",
-        "definition": {
-          "entityName": "Payment",
-          "schema": {
-            "$ref": "#/backend/entities/Payment"
-          },
-          "description": "Stores payment information for each user's palm reading reports. Accessible only to the user who made the payment.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "paymentId",
-              "description": "The unique identifier for the payment."
+              "name": "submissionId",
+              "description": "The unique identifier for the submission."
             }
           ]
         }
       }
-    ],
-    "reasoning": "The Firestore structure is designed to ensure security, scalability, and debuggability, adhering to the core principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters). \n\nUsers are stored in a top-level `users` collection, while their palm images, readings, and payment data are stored in subcollections. This structure leverages path-based ownership to simplify security rules and maintain data integrity. Specifically, each user owns their images, readings and payments through hierarchical paths (`/users/{userId}/palmImages/{palmImageId}`, `/users/{userId}/palmReadings/{palmReadingId}`, `/users/{userId}/payments/{paymentId}`). This approach makes it easy to secure data based on the authenticated user ID (`request.auth.uid`).\n\nAuthorization Independence is achieved through path-based ownership. Since all subcollections are owned by a user, we do not need to use `get()` calls to verify authorization, instead relying solely on the path (`request.auth.uid == userId`). This guarantees atomic operations. QAPs are satisfied because list operations are scoped to the user's own documents and do not require filtering. Data clarity is maintained through explicit state modeling (using a `status` field where necessary) and predictable schemas. Invariants such as ownership and timestamps are naturally enforced by the structure and security rules."
+    ]
   }
 }
