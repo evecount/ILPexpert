@@ -20,7 +20,6 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
@@ -351,7 +350,6 @@ export default function ReadingPage() {
   }
   
   const currentStep = steps[currentStepIndex];
-  const progress = ((currentStepIndex + 1) / (steps.length || 1)) * 100;
   const allAnswered = form.formState.isValid;
 
   const renderFormStep = (step: ReadingStep) => {
@@ -486,7 +484,6 @@ export default function ReadingPage() {
             <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
             <h2 className="font-headline text-3xl">Conjuring Your Reading...</h2>
             <p className="text-muted-foreground max-w-md">The celestial energies are aligning. Our AI mystic is weaving together the threads of your past, present, and future from your palm and the stars.</p>
-            <Progress value={95} className="w-[60%]" />
           </div>
         );
       case 'report':
@@ -524,44 +521,43 @@ export default function ReadingPage() {
         return (
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
             {/* Left side: Palm Image and Snippet Overlay */}
-            <div className="relative w-full aspect-square max-w-md mx-auto">
-                <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
+            <div className="relative w-full aspect-square max-w-md mx-auto md:max-w-none md:aspect-auto md:h-full flex flex-col">
+                <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20 flex-grow">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
+                     <AnimatePresence>
+                        {(snippet || isSnippetLoading) && (
+                            <motion.div
+                                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                                transition={{ duration: 0.4, type: 'spring' }}
+                                className="absolute inset-0 flex items-center justify-center p-4"
+                            >
+                                <Card className="bg-card/80 backdrop-blur-lg shadow-2xl w-full max-w-sm">
+                                    <CardContent className="p-6">
+                                        <div className="flex items-center gap-4 text-center flex-col">
+                                            {isSnippetLoading ? (
+                                                <>
+                                                    <LoaderCircle className="w-8 h-8 animate-spin text-accent" />
+                                                    <p className="italic text-muted-foreground">The mystic considers...</p>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Sparkles className="w-8 h-8 text-accent" />
+                                                    <p className="italic text-lg text-foreground">{snippet}</p>
+                                                </>
+                                            )}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                 </div>
-                
-                <AnimatePresence>
-                    {(snippet || isSnippetLoading) && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                            transition={{ duration: 0.4, type: 'spring' }}
-                            className="absolute inset-0 flex items-center justify-center p-4"
-                        >
-                            <Card className="bg-card/80 backdrop-blur-lg shadow-2xl w-full max-w-sm">
-                                <CardContent className="p-6">
-                                    <div className="flex items-center gap-4 text-center flex-col">
-                                        {isSnippetLoading ? (
-                                            <>
-                                                <LoaderCircle className="w-8 h-8 animate-spin text-accent" />
-                                                <p className="italic text-muted-foreground">The mystic considers...</p>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Sparkles className="w-8 h-8 text-accent" />
-                                                <p className="italic text-lg text-foreground">{snippet}</p>
-                                            </>
-                                        )}
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
             </div>
 
             {/* Right side: Question */}
-            <div className="relative h-auto md:h-96 flex items-center">
+            <div className="relative h-auto md:h-full flex items-center min-h-[400px]">
                  <AnimatePresence>
                     {error && (
                         <motion.div
