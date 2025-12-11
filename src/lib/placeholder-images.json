@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A mystical background with stars and nebulae",
-      "imageUrl": "https://images.unsplash.com/photo-1536935834492-3c1e6a6c5332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxteXN0aWNhbCUyMHNwYWNlfGVufDB8fHx8MTc2NTQ3NjQ0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "mystical space"
+      "description": "A vibrant and colorful nebula against a starry sky, evoking a sense of wonder and magic.",
+      "imageUrl": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuZWJ1bGF8ZW58MHx8fHwxNzY1ODk3OTMzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "colorful nebula"
     }
   ]
 }
