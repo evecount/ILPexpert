@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const metadata: Metadata = {
   title: 'PalmReaderAI',
@@ -13,6 +15,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -21,8 +25,18 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
+        {heroImage && (
+          <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            className="object-cover z-[-1] opacity-30"
+            data-ai-hint={heroImage.imageHint}
+            priority
+          />
+        )}
         <FirebaseClientProvider>
-          <div className="flex-grow">
+          <div className="flex-grow relative z-10">
             {children}
           </div>
           <Toaster />

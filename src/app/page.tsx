@@ -7,7 +7,6 @@ import { GlowingCard } from '@/components/ui/glowing-card';
 import { CardContent } from '@/components/ui/card';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const today = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
@@ -19,17 +18,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
-        <div className="relative text-center rounded-xl overflow-hidden mb-12 p-8 min-h-[300px] flex items-center justify-center">
-            {heroImage && (
-              <Image
-                src={heroImage.imageUrl}
-                alt={heroImage.description}
-                fill
-                className="object-cover z-0 opacity-20"
-                data-ai-hint={heroImage.imageHint}
-                priority
-              />
-            )}
+        <div className="relative text-center rounded-xl overflow-hidden mb-12 p-8 min-h-[300px] flex items-center justify-center bg-black/30 backdrop-blur-sm border border-primary/20 shadow-xl">
             <div className="relative z-10 max-w-3xl mx-auto">
               <p className="font-headline text-accent md:text-xl mb-2">{today}</p>
               <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4 tracking-wider">
