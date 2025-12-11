@@ -136,15 +136,12 @@ export default function ReadingPage() {
     if (currentStepIndex < steps.length - 1) {
       setCurrentStepIndex(prev => prev + 1);
     }
-    setSnippet(null); // Clear snippet to hide the modal
   };
 
   const handleAISnippetError = (err: unknown) => {
     console.error("AI Snippet Generation Failed (Gracefully Handled):", err);
     // Don't show an error to the user, just advance to the next step.
     setIsSnippetLoading(false);
-    setSnippet(null);
-    advanceStep(); 
   }
 
   const handleAISubmitError = (err: unknown) => {
@@ -164,21 +161,15 @@ export default function ReadingPage() {
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || field === 'consentToPolicy' || value === '' || value === undefined) {
-        // If we don't call the AI, just advance the step directly.
-        if (currentStepIndex < steps.length - 1 && field !== 'email' && field !== 'phoneNumber' && field !== 'consentToCall' && field !== 'consentToPolicy') {
-            advanceStep();
-        }
-        return;
+      return;
     }
     
     const stepEnum = getStepForField(field);
     if (!stepEnum) {
-        advanceStep();
-        return;
+      return;
     }
 
     setIsSnippetLoading(true);
-    setSnippet(null);
     setError(null);
 
     try {
@@ -191,7 +182,7 @@ export default function ReadingPage() {
     } catch (err) {
         handleAISnippetError(err);
     } finally {
-        // We don't set loading to false here because the useEffect handles it
+        setIsSnippetLoading(false);
     }
   }, [palmImageUri, form, currentStepIndex, steps.length]);
 
@@ -199,7 +190,6 @@ export default function ReadingPage() {
   useEffect(() => {
     const storedImage = localStorage.getItem('palmImageUri');
     if (!storedImage) {
-      toast({ variant: "destructive", title: "No Image Found", description: "Please upload a palm image first." });
       router.push('/');
       return;
     } 
@@ -211,7 +201,6 @@ export default function ReadingPage() {
         const hand = data.hand;
         
         if (!hand) {
-          toast({ variant: "destructive", title: "No Hand Selected", description: "Please go back and select a hand." });
           router.push('/');
           return;
         }
@@ -257,22 +246,9 @@ export default function ReadingPage() {
         }
 
     } else {
-       toast({ variant: "destructive", title: "Missing Information", description: "Please start over from the homepage." });
        router.push('/');
     }
-  }, [firestore, form, router, toast]);
-
-
-  useEffect(() => {
-    // When a snippet is generated, show it for a few seconds, then advance.
-    if(snippet) {
-        setIsSnippetLoading(false); // Make sure it's false
-        const timer = setTimeout(() => {
-            advanceStep();
-        }, 3000); // Show for 3 seconds
-        return () => clearTimeout(timer);
-    }
-  }, [snippet]);
+  }, [firestore, form, router]);
 
   const handleValueChange = (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
     if (!palmImageUri || value === '' || value === undefined) return;
@@ -281,9 +257,9 @@ export default function ReadingPage() {
     form.setValue(field, value, { shouldValidate: true });
     localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
     
-    // For non-contact steps, generate snippet. For contact, just validate.
     const step = getStepForField(field);
     if(step !== 'contact') {
+      advanceStep();
       generateSnippet(field, value);
     } else {
       form.trigger(['email', 'consentToPolicy']);
@@ -521,7 +497,7 @@ export default function ReadingPage() {
         return (
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
             {/* Left side: Palm Image and Snippet Overlay */}
-            <div className="relative w-full aspect-square max-w-md mx-auto md:max-w-none md:aspect-auto md:h-full flex flex-col">
+            <div className="relative w-full max-w-md mx-auto md:max-w-none md:aspect-square flex flex-col">
                 <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20 flex-grow">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
                      <AnimatePresence>
@@ -634,5 +610,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
-    
