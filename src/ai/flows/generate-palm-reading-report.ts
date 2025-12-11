@@ -53,6 +53,12 @@ const prompt = ai.definePrompt({
 
 Your analysis MUST be contextualized for the provided current date. Act as an astrologer and consider what planetary positions and retrogrades are significant for today, {{{currentDate}}}, and weave those insights into the reading.
 
+**Age and Life Stage Awareness (CRITICAL):**
+You MUST tailor your language and the financial advice in the sponsored section to be appropriate for the user's likely age, inferred from their Chinese Zodiac and selected Life Stage.
+- **Younger Users (e.g., Zodiacs from the last 2 cycles, 'Building my career'):** Keep the tone encouraging and foundational. The sponsored message should focus on the importance of starting early, building good habits (like saving), and financial literacy. Avoid complex topics like permanent disability insurance or legacy planning. Frame it as "building a strong foundation for the future."
+- **Mid-life Users (e.g., 'Starting a family', 'Planning for the future'):** The advice can be more comprehensive, mentioning protection for dependents and planning for major life goals. The language should be empowering and proactive.
+- **Older Users (e.g., 'Enjoying the fruits of my labor'):** The tone should be respectful and forward-looking. The sponsored message can touch on legacy, wealth preservation, and ensuring financial well-being in later years.
+
 **Hand Interpretation:**
 This is a critical distinction.
 - If the user provided their **Left Hand**, the reading should focus on their innate potential, natural talents, inherited traits, and their private, inner world. Frame it as "the map you were born with."
@@ -95,7 +101,7 @@ Generate a detailed daily report that combines palmistry and astrology to provid
 
 **Important Final Section: The Bridge to Practicality**
 
-After you have written the complete palm reading report, including the wellness and manifestation paragraph, you MUST append the following section exactly as written, without any modifications. This section is sponsored.
+After you have written the complete palm reading report, including the wellness and manifestation paragraph, you MUST append the following section exactly as written, without any modifications. However, you MUST ensure the messaging within this section is age-appropriate as per the instructions above.
 
 ---
 **From Insight to Action: Protecting Your Path**
