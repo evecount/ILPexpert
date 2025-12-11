@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -23,6 +23,8 @@ import { Progress } from "@/components/ui/progress";
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
+const dependentsOptions = ["Just myself for now", "My partner", "My children", "My family & loved ones"];
+const lifeStageOptions = ["Building my career", "Starting a family", "Planning for the future", "Enjoying the fruits of my labor"];
 const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
 const readingFocusOptions = [
     { value: "My Path & Purpose", label: "My Path & Purpose", icon: BookOpen },
@@ -35,18 +37,22 @@ const formSchema = z.object({
   hand: z.enum(["Left", "Right"]),
   astrologicalSign: z.string().min(1, "Please select your sign"),
   gender: z.string().min(1, "Please select your gender"),
+  dependents: z.string().min(1, "Please select an option"),
+  lifeStage: z.string().min(1, "Please select an option"),
   religion: z.string().min(1, "Please select an option"),
   readingFocus: z.string().min(1, "Please select a focus"),
 });
 
-type ReadingStep = 'hand' | 'sign' | 'gender' | 'religion' | 'focus' | 'loading' | 'report';
-type Snippet = { type: 'hand' | 'astrologicalSign' | 'gender' | 'religion' | 'readingFocus', text: string };
+type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'religion' | 'focus' | 'loading' | 'report';
+type Snippet = { type: 'hand' | 'astrologicalSign' | 'gender' | 'dependents' | 'lifeStage' | 'religion' | 'readingFocus', text: string };
 
 const stepConfig = {
-  hand: { next: 'sign' as ReadingStep, progress: 15, title: 'Which Hand?', icon: Hand, field: 'hand' as const },
-  sign: { next: 'gender' as ReadingStep, progress: 30, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
-  gender: { next: 'religion' as ReadingStep, progress: 45, title: 'Your Gender', icon: User, field: 'gender' as const },
-  religion: { next: 'focus' as ReadingStep, progress: 60, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
+  hand: { next: 'sign' as ReadingStep, progress: 10, title: 'Which Hand?', icon: Hand, field: 'hand' as const },
+  sign: { next: 'gender' as ReadingStep, progress: 20, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
+  gender: { next: 'dependents' as ReadingStep, progress: 30, title: 'Your Gender', icon: User, field: 'gender' as const },
+  dependents: { next: 'lifeStage' as ReadingStep, progress: 40, title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' as const },
+  lifeStage: { next: 'religion' as ReadingStep, progress: 50, title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' as const },
+  religion: { next: 'focus' as ReadingStep, progress: 65, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
   focus: { next: 'loading' as ReadingStep, progress: 80, title: 'Which aspect of your life is on your mind today?', icon: Sparkles, field: 'readingFocus' as const },
   loading: { progress: 90 },
   report: { progress: 100 },
@@ -103,6 +109,15 @@ export default function ReadingPage() {
   const handleSnippetAndNextStep = async (field: keyof z.infer<typeof formSchema>, value: string) => {
     if (!palmImageUri) return;
 
+    // The new fields don't have a snippet generation logic, so we just move to the next step
+    if (field === 'dependents' || field === 'lifeStage') {
+      const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>]?.next;
+      if (nextStep) {
+        setStep(nextStep);
+      }
+      return;
+    }
+
     setIsSnippetLoading(true);
     try {
       const result = await generateReadingSnippet({
@@ -111,7 +126,7 @@ export default function ReadingPage() {
         contextValue: value,
       });
       setSnippets(prev => [...prev, { type: field, text: result.snippet }]);
-      const nextStep = stepConfig[step as 'hand' | 'sign' | 'gender' | 'religion' | 'focus']?.next;
+      const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>]?.next;
       if (nextStep) {
         setStep(nextStep);
       }
@@ -131,11 +146,20 @@ export default function ReadingPage() {
   };
 
   const handlePreviousStep = () => {
-    setSnippets(prev => prev.slice(0, prev.length -1));
-    if (step === 'sign') setStep('hand');
-    if (step === 'gender') setStep('sign');
-    if (step === 'religion') setStep('gender');
-    if (step === 'focus') setStep('religion');
+    // We need to know if the previous step generated a snippet or not to pop from the array
+    const goBack = (prevStep: ReadingStep, popSnippet: boolean) => {
+        if (popSnippet) {
+             setSnippets(prev => prev.slice(0, prev.length -1));
+        }
+        setStep(prevStep);
+    }
+
+    if (step === 'sign') goBack('hand', true);
+    if (step === 'gender') goBack('sign', true);
+    if (step === 'dependents') goBack('gender', true);
+    if (step === 'lifeStage') goBack('dependents', false);
+    if (step === 'religion') goBack('lifeStage', false);
+    if (step === 'focus') goBack('religion', true);
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -154,6 +178,8 @@ export default function ReadingPage() {
             hand: values.hand,
             astrologicalSign: values.astrologicalSign,
             gender: values.gender,
+            dependents: values.dependents,
+            lifeStage: values.lifeStage,
             religion: values.religion,
             readingFocus: values.readingFocus,
             planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
@@ -187,7 +213,8 @@ export default function ReadingPage() {
     if (currentStep === 'report' || currentStep === 'loading') return null;
 
     const config = stepConfig[currentStep as keyof Omit<typeof stepConfig, 'loading' | 'report'>];
-    
+    const currentSnippet = snippets.find(s => s.type === config.field);
+
     const renderField = () => {
       switch(currentStep) {
         case 'hand':
@@ -252,6 +279,46 @@ export default function ReadingPage() {
                 </FormControl>
                 <SelectContent>
                     {genders.map(gender => <SelectItem key={gender} value={gender}>{gender}</SelectItem>)}
+                </SelectContent>
+                </Select>
+                <FormMessage />
+            </FormItem>
+            )}
+          />
+        case 'dependents':
+            return <FormField
+            control={form.control}
+            name="dependents"
+            render={({ field }) => (
+            <FormItem>
+                <Select onValueChange={(value) => onValueChange('dependents', value)} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger>
+                    <SelectValue placeholder="Select an answer..." />
+                    </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {dependentsOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
+                </SelectContent>
+                </Select>
+                <FormMessage />
+            </FormItem>
+            )}
+          />
+        case 'lifeStage':
+            return <FormField
+            control={form.control}
+            name="lifeStage"
+            render={({ field }) => (
+            <FormItem>
+                <Select onValueChange={(value) => onValueChange('lifeStage', value)} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger>
+                    <SelectValue placeholder="Select an answer..." />
+                    </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                 </SelectContent>
                 </Select>
                 <FormMessage />
@@ -323,10 +390,10 @@ export default function ReadingPage() {
             <config.icon className="h-6 w-6 text-accent" />
             <CardTitle className="font-headline text-3xl">{config.title}</CardTitle>
           </div>
-           {snippets.length > 0 && (
+           {currentSnippet && (
             <CardDescription className="italic text-primary">
               <Sparkles className="inline-block h-4 w-4 mr-1" />
-              {snippets[snippets.length - 1].text}
+              {currentSnippet.text}
             </CardDescription>
           )}
         </CardHeader>
