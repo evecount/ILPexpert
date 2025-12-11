@@ -518,9 +518,9 @@ export default function ReadingPage() {
         }
         
         return (
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
             {/* Left side: Palm Image and Snippet Overlay */}
-            <div className="relative w-full aspect-[4/5] max-w-md mx-auto">
+            <div className="relative w-full aspect-square max-w-md mx-auto">
                 <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
                 </div>
@@ -567,7 +567,7 @@ export default function ReadingPage() {
             </div>
 
             {/* Right side: Question */}
-            <div className="relative h-96 flex items-center">
+            <div className="relative h-auto md:h-96 flex items-center">
                  <AnimatePresence>
                     {error && (
                         <motion.div
@@ -642,5 +642,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
-    
