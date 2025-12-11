@@ -8,6 +8,12 @@ import { CardContent } from '@/components/ui/card';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
+  const today = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -25,11 +31,12 @@ export default function Home() {
               />
             )}
             <div className="relative z-10 max-w-3xl mx-auto">
+              <p className="font-headline text-accent md:text-xl mb-2">{today}</p>
               <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4 tracking-wider">
-                Unveil Your Destiny
+                Your Free Daily Reading
               </h1>
               <p className="text-lg md:text-xl text-foreground/80">
-                Cross the digital threshold and let our AI mystic gaze into your palm. Upload an image to begin your journey and receive a free glimpse into what your future holds.
+                Cross the digital threshold and let our AI mystic gaze into your palm. A new destiny awaits every day. Upload an image to begin.
               </p>
             </div>
         </div>
