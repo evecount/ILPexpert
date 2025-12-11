@@ -21,7 +21,7 @@ import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Progress } from "@/components/ui/progress";
-import { Input } from '@/components/ui/input';
+import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
 import { useFirestore } from '@/firebase';
