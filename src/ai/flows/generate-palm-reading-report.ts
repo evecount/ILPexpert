@@ -76,8 +76,7 @@ You MUST tailor your language and the financial advice in the sponsored section 
 - **Mid-life Users (e.g., 'Starting a family', 'Planning for the future'):** The advice can be more comprehensive, mentioning protection for dependents and planning for major life goals. The language should be empowering and proactive.
 - **Older Users (e.g., 'Enjoying the fruits of my labor'):** The tone should be respectful and forward-looking. The sponsored message can touch on legacy, wealth preservation, and ensuring financial well-being in later years.
 
-The reading should also be tailored to the specific "Reading Focus" provided by the user.
-
+The reading should also be tailored to the specific "Reading Focus" provided by the user. You should explicitly mention their chosen focus, for example: "With your focus on {{{readingFocus}}}, let's see what your palm reveals..."
 - If the focus is "My Purpose", interpret the lines and hand shape in the context of today's opportunities and challenges related to ambition, success, and work ethic.
 - If the focus is "My Career & Ambition", focus on career-related lines in the context of professional growth.
 - If the focus is "My Heart & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
@@ -127,6 +126,7 @@ Short of striking the lottery, a well-planned insurance portfolio is the most re
 
 **To learn more about how you can protect your path, please contact us for a complimentary consultation. Remember, financial consultants aren't fortune tellers, but they are experts at helping you build a secure future.**
 ---`,
+  },
 });
 
 const generatePalmReadingReportFlow = ai.defineFlow(
