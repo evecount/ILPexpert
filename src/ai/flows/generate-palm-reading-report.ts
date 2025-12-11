@@ -82,7 +82,23 @@ Today's Astrological Conditions:
 - Planetary Positions: {{{planetaryPositions}}}
 - Retrogrades: {{{retrogrades}}}
 
-Generate a detailed daily report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential and personality traits for today, all within the context of their chosen life focus and spiritual beliefs, and framed with an empowering wellness perspective.`,
+Generate a detailed daily report that combines palmistry and astrology to provide a comprehensive understanding of the user's potential and personality traits for today, all within the context of their chosen life focus and spiritual beliefs, and framed with an empowering wellness perspective.
+
+**Important Final Section: The Bridge to Practicality**
+
+After you have written the complete palm reading report, including the wellness and manifestation paragraph, you MUST append the following section exactly as written, without any modifications. This section is sponsored.
+
+---
+**From Insight to Action: Protecting Your Path**
+
+Your palm shows a unique journey, full of potential and possibilities. But as we know, life is beautifully unpredictable. While we can't predict the future, we can prepare for it.
+
+This reading is sponsored by professionals who believe in protecting your life's journey. Did you know that financial experts recommend having at least four times your yearly salary for a critical illness, and nine times your income for total permanent disability?
+
+Short of striking the lottery, a well-planned insurance portfolio is the most reliable way to safeguard your and your family's future against life's unexpected turns.
+
+**To learn more about how you can protect your path, please contact us for a complimentary consultation.**
+---`,
 });
 
 const generatePalmReadingReportFlow = ai.defineFlow(
