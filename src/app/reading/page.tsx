@@ -504,7 +504,7 @@ export default function ReadingPage() {
                 <p className="text-lg text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
             </div>
             
-            <div className="prose prose-lg dark:prose-invert max-w-none text-white/90 font-body p-8 rounded-lg"
+             <div className="prose prose-lg dark:prose-invert max-w-none"
                  dangerouslySetInnerHTML={{ __html: processedReport }} />
 
             <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
