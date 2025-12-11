@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -37,41 +37,46 @@ const readingFocusOptions = [
 ];
 
 const formSchema = z.object({
-  hand: z.enum(["Left", "Right"]),
-  astrologicalSign: z.string().min(1, "Please select your sign"),
-  gender: z.string().min(1, "Please select your gender"),
-  dependents: z.string().min(1, "Please select an option"),
-  lifeStage: z.string().min(1, "Please select an option"),
-  financialPath: z.string().min(1, "Please select an option"),
-  religion: z.string().min(1, "Please select an option"),
-  readingFocus: z.string().min(1, "Please select a focus"),
-  email: z.string().email("Please enter a valid email address"),
+  hand: z.enum(["Left", "Right"]).optional(),
+  astrologicalSign: z.string().optional(),
+  gender: z.string().optional(),
+  dependents: z.string().optional(),
+  lifeStage: z.string().optional(),
+  financialPath: z.string().optional(),
+  religion: z.string().optional(),
+  readingFocus: z.string().optional(),
+  email: z.string().email("Please enter a valid email address").optional(),
 });
 
 type ReadingStep = 'hand' | 'sign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'focus' | 'email' | 'loading' | 'report';
-type Snippet = { type: 'hand' | 'astrologicalSign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'religion' | 'readingFocus' | 'email', text: string };
+type Snippet = { type: ReadingStep, text: string };
 
-const stepConfig = {
-  hand: { next: 'sign' as ReadingStep, progress: 10, title: 'Which Hand?', icon: Hand, field: 'hand' as const },
-  sign: { next: 'gender' as ReadingStep, progress: 20, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
-  gender: { next: 'dependents' as ReadingStep, progress: 30, title: 'Your Gender', icon: User, field: 'gender' as const },
-  dependents: { next: 'lifeStage' as ReadingStep, progress: 40, title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' as const },
-  lifeStage: { next: 'financialPath' as ReadingStep, progress: 50, title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' as const },
-  financialPath: { next: 'religion' as ReadingStep, progress: 60, title: 'Your Financial Path', icon: PiggyBank, field: 'financialPath' as const },
-  religion: { next: 'focus' as ReadingStep, progress: 70, title: 'Your Spirituality', icon: HandHeart, field: 'religion' as const },
-  focus: { next: 'email' as ReadingStep, progress: 80, title: 'Which aspect of your life is on your mind today?', icon: Sparkles, field: 'readingFocus' as const },
-  email: { next: 'loading' as ReadingStep, progress: 90, title: 'Where should we send your reading?', icon: Mail, field: 'email' as const },
-  loading: { progress: 95 },
-  report: { progress: 100 },
-}
+const steps: ReadingStep[] = ['hand', 'sign', 'gender', 'dependents', 'lifeStage', 'financialPath', 'religion', 'focus', 'email'];
+
+const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof formSchema> }> = {
+  hand: { title: 'Which Hand?', icon: Hand, field: 'hand' },
+  sign: { title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' },
+  gender: { title: 'Your Gender', icon: User, field: 'gender' },
+  dependents: { title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' },
+  lifeStage: { title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' },
+  financialPath: { title: 'Your Financial Path', icon: PiggyBank, field: 'financialPath' },
+  religion: { title: 'Your Spirituality', icon: HandHeart, field: 'religion' },
+  focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
+  email: { title: 'Get Your Full Reading', icon: Mail, field: 'email' },
+  loading: { title: 'Loading', icon: LoaderCircle, field: 'email' }, // not used
+  report: { title: 'Report', icon: BookOpen, field: 'email' }, // not used
+};
+
 
 export default function ReadingPage() {
-  const [step, setStep] = useState<ReadingStep>('hand');
+  const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [palmImageUri, setPalmImageUri] = useState<string | null>(null);
   const [fullReport, setFullReport] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isSnippetLoading, setIsSnippetLoading] = useState(false);
+  const [isSnippetLoading, setIsSnippetLoading] = useState<ReadingStep | null>(null);
   const [snippets, setSnippets] = useState<Snippet[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [view, setView] = useState<'form' | 'loading' | 'report'>('form');
   const router = useRouter();
   const { toast } = useToast();
 
@@ -94,15 +99,15 @@ export default function ReadingPage() {
     }
   }, [router, toast]);
   
-  const handleAISubmitError = (err: unknown, fallbackStep: ReadingStep) => {
+  const handleAISubmitError = (err: unknown) => {
     console.error(err);
     let errorMessage = 'An unknown error occurred.';
     if (err instanceof Error) {
-      if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
-        errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
-      } else {
-        errorMessage = `An error occurred while generating your reading. ${err.message}`;
-      }
+        if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded')) {
+            errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
+        } else {
+            errorMessage = `An error occurred while generating your reading. Please try again.`;
+        }
     }
     setError(errorMessage);
     toast({
@@ -110,102 +115,80 @@ export default function ReadingPage() {
       title: 'Generation Failed',
       description: 'There was an issue communicating with the AI. Please try again.',
     });
-    setStep(fallbackStep);
   }
 
-  const handleSnippetAndNextStep = async (field: keyof z.infer<typeof formSchema>, value: string) => {
+  const handleValueChange = async (field: keyof z.infer<typeof formSchema>, value: string) => {
     if (!palmImageUri) return;
+    
+    form.setValue(field, value, { shouldValidate: true });
+    
+    const stepEnum = field as ReadingStep;
+    
+    setSnippets(prev => prev.filter(s => s.type !== stepEnum));
+    setIsSnippetLoading(stepEnum);
 
-    setIsSnippetLoading(true);
     try {
       const result = await generateReadingSnippet({
         palmImageUri: palmImageUri,
-        contextType: field,
+        contextType: stepEnum,
         contextValue: value,
       });
-      setSnippets(prev => [...prev, { type: field, text: result.snippet }]);
-      const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>]?.next;
-      if (nextStep) {
-        setStep(nextStep);
+      setSnippets(prev => [...prev, { type: stepEnum, text: result.snippet }]);
+      
+      if (currentStepIndex < steps.length - 1) {
+        setCurrentStepIndex(currentStepIndex + 1);
       }
+      
     } catch (err) {
-       handleAISubmitError(err, step as ReadingStep);
+       handleAISubmitError(err);
     } finally {
-      setIsSnippetLoading(false);
+      setIsSnippetLoading(null);
     }
-  };
-  
-  const onValueChange = async (field: keyof z.infer<typeof formSchema>, value: string) => {
-    form.setValue(field, value);
-    const isValid = await form.trigger(field);
-    if(isValid) {
-        if(field === 'readingFocus' || field === 'email') {
-             // For focus and email, we don't auto-advance, we wait for the submit button
-            const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>]?.next;
-            if (nextStep && field === 'readingFocus') {
-                setStep(nextStep);
-            }
-        } else {
-            await handleSnippetAndNextStep(field, value);
-        }
-    }
-  };
-
-  const handlePreviousStep = () => {
-    // We always pop a snippet when going back now
-    const goBack = (prevStep: ReadingStep) => {
-        setSnippets(prev => prev.slice(0, prev.length -1));
-        setStep(prevStep);
-    }
-
-    if (step === 'sign') goBack('hand');
-    if (step === 'gender') goBack('sign');
-    if (step === 'dependents') goBack('gender');
-    if (step === 'lifeStage') goBack('dependents');
-    if (step === 'financialPath') goBack('lifeStage');
-    if (step === 'religion') goBack('financialPath');
-    if (step === 'focus') goBack('religion');
-    if (step === 'email') goBack('focus');
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const isEmailValid = await form.trigger('email');
-    if(!isEmailValid || !palmImageUri) return;
+    const finalValues = form.getValues();
+    if (!palmImageUri || Object.values(finalValues).some(v => v === undefined)) {
+        toast({
+            variant: "destructive",
+            title: "Incomplete Information",
+            description: "Please answer all questions before generating the report.",
+        });
+        return;
+    }
 
-    setIsSnippetLoading(true);
+    setIsSubmitting(true);
+    setView('loading');
+    setError(null);
+    
     try {
-        const result = await generateReadingSnippet({ palmImageUri, contextType: 'email', contextValue: values.email });
-        setSnippets(prev => [...prev, { type: 'email', text: result.snippet }]);
-        setStep('loading');
-        setError(null);
         const todaysDate = new Date();
         const reportInput = {
             palmImageUri: palmImageUri,
-            hand: values.hand,
-            astrologicalSign: values.astrologicalSign,
-            gender: values.gender,
-            dependents: values.dependents,
-            lifeStage: values.lifeStage,
-            financialPath: values.financialPath,
-            religion: values.religion,
-            readingFocus: values.readingFocus,
-            email: values.email,
+            hand: finalValues.hand!,
+            astrologicalSign: finalValues.astrologicalSign!,
+            gender: finalValues.gender!,
+            dependents: finalValues.dependents!,
+            lifeStage: finalValues.lifeStage!,
+            financialPath: finalValues.financialPath!,
+            religion: finalValues.religion!,
+            readingFocus: finalValues.readingFocus!,
+            email: finalValues.email!,
             planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
             retrogrades: "Mercury in Retrograde",
         };
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
-        setStep('report');
+        setView('report');
     } catch (err) {
-      handleAISubmitError(err, 'email');
+      handleAISubmitError(err);
+      setView('form');
     } finally {
-        setIsSnippetLoading(false);
+        setIsSubmitting(false);
     }
   }
 
-  const handlePrint = () => {
-    window.print();
-  }
+  const handlePrint = () => window.print();
 
   const handleCopy = () => {
     if (fullReport) {
@@ -217,257 +200,90 @@ export default function ReadingPage() {
     }
   }
 
-  const renderFormStep = (currentStep: ReadingStep) => {
-    if (currentStep === 'report' || currentStep === 'loading') return null;
+  const handleBack = (index: number) => {
+    const stepToReset = steps[index];
+    const field = stepConfig[stepToReset].field;
+    form.resetField(field);
+    setSnippets(prev => prev.filter(s => s.type !== stepToReset));
+    setCurrentStepIndex(index);
+  }
 
-    const config = stepConfig[currentStep as keyof Omit<typeof stepConfig, 'loading' | 'report'>];
-    const currentSnippet = snippets.find(s => s.type === config.field);
+  const renderFormStep = (step: ReadingStep, index: number) => {
+    const config = stepConfig[step];
+    const fieldName = config.field;
+    const isCompleted = form.watch(fieldName) !== undefined;
 
     const renderField = () => {
-      switch(currentStep) {
+      switch(step) {
         case 'hand':
-          return <FormField
-            control={form.control}
-            name="hand"
-            render={({ field }) => (
-            <FormItem>
-                <RadioGroup onValueChange={(value) => onValueChange('hand', value)} defaultValue={field.value} className="flex gap-4">
-                  <FormItem className="flex items-center space-x-3 space-y-0">
-                    <FormControl>
-                      <RadioGroupItem value="Left" />
-                    </FormControl>
-                    <FormLabel className="font-normal text-lg">
-                      Left Hand
-                    </FormLabel>
-                  </FormItem>
-                   <FormItem className="flex items-center space-x-3 space-y-0">
-                    <FormControl>
-                      <RadioGroupItem value="Right" />
-                    </FormControl>
-                    <FormLabel className="font-normal text-lg">
-                      Right Hand
-                    </FormLabel>
-                  </FormItem>
-                </RadioGroup>
-                <FormMessage />
-            </FormItem>
-            )}
-          />
+          return <RadioGroup onValueChange={(v) => handleValueChange('hand', v)} value={form.watch('hand')} className="flex gap-4">
+              <FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="Left" /></FormControl><FormLabel className="font-normal text-lg">Left Hand</FormLabel></FormItem>
+              <FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="Right" /></FormControl><FormLabel className="font-normal text-lg">Right Hand</FormLabel></FormItem>
+          </RadioGroup>;
         case 'sign':
-          return <FormField
-            control={form.control}
-            name="astrologicalSign"
-            render={({ field }) => (
-            <FormItem>
-                <Select onValueChange={(value) => onValueChange('astrologicalSign', value)} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger>
-                        <SelectValue placeholder="Select your sign..." />
-                    </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {astrologicalSigns.map(sign => <SelectItem key={sign} value={sign}>{sign}</SelectItem>)}
-                </SelectContent>
-                </Select>
-                <FormMessage />
-            </FormItem>
-            )}
-          />
+          return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
         case 'gender':
-          return <FormField
-            control={form.control}
-            name="gender"
-            render={({ field }) => (
-            <FormItem>
-                <Select onValueChange={(value) => onValueChange('gender', value)} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger>
-                    <SelectValue placeholder="Select your gender..." />
-                    </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {genders.map(gender => <SelectItem key={gender} value={gender}>{gender}</SelectItem>)}
-                </SelectContent>
-                </Select>
-                <FormMessage />
-            </FormItem>
-            )}
-          />
+          return <Select onValueChange={(v) => handleValueChange('gender', v)} value={form.watch('gender')}><SelectTrigger><SelectValue placeholder="Select your gender..." /></SelectTrigger><SelectContent>{genders.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select>;
         case 'dependents':
-            return <FormField
-            control={form.control}
-            name="dependents"
-            render={({ field }) => (
-            <FormItem>
-                <Select onValueChange={(value) => onValueChange('dependents', value)} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger>
-                    <SelectValue placeholder="Select an answer..." />
-                    </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {dependentsOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
-                </SelectContent>
-                </Select>
-                <FormMessage />
-            </FormItem>
-            )}
-          />
+          return <Select onValueChange={(v) => handleValueChange('dependents', v)} value={form.watch('dependents')}><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{dependentsOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'lifeStage':
-            return <FormField
-            control={form.control}
-            name="lifeStage"
-            render={({ field }) => (
-            <FormItem>
-                <Select onValueChange={(value) => onValueChange('lifeStage', value)} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger>
-                    <SelectValue placeholder="Select an answer..." />
-                    </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
-                </SelectContent>
-                </Select>
-                <FormMessage />
-            </FormItem>
-            )}
-          />
+          return <Select onValueChange={(v) => handleValueChange('lifeStage', v)} value={form.watch('lifeStage')}><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'financialPath':
-            return <FormField
-            control={form.control}
-            name="financialPath"
-            render={({ field }) => (
-            <FormItem>
-                <Select onValueChange={(value) => onValueChange('financialPath', value)} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger>
-                    <SelectValue placeholder="Select an answer..." />
-                    </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
-                </SelectContent>
-                </Select>
-                <FormMessage />
-            </FormItem>
-            )}
-          />
+          return <Select onValueChange={(v) => handleValueChange('financialPath', v)} value={form.watch('financialPath')}><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'religion':
-          return <FormField
-            control={form.control}
-            name="religion"
-            render={({ field }) => (
-            <FormItem>
-                <Select onValueChange={(value) => onValueChange('religion', value)} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger>
-                    <SelectValue placeholder="Select your belief system..." />
-                    </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
-                </SelectContent>
-                </Select>
-                <FormMessage />
-            </FormItem>
-            )}
-          />
+          return <Select onValueChange={(v) => handleValueChange('religion', v)} value={form.watch('religion')}><SelectTrigger><SelectValue placeholder="Select your belief system..." /></SelectTrigger><SelectContent>{religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'focus':
-          return <FormField
-            control={form.control}
-            name="readingFocus"
-            render={({ field }) => (
-              <FormItem>
-                <Select onValueChange={(value) => onValueChange('readingFocus', value)} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Choose a focus..." />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {readingFocusOptions.map(opt => (
-                      <SelectItem key={opt.value} value={opt.value}>
-                        <div className="flex items-center gap-2">
-                            <opt.icon className="h-4 w-4 text-muted-foreground" />
-                            <span>{opt.label}</span>
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          return <Select onValueChange={(v) => handleValueChange('readingFocus', v)} value={form.watch('readingFocus')}><SelectTrigger><SelectValue placeholder="Choose a focus..." /></SelectTrigger><SelectContent>{readingFocusOptions.map(opt => <SelectItem key={opt.value} value={opt.value}><div className="flex items-center gap-2"><opt.icon className="h-4 w-4 text-muted-foreground" /><span>{opt.label}</span></div></SelectItem>)}</SelectContent></Select>;
         case 'email':
-          return <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-            <FormItem>
-                <Input {...field} placeholder="your.email@example.com" />
-                <FormMessage />
-            </FormItem>
-            )}
-          />
+          return <FormField control={form.control} name="email" render={({ field }) => (
+            <div className="flex gap-2">
+              <Input {...field} onBlur={(e) => { field.onBlur(); handleValueChange('email', e.target.value); }} placeholder="your.email@example.com" />
+            </div>
+          )} />;
         default: return null;
       }
     }
     
     return (
       <motion.div
-        key={currentStep}
-        initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -50 }}
-        transition={{ duration: 0.3 }}
-        className="w-full"
+        key={step}
+        layout
+        initial={{ opacity: 0, y: 30, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, type: "spring" }}
       >
-        <CardHeader>
-          <div className="flex items-center gap-3 mb-2">
-            <config.icon className="h-6 w-6 text-accent" />
-            <CardTitle className="font-headline text-3xl">{config.title}</CardTitle>
-          </div>
-           {currentSnippet && (
-            <CardDescription className="italic text-primary">
-              <Sparkles className="inline-block h-4 w-4 mr-1" />
-              {currentSnippet.text}
-            </CardDescription>
-          )}
-        </CardHeader>
-        <CardContent>
-          {isSnippetLoading ? (
-             <div className="flex items-center gap-2 text-muted-foreground"><LoaderCircle className="w-4 h-4 animate-spin" /> Fetching insight...</div>
-          ) : renderField()}
-        </CardContent>
-        <CardFooter className="flex justify-between">
-          <Button variant="outline" onClick={handlePreviousStep} disabled={currentStep === 'hand' || isSnippetLoading}>
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back
-          </Button>
-          {currentStep === 'email' && (
-             <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isSnippetLoading}>Generate My Daily Reading</Button>
-          )}
-        </CardFooter>
+        <Card className="overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div className="flex items-center gap-3">
+              <config.icon className="h-6 w-6 text-accent" />
+              <CardTitle className="font-headline text-2xl">{config.title}</CardTitle>
+            </div>
+            {isCompleted && <Button variant="ghost" size="sm" onClick={() => handleBack(index)}>Change</Button>}
+          </CardHeader>
+          <CardContent>
+            {renderField()}
+            <FormField control={form.control} name={fieldName} render={() => <FormMessage className="mt-2"/>} />
+          </CardContent>
+        </Card>
       </motion.div>
     );
   }
 
   const renderContent = () => {
-    switch (step) {
+    switch (view) {
       case 'loading':
         return (
           <div className="flex flex-col items-center gap-6 p-12 text-center">
             <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
             <h2 className="font-headline text-3xl">Conjuring Your Reading...</h2>
             <p className="text-muted-foreground max-w-md">The celestial energies are aligning. Our AI mystic is weaving together the threads of your past, present, and future from your palm and the stars.</p>
-             <Progress value={stepConfig[step].progress} className="w-[60%]" />
+            <Progress value={95} className="w-[60%]" />
           </div>
         );
       case 'report':
         return (
-          <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}}>
-            <Card className="w-full max-w-4xl mx-auto shadow-2xl">
+          <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto">
+            <Card className="w-full shadow-2xl">
               <CardHeader className="text-center bg-muted/30 p-8 rounded-t-lg">
                   <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                   <CardTitle className="font-headline text-4xl">Your Daily Reading</CardTitle>
@@ -479,37 +295,77 @@ export default function ReadingPage() {
                 </div>
               </CardContent>
                <CardFooter className="flex-col sm:flex-row gap-4 p-8 justify-center border-t">
-                  <Button onClick={handleCopy} variant="outline">
-                    <Copy className="mr-2 h-4 w-4" /> Copy Report
-                  </Button>
-                  <Button onClick={handlePrint} variant="outline">
-                    <Printer className="mr-2 h-4 w-4" /> Print / Save PDF
-                  </Button>
+                  <Button onClick={handleCopy} variant="outline"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
+                  <Button onClick={handlePrint} variant="outline"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
                   <Button onClick={() => router.push('/')}>Get Another Reading Tomorrow</Button>
               </CardFooter>
             </Card>
           </motion.div>
         );
-      default: // All form steps
+      case 'form':
+        const completedSteps = steps.filter(step => form.watch(stepConfig[step].field) !== undefined).length;
+        const progress = (completedSteps / steps.length) * 100;
+        const allAnswered = completedSteps === steps.length;
+        
         return (
-            <Card className="w-full max-w-lg mx-auto shadow-2xl overflow-hidden">
-                <div className="flex">
-                    <div className="w-1/3 bg-muted/30 p-8 hidden md:flex flex-col items-center justify-center">
-                        {palmImageUri && (
-                            <Image src={palmImageUri} alt="Your palm" width={150} height={150} className="rounded-lg mx-auto border-2 shadow-md" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+            <div className="md:col-span-1 md:sticky top-24 self-start">
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl">Your Journey So Far</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="relative aspect-square w-full max-w-xs mx-auto rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
+                            {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
+                        </div>
+                        <Progress value={progress} className="w-full" />
+                        <AnimatePresence>
+                        {snippets.map((snippet) => {
+                            const Icon = stepConfig[snippet.type]?.icon || Sparkles;
+                            return (
+                                <motion.div
+                                    key={snippet.type}
+                                    layout
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, x: -10 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="text-sm p-3 bg-muted/50 rounded-md flex gap-3 items-start"
+                                >
+                                    <Icon className="w-4 h-4 mt-0.5 text-accent shrink-0" />
+                                    <p className="italic">{snippet.text}</p>
+                                </motion.div>
+                            )
+                        })}
+                        </AnimatePresence>
+                         {isSnippetLoading && (
+                            <div className="flex items-center gap-2 text-muted-foreground"><LoaderCircle className="w-4 h-4 animate-spin" /> Fetching insight...</div>
                         )}
-                        <p className="font-semibold text-center mt-4">Your Palm</p>
-                    </div>
-                    <div className="w-full md:w-2/3">
-                        <Form {...form}>
-                            <AnimatePresence mode="wait">
-                                {renderFormStep(step)}
-                            </AnimatePresence>
-                        </Form>
-                    </div>
-                </div>
-                <Progress value={stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report'>].progress} className="h-1 rounded-none" />
-            </Card>
+                    </CardContent>
+                </Card>
+            </div>
+            <div className="md:col-span-2 space-y-6">
+                <Form {...form}>
+                    <AnimatePresence>
+                        {steps.slice(0, currentStepIndex + 1).map((step, index) => renderFormStep(step, index))}
+                    </AnimatePresence>
+                </Form>
+                 {allAnswered && (
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+                        <Card className="bg-gradient-to-br from-card to-secondary/30 shadow-md text-center p-8">
+                            <CardHeader>
+                                <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
+                                <CardTitle className="font-headline text-3xl">Ready for Your Reading?</CardTitle>
+                                <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
+                            </CardHeader>
+                            <CardFooter className="justify-center">
+                                <Button onClick={onSubmit} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
+                            </CardFooter>
+                        </Card>
+                    </motion.div>
+                 )}
+            </div>
+        </div>
         );
     }
   };
@@ -519,7 +375,7 @@ export default function ReadingPage() {
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
         {error && (
-            <div className="max-w-2xl mx-auto mb-8">
+            <div className="max-w-4xl mx-auto mb-8">
                 <div className="bg-destructive/10 border-l-4 border-destructive text-destructive-foreground p-4" role="alert">
                     <div className="flex items-center">
                         <AlertCircle className="h-5 w-5 mr-2" />
