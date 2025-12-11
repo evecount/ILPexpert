@@ -552,6 +552,27 @@ export default function ReadingPage() {
         
         return (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+            <div className="md:col-span-2 space-y-6">
+                <Form {...form}>
+                    <AnimatePresence mode="popLayout">
+                        {steps.slice(0, currentStepIndex + 1).map((step, index) => renderFormStep(step, index))}
+                    </AnimatePresence>
+                </Form>
+                 {allAnswered && (
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+                        <GlowingCard className="text-center p-8">
+                            <CardHeader>
+                                <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
+                                <CardTitle className="font-headline text-3xl">Ready for Your Reading?</CardTitle>
+                                <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
+                            </CardHeader>
+                            <CardFooter className="justify-center">
+                                <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
+                            </CardFooter>
+                        </GlowingCard>
+                    </motion.div>
+                 )}
+            </div>
             <div className="md:col-span-1 md:sticky top-24 self-start">
                 <Card className="bg-card/70 backdrop-blur-sm">
                     <CardHeader>
@@ -589,27 +610,6 @@ export default function ReadingPage() {
                         )}
                     </CardContent>
                 </Card>
-            </div>
-            <div className="md:col-span-2 space-y-6">
-                <Form {...form}>
-                    <AnimatePresence mode="popLayout">
-                        {steps.slice(0, currentStepIndex + 1).map((step, index) => renderFormStep(step, index))}
-                    </AnimatePresence>
-                </Form>
-                 {allAnswered && (
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                        <GlowingCard className="text-center p-8">
-                            <CardHeader>
-                                <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
-                                <CardTitle className="font-headline text-3xl">Ready for Your Reading?</CardTitle>
-                                <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
-                            </CardHeader>
-                            <CardFooter className="justify-center">
-                                <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
-                            </CardFooter>
-                        </GlowingCard>
-                    </motion.div>
-                 )}
             </div>
         </div>
         );
