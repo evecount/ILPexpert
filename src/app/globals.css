@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 300 47% 96%;
+    --background: 262 30% 96%;
     --foreground: 262 30% 20%;
-    --card: 300 40% 99%;
+    --card: 262 40% 99%;
     --card-foreground: 262 30% 20%;
-    --popover: 300 40% 99%;
+    --popover: 262 40% 99%;
     --popover-foreground: 262 30% 20%;
-    --primary: 262 52% 47%;
+    --primary: 262 62% 57%; /* Softer Purple */
     --primary-foreground: 300 100% 99%;
-    --secondary: 300 25% 90%;
-    --secondary-foreground: 262 52% 47%;
-    --muted: 300 25% 90%;
+    --secondary: 262 25% 90%;
+    --secondary-foreground: 262 62% 57%;
+    --muted: 262 25% 90%;
     --muted-foreground: 262 20% 50%;
-    --accent: 174 100% 29%;
-    --accent-foreground: 174 50% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 300 20% 88%;
-    --input: 300 20% 88%;
-    --ring: 262 52% 47%;
+    --accent: 180 55% 45%; /* Deep Teal */
+    --accent-foreground: 180 50% 98%;
+    --destructive: 340 84.2% 60.2%; /* Softer Red/Pink for destructive */
+    --destructive-foreground: 340 0% 98%;
+    --border: 262 20% 88%;
+    --input: 262 20% 88%;
+    --ring: 262 62% 57%;
     --radius: 0.5rem;
   }
 
@@ -33,19 +33,19 @@
     --card-foreground: 300 30% 92%;
     --popover: 262 25% 12%;
     --popover-foreground: 300 30% 92%;
-    --primary: 300 47% 96%;
-    --primary-foreground: 262 52% 47%;
+    --primary: 262 72% 67%; /* Vibrant Purple */
+    --primary-foreground: 262 20% 15%;
     --secondary: 262 20% 20%;
     --secondary-foreground: 300 30% 92%;
     --muted: 262 20% 20%;
     --muted-foreground: 300 20% 60%;
-    --accent: 174 80% 60%;
-    --accent-foreground: 174 100% 10%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --accent: 180 80% 60%; /* Vibrant Teal */
+    --accent-foreground: 180 100% 10%;
+    --destructive: 340 70% 50%; /* Softer Red/Pink for destructive */
+    --destructive-foreground: 340 0% 98%;
     --border: 262 20% 25%;
     --input: 262 20% 25%;
-    --ring: 300 47% 96%;
+    --ring: 262 72% 67%;
   }
 }
 
