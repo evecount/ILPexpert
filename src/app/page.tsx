@@ -30,8 +30,8 @@ export default function Home() {
             </div>
         </div>
 
-        <GlowingCard className="max-w-4xl mx-auto">
-          <CardContent className="p-6 md:p-10">
+        <GlowingCard>
+          <CardContent className="p-6 md:p-10 bg-card/70 backdrop-blur-sm rounded-lg">
             <ImageUploader />
           </CardContent>
         </GlowingCard>
