@@ -10,6 +10,11 @@ import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
 import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Label } from "@/components/ui/label"
+import { cn } from '@/lib/utils';
+import { motion, AnimatePresence } from 'framer-motion';
+
 
 export default function ImageUploader() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -19,6 +24,7 @@ export default function ImageUploader() {
   const [previewReport, setPreviewReport] = useState<string | null>(null);
   const [isPreviewable, setIsPreviewable] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [selectedHand, setSelectedHand] = useState<'Left' | 'Right' | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const { toast } = useToast();
@@ -105,7 +111,9 @@ export default function ImageUploader() {
 
   const onDragOver = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    setIsDragging(true);
+    if (selectedHand) {
+      setIsDragging(true);
+    }
   };
 
   const onDragLeave = (e: DragEvent<HTMLDivElement>) => {
@@ -115,15 +123,19 @@ export default function ImageUploader() {
 
   const onDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) {
-      handleFileSelect(file);
+    if (selectedHand) {
+      setIsDragging(false);
+      const file = e.dataTransfer.files?.[0];
+      if (file) {
+        handleFileSelect(file);
+      }
     }
   };
 
   const openFileDialog = () => {
-    fileInputRef.current?.click();
+    if (selectedHand) {
+      fileInputRef.current?.click();
+    }
   };
 
   const resetUploader = () => {
@@ -133,14 +145,17 @@ export default function ImageUploader() {
     setError(null);
     setIsLoading(false);
     setIsPreviewable(false);
+    setSelectedHand(null);
     if(fileInputRef.current) {
         fileInputRef.current.value = "";
     }
   };
   
   const handleGetFullReading = () => {
-    if (palmImage) {
+    if (palmImage && selectedHand) {
       localStorage.setItem('palmImageUri', palmImage);
+      const formData = { hand: selectedHand };
+      localStorage.setItem('palmReadingFormData', JSON.stringify(formData));
       router.push('/reading');
     }
   }
@@ -162,11 +177,9 @@ export default function ImageUploader() {
           description: 'Your reading preview has been shared.',
         });
       } catch (error) {
-        // This can happen if the user cancels the share dialog, so we can safely ignore it.
         console.log('Share was cancelled or failed', error);
       }
     } else {
-      // Fallback for browsers that don't support the Web Share API (e.g., most desktop browsers)
       navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
       toast({
         title: 'Copied to Clipboard!',
@@ -177,42 +190,97 @@ export default function ImageUploader() {
 
   return (
     <div className="w-full">
-      {!imagePreview && (
-        <div
-          className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors duration-300 ${isDragging ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50 hover:bg-muted'}`}
-          onDragOver={onDragOver}
-          onDragLeave={onDragLeave}
-          onDrop={onDrop}
-          onClick={openFileDialog}
-          role="button"
-          aria-label="Upload palm image"
+      <AnimatePresence mode="wait">
+      {!imagePreview ? (
+        <motion.div
+          key="selection"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          className="space-y-8"
         >
-          <input
-            type="file"
-            ref={fileInputRef}
-            onChange={onFileChange}
-            className="hidden"
-            accept="image/*"
-          />
-          <div className="flex flex-col items-center gap-4 text-muted-foreground">
-            <UploadCloud className="w-12 h-12 text-primary" />
-            <p className="font-headline text-xl font-semibold text-foreground">
-              Drag & drop your palm image here
-            </p>
-            <p>or click to browse files</p>
-            <p className="text-sm mt-2 font-semibold">Tip: For the best reading, take a clear photo with your fingers pointing up to the sky!</p>
-            <Button variant="outline" className="mt-2 pointer-events-none">
-                <Hand className="mr-2 h-4 w-4" />
-                Choose a File
-            </Button>
+          <div className="text-center">
+            <h2 className="font-headline text-2xl md:text-3xl font-bold mb-2">First, which hand will you reveal?</h2>
+            <p className="text-muted-foreground">Your choice determines the focus of your reading.</p>
           </div>
-        </div>
-      )}
+          <RadioGroup
+            onValueChange={(value: 'Left' | 'Right') => setSelectedHand(value)}
+            value={selectedHand || ''}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            <Label htmlFor="hand-left" className={cn(
+                "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
+                selectedHand === 'Left'
+                  ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
+                  : "border-border bg-card/50 hover:bg-card hover:border-accent"
+              )}>
+              <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
+              <span className="font-headline text-2xl mb-2">The Left Hand</span>
+              <span className="text-center text-sm font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
+            </Label>
+             <Label htmlFor="hand-right" className={cn(
+                "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
+                selectedHand === 'Right'
+                  ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
+                  : "border-border bg-card/50 hover:bg-card hover:border-accent"
+              )}>
+              <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
+              <span className="font-headline text-2xl mb-2">The Right Hand</span>
+              <span className="text-center text-sm font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
+            </Label>
+          </RadioGroup>
 
-      {imagePreview && (
-        <div className="flex flex-col md:flex-row gap-8 items-start">
+          <motion.div
+            initial={false}
+            animate={{ height: selectedHand ? 'auto' : 0, opacity: selectedHand ? 1 : 0 }}
+            className="overflow-hidden"
+          >
+            <div
+              className={cn(
+                `border-2 border-dashed rounded-lg p-8 text-center transition-colors duration-300`,
+                isDragging ? 'border-primary bg-primary/10' : 'border-border',
+                selectedHand ? 'cursor-pointer hover:border-primary/50 hover:bg-muted' : 'cursor-not-allowed opacity-50'
+              )}
+              onDragOver={onDragOver}
+              onDragLeave={onDragLeave}
+              onDrop={onDrop}
+              onClick={openFileDialog}
+              role="button"
+              aria-label="Upload palm image"
+            >
+              <input
+                type="file"
+                ref={fileInputRef}
+                onChange={onFileChange}
+                className="hidden"
+                accept="image/*"
+                disabled={!selectedHand}
+              />
+              <div className="flex flex-col items-center gap-4 text-muted-foreground">
+                <UploadCloud className="w-12 h-12 text-primary" />
+                <p className="font-headline text-xl font-semibold text-foreground">
+                  Drag & drop your palm image here
+                </p>
+                <p>or click to browse files</p>
+                <p className="text-sm mt-2 font-semibold">Tip: For the best reading, take a clear photo with your fingers pointing up to the sky!</p>
+                <Button variant="outline" className="mt-2 pointer-events-none">
+                    <Hand className="mr-2 h-4 w-4" />
+                    Choose a File
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+
+        </motion.div>
+      ) : (
+        <motion.div
+          key="preview"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="flex flex-col md:flex-row gap-8 items-start"
+        >
             <div className="w-full md:w-1/3">
-                <h3 className="font-headline text-2xl mb-4">Your Palm</h3>
+                <h3 className="font-headline text-2xl mb-4">Your {selectedHand} Hand</h3>
                 <div className="relative aspect-square w-full max-w-sm mx-auto rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                     <Image
                     src={imagePreview}
@@ -271,8 +339,9 @@ export default function ImageUploader() {
                     </GlowingCard>
                 )}
             </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }
