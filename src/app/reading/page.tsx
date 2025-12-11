@@ -558,16 +558,6 @@ export default function ReadingPage() {
                         </motion.div>
                     )}
                 </AnimatePresence>
-
-                {/* Progress Bar */}
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <Card className="bg-card/70 backdrop-blur-sm">
-                        <CardContent className="p-4">
-                             <Progress value={progress} className="w-full" />
-                             <p className="text-center text-sm text-muted-foreground mt-2">Step {currentStepIndex + 1} of {steps.length}</p>
-                        </CardContent>
-                    </Card>
-                </div>
             </div>
 
             {/* Right side: Question */}
@@ -648,3 +638,5 @@ export default function ReadingPage() {
     </div>
   );
 }
+
+    
