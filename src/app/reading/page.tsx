@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
@@ -14,7 +14,7 @@ import { GlowingCard } from "@/components/ui/glowing-card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -94,20 +94,69 @@ export default function ReadingPage() {
     },
   });
 
+  const getStepForField = (field: keyof z.infer<typeof formSchema>): ReadingStep => {
+    return contextTypeMap[field] || field as ReadingStep;
+  }
+
+  const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
+    if (!palmImageUri) return;
+    const stepEnum = getStepForField(field);
+    setIsSnippetLoading(stepEnum);
+    try {
+        const result = await generateReadingSnippet({
+            palmImageUri: palmImageUri,
+            // @ts-ignore
+            contextType: field,
+            contextValue: String(value),
+        });
+        setSnippets(prev => [...prev.filter(s => s.type !== stepEnum), { type: stepEnum, text: result.snippet }]);
+    } catch (err) {
+        handleAISubmitError(err);
+    } finally {
+        setIsSnippetLoading(null);
+    }
+  }, [palmImageUri]);
+
+
   useEffect(() => {
     const storedImage = localStorage.getItem('palmImageUri');
     if (!storedImage) {
-      toast({
-        variant: "destructive",
-        title: "No Image Found",
-        description: "Please upload a palm image first.",
-      });
+      toast({ variant: "destructive", title: "No Image Found", description: "Please upload a palm image first." });
       router.push('/');
     } else {
       setPalmImageUri(storedImage);
     }
+
+    // Load saved form data from local storage
+    const savedFormData = localStorage.getItem('palmReadingFormData');
+    if (savedFormData && storedImage) {
+        const data = JSON.parse(savedFormData);
+        let lastCompletedStepIndex = -1;
+        for (const [key, value] of Object.entries(data)) {
+            // @ts-ignore
+            if (value && form.getValues(key) !== value) {
+                // @ts-ignore
+                form.setValue(key, value, { shouldValidate: true });
+                // @ts-ignore
+                generateSnippet(key, value);
+                const stepIndex = steps.findIndex(s => {
+                    const configField = stepConfig[s].field;
+                    return Array.isArray(configField) ? configField.includes(key as any) : configField === key;
+                });
+                if (stepIndex > lastCompletedStepIndex) {
+                    lastCompletedStepIndex = stepIndex;
+                }
+            }
+        }
+        if (lastCompletedStepIndex < steps.length - 1) {
+            setCurrentStepIndex(lastCompletedStepIndex + 1);
+        } else {
+            setCurrentStepIndex(steps.length - 1);
+        }
+    }
+
   }, [router, toast]);
-  
+
   const handleAISubmitError = (err: unknown) => {
     console.error(err);
     let errorMessage = 'An unknown error occurred.';
@@ -131,44 +180,19 @@ export default function ReadingPage() {
     
     // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
+
+    // Save to local storage
+    const currentData = form.getValues();
+    localStorage.setItem('palmReadingFormData', JSON.stringify(currentData));
     
-    const contextTypeMap: Partial<Record<keyof z.infer<typeof formSchema>, ReadingStep>> = {
-      astrologicalSign: 'sign',
-      chineseZodiac: 'zodiac',
-      dependents: 'dependents',
-      lifeStage: 'lifeStage',
-      financialPath: 'financialPath',
-      religion: 'religion',
-      readingFocus: 'focus',
-      email: 'contact',
-      consentToCall: 'contact',
-    };
-    const stepEnum = contextTypeMap[field] || field as ReadingStep;
+    const stepEnum = getStepForField(field);
     
     setSnippets(prev => prev.filter(s => s.type !== stepEnum));
-    setIsSnippetLoading(stepEnum);
-
-    try {
-      const result = await generateReadingSnippet({
-        palmImageUri: palmImageUri,
-        // @ts-ignore
-        contextType: field,
-        contextValue: String(value),
-      });
-      // @ts-ignore
-      setSnippets(prev => [...prev.filter(s => s.type !== stepEnum), { type: stepEnum, text: result.snippet }]);
+    await generateSnippet(field, value);
       
-      const currentStep = steps[currentStepIndex];
-      const isCompleted = isStepCompleted(currentStep);
-
-      if (isCompleted && currentStepIndex < steps.length - 1) {
-        setCurrentStepIndex(currentStepIndex + 1);
-      }
-      
-    } catch (err) {
-       handleAISubmitError(err);
-    } finally {
-      setIsSnippetLoading(null);
+    const currentStep = steps[currentStepIndex];
+    if (isStepCompleted(currentStep) && currentStepIndex < steps.length - 1) {
+      setCurrentStepIndex(currentStepIndex + 1);
     }
   };
 
@@ -227,19 +251,25 @@ export default function ReadingPage() {
       });
     }
   }
+
+  const handleStartNewReading = () => {
+    localStorage.removeItem('palmImageUri');
+    localStorage.removeItem('palmReadingFormData');
+    router.push('/');
+  }
   
   const isStepCompleted = (step: ReadingStep) => {
     const field = stepConfig[step].field;
     if (Array.isArray(field)) {
-      // For contact step, only email is mandatory for completion check
       if (step === 'contact') {
         const emailField = field.find(f => f === 'email');
         // @ts-ignore
-        return form.watch(emailField) !== undefined && form.watch(emailField) !== '';
+        return !!form.watch(emailField) && form.formState.errors.email === undefined;
       }
       return field.every(f => form.watch(f) !== undefined && form.watch(f) !== '');
     }
-    return form.watch(field as keyof z.infer<typeof formSchema>) !== undefined;
+    // @ts-ignore
+    return form.watch(field) !== undefined;
   };
 
   const handleBack = (index: number) => {
@@ -250,16 +280,19 @@ export default function ReadingPage() {
         field.forEach(f => {
             // @ts-ignore
             form.resetField(f);
-            const stepEnum = contextTypeMap[f] || f;
-            // @ts-ignore
+            const stepEnum = getStepForField(f);
             setSnippets(prev => prev.filter(s => s.type !== stepEnum));
         });
     } else {
         // @ts-ignore
         form.resetField(field);
-        const stepEnum = contextTypeMap[field] || field;
+        const stepEnum = getStepForField(field);
         setSnippets(prev => prev.filter(s => s.type !== stepEnum));
     }
+
+    const currentData = form.getValues();
+    localStorage.setItem('palmReadingFormData', JSON.stringify(currentData));
+
     setCurrentStepIndex(index);
   }
 
@@ -338,7 +371,7 @@ export default function ReadingPage() {
                                   <FormItem>
                                       <FormLabel className="flex items-center gap-2"><Phone className="w-4 h-4 text-muted-foreground"/> Phone Number</FormLabel>
                                       <FormControl>
-                                        <Input {...field} placeholder="+65 1234 5678" />
+                                        <Input {...field} placeholder="+65 1234 5678" onBlur={(e) => { field.onBlur(); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues())); }} />
                                       </FormControl>
                                       <FormMessage />
                                   </FormItem>
@@ -405,15 +438,15 @@ export default function ReadingPage() {
                <CardFooter className="flex-col sm:flex-row gap-4 p-8 justify-center border-t">
                   <Button onClick={handleCopy} variant="outline"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
                   <Button onClick={handlePrint} variant="outline"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
-                  <Button onClick={() => router.push('/')}>Get Another Reading Tomorrow</Button>
+                  <Button onClick={handleStartNewReading}><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
               </CardFooter>
             </GlowingCard>
           </motion.div>
         );
       case 'form':
-        const completedSteps = steps.slice(0, currentStepIndex + 1).filter(isStepCompleted).length;
-        const progress = (completedSteps / steps.length) * 100;
-        const allAnswered = form.formState.isValid && form.watch('email') !== undefined && form.watch('email') !== '';
+        const completedSteps = steps.slice(0, currentStepIndex).filter(s => isStepCompleted(s)).length;
+        const progress = ((completedSteps + (isStepCompleted(steps[currentStepIndex]) ? 1 : 0)) / steps.length) * 100;
+        const allAnswered = form.formState.isValid && !!form.watch('email');
         
         return (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
@@ -501,3 +534,5 @@ export default function ReadingPage() {
     </div>
   );
 }
+
+    
