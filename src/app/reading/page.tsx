@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { motion, AnimatePresence } from "framer-motion";
 import { generatePalmReadingReport } from '@/ai/flows/generate-palm-reading-report';
+import { generateReadingSnippet } from '@/ai/flows/generate-reading-snippet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -34,11 +35,12 @@ const formSchema = z.object({
 });
 
 type ReadingStep = 'sign' | 'gender' | 'focus' | 'loading' | 'report';
+type Snippet = { type: 'astrologicalSign' | 'gender' | 'readingFocus', text: string };
 
 const stepConfig = {
-  sign: { next: 'gender' as ReadingStep, progress: 25, title: 'Your Astrological Sign', icon: Star },
-  gender: { next: 'focus' as ReadingStep, progress: 50, title: 'Your Gender', icon: User },
-  focus: { next: 'loading' as ReadingStep, progress: 75, title: 'Reading Focus', icon: Sparkles },
+  sign: { next: 'gender' as ReadingStep, progress: 25, title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' as const },
+  gender: { next: 'focus' as ReadingStep, progress: 50, title: 'Your Gender', icon: User, field: 'gender' as const },
+  focus: { next: 'loading' as ReadingStep, progress: 75, title: 'Reading Focus', icon: Sparkles, field: 'readingFocus' as const },
   loading: { progress: 90 },
   report: { progress: 100 },
 }
@@ -48,6 +50,8 @@ export default function ReadingPage() {
   const [palmImageUri, setPalmImageUri] = useState<string | null>(null);
   const [fullReport, setFullReport] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isSnippetLoading, setIsSnippetLoading] = useState(false);
+  const [snippets, setSnippets] = useState<Snippet[]>([]);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -69,51 +73,70 @@ export default function ReadingPage() {
       setPalmImageUri(storedImage);
     }
   }, [router, toast]);
-  
-  const handleNextStep = async () => {
-    let isValid = false;
-    if (step === 'sign') isValid = await form.trigger('astrologicalSign');
-    if (step === 'gender') isValid = await form.trigger('gender');
-    if (step === 'focus') isValid = await form.trigger('readingFocus');
 
-    if(isValid) {
+  const handleSnippetAndNextStep = async (field: keyof z.infer<typeof formSchema>, value: string) => {
+    if (!palmImageUri) return;
+
+    setIsSnippetLoading(true);
+    try {
+      const result = await generateReadingSnippet({
+        palmImageUri: palmImageUri,
+        contextType: field,
+        contextValue: value,
+      });
+      setSnippets(prev => [...prev, { type: field, text: result.snippet }]);
       const nextStep = stepConfig[step as keyof typeof stepConfig]?.next;
       if (nextStep) {
         setStep(nextStep);
       }
+    } catch (err) {
+      console.error(err);
+      toast({
+        variant: 'destructive',
+        title: 'Snippet Generation Failed',
+        description: 'Could not generate the insight. Please try again.',
+      });
+    } finally {
+      setIsSnippetLoading(false);
+    }
+  };
+  
+  const onValueChange = async (field: keyof z.infer<typeof formSchema>, value: string) => {
+    form.setValue(field, value);
+    const isValid = await form.trigger(field);
+    if(isValid) {
+      await handleSnippetAndNextStep(field, value);
     }
   };
 
   const handlePreviousStep = () => {
+    setSnippets(prev => prev.slice(0, prev.length -1));
     if (step === 'gender') setStep('sign');
     if (step === 'focus') setStep('gender');
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const isFocusValid = await form.trigger('readingFocus');
-    if(!isFocusValid) return;
+    if(!isFocusValid || !palmImageUri) return;
 
-    if (!palmImageUri) {
-        setError("Palm image is missing. Please go back and upload it again.");
-        return;
-    }
-    
-    setStep('loading');
-    setError(null);
-
+    setIsSnippetLoading(true);
     try {
-      const todaysDate = new Date();
-      const input = {
-        palmImageUri: palmImageUri,
-        astrologicalSign: values.astrologicalSign!,
-        gender: values.gender!,
-        readingFocus: values.readingFocus!,
-        planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`, // Placeholder
-        retrogrades: "Mercury in Retrograde", // Placeholder
-      };
-      const result = await generatePalmReadingReport(input);
-      setFullReport(result.report);
-      setStep('report');
+        const result = await generateReadingSnippet({ palmImageUri, contextType: 'readingFocus', contextValue: values.readingFocus! });
+        setSnippets(prev => [...prev, { type: 'readingFocus', text: result.snippet }]);
+        setStep('loading');
+        setError(null);
+        const todaysDate = new Date();
+        const reportInput = {
+            palmImageUri: palmImageUri,
+            astrologicalSign: values.astrologicalSign!,
+            gender: values.gender!,
+            readingFocus: values.readingFocus!,
+            planetaryPositions: `Current Date: ${todaysDate.toDateString()}. Mars in Aries, Venus in Taurus.`,
+            retrogrades: "Mercury in Retrograde",
+        };
+        const reportResult = await generatePalmReadingReport(reportInput);
+        setFullReport(reportResult.report);
+        setStep('report');
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred.';
       setError(`Failed to generate the report. ${errorMessage}`);
@@ -122,7 +145,9 @@ export default function ReadingPage() {
         title: 'Report Generation Failed',
         description: `There was an issue generating your report. Please try again.`,
       });
-      setStep('focus'); // Go back to the last form step on error
+      setStep('focus');
+    } finally {
+        setIsSnippetLoading(false);
     }
   }
 
@@ -130,6 +155,7 @@ export default function ReadingPage() {
     if (currentStep === 'report' || currentStep === 'loading') return null;
 
     const config = stepConfig[currentStep];
+    const lastSnippet = snippets.find(s => s.type === stepConfig[config.next as keyof typeof stepConfig]?.field);
 
     const renderField = () => {
       switch(currentStep) {
@@ -140,16 +166,14 @@ export default function ReadingPage() {
             rules={{ required: "Please select your sign" }}
             render={({ field }) => (
             <FormItem>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={(value) => onValueChange('astrologicalSign', value)} defaultValue={field.value}>
                 <FormControl>
                     <SelectTrigger>
                     <SelectValue placeholder="Select your sign..." />
-                    </SelectTrigger>
+                    </Trigger>
                 </FormControl>
                 <SelectContent>
-                    {astrologicalSigns.map(sign => (
-                    <SelectItem key={sign} value={sign}>{sign}</SelectItem>
-                    ))}
+                    {astrologicalSigns.map(sign => <SelectItem key={sign} value={sign}>{sign}</SelectItem>)}
                 </SelectContent>
                 </Select>
                 <FormMessage />
@@ -163,16 +187,14 @@ export default function ReadingPage() {
             rules={{ required: "Please select your gender" }}
             render={({ field }) => (
             <FormItem>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={(value) => onValueChange('gender', value)} defaultValue={field.value}>
                 <FormControl>
                     <SelectTrigger>
                     <SelectValue placeholder="Select your gender..." />
                     </Trigger>
                 </FormControl>
                 <SelectContent>
-                    {genders.map(gender => (
-                    <SelectItem key={gender} value={gender}>{gender}</SelectItem>
-                    ))}
+                    {genders.map(gender => <SelectItem key={gender} value={gender}>{gender}</SelectItem>)}
                 </SelectContent>
                 </Select>
                 <FormMessage />
@@ -190,7 +212,7 @@ export default function ReadingPage() {
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Choose a focus..." />
-                    </SelectTrigger>
+                    </Trigger>
                   </FormControl>
                   <SelectContent>
                     {readingFocusOptions.map(opt => (
@@ -225,19 +247,24 @@ export default function ReadingPage() {
             <config.icon className="h-6 w-6 text-accent" />
             <CardTitle className="font-headline text-3xl">{config.title}</CardTitle>
           </div>
-          <CardDescription>Just a few more details for a more accurate reading.</CardDescription>
+           {snippets.length > 0 && (
+            <CardDescription className="italic text-primary">
+              <Sparkles className="inline-block h-4 w-4 mr-1" />
+              {snippets[snippets.length - 1].text}
+            </CardDescription>
+          )}
         </CardHeader>
         <CardContent>
-          {renderField()}
+          {isSnippetLoading ? (
+             <div className="flex items-center gap-2 text-muted-foreground"><LoaderCircle className="w-4 h-4 animate-spin" /> Fetching insight...</div>
+          ) : renderField()}
         </CardContent>
         <CardFooter className="flex justify-between">
-          <Button variant="outline" onClick={handlePreviousStep} disabled={currentStep === 'sign'}>
+          <Button variant="outline" onClick={handlePreviousStep} disabled={currentStep === 'sign' || isSnippetLoading}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Back
           </Button>
-          {currentStep === 'focus' ? (
-             <Button onClick={() => form.handleSubmit(onSubmit)()} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Generate My Daily Reading</Button>
-          ) : (
-            <Button onClick={handleNextStep}>Next</Button>
+          {currentStep === 'focus' && (
+             <Button onClick={() => form.handleSubmit(onSubmit)()} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isSnippetLoading}>Generate My Daily Reading</Button>
           )}
         </CardFooter>
       </motion.div>

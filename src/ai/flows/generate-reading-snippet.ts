@@ -1,0 +1,72 @@
+'use server';
+
+/**
+ * @fileOverview Generates a short, contextual snippet for a palm reading.
+ *
+ * - generateReadingSnippet - A function that generates the snippet.
+ * - GenerateReadingSnippetInput - The input type for the function.
+ * - GenerateReadingSnippetOutput - The return type for the function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const GenerateReadingSnippetInputSchema = z.object({
+  palmImageUri: z
+    .string()
+    .describe(
+      "A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+  contextType: z
+    .enum(['astrologicalSign', 'gender', 'readingFocus'])
+    .describe('The type of context being provided.'),
+  contextValue: z.string().describe('The value of the context (e.g., "Aries", "Female").'),
+});
+export type GenerateReadingSnippetInput = z.infer<
+  typeof GenerateReadingSnippetInputSchema
+>;
+
+const GenerateReadingSnippetOutputSchema = z.object({
+  snippet: z
+    .string()
+    .describe('A short, insightful snippet based on the provided context.'),
+});
+export type GenerateReadingSnippetOutput = z.infer<
+  typeof GenerateReadingSnippetOutputSchema
+>;
+
+export async function generateReadingSnippet(
+  input: GenerateReadingSnippetInput
+): Promise<GenerateReadingSnippetOutput> {
+  return generateReadingSnippetFlow(input);
+}
+
+const prompt = ai.definePrompt({
+  name: 'generateReadingSnippetPrompt',
+  input: {schema: GenerateReadingSnippetInputSchema},
+  output: {schema: GenerateReadingSnippetOutputSchema},
+  prompt: `You are an expert palm reader. A user has provided an image of their palm and one piece of personal information. 
+  
+Palm Image: {{media url=palmImageUri}}
+Context Type: {{{contextType}}}
+Context Value: {{{contextValue}}}
+
+Analyze the palm in light of this new information and provide a single, intriguing sentence that connects the two. 
+
+For example, if the context is Astrological Sign: Aries, you could say: "As an Aries, the strong, clear headline on your palm suggests a mind that is both bold and decisive."
+If the context is Gender: Female, you could say: "The gentle curve of your heart line, combined with your feminine energy, points to a deeply nurturing and compassionate nature."
+
+The snippet should be short, insightful, and make the user curious to provide more information. It should NOT be a full reading. It must be only one sentence.`,
+});
+
+const generateReadingSnippetFlow = ai.defineFlow(
+  {
+    name: 'generateReadingSnippetFlow',
+    inputSchema: GenerateReadingSnippetInputSchema,
+    outputSchema: GenerateReadingSnippetOutputSchema,
+  },
+  async input => {
+    const {output} = await prompt(input);
+    return output!;
+  }
+);

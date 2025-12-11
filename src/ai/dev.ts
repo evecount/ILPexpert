@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/generate-reading-preview.ts';
 import '@/ai/flows/generate-palm-reading-report.ts';
+import '@/ai/flows/generate-reading-snippet.ts';
