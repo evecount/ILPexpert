@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { motion, AnimatePresence } from "framer-motion";
 import { generatePalmReadingReport } from '@/ai/flows/generate-palm-reading-report';
-import { generateReadingSnippet } from '@/ai/flows/generate-reading-snippet';
+import { generateReadingSnippet, type GenerateReadingSnippetInput } from '@/ai/flows/generate-reading-snippet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -165,15 +165,6 @@ export default function ReadingPage() {
       consentToPolicy: false,
     },
   });
-
-  const getStepForField = (field: keyof z.infer<typeof formSchema>): ReadingStep | undefined => {
-    for (const key in stepConfig) {
-        const configField = stepConfig[key as ReadingStep].field;
-        if(Array.isArray(configField) && configField.includes(field)) return key as ReadingStep;
-        if(configField === field) return key as ReadingStep;
-    }
-    return undefined;
-  }
   
   const advanceStep = () => {
     // Check if the next step is the 'contact' step
@@ -191,69 +182,58 @@ export default function ReadingPage() {
     }
   };
 
-  const handleAISnippetError = (err: unknown) => {
-    console.error("AI Snippet Generation Failed (Gracefully Handled):", err);
-    // The snippet generation failed, but we don't want to block the user.
-    // We will just advance to the next step without showing a new snippet.
-    setIsSnippetLoading(false);
-    advanceStep();
-  }
-
-  const handleAISubmitError = (err: unknown) => {
-    console.error("AI Report Generation Failed:", err);
-    let errorMessage = 'An unknown error occurred.';
-    if (err instanceof Error) {
-        if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded') || err.message.includes('429')) {
-            errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
-        } else {
-            errorMessage = `An error occurred while generating your reading. Please try again.`;
-        }
-    }
-    setError(errorMessage);
-    setIsSubmitting(false);
-    setView('form');
-  }
-
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
-    if (!palmImageUri || field === 'consentToPolicy' || value === '' || value === undefined) {
+    if (!palmImageUri || value === '' || value === undefined) {
       advanceStep();
       return;
     }
+
+    const stepEnum = Object.keys(stepConfig).find(key => {
+        const configField = stepConfig[key as ReadingStep].field;
+        return Array.isArray(configField) ? configField.includes(field) : configField === field;
+    }) as ReadingStep | undefined;
     
-    const stepEnum = getStepForField(field);
     if (!stepEnum) {
       advanceStep();
       return;
     }
 
-    if (typeof value !== 'string') {
-        value = String(value);
-    }
-
     setIsSnippetLoading(true);
-    setError(null);
 
+    const journeySoFar = form.getValues();
+    const input: GenerateReadingSnippetInput = {
+        palmImageUri: palmImageUri,
+        newlyAddedContext: {
+            type: stepEnum === 'contact' ? field : stepEnum,
+            value: String(value),
+        },
+        journeySoFar: {
+            hand: journeySoFar.hand,
+            astrologicalSign: journeySoFar.astrologicalSign,
+            birthYearSign: journeySoFar.birthYearSign,
+            gender: journeySoFar.gender,
+            dependents: journeySoFar.dependents,
+            lifeStage: journeySoFar.lifeStage,
+            financialPath: journeySoFar.financialPath,
+            financialStyle: journeySoFar.financialStyle,
+            religion: journeySoFar.religion,
+            readingFocus: journeySoFar.readingFocus,
+        }
+    };
+    
     try {
-        const journeySoFar = form.getValues();
-        const result = await generateReadingSnippet({
-            palmImageUri: palmImageUri,
-            newlyAddedContext: {
-                type: stepEnum === 'contact' ? field : stepEnum,
-                value: String(value),
-            },
-            journeySoFar: journeySoFar
-        });
+        const result = await generateReadingSnippet(input);
         setSnippet(result.snippet);
     } catch (err) {
-        // This is the fallback for snippet generation. It will be handled gracefully.
-        console.error("AI Snippet Generation Failed (Gracefully Handled):", err);
+        // Fallback already handled inside generateReadingSnippet
+        console.error("Snippet generation failed:", err);
     } finally {
         setIsSnippetLoading(false);
-        advanceStep();
+        if (field !== 'consentToPolicy') { // Don't advance step on policy consent check
+          advanceStep();
+        }
     }
-    
-  }, [palmImageUri, form]);
-
+  }, [palmImageUri, form, steps, currentStepIndex]);
 
   useEffect(() => {
     const storedImage = localStorage.getItem('palmImageUri');
@@ -279,7 +259,6 @@ export default function ReadingPage() {
         setSteps(activeSteps);
         
         let lastAnsweredStepIndex = -1;
-        // Restore form values and find the last answered step
         for(let i = 0; i < activeSteps.length; i++) {
             const step = activeSteps[i];
             const config = stepConfig[step];
@@ -287,13 +266,11 @@ export default function ReadingPage() {
             
             let allFieldsInStepAnswered = true;
             for (const field of fields) {
-                // @ts-ignore
-                const value = data[field];
+                const value = data[field as keyof typeof data];
                 if (value) {
-                    // @ts-ignore
                     form.setValue(field, value, { shouldValidate: true });
                 }
-                if (!value && field !== 'gender' && field !== 'religion' && field !== 'dependents' && field !== 'lifeStage' && field !== 'financialPath' && field !== 'financialStyle' && field !== 'phoneNumber' && field !== 'consentToCall') {
+                if (!value && field !== 'gender' && field !== 'religion' && field !== 'dependents' && field !== 'lifeStage' && field !== 'financialPath' && field !== 'financialStyle' && field !== 'phoneNumber' && field !== 'consentToCall' && field !== 'consentToPolicy') {
                     allFieldsInStepAnswered = false;
                 }
             }
@@ -301,15 +278,14 @@ export default function ReadingPage() {
             if (allFieldsInStepAnswered) {
                 lastAnsweredStepIndex = i;
             } else {
-                break; // Stop when we find the first step that isn't fully answered
+                break;
             }
         }
         
-        // Move to the next step after the last fully answered one
         if (lastAnsweredStepIndex < activeSteps.length - 1) {
             setCurrentStepIndex(lastAnsweredStepIndex + 1);
         } else {
-             setCurrentStepIndex(activeSteps.length - 1); // Or stay on the last step
+             setCurrentStepIndex(activeSteps.length - 1);
         }
 
     } else {
@@ -317,8 +293,9 @@ export default function ReadingPage() {
     }
   }, [firestore, form, router]);
 
+
   const handleValueChange = (field: keyof z.infer<typeof formSchema>, value: string | boolean) => {
-    if (!palmImageUri || value === '' || value === undefined) return;
+    if (value === '' || value === undefined) return;
     
     // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
@@ -326,7 +303,7 @@ export default function ReadingPage() {
     
     generateSnippet(field, value);
   };
-
+  
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (!palmImageUri || !values.email ) {
         toast({
@@ -359,10 +336,21 @@ export default function ReadingPage() {
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
         setView('report');
-        localStorage.removeItem('palmReadingFormData'); // Clear data after successful submission
-        localStorage.removeItem('palmImageUri'); // Also clear image
+        localStorage.removeItem('palmReadingFormData');
+        localStorage.removeItem('palmImageUri');
     } catch (err) {
-      handleAISubmitError(err);
+      console.error("AI Report Generation Failed:", err);
+      let errorMessage = 'An unknown error occurred.';
+      if (err instanceof Error) {
+          if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded') || err.message.includes('429')) {
+              errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
+          } else {
+              errorMessage = `An error occurred while generating your reading. Please try again.`;
+          }
+      }
+      setError(errorMessage);
+      setIsSubmitting(false);
+      setView('form');
     } finally {
         setIsSubmitting(false);
     }
@@ -421,7 +409,7 @@ export default function ReadingPage() {
                             <FormLabel className="flex items-center gap-2 text-base"><Mail className="w-4 h-4 text-muted-foreground"/> Email Address</FormLabel>
                              <FormDescription>Your full report will be sent here.</FormDescription>
                             <FormControl>
-                                <Input {...field} onBlur={(e) => { field.onBlur(); generateSnippet('email', e.target.value); }} placeholder="your.email@example.com" />
+                                <Input {...field} onBlur={(e) => { field.onBlur(); handleValueChange('email', e.target.value); }} placeholder="your.email@example.com" />
                             </FormControl>
                              <FormMessage />
                         </FormItem>
@@ -449,7 +437,7 @@ export default function ReadingPage() {
                         <FormControl>
                           <Checkbox
                             checked={field.value}
-                            onCheckedChange={(checked) => {generateSnippet('consentToCall', !!checked); field.onChange(checked); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));}}
+                            onCheckedChange={(checked) => {handleValueChange('consentToCall', !!checked); localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));}}
                             id="consentToCall"
                             className="sr-only"
                           />
@@ -561,13 +549,14 @@ export default function ReadingPage() {
             <DialogContent className="max-w-lg bg-card/80 backdrop-blur-xl">
                 <DialogHeader className="text-center items-center pt-8">
                   <AnimatedWords />
-                  <DialogTitle className="font-headline text-3xl mt-4">The Pillars of Destiny</DialogTitle>
+                  <DialogTitle className="font-headline text-3xl mt-4">Fortune, Foresight, & Fortitude</DialogTitle>
+                   <p className="text-sm font-headline text-accent">A Message From Our Sponsor</p>
                   <DialogDescription className="text-base text-muted-foreground max-w-sm mx-auto">
                     A reading offers foresight, but only you can provide the fortitude to seek your fortune. Your future is built by the choices you make today.
                   </DialogDescription>
                 </DialogHeader>
                 <div className="flex justify-center p-4">
-                  <Button size="lg" onClick={proceedToContactStep}>Continue to Final Step</Button>
+                  <Button size="lg" onClick={proceedToContactStep}>Claim Your Full Reading</Button>
                 </div>
             </DialogContent>
           </Dialog>
@@ -576,10 +565,10 @@ export default function ReadingPage() {
             <div className="w-full max-w-md mx-auto md:max-w-none flex flex-col items-center gap-4">
                 <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
-                    <AnimatePresence>
+                     <AnimatePresence>
                         {(snippet || isSnippetLoading) && (
                             <motion.div
-                                key={snippet}
+                                key={snippet} // This will re-trigger animation when snippet changes
                                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: -20, scale: 0.95 }}
@@ -687,3 +676,6 @@ export default function ReadingPage() {
     </div>
   );
 }
+
+
+    
