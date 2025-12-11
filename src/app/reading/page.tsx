@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, ArrowLeft, Printer, Copy, HandHeart, Hand, Users, Milestone, PiggyBank, Target, Mail, Activity } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
@@ -32,7 +32,7 @@ const readingFocusOptions = [
     { value: "My Purpose", label: "My Purpose", icon: BookOpen },
     { value: "My Career & Ambition", label: "My Career & Ambition", icon: Briefcase },
     { value: "My Heart & Relationships", label: "My Heart & Relationships", icon: Heart },
-    { value: "My Health & Wellness", label: "My Health & Wellness", icon: Star },
+    { value: "My Health & Wellness", label: "My Health & Wellness", icon: Activity },
     { value: "My Goals & Aspirations", label: "My Goals & Aspirations", icon: Target },
 ];
 
@@ -116,15 +116,6 @@ export default function ReadingPage() {
   const handleSnippetAndNextStep = async (field: keyof z.infer<typeof formSchema>, value: string) => {
     if (!palmImageUri) return;
 
-    // The new fields don't have a snippet generation logic, so we just move to the next step
-    if (field === 'dependents' || field === 'lifeStage') {
-      const nextStep = stepConfig[step as keyof Omit<typeof stepConfig, 'loading' | 'report' | 'email'>]?.next;
-      if (nextStep) {
-        setStep(nextStep);
-      }
-      return;
-    }
-
     setIsSnippetLoading(true);
     try {
       const result = await generateReadingSnippet({
@@ -161,22 +152,20 @@ export default function ReadingPage() {
   };
 
   const handlePreviousStep = () => {
-    // We need to know if the previous step generated a snippet or not to pop from the array
-    const goBack = (prevStep: ReadingStep, popSnippet: boolean) => {
-        if (popSnippet) {
-             setSnippets(prev => prev.slice(0, prev.length -1));
-        }
+    // We always pop a snippet when going back now
+    const goBack = (prevStep: ReadingStep) => {
+        setSnippets(prev => prev.slice(0, prev.length -1));
         setStep(prevStep);
     }
 
-    if (step === 'sign') goBack('hand', true);
-    if (step === 'gender') goBack('sign', true);
-    if (step === 'dependents') goBack('gender', true);
-    if (step === 'lifeStage') goBack('dependents', false);
-    if (step === 'financialPath') goBack('lifeStage', false);
-    if (step === 'religion') goBack('financialPath', true);
-    if (step === 'focus') goBack('religion', true);
-    if (step === 'email') goBack('focus', true);
+    if (step === 'sign') goBack('hand');
+    if (step === 'gender') goBack('sign');
+    if (step === 'dependents') goBack('gender');
+    if (step === 'lifeStage') goBack('dependents');
+    if (step === 'financialPath') goBack('lifeStage');
+    if (step === 'religion') goBack('financialPath');
+    if (step === 'focus') goBack('religion');
+    if (step === 'email') goBack('focus');
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {

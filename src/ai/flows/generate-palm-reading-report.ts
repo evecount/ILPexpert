@@ -62,7 +62,7 @@ The reading should also be tailored to the specific "Reading Focus" provided by 
 - If the focus is "My Purpose", interpret the lines and hand shape in the context of today's opportunities and challenges related to ambition, success, and work ethic.
 - If the focus is "My Career & Ambition", focus on career-related lines in the context of professional growth.
 - If the focus is "My Heart & Relationships", focus on the heart line and relationship indicators in the context of today's romantic and social energies.
-- If the focus is "My Health & Wellness", focus on the life line and any health indicators.
+- If the focus is "My Health & Wellness", focus on the life line and any health indicators. Frame this positively around vitality and life energy, do NOT diagnose or predict illnesses.
 - If the focus is "My Goals & Aspirations", focus on lines related to fate, success, and travel, interpreting them as pathways to achieving their dreams.
 
 Wellness and Manifestation:
