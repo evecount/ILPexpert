@@ -475,7 +475,7 @@ export default function ReadingPage() {
                 <p className="text-lg text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
             </div>
             
-            <div className="prose prose-lg dark:prose-invert max-w-none text-white/90 whitespace-pre-wrap font-body bg-black/30 backdrop-blur-sm p-8 rounded-lg border border-primary/20 shadow-xl">
+            <div className="prose prose-lg dark:prose-invert max-w-none text-white/90 whitespace-pre-wrap font-body p-8 rounded-lg">
               {fullReport}
             </div>
           

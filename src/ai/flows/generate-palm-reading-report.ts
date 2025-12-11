@@ -21,7 +21,7 @@ const GeneratePalmReadingReportInputSchema = z.object({
   hand: z.string().describe('Which hand the user has uploaded, either "Left" or "Right".'),
   astrologicalSign: z.string().describe("The user's astrological sign."),
   birthYearSign: z.string().describe("The user's Chinese Zodiac sign and birth year (e.g., 'Tiger - 1998')."),
-  gender: z.string().optional().describe("The user's gender."),
+  gender: z.string().describe("The user's gender."),
   dependents: z.string().optional().describe("Information about the user's dependents (e.g., partner, children)."),
   lifeStage: z.string().optional().describe("The user's current life stage (e.g., building career, starting a family)."),
   financialPath: z.string().optional().describe("The user's current financial focus or path."),
@@ -110,7 +110,7 @@ User Details:
 - Hand Choice: {{{hand}}}
 - Astrological Sign: {{{astrologicalSign}}}
 - Chinese Zodiac & Birth Year: {{{birthYearSign}}}
-{{#if gender}}- Gender: {{{gender}}}{{/if}}
+- Gender: {{{gender}}}
 {{#if dependents}}- Dependents: {{{dependents}}}{{/if}}
 {{#if lifeStage}}- Life Stage: {{{lifeStage}}}{{/if}}
 {{#if financialPath}}- Financial Path: {{{financialPath}}}{{/if}}
