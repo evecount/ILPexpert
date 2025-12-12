@@ -261,7 +261,7 @@ export default function ImageUploader() {
                         {isPreviewable ? (
                             <CardFooter className="flex-wrap gap-4">
                                <Button size="lg" className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading} disabled={!isPreviewable}>
-                                    Get My Full Reading <ArrowRight className="ml-2 h-5 w-5" />
+                                    Answer More Questions <ArrowRight className="ml-2 h-5 w-5" />
                                 </Button>
                                 <Button size="lg" variant="outline" className="flex-1" onClick={handleShare}>
                                     <Share2 className="mr-2 h-5 w-5" /> Share Preview
