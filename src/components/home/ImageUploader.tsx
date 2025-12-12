@@ -41,10 +41,10 @@ export default function ImageUploader() {
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        setHasCameraPermission(true);
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
         }
+        setHasCameraPermission(true);
       } catch (error) {
         console.error('Error accessing camera:', error);
         setHasCameraPermission(false);
@@ -135,20 +135,6 @@ export default function ImageUploader() {
     }
   }
 
-  const handleFileSelect = (file: File, hand: 'Left' | 'Right') => {
-    if (!file.type.startsWith('image/')) {
-      setError('Please select an image file.');
-      return;
-    }
-    
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const originalDataUrl = e.target?.result as string;
-      generatePreviewForImage(originalDataUrl, hand);
-    };
-    reader.readAsDataURL(file);
-  };
-
   const startCountdownAndScan = (hand: 'Left' | 'Right') => {
     if (!videoRef.current || !canvasRef.current || !hasCameraPermission || !isCameraReady) {
        toast({
@@ -229,6 +215,20 @@ export default function ImageUploader() {
       router.push('/reading');
     }
   }
+
+  const handleFileSelect = (file: File, hand: 'Left' | 'Right') => {
+    if (!file.type.startsWith('image/')) {
+      setError('Please select an image file.');
+      return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const originalDataUrl = e.target?.result as string;
+      generatePreviewForImage(originalDataUrl, hand);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleShare = async () => {
     if (!previewReport) return;
