@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef, type DragEvent, useEffect } from 'react';
+import { useState, type DragEvent } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { generateReadingPreview } from '@/ai/flows/generate-reading-preview';
@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route, Camera, Upload, Video } from 'lucide-react';
+import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route, Upload } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Label } from "@/components/ui/label"
 import { cn } from '@/lib/utils';
@@ -24,51 +24,9 @@ export default function ImageUploader() {
   const [previewReport, setPreviewReport] = useState<string | null>(null);
   const [isPreviewable, setIsPreviewable] = useState(false);
   const [selectedHand, setSelectedHand] = useState<'Left' | 'Right' | null>(null);
-  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
-  const [isCameraReady, setIsCameraReady] = useState(false);
-  const [countdown, setCountdown] = useState<number | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const countdownIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const router = useRouter();
   const { toast } = useToast();
 
-  useEffect(() => {
-    const getCameraPermission = async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setHasCameraPermission(false);
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        setHasCameraPermission(true);
-
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-      } catch (error) {
-        console.error('Error accessing camera:', error);
-        setHasCameraPermission(false);
-        toast({
-          variant: 'destructive',
-          title: 'Camera Access Denied',
-          description: 'Please enable camera permissions in your browser settings to use this app.',
-        });
-      }
-    };
-
-    getCameraPermission();
-    
-    return () => {
-        if (videoRef.current && videoRef.current.srcObject) {
-            const stream = videoRef.current.srcObject as MediaStream;
-            stream.getTracks().forEach(track => track.stop());
-        }
-        if (countdownIntervalRef.current) {
-            clearInterval(countdownIntervalRef.current);
-        }
-    }
-  }, [toast]);
 
   const processImage = (dataUrl: string): Promise<string> => {
     return new Promise((resolve, reject) => {
@@ -141,59 +99,12 @@ export default function ImageUploader() {
     }
   }
 
-  const startCountdownAndScan = (hand: 'Left' | 'Right') => {
-    if (!videoRef.current || !canvasRef.current || !hasCameraPermission || !isCameraReady) {
-       toast({
-            variant: "destructive",
-            title: "Camera Not Ready",
-            description: "Could not scan palm. Please ensure camera permissions are enabled and the video feed is active."
-        });
-        return;
-    }
-
-    setCountdown(5);
-
-    countdownIntervalRef.current = setInterval(() => {
-        setCountdown(prev => {
-            if (prev === null || prev <= 1) {
-                if (countdownIntervalRef.current) {
-                    clearInterval(countdownIntervalRef.current);
-                }
-                captureImage(hand);
-                return null;
-            }
-            return prev - 1;
-        });
-    }, 1000);
-  }
-
-  const captureImage = (hand: 'Left' | 'Right') => {
-    if (videoRef.current && canvasRef.current) {
-        const video = videoRef.current;
-        const canvas = canvasRef.current;
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        const ctx = canvas.getContext('2d');
-        if (ctx) {
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg');
-            generatePreviewForImage(dataUrl, hand);
-        }
-    }
-  };
-
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>, hand: 'Left' | 'Right') => {
     const file = e.target.files?.[0];
     if (file) {
       handleFileSelect(file, hand);
     }
-  };
-
-  const openFileDialog = (hand: 'Left' | 'Right') => {
-    setSelectedHand(hand);
-    const input = document.getElementById(`file-input-${hand}`) as HTMLInputElement;
-    input?.click();
   };
 
   const resetUploader = () => {
@@ -266,7 +177,6 @@ export default function ImageUploader() {
 
   return (
     <div className="w-full">
-      <canvas ref={canvasRef} className="hidden" />
       <AnimatePresence mode="wait">
       {!imagePreview ? (
         <motion.div
@@ -276,82 +186,27 @@ export default function ImageUploader() {
           exit={{ opacity: 0, y: -20 }}
           className="p-0 md:p-8"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            <div className="relative col-span-1 md:col-span-2 rounded-lg border-2 border-primary/20 p-4 bg-card/50 overflow-hidden">
-                <video ref={videoRef} className="w-full aspect-video rounded-md" autoPlay muted playsInline onCanPlay={() => setIsCameraReady(true)} />
-                 <AnimatePresence>
-                  {countdown !== null && (
-                    <motion.div
-                      key="countdown"
-                      initial={{ opacity: 0, scale: 2 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.5 }}
-                      className="absolute inset-0 flex items-center justify-center bg-black/50"
-                    >
-                      <span className="text-white text-9xl font-bold drop-shadow-lg">{countdown}</span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                 {hasCameraPermission === null && (
-                    <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-muted/30 rounded-md">
-                        <LoaderCircle className="w-8 h-8 animate-spin text-primary"/>
-                        <p className="mt-2 text-muted-foreground">Waking up the camera...</p>
-                    </div>
-                )}
-                 {hasCameraPermission === false && (
-                    <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center">
-                        <Alert variant="destructive" className="text-center">
-                            <Camera className="h-8 w-8 mb-4 mx-auto"/>
-                            <AlertTitle>Camera Access Required</AlertTitle>
-                            <AlertDescription>
-                                Please allow camera access in your browser settings to use the live scan feature. You can still upload a photo.
-                            </AlertDescription>
-                        </Alert>
-                    </div>
-                 )}
-                 {hasCameraPermission && !isCameraReady && (
-                    <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-black/30 backdrop-blur-sm">
-                        <LoaderCircle className="w-8 h-8 animate-spin text-primary"/>
-                        <p className="mt-2 text-white/80">Initializing video stream...</p>
-                    </div>
-                 )}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                <input type="file" id="file-input-Left" name="file-input-Left" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Left')} />
+                <input type="file" id="file-input-Right" name="file-input-Right" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Right')} />
+
+                <Label htmlFor="file-input-Left" className={cn(
+                    "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
+                    "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
+                    )}>
+                    <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                    <span className="font-headline text-xl md:text-2xl mb-2">Upload Left Hand</span>
+                    <span className="text-base font-normal text-muted-foreground">The map you were born with.</span>
+                </Label>
+                <Label htmlFor="file-input-Right" className={cn(
+                    "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
+                    "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
+                    )}>
+                    <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                    <span className="font-headline text-xl md:text-2xl mb-2">Upload Right Hand</span>
+                    <span className="text-base font-normal text-muted-foreground">The path you are paving.</span>
+                </Label>
             </div>
-
-            <Button size="lg" variant="outline" onClick={() => startCountdownAndScan('Left')} disabled={!isCameraReady || countdown !== null}>
-                <Video className="w-6 h-6" />
-                Scan Left Hand
-            </Button>
-            <Button size="lg" variant="outline" onClick={() => startCountdownAndScan('Right')} disabled={!isCameraReady || countdown !== null}>
-                 <Video className="w-6 h-6" />
-                Scan Right Hand
-            </Button>
-            
-             <div className="col-span-1 md:col-span-2 text-center text-muted-foreground flex items-center gap-4">
-                <div className="flex-grow border-t border-border"></div>
-                <span className="shrink-0">Or Upload a Photo</span>
-                <div className="flex-grow border-t border-border"></div>
-             </div>
-
-              <input type="file" id="file-input-Left" name="file-input-Left" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Left')} />
-              <input type="file" id="file-input-Right" name="file-input-Right" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Right')} />
-
-              <Label htmlFor="file-input-Left" className={cn(
-                  "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
-                  "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
-                )}>
-                <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
-                <span className="font-headline text-xl md:text-2xl mb-2">Upload Left Hand</span>
-                <span className="text-base font-normal text-muted-foreground">The map you were born with.</span>
-              </Label>
-              <Label htmlFor="file-input-Right" className={cn(
-                  "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
-                  "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
-                )}>
-                <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
-                <span className="font-headline text-xl md:text-2xl mb-2">Upload Right Hand</span>
-                <span className="text-base font-normal text-muted-foreground">The path you are paving.</span>
-              </Label>
-          </div>
         </motion.div>
       ) : (
         <motion.div
