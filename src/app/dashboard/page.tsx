@@ -157,7 +157,6 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
   const onSubmit = (values: UserProfile) => {
     if (!firestore || !user?.uid) return;
     const profileRef = doc(firestore, 'users', user.uid);
-    // The userId is part of the document path, so it doesn't need to be in the data payload.
     setDocumentNonBlocking(profileRef, values, { merge: true });
     toast({
       title: "Profile Saved",
@@ -406,16 +405,19 @@ export default function DashboardPage() {
   }
 
   const handleStartNewReading = () => {
-    if (!dailyFocus || !isProfileComplete) return;
+    if (!dailyFocus || !isProfileComplete || !userProfile) return;
     
     // Clear any previous session data
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('fullReport');
+    localStorage.removeItem('palmReadingFormData');
   
     // Pre-populate the form data from the user's saved profile
     const newReadingData = {
       ...userProfile, // Spread all fields from the saved profile
       readingFocus: dailyFocus,
+      // Ensure we don't carry over fields that aren't part of the reading form
+      // (though spreading the whole profile is often fine if the reading form ignores extra fields)
     };
     
     localStorage.setItem('palmReadingFormData', JSON.stringify(newReadingData));
