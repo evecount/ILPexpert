@@ -313,6 +313,7 @@ export default function ImageUploader() {
                     <Alert variant="destructive">
                         <Sparkles className="h-4 w-4" />
                         <AlertTitle>An Error Occurred</AlertTitle>
+
                         <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 )}
@@ -344,3 +345,5 @@ export default function ImageUploader() {
     </div>
   );
 }
+
+    
