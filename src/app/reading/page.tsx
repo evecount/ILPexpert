@@ -686,23 +686,23 @@ export default function ReadingPage() {
                                 transition={{ duration: 0.5, type: 'spring' }}
                                 className="absolute inset-0 flex items-center justify-center p-4"
                             >
-                                <Card className="bg-card/80 shadow-2xl w-full max-w-sm">
-                                    <CardContent className="p-6">
-                                        <div className="flex items-center gap-4 text-center flex-col">
-                                            {isSnippetLoading ? (
-                                                <>
-                                                    <LoaderCircle className="w-8 h-8 animate-spin text-accent" />
-                                                    <p className="italic text-muted-foreground text-lg">The mystic considers...</p>
-                                                </>
-                                            ) : (
-                                                <>
-                                                    <Sparkles className="w-8 h-8 text-accent" />
-                                                    <p className="italic text-xl text-foreground">{snippet}</p>
-                                                </>
-                                            )}
-                                        </div>
-                                    </CardContent>
-                                </Card>
+                                <GlowingCard className="w-full max-w-sm">
+                                  <CardContent className="p-6">
+                                      <div className="flex items-center gap-4 text-center flex-col">
+                                          {isSnippetLoading ? (
+                                              <>
+                                                  <LoaderCircle className="w-8 h-8 animate-spin text-accent" />
+                                                  <p className="italic text-muted-foreground text-lg">The mystic considers...</p>
+                                              </>
+                                          ) : (
+                                              <>
+                                                  <Sparkles className="w-8 h-8 text-accent" />
+                                                  <p className="italic text-xl text-foreground">{snippet}</p>
+                                              </>
+                                          )}
+                                      </div>
+                                  </CardContent>
+                                </GlowingCard>
                             </motion.div>
                         )}
                     </AnimatePresence>
