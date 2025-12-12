@@ -116,15 +116,15 @@ const AnimatedWords = () => {
                     initial={{ opacity: 0, x: 0, y: 0 }}
                     animate={{
                         opacity: [0, 1, 1, 0, 0],
-                        x: [0, (i - 1) * 90, (i - 1.5) * 60, (i - 1) * -90, 0],
-                        y: [0, (i - 1.5) * -80, (i - 1) * 70, (i - 1.5) * 60, 0],
+                        x: [0, (i - 1) * 120, (i - 1.5) * 80, (i - 1) * -120, 0],
+                        y: [0, (i - 1.5) * -100, (i - 1) * 90, (i - 1.5) * 80, 0],
                     }}
                     transition={{
-                        duration: 6,
+                        duration: 4,
                         ease: "easeInOut",
                         repeat: Infinity,
                         repeatType: "loop",
-                        delay: i * 1.5,
+                        delay: i * 1,
                     }}
                 >
                     {word}
@@ -766,8 +766,8 @@ export default function ReadingPage() {
                      {allAnswered && !error &&(
                         <motion.div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
                             <GlowingCard className="text-center">
-                                <CardHeader>
-                                    <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
+                                <CardHeader className="items-center">
+                                    <ForesightIcon className="w-16 h-16 text-green-500 mx-auto mb-4"/>
                                     <CardTitle className="font-headline text-4xl">Ready for Your Reading?</CardTitle>
                                     <CardDescription className="text-xl">All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
                                 </CardHeader>
@@ -798,6 +798,7 @@ export default function ReadingPage() {
     </>
   );
 }
+
 
 
 
