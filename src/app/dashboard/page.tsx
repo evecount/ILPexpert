@@ -157,10 +157,8 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
   const onSubmit = (values: UserProfile) => {
     if (!firestore || !user?.uid) return;
     const profileRef = doc(firestore, 'users', user.uid);
-    setDocumentNonBlocking(profileRef, {
-      ...values,
-      userId: user.uid,
-    }, { merge: true });
+    // The userId is part of the document path, so it doesn't need to be in the data payload.
+    setDocumentNonBlocking(profileRef, values, { merge: true });
     toast({
       title: "Profile Saved",
       description: "Your information has been successfully updated.",
