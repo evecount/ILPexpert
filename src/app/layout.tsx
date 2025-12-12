@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import ConstellationBackground from '@/components/ConstellationBackground';
 
 export const metadata: Metadata = {
   title: 'Palm Reading Club',
@@ -25,6 +26,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
+        <ConstellationBackground />
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
