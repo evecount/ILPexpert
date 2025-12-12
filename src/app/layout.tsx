@@ -17,7 +17,7 @@ const AppURL = "https://www.palmreadingclub.com";
 export const metadata: Metadata = {
   applicationName: AppName,
   title: {
-    default: `${AppName} - The Answer Is In Your Hand`,
+    default: `${AppName} - The Answer Is In Your Hands`,
     template: `%s | ${AppName}`,
   },
   description: AppDescription,

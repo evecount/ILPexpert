@@ -1,6 +1,6 @@
 # Palm Reading Club: A Manifesto
 
-**Tagline: The answer is in your hand.**
+**Tagline: The answer is in your hands.**
 
 This project is more than an application; it's a new philosophy for connection in the digital age.
 

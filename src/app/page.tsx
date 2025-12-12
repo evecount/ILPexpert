@@ -47,7 +47,7 @@ export default function Home() {
                   Your Free Daily Palm Reading
                 </h2>
                 <h4 className="text-lg md:text-xl text-foreground/80 mt-2">
-                  The answer is in your hand. A new destiny awaits every day.
+                  The answer is in your hands. A new destiny awaits every day.
                 </h4>
               </div>
               <div className="mt-8 w-full">
