@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 262 30% 96%;
+    --background: 262 30% 96% / 0; /* Fully transparent */
     --foreground: 262 30% 20%;
     --card: 262 40% 99%;
     --card-foreground: 262 30% 20%;
@@ -27,7 +27,7 @@
   }
 
   .dark {
-    --background: 262 25% 10%;
+    --background: 262 25% 10% / 0; /* Fully transparent */
     --foreground: 300 30% 92%;
     --card: 262 25% 12%;
     --card-foreground: 300 30% 92%;
@@ -72,5 +72,3 @@
     @apply italic text-foreground/70;
   }
 }
-
-    

@@ -475,7 +475,7 @@ export default function ReadingPage() {
     }
     
     return (
-        <Card className="shadow-lg overflow-hidden bg-card/70 backdrop-blur-sm w-full">
+        <Card className="shadow-lg overflow-hidden bg-card/70 w-full">
             <CardHeader className="flex flex-row items-center justify-between bg-muted/30 p-4">
                 <div className="flex items-center gap-3">
                 <config.icon className="h-6 w-6 text-accent" />
@@ -520,7 +520,7 @@ export default function ReadingPage() {
             <AnimatePresence>
             {!subForm.formState.isSubmitSuccessful && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }} className="mt-8">
-                <Card className="max-w-2xl mx-auto bg-card/70 backdrop-blur-sm">
+                <Card className="max-w-2xl mx-auto bg-card/70">
                     <CardHeader>
                         <CardTitle className="font-headline text-2xl">Save Your Report & Explore Your Future</CardTitle>
                         <CardDescription>Enter your email to receive a copy of this reading and optionally consent to a complimentary, no-obligation financial consultation.</CardDescription>
@@ -627,7 +627,7 @@ export default function ReadingPage() {
         return (
           <>
           <Dialog open={showForesightModal} onOpenChange={setShowForesightModal}>
-            <DialogContent className="max-w-lg bg-card/80 backdrop-blur-xl">
+            <DialogContent className="max-w-lg bg-card/80">
                 <DialogHeader className="text-center items-center pt-8">
                   <AnimatedWords />
                   <DialogTitle className="font-headline text-3xl mt-4">Fortune, Foresight, & Fortitude</DialogTitle>
@@ -658,7 +658,7 @@ export default function ReadingPage() {
                                 transition={{ duration: 0.5, type: 'spring' }}
                                 className="absolute inset-0 flex items-center justify-center p-4"
                             >
-                                <Card className="bg-card/80 backdrop-blur-lg shadow-2xl w-full max-w-sm">
+                                <Card className="bg-card/80 shadow-2xl w-full max-w-sm">
                                     <CardContent className="p-6">
                                         <div className="flex items-center gap-4 text-center flex-col">
                                             {isSnippetLoading ? (
@@ -762,5 +762,3 @@ export default function ReadingPage() {
     </div>
   );
 }
-
-    

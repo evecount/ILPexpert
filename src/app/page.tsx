@@ -4,7 +4,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ImageUploader from '@/components/home/ImageUploader';
 import { GlowingCard } from '@/components/ui/glowing-card';
-import { CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Hand } from 'lucide-react';
 
 export default function Home() {
   const today = new Date().toLocaleDateString('en-US', {
@@ -18,8 +19,9 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
-        <div className="relative text-center rounded-xl overflow-hidden mb-12 p-8 min-h-[300px] flex items-center justify-center bg-black/30 backdrop-blur-sm border border-primary/20 shadow-xl">
-            <div className="relative z-10 max-w-3xl mx-auto">
+        <Card className="relative text-center rounded-xl overflow-hidden mb-12 p-8 min-h-[300px] flex items-center justify-center bg-card/70 border border-primary/20 shadow-xl">
+          <CardHeader className="flex flex-col items-center text-center">
+             <div className="relative z-10 max-w-3xl mx-auto">
               <p className="font-headline text-accent md:text-xl mb-2">{today}</p>
               <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4 tracking-wider">
                 Your Free Daily Reading
@@ -28,10 +30,11 @@ export default function Home() {
                 Cross the digital threshold and let our AI mystic gaze into your palm. A new destiny awaits every day. Upload an image to begin.
               </p>
             </div>
-        </div>
+          </CardHeader>
+        </Card>
 
         <GlowingCard>
-          <CardContent className="p-6 md:p-10 bg-card/70 backdrop-blur-sm rounded-lg">
+          <CardContent className="p-6 md:p-10 bg-card/70 rounded-lg">
             <ImageUploader />
           </CardContent>
         </GlowingCard>
