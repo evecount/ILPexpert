@@ -28,6 +28,7 @@ import { collection, serverTimestamp } from 'firebase/firestore';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
 import { initiateAnonymousSignIn, linkAnonymousUserWithEmail } from '@/firebase/non-blocking-login';
+import LiveDateTime from '@/components/home/LiveDateTime';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -537,9 +538,12 @@ export default function ReadingPage() {
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
                     <p className="text-xl text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
+                    <div className="mt-4">
+                        <LiveDateTime />
+                    </div>
                 </div>
                 
-                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-lg text-white/80 leading-relaxed p-8"
+                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-lg text-white/80 leading-relaxed p-8 pt-0"
                      dangerouslySetInnerHTML={{ __html: processedReport }} />
 
                 <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
