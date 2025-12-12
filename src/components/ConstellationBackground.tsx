@@ -35,9 +35,6 @@ const ConstellationBackground = () => {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-
       stars.forEach(star => {
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
@@ -49,7 +46,7 @@ const ConstellationBackground = () => {
           star.dAlpha *= -1;
         }
 
-        // Draw lines to nearby stars
+        // Draw lines to nearby stars, with opacity tied to star alpha
         stars.forEach(otherStar => {
           const dist = Math.hypot(star.x - otherStar.x, star.y - otherStar.y);
           if (dist < 100) {
@@ -57,7 +54,8 @@ const ConstellationBackground = () => {
             ctx.moveTo(star.x, star.y);
             ctx.lineTo(otherStar.x, otherStar.y);
             ctx.lineWidth = 0.5;
-            ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(star.alpha, otherStar.alpha, (100 - dist) / 100) * 0.5})`;
+            const lineAlpha = Math.min(star.alpha, otherStar.alpha, (100 - dist) / 100) * 0.5;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha})`;
             ctx.stroke();
           }
         });
