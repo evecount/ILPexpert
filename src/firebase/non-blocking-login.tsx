@@ -7,6 +7,7 @@ import {
   signInWithEmailAndPassword,
   linkWithCredential,
   EmailAuthProvider,
+  fetchSignInMethodsForEmail,
   // Assume getAuth and app are initialized elsewhere
 } from 'firebase/auth';
 
@@ -47,9 +48,9 @@ export async function linkAnonymousUserWithEmail(auth: Auth, email: string): Pro
 
   try {
     // Check if the email is already linked to an account
-    const userExists = await fetchSignInMethodsForEmail(auth, email);
-    if (userExists.length > 0) {
-      const identifiableError = new Error("Existing user");
+    const signInMethods = await fetchSignInMethodsForEmail(auth, email);
+    if (signInMethods.length > 0) {
+      const identifiableError = new Error("This email is already in use by an existing account.");
       identifiableError.name = "ExistingUserError";
       throw identifiableError;
     }
