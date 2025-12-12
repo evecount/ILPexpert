@@ -115,16 +115,16 @@ const AnimatedWords = () => {
                     className="absolute font-headline text-lg"
                     initial={{ opacity: 0, x: 0, y: 0 }}
                     animate={{
-                        opacity: [0, 1, 1, 0],
-                        x: [0, (i-1)*60, (i-1)*-60, 0],
-                        y: [0, (i-1.5)*-50, (i-1.5)*50, 0],
+                        opacity: [0, 1, 1, 0, 0],
+                        x: [0, (i - 1) * 80, (i - 1.5) * 50, (i - 1) * -80, 0],
+                        y: [0, (i - 1.5) * -70, (i - 1) * 60, (i - 1.5) * 50, 0],
                     }}
                     transition={{
-                        duration: 24 + i*8,
+                        duration: 8,
                         ease: "easeInOut",
                         repeat: Infinity,
-                        repeatType: "mirror",
-                        delay: i * 6,
+                        repeatType: "loop",
+                        delay: i * 2,
                     }}
                 >
                     {word}
@@ -789,4 +789,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
 
