@@ -62,7 +62,7 @@ export default function Header() {
                 <DropdownMenuLabel>{user.isAnonymous ? 'Guest' : user.email}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="#">My Profile</Link>
+                  <Link href="/dashboard">My Profile</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleSignOut}>
                   <LogOut className="mr-2 h-4 w-4" />

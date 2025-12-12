@@ -1,15 +1,24 @@
+
 "use client";
 
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase, setDocumentNonBlocking } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/layout/Header';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Hand, ArrowRight, BookOpen, LoaderCircle } from 'lucide-react';
+import { Hand, ArrowRight, BookOpen, LoaderCircle, Save } from 'lucide-react';
 import { format } from 'date-fns';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 
 type Reading = {
   id: string;
@@ -19,6 +28,15 @@ type Reading = {
   };
   hand: 'Left' | 'Right';
 };
+
+const profileSchema = z.object({
+  displayName: z.string().min(2, { message: 'Display name must be at least 2 characters.' }).max(50, { message: 'Display name cannot exceed 50 characters.' }),
+  lifePhilosophy: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
+  stressRelievers: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
+  motivationSource: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
+});
+
+type UserProfile = z.infer<typeof profileSchema>;
 
 function ReadingHistoryItem({ reading }: { reading: Reading }) {
   return (
@@ -41,10 +59,125 @@ function ReadingHistoryItem({ reading }: { reading: Reading }) {
   );
 }
 
+function UserProfileForm({ user, profileData }: { user: any; profileData: UserProfile | null }) {
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  
+  const form = useForm<UserProfile>({
+    resolver: zodResolver(profileSchema),
+    defaultValues: {
+      displayName: '',
+      lifePhilosophy: '',
+      stressRelievers: '',
+      motivationSource: '',
+    },
+  });
+
+  useEffect(() => {
+    if (profileData) {
+      form.reset(profileData);
+    } else if (user?.email) {
+      form.setValue('displayName', user.email.split('@')[0]);
+    }
+  }, [profileData, user, form]);
+
+  const onSubmit = (values: UserProfile) => {
+    if (!firestore || !user?.uid) return;
+    const profileRef = doc(firestore, 'users', user.uid);
+    setDocumentNonBlocking(profileRef, {
+      ...values,
+      userId: user.uid,
+    }, { merge: true });
+    toast({
+      title: "Profile Saved",
+      description: "Your information has been successfully updated.",
+    });
+  };
+
+  return (
+    <Card className="bg-card/70">
+      <CardHeader>
+        <CardTitle className="font-headline text-3xl">Your Profile</CardTitle>
+        <CardDescription>This information helps personalize your experience.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="displayName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Display Name</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="lifePhilosophy"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>What's your life philosophy?</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} placeholder="e.g., 'Live and let live', 'Carpe diem'..." />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="stressRelievers"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>How do you relieve stress?</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} placeholder="e.g., 'Exercise', 'Meditation', 'Creative hobbies'..." />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="motivationSource"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>What is your primary motivation?</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} placeholder="e.g., 'My family', 'Achieving my goals', 'Making a difference'..." />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <div className="flex justify-end">
+              <Button type="submit">
+                <Save className="mr-2 h-4 w-4" /> Save Profile
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function DashboardPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const router = useRouter();
+
+  const userProfileRef = useMemoFirebase(() => {
+    if (!firestore || !user?.uid) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [firestore, user?.uid]);
+  
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc<UserProfile>(userProfileRef);
 
   const readingsQuery = useMemoFirebase(() => {
     if (!firestore || !user?.uid) return null;
@@ -68,11 +201,9 @@ export default function DashboardPage() {
   }
 
   const handleStartNewReading = () => {
-    // Clear any potentially stale data from anonymous sessions
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('palmReadingFormData');
     localStorage.removeItem('fullReport');
-    // Navigate to the home page to start the uploader flow
     router.push('/');
   }
 
@@ -80,13 +211,13 @@ export default function DashboardPage() {
     <>
       <Header />
       <main className="container mx-auto px-4 py-8 md:py-12 flex-grow">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto space-y-8">
           <div className="mb-8">
-            <h1 className="font-headline text-4xl md:text-5xl">Welcome Back, {user.email}</h1>
+            <h1 className="font-headline text-4xl md:text-5xl">Welcome Back, {userProfile?.displayName || user.email}</h1>
             <p className="text-lg text-muted-foreground mt-2">Your journey continues. What answers do you seek today?</p>
           </div>
 
-          <Card className="mb-8 bg-primary/10 border-primary shadow-lg">
+          <Card className="bg-primary/10 border-primary shadow-lg">
             <CardContent className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <Hand className="h-10 w-10 text-primary" />
@@ -100,6 +231,12 @@ export default function DashboardPage() {
               </Button>
             </CardContent>
           </Card>
+          
+          {isProfileLoading ? (
+             <Skeleton className="h-96 w-full" />
+          ) : (
+             <UserProfileForm user={user} profileData={userProfile} />
+          )}
 
           <div>
             <h3 className="font-headline text-3xl mb-4">Your Reading History</h3>
