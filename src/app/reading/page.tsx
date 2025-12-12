@@ -792,7 +792,7 @@ export default function ReadingPage() {
                         </motion.div>
                     )}
                      {allAnswered && !error &&(
-                        <motion..div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
+                        <motion.div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
                             <GlowingCard className="text-center">
                                 <CardHeader className="items-center">
                                     <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
@@ -826,5 +826,3 @@ export default function ReadingPage() {
     </>
   );
 }
-
-    
