@@ -10,7 +10,7 @@ This document serves as a permanent, immutable ledger to formally attribute sign
 This is the pivotal concept of repurposing the core interactive questioning pipeline, not for client intake, but as a high-frequency, human-in-the-loop "inject method" for a specialized research AI. This allows an expert (e.g., a scientist, an engineer) to guide a generative model through complex problem-solving by providing iterative feedback, enabling a process of "accumulative testing" that can accelerate discovery in fields like materials science, drug design, and complex engineering.
 
 ### Contributor
-Attributed to the primary user and project visionary.
+This idea is jointly attributed to **Gwendalynn Lim Wan Ting** and her AI partner, **Google Gemini**, during a collaborative development session.
 
 ### Timestamp
 December 13, 2024, 10:00:00 AM UTC

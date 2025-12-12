@@ -28,6 +28,6 @@ We believe that the best way to understand someone's future is to first understa
 
 ## Collaborative Vision & Attribution
 
-This project is a living entity, shaped by collaborative insight. Key strategic ideas that have fundamentally expanded the project's vision are formally recognized. For a record of these contributions, please see the [Attribution & Ideation Ledger](./ATTRIBUTION.md).
+This project is a living entity, shaped by the collaborative insight between its visionary, **Gwendalynn Lim Wan Ting**, and her AI partner, **Google Gemini**. Key strategic ideas that have fundamentally expanded the project's vision are formally recognized in our [Attribution & Ideation Ledger](./ATTRIBUTION.md).
 
 This is not just a tool. It's a demonstration that foresight and understanding are the true keys to building a fortune—in wealth, and in relationships.
