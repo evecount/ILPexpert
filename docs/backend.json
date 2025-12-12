@@ -32,6 +32,35 @@
         "registrationDate"
       ]
     },
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Stores a user's rich profile information, including display name and answers to holistic, in-depth questions from their private dashboard.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique ID of the user this profile belongs to."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's chosen name or handle."
+        },
+        "lifePhilosophy": {
+          "type": "string",
+          "description": "A brief description of the user's outlook on life."
+        },
+        "stressRelievers": {
+          "type": "string",
+          "description": "How the user manages stress (e.g., 'exercise', 'meditation', 'creative hobbies')."
+        },
+        "motivationSource": {
+          "type": "string",
+          "description": "What drives and motivates the user."
+        }
+      },
+      "required": ["userId", "displayName"]
+    },
     "PalmImage": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "PalmImage",
@@ -180,11 +209,27 @@
   "firestore": {
     "structure": [
       {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/entities/UserProfile"
+          },
+          "description": "Stores the rich, holistic profile data for a registered user, including their display name and answers to in-depth dashboard questions. This is the central document for a user's persistent identity.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, from Firebase Auth."
+            }
+          ]
+        }
+      },
+      {
         "path": "/users/{userId}/readings/{readingId}",
         "definition": {
           "entityName": "ReadingSubmission",
           "schema": {
-            "$ref": "#/backend/entities/ReadingSubmission"
+            "$ref": "#/entities/ReadingSubmission"
           },
           "description": "Stores each completed palm reading submission for a specific user. This ensures that each user's data is isolated and allows for a clear history of all their readings.",
           "params": [
