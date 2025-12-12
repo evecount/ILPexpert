@@ -105,19 +105,14 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
   focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
 };
 
-const parseMarkdown = (markdown: string, readingFocus: string) => {
-  if (!markdown) return '';
-  
-  const escapedFocus = readingFocus.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const focusRegex = new RegExp(`(${escapedFocus})`, 'gi');
-
-  return markdown
-    .replace(/^### (.*$)/gim, '<h3 class="text-2xl font-bold mt-6 mb-3 text-primary/90">$1</h3>')
-    .replace(/^## (.*$)/gim, '<h2 class="text-3xl font-bold mt-8 mb-4">$1</h2>')
-    .replace(/\*\*(.*?)\*\*/gim, '<strong class="text-accent">$1</strong>')
-    .replace(/\*(.*?)\*/gim, '<em>$1</em>')
-    .replace(focusRegex, '<strong class="text-accent">$1</strong>')
-    .replace(/\n/g, '<br />');
+const parseMarkdown = (markdown: string) => {
+    if (!markdown) return '';
+    return markdown
+        .replace(/^### (.*$)/gim, '<h3 class="text-2xl font-bold mt-6 mb-3 text-primary/90">$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2 class="text-3xl font-bold mt-8 mb-4">$1</h2>')
+        .replace(/\*\*(.*?)\*\*/gim, '<strong class="text-accent">$1</strong>')
+        .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+        .replace(/\n/g, '<br />');
 };
 
 
@@ -451,7 +446,7 @@ export default function ReadingPage() {
   
   const currentStep = steps[currentStepIndex];
   const allAnswered = form.formState.isValid && currentStepIndex === steps.length;
-  const processedReport = useMemo(() => fullReport ? parseMarkdown(fullReport, form.getValues('readingFocus')) : '', [fullReport, form]);
+  const processedReport = useMemo(() => fullReport ? parseMarkdown(fullReport) : '', [fullReport]);
 
   const renderFormStep = (step: ReadingStep) => {
     if (!step) return null;
@@ -516,49 +511,50 @@ export default function ReadingPage() {
     switch (view) {
       case 'loading':
         return (
-          <div className="flex flex-col items-center gap-6 p-12 text-center">
-            <ForesightIcon className="w-24 h-24" />
-            <h2 className="font-headline text-3xl mt-4">Weaving Your Reading...</h2>
-            <p className="text-muted-foreground max-w-md text-lg">The threads of your destiny are being woven together from your palm and the stars. Please wait a moment.</p>
-          </div>
+          <Card className="max-w-lg mx-auto bg-card/80">
+            <CardContent className="flex flex-col items-center gap-6 p-12 text-center">
+              <ForesightIcon className="w-24 h-24" />
+              <h2 className="font-headline text-3xl mt-4">Weaving Your Reading...</h2>
+              <p className="text-muted-foreground max-w-md text-lg">The threads of your destiny are being woven together from your palm and the stars. Please wait a moment.</p>
+              <LoaderCircle className="w-8 h-8 animate-spin text-primary" />
+            </CardContent>
+          </Card>
         );
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto space-y-8">
-            <GlowingCard>
+            <Card className="bg-card/70 backdrop-blur-sm">
                 <div className="text-center p-8 pb-4">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
-                    <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
+                    <h1 className="font-headline text-5xl text-foreground">Your Daily Reading</h1>
                     <div className="mt-4">
                         <LiveDateTime />
                     </div>
                 </div>
                 
-                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-lg text-white/80 leading-relaxed px-8"
+                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-accent text-lg text-foreground/80 leading-relaxed px-8"
                      dangerouslySetInnerHTML={{ __html: processedReport }} />
 
-                <div className="px-8 py-8">
-                  <Separator className="bg-primary/20" />
-                </div>
-
-                <div className="px-8 space-y-4">
-                  <div className="flex items-center gap-3 justify-center">
-                      <ForesightIcon className="h-12 w-12" />
-                      <h2 className="font-headline text-3xl text-white">From Foresight to Fortitude</h2>
-                  </div>
-                  <div className="text-lg text-center text-white/80 max-w-3xl mx-auto space-y-4">
-                      <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
-                      <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
-                      <p className="italic text-sm text-white/60">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
-                  </div>
-                </div>
-
-                <div className="flex-col sm:flex-row gap-4 px-8 pb-8 justify-center flex mt-8">
-                    <Button onClick={handleCopy} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
-                    <Button onClick={handlePrint} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
+                <div className="flex-col sm:flex-row gap-4 px-8 pb-8 pt-8 justify-center flex mt-8">
+                    <Button onClick={handleCopy} variant="outline" className="bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
+                    <Button onClick={handlePrint} variant="outline" className="bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
                     <Button onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground"><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
                 </div>
-            </GlowingCard>
+            </Card>>
+
+            <Card className="max-w-3xl mx-auto bg-card/70 backdrop-blur-sm">
+              <CardContent className="p-8 space-y-4">
+                <div className="flex items-center gap-4 justify-center">
+                    <ForesightIcon className="h-16 w-16" />
+                    <h2 className="font-headline text-3xl text-foreground">From Foresight to Fortitude</h2>
+                </div>
+                <div className="text-lg text-center text-foreground/80 max-w-3xl mx-auto space-y-4">
+                    <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
+                    <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
+                    <p className="italic text-sm text-foreground/60">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
+                </div>
+              </CardContent>
+            </Card>
             
             <AnimatePresence>
             {!subForm.formState.isSubmitSuccessful && (
