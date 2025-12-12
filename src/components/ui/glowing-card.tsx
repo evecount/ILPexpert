@@ -13,16 +13,16 @@ const GlowingCard = React.forwardRef<
     className={cn("relative p-[2px] overflow-hidden rounded-lg", className)}
     {...props}
   >
-    <div className="absolute inset-0 w-full h-full animate-[animated-border-glow_2s_linear_infinite]">
+    <div className="absolute inset-[-100%] w-[300%] h-[300%] animate-[animated-border-glow_8s_linear_infinite]">
       <div 
         className="absolute inset-0 w-full h-full"
         style={{
           background: "conic-gradient(from 180deg at 50% 50%, hsl(var(--accent)) 0deg, hsl(var(--primary)) 180deg, hsl(var(--accent)) 360deg)",
-          filter: "blur(10px)",
+          filter: "blur(20px)",
         }}
       />
     </div>
-    <div className="relative z-10 w-full h-full bg-card/70 backdrop-blur-sm rounded-[calc(var(--radius)-2px)]">
+    <div className="relative z-10 w-full h-full bg-card/90 backdrop-blur-sm rounded-[calc(var(--radius)-2px)]">
       {children}
     </div>
   </div>
