@@ -199,17 +199,17 @@ export default function ImageUploader() {
                     "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
                     "border-primary/50 bg-card/50 hover:bg-card/80 hover:border-primary"
                     )}>
-                    <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
-                    <span className="font-headline text-xl md:text-2xl mb-2">Upload Left Hand</span>
-                    <span className="text-base font-normal text-muted-foreground">The map you were born with.</span>
+                    <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                    <span className="font-headline text-xl md:text-2xl mb-2">Past & Potential</span>
+                    <span className="text-base font-normal text-muted-foreground">Explore the map you were born with.</span>
                 </Label>
                 <Label htmlFor="file-input-Right" className={cn(
                     "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
                     "border-primary/50 bg-card/50 hover:bg-card/80 hover:border-primary"
                     )}>
-                    <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
-                    <span className="font-headline text-xl md:text-2xl mb-2">Upload Right Hand</span>
-                    <span className="text-base font-normal text-muted-foreground">The path you are paving.</span>
+                    <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                    <span className="font-headline text-xl md:text-2xl mb-2">Action & Future</span>
+                    <span className="text-base font-normal text-muted-foreground">Chart the path you are currently paving.</span>
                 </Label>
             </div>
             <div className="flex items-center justify-center gap-2 text-muted-foreground text-sm p-4 rounded-lg bg-muted/50 border border-border/50">
