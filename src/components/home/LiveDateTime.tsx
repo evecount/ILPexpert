@@ -5,11 +5,14 @@ import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
 const LiveDateTime = () => {
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState<Date | null>(null);
   const colors = ['text-primary', 'text-accent'];
   const [colorIndex, setColorIndex] = useState(0);
 
   useEffect(() => {
+    // Set the initial date on the client after hydration
+    setNow(new Date());
+
     const timer = setInterval(() => setNow(new Date()), 1000);
     const colorTimer = setInterval(() => {
       setColorIndex(prevIndex => (prevIndex + 1) % colors.length);
@@ -19,7 +22,16 @@ const LiveDateTime = () => {
       clearInterval(timer);
       clearInterval(colorTimer);
     };
-  }, []);
+  }, []); // Empty dependency array ensures this runs only on the client
+
+  if (!now) {
+    // Render a placeholder or nothing on the server and during initial client render
+    return (
+        <div className="font-display text-center mb-4 text-xl h-[28px]">
+            &nbsp;
+        </div>
+    );
+  }
 
   const dateString = now.toLocaleDateString('en-US', {
     weekday: 'long',
