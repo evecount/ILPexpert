@@ -28,9 +28,12 @@ PalmReaderAI is not another boring financial calculator or "Free Consultation" f
 Our strategy is to attract users at the top of the funnel with shareable, engaging content and guide them seamlessly toward a high-value conversion.
 
 *   **Step 1: Attraction (Top of Funnel)**
-    *   **Content Marketing:** Create social media posts, short videos (TikTok/Reels), and articles based on the app's themes: "What your Life Line says about your career," "Are you a 'Daring Pioneer' with your finances?", "Match your Zodiac sign to your palm reading."
-    *   **Paid Social Ads:** Target our defined audiences with compelling visuals and a clear call-to-action: "Get Your Free AI Palm Reading Now." Emphasize the "daily" aspect to encourage repeat visits.
-    *   **Influencer Marketing:** Partner with lifestyle, wellness, and finance-adjacent influencers to share their own "readings" with their followers, demonstrating the app's entertainment value.
+    *   **Content Marketing & SEO:** Create a strong online presence through articles and blog posts optimized for search engines. We will target not only direct keywords like "free AI palm reading" but also a wide range of long-tail and related search terms to capture adjacent markets.
+        *   **Direct Keywords:** "AI palmistry," "online palm reader," "what my palm lines mean."
+        *   **Long-Tail Keywords:** "What does a short life line mean," "heart line broken meaning," "career path in palmistry."
+        *   **Adjacent Market Keywords:** "free tarot reading online," "daily horoscope," "what is my zodiac sign," "personality quiz." The goal is to create content that answers these questions and introduces PalmReaderAI as a new, exciting tool for self-discovery.
+    *   **Paid Social Ads:** Target our defined audiences on platforms like Instagram and TikTok with compelling visuals and a clear call-to-action: "Get Your Free AI Palm Reading Now." Emphasize the "daily" aspect to encourage repeat visits.
+    *   **Influencer Marketing:** Partner with lifestyle, wellness, and finance-adjacent influencers to share their own "readings" with their followers, demonstrating the app's entertainment value and broad appeal.
 
 *   **Step 2: Engagement (Middle of Funnel)**
     *   **The Reading Experience:** The user uploads their palm. The AI provides an instant, witty preview. This is the hook.
@@ -45,7 +48,7 @@ Our strategy is to attract users at the top of the funnel with shareable, engagi
 ### 5. Rollout Plan
 
 *   **Phase 1 (Soft Launch):** Internal testing and launch with a small, controlled group of users. Share with friendly financial consultants to gather feedback on lead quality.
-*   **Phase 2 (Initial Marketing Push):** Begin paid social media campaigns targeting the "Curious Explorer" demographic. The goal is to generate initial buzz and test the effectiveness of different ad creatives.
+*   **Phase 2 (Initial Marketing Push):** Begin paid social media campaigns targeting the "Curious Explorer" demographic. Simultaneously, start publishing SEO-optimized content to build organic search rankings.
 *   **Phase 3 (Scale & Optimize):** Based on initial data, expand campaigns to other demographics. Begin influencer outreach. Optimize the in-app questions and AI prompts based on user behavior and conversion rates.
 *   **Phase 4 (Partnership Integration):** Onboard financial planning partners. Provide them with the `financial-planner-perspective.md` document and establish a clear process for lead handoff and follow-up.
 
