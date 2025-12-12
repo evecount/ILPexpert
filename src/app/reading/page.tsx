@@ -28,7 +28,7 @@ import { useAuth, useFirebase, useUser } from '@/firebase';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
-import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
+import { initiateAnonymousSignIn, linkAnonymousUserWithEmail } from '@/firebase/non-blocking-login';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -168,7 +168,7 @@ export default function ReadingPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { firestore, auth } = useFirebase();
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
 
 
   const form = useForm<z.infer<typeof readingFormSchema>>({
@@ -299,10 +299,10 @@ export default function ReadingPage() {
   }, [palmImageUri, form, steps, currentStepIndex]);
 
   useEffect(() => {
-    if (auth && !user) {
+    if (auth && !user && !isUserLoading) {
       initiateAnonymousSignIn(auth);
     }
-  }, [auth, user]);
+  }, [auth, user, isUserLoading]);
 
 
   useEffect(() => {
@@ -393,33 +393,60 @@ export default function ReadingPage() {
   async function onFinalSubmit(submissionValues: z.infer<typeof submissionFormSchema>) {
     const readingValues = form.getValues();
 
-    if (!user?.uid) {
+    if (!auth) {
+        toast({ variant: "destructive", title: "Authentication service not available." });
+        return;
+    }
+    
+    setIsSubmitting(true);
+
+    try {
+        await linkAnonymousUserWithEmail(auth, submissionValues.email);
+        
+        // At this point, the onAuthStateChanged listener will trigger,
+        // and the `user` object from the useUser() hook will update.
+        // We can proceed assuming the user is now the permanent one.
+        
+    } catch (error: any) {
+        // Handle errors like 'auth/email-already-in-use'
+        // For simplicity, we'll just toast. A real app might guide the user to sign in.
+        toast({
+            variant: "destructive",
+            title: "Could Not Save Profile",
+            description: error.message || "An unexpected error occurred during signup.",
+        });
+        setIsSubmitting(false);
+        return;
+    }
+    
+    const finalUserId = auth.currentUser?.uid;
+
+    if (!finalUserId) {
         toast({
             variant: "destructive",
             title: "Incomplete Information",
-            description: "Could not save reading. Ensure you are signed in.",
+            description: "Could not save reading. Your session may have expired.",
         });
+        setIsSubmitting(false);
         return;
     }
-
-    setIsSubmitting(true);
     
     const submissionData = {
       ...readingValues,
       ...submissionValues,
-      userId: user.uid,
+      userId: finalUserId,
       submittedAt: serverTimestamp(),
     };
 
     if (firestore) {
-        const readingsCollection = collection(firestore, 'users', user.uid, 'readings');
+        const readingsCollection = collection(firestore, 'users', finalUserId, 'readings');
         addDocumentNonBlocking(readingsCollection, submissionData);
     }
     
     setIsSubmitting(false);
     toast({
-      title: "Report Saved to Your Inbox!",
-      description: "A copy of your reading has been sent to your email.",
+      title: "Report Saved!",
+      description: "A copy of your reading has been sent to your email and your profile is created.",
     });
     
     subForm.reset(submissionValues, { keepValues: true });
@@ -766,3 +793,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
