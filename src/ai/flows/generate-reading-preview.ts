@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -17,6 +18,7 @@ const GenerateReadingPreviewInputSchema = z.object({
     .describe(
       'A photo of a palm, as a data URI that must include a MIME type and use Base64 encoding. Expected format: \'data:<mimetype>;base64,<encoded_data>\'.'
     ),
+  selectedHand: z.enum(["Left", "Right"]).describe("The hand the user selected in the UI."),
 });
 export type GenerateReadingPreviewInput = z.infer<
   typeof GenerateReadingPreviewInputSchema
@@ -24,9 +26,10 @@ export type GenerateReadingPreviewInput = z.infer<
 
 const GenerateReadingPreviewOutputSchema = z.object({
   isPreviewable: z.boolean().describe("Whether the image is a clear enough photo of a palm to be read."),
+  detectedHand: z.enum(["Left", "Right", "Unknown"]).describe("The hand detected in the image by the AI."),
   report: z
     .string()
-    .describe('If the image is a palm, a brief preview of the palm reading report. If not, a witty remark about why it cannot be read.'),
+    .describe('If the image is a valid palm and matches the selected hand, a brief preview. Otherwise, a witty remark about the issue.'),
 });
 export type GenerateReadingPreviewOutput = z.infer<
   typeof GenerateReadingPreviewOutputSchema
@@ -50,23 +53,30 @@ const prompt = ai.definePrompt({
       },
     ],
   },
-  prompt: `You are an expert palm reader with a quick wit. Your first task is to determine if the provided image is a clear, upright photo of a human palm.
+  prompt: `You are an expert palm reader with a sharp eye and a quick wit. Your first tasks are to validate the user's submission.
 
+User's Selection: {{{selectedHand}}}
 Palm Image: {{media url=palmImage}}
 
-1.  **Analyze the image.** Is it a human palm? Is it clear enough to analyze? Is it reasonably upright (not sideways or upside-down)?
-2.  **Set the isPreviewable flag.**
-    *   If it IS a clear, upright photo of a palm, set isPreviewable to true.
-    *   If it is NOT a palm (e.g., it's a foot, a cat, an object), set isPreviewable to false.
-    *   If it IS a palm but it's too blurry, dark, or unclear, set isPreviewable to false.
-    *   If it IS a palm but it is sideways or upside-down, set isPreviewable to false.
-3.  **Generate the report text.**
-    *   **If isPreviewable is true:** Generate a brief, intriguing, 2-3 sentence preview of the full palm reading report. Consider key features like lines and mounts. Do not mention anything about astrological signs or planetary positions.
-    *   **If isPreviewable is false:** Write a short, single, witty sentence explaining why you can't read it.
-        *   If it's a foot: "My skills are in reading palms, not soles! Please show me your hand to begin."
-        *   If it's blurry/unclear: "The lines of your destiny are shrouded in mist! Please provide a clearer, brighter image for a better reading."
-        *   If it's sideways or upside-down: "Your destiny is turned on its head! Please rotate the image so your fingers are pointing up."
-        *   If it's not a hand at all: "My talents lie in palmistry, not in reading the future of [object in image]. Please show me a human hand!"
+Follow these steps precisely:
+
+1.  **Analyze the image for validity.** Is it a human palm? Is it clear enough? Is it upright?
+    *   If it is NOT a palm (e.g., a foot, a cat), set isPreviewable to false, detectedHand to "Unknown", and write a witty refusal for the report.
+    *   If it IS a palm but it's blurry, dark, or unclear, set isPreviewable to false, detectedHand to "Unknown", and write the "shrouded in mist" report.
+    *   If it IS a palm but it is sideways or upside-down, set isPreviewable to false, detectedHand to "Unknown", and write the "destiny is turned on its head" report.
+
+2.  **Determine which hand it is.** If the image is a clear, valid palm, determine if it is a Left or Right hand. Set the detectedHand field accordingly. If you cannot be certain, set it to "Unknown".
+
+3.  **Check for a mismatch (CRITICAL).** Compare the user's 'selectedHand' with your 'detectedHand'.
+    *   If they do NOT match (e.g., user selected "Right" but you detected "Left"), this is a test of your skill! Set isPreviewable to false. For the report, write a witty, single-sentence response pointing out the discrepancy. Example: "Aha, a test of my senses! You selected your Right Hand, but this appears to be your Left. Please upload the palm that matches your choice to reveal its unique story."
+
+4.  **Generate the Preview.** If, and only if, the image is a valid palm AND the detectedHand matches the selectedHand, then set isPreviewable to true. Generate a brief, intriguing, 2-3 sentence preview of the full palm reading report based on the palm's features. Do not mention astrology.
+
+Report Guide:
+- If not a palm: "My talents lie in palmistry, not in reading the future of [object in image]. Please show me a human hand!"
+- If blurry/unclear: "The lines of your destiny are shrouded in mist! Please provide a clearer, brighter image for a better reading."
+- If sideways/upside-down: "Your destiny is turned on its head! Please rotate the image so your fingers are pointing up."
+- If mismatch: "Aha, a test of my senses! You selected your {{{selectedHand}}} Hand, but this appears to be the other one. Please upload the correct palm to continue."
 `,
 });
 

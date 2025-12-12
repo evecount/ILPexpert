@@ -61,6 +61,7 @@ export default function ImageUploader() {
     const reader = new FileReader();
     reader.onload = async (e) => {
       const originalDataUrl = e.target?.result as string;
+      if (!selectedHand) return;
       
       try {
         const processedDataUrl = await processImage(originalDataUrl);
@@ -71,7 +72,10 @@ export default function ImageUploader() {
         setIsPreviewable(false);
 
         try {
-          const result = await generateReadingPreview({ palmImage: processedDataUrl });
+          const result = await generateReadingPreview({ 
+            palmImage: processedDataUrl,
+            selectedHand: selectedHand 
+          });
           setPreviewReport(result.report);
           setIsPreviewable(result.isPreviewable);
           if (result.isPreviewable) {
