@@ -7,6 +7,7 @@ import { FirebaseClientProvider } from '@/firebase';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import ConstellationBackground from '@/components/ConstellationBackground';
 import Footer from '@/components/layout/Footer';
+import { cn } from '@/lib/utils';
 
 const AppName = "Palm Reading Club";
 const AppDescription = "A sophisticated client acquisition engine disguised as a delightful, personal, and magical palm reading experience. Turn data into dialogue and capture imaginations, not just leads.";
@@ -94,14 +95,14 @@ export default function RootLayout({
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover z-[-2] opacity-40"
+            className="object-cover z-[-2] opacity-40 animate-fade-in-nebula"
             data-ai-hint={heroImage.imageHint}
             priority
           />
         )}
-        <ConstellationBackground />
+        <ConstellationBackground className="animate-fade-in-constellations" />
         <FirebaseClientProvider>
-          <div className="h-full w-full overflow-y-auto">
+          <div className="h-full w-full overflow-y-auto animate-fade-in-content">
             <div className="flex flex-col min-h-full">
                 {children}
               <Footer />

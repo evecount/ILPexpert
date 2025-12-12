@@ -83,4 +83,28 @@
   .sponsored-section {
     @apply italic text-foreground/70;
   }
+
+  @keyframes fadeInNebula {
+    from { opacity: 0; }
+    to { opacity: 0.4; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-fade-in-nebula {
+    animation: fadeInNebula 2s ease-in forwards;
+  }
+
+  .animate-fade-in-constellations {
+    opacity: 0;
+    animation: fadeIn 2s ease-in 1s forwards;
+  }
+
+  .animate-fade-in-content {
+    opacity: 0;
+    animation: fadeIn 1.5s ease-in 2s forwards;
+  }
 }

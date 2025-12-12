@@ -2,8 +2,11 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
+import { cn } from '@/lib/utils';
 
-const ConstellationBackground = () => {
+interface ConstellationBackgroundProps extends React.HTMLAttributes<HTMLCanvasElement> {}
+
+const ConstellationBackground: React.FC<ConstellationBackgroundProps> = ({ className, ...props }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -96,8 +99,9 @@ const ConstellationBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed top-0 left-0 w-full h-full z-[-1]"
+      className={cn("fixed top-0 left-0 w-full h-full z-[-1]", className)}
       style={{ pointerEvents: 'none' }}
+      {...props}
     />
   );
 };
