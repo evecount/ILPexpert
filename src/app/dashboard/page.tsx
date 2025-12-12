@@ -128,19 +128,18 @@ function UserProfileForm({ user, profileData, latestReading, isLoading }: { user
   });
 
   useEffect(() => {
-    // This effect populates the form with the right data in the right order of priority
-    if (isLoading) return; // Don't do anything while data is loading
+    if (isLoading) return; 
 
-    // Priority 1: If a full user profile exists, use it as the source of truth.
+    // Priority 1: If a full user profile exists from Firestore, use it as the source of truth.
     if (profileData) {
       form.reset(profileData);
       return;
     }
     
-    // Priority 2: If no profile, but there's a past reading, use it to bootstrap the profile.
+    // Priority 2: If no profile, but there's a past reading, use it to bootstrap the profile form.
     if (latestReading) {
         form.reset({
-            displayName: user?.email?.split('@')[0] || '',
+            displayName: user?.displayName || user?.email?.split('@')[0] || '',
             astrologicalSign: latestReading.astrologicalSign || '',
             birthYearSign: latestReading.birthYearSign || '',
             gender: latestReading.gender || '',
@@ -156,11 +155,11 @@ function UserProfileForm({ user, profileData, latestReading, isLoading }: { user
         return;
     }
 
-    // Priority 3: If no profile and no readings, just use the user's email for the display name.
-    if (user?.email) {
+    // Priority 3: If no profile and no readings, just use the user's display name or email.
+    if (user) {
       form.reset({
         ...form.getValues(), // keep any other default values
-        displayName: user.email.split('@')[0],
+        displayName: user.displayName || user.email?.split('@')[0] || '',
       });
     }
 
@@ -169,7 +168,6 @@ function UserProfileForm({ user, profileData, latestReading, isLoading }: { user
   const onSubmit = (values: UserProfile) => {
     if (!firestore || !user?.uid) return;
     const profileRef = doc(firestore, 'users', user.uid);
-    // Use { merge: true } to update the document without overwriting existing fields
     setDocumentNonBlocking(profileRef, values, { merge: true });
     toast({
       title: "Profile Saved",
@@ -422,9 +420,12 @@ export default function DashboardPage() {
   }
 
   const handleStartNewReading = () => {
-    // We only need dailyFocus to be selected to proceed.
-    // The profile completeness is handled by the visible alert.
     if (!dailyFocus) {
+        toast({
+            variant: "destructive",
+            title: "Focus Required",
+            description: "Please select a focus for your reading before you proceed.",
+        });
         return;
     }
     
@@ -433,18 +434,14 @@ export default function DashboardPage() {
     localStorage.removeItem('fullReport');
     localStorage.removeItem('palmReadingFormData');
   
-    // Pre-populate the form data for the reading page from the user's saved profile.
-    // If the profile doesn't exist yet, it will be an empty object, which is fine.
     const newReadingData = {
       ...(userProfile || {}),
       readingFocus: dailyFocus,
       hand: undefined, 
     };
     
-    // Save this pre-populated data to localStorage so the reading page can pick it up.
     localStorage.setItem('palmReadingFormData', JSON.stringify(newReadingData));
   
-    // Redirect to the main page to start the image upload and reading flow.
     router.push('/');
   };
 

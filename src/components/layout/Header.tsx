@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Logo from '@/components/Logo';
 import { useUser, useAuth } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { User, LogOut, Edit } from 'lucide-react';
+import { User, LogOut, Edit, LogIn } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { signOut } from 'firebase/auth';
 import {
@@ -33,6 +33,97 @@ export default function Header() {
     }
   };
 
+  const renderUserActions = () => {
+    // 1. While the user state is loading, show a skeleton placeholder.
+    if (isUserLoading) {
+      return <Skeleton className="h-10 w-10 rounded-full" />;
+    }
+
+    // 2. If there is no user at all (fully logged out), show a simple "Sign In" button.
+    if (!user) {
+      return (
+        <Button
+          variant="outline"
+          size="icon"
+          className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
+          asChild
+        >
+          <Link href="/login">
+            <LogIn />
+            <span className="sr-only">Sign In</span>
+          </Link>
+        </Button>
+      );
+    }
+    
+    // 3. If the user is a permanent, registered user (not anonymous).
+    if (!user.isAnonymous) {
+      return (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="outline"
+              size="icon"
+              className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
+            >
+              <User />
+              <span className="sr-only">User Profile</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard">
+                <Edit className="mr-2 h-4 w-4" />
+                <span>My Dashboard</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={handleSignOut}>
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Sign Out</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+    }
+
+    // 4. If the user is an anonymous guest.
+    if (user.isAnonymous) {
+      return (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="outline"
+              size="icon"
+              className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
+            >
+              <User />
+              <span className="sr-only">Guest Menu</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>Guest</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/login">
+                <LogIn className="mr-2 h-4 w-4" />
+                <span>Sign In / Create Account</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={handleSignOut}>
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>End Guest Session</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+    }
+    
+    // Fallback just in case.
+    return null;
+  }
+
   return (
     <header className="py-4 px-4 md:px-6 border-b">
       <div className="container mx-auto flex items-center justify-between">
@@ -44,48 +135,7 @@ export default function Header() {
         </Link>
 
         <div className="flex items-center gap-4">
-          {isUserLoading ? (
-            <Skeleton className="h-10 w-10 rounded-full" />
-          ) : user ? (
-             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
-                >
-                  <User />
-                  <span className="sr-only">User Profile</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>{user.isAnonymous ? 'Guest' : user.email}</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href="/dashboard#profile-section">
-                    <Edit className="mr-2 h-4 w-4" />
-                    <span>Edit My Profile</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleSignOut}>
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>Sign Out</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
-              asChild
-            >
-              <Link href="/login">
-                <User />
-                <span className="sr-only">Sign In</span>
-              </Link>
-            </Button>
-          )}
+          {renderUserActions()}
         </div>
       </div>
     </header>
