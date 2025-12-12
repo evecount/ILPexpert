@@ -77,13 +77,14 @@ export default function ImageUploader() {
             selectedHand: selectedHand 
           });
           
-          setPreviewReport(result.report);
-          setIsPreviewable(result.isPreviewable);
-          
           if (result.isPreviewable) {
+            setPreviewReport(result.report);
+            setIsPreviewable(true);
             setPalmImage(processedDataUrl);
           } else {
-            setError(result.report); // Use the AI's witty remark as the error message.
+            setError(result.report);
+            setPreviewReport(result.report);
+            setIsPreviewable(false);
             setPalmImage(null);
           }
         } catch (aiError) {
@@ -222,7 +223,7 @@ export default function ImageUploader() {
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
                 <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
-                <Map className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
                 <span className="font-headline text-xl md:text-2xl mb-2">Past & Potential</span>
                 <span className="text-base font-normal text-muted-foreground">Explore the map you were born with.</span>
               </Label>
@@ -233,7 +234,7 @@ export default function ImageUploader() {
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
                 <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
-                <Route className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
                 <span className="font-headline text-xl md:text-2xl mb-2">Action & Future</span>
                 <span className="text-base font-normal text-muted-foreground">Chart the path you are currently paving.</span>
               </Label>
@@ -326,7 +327,7 @@ export default function ImageUploader() {
                             <p className="text-xl leading-relaxed">{previewReport}</p>
                         </CardContent>
                         {isPreviewable ? (
-                            <CardFooter className="flex-col sm:flex-row gap-4">
+                            <CardFooter className="flex-col sm:flex-row gap-4 flex-wrap">
                                <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading} disabled={!isPreviewable}>
                                     Get My Full Reading <ArrowRight className="ml-2 h-5 w-5" />
                                 </Button>
