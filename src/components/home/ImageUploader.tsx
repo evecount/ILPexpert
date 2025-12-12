@@ -29,7 +29,6 @@ export default function ImageUploader() {
   const [countdown, setCountdown] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const countdownIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const router = useRouter();
   const { toast } = useToast();
@@ -115,7 +114,6 @@ export default function ImageUploader() {
         }
       } catch (aiError) {
           console.error("AI Preview Generation Failed:", aiError);
-          const errorMessage = aiError instanceof Error ? aiError.message : 'An unexpected error occurred.';
           setError(`The AI mystic is having trouble reading this image. Please try a different photo.`);
           setIsPreviewable(false); 
           setPalmImage(null);
@@ -328,8 +326,8 @@ export default function ImageUploader() {
                 <div className="flex-grow border-t border-border"></div>
              </div>
 
-              <input type="file" id="file-input-Left" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Left')} />
-              <input type="file" id="file-input-Right" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Right')} />
+              <input type="file" id="file-input-Left" name="file-input-Left" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Left')} />
+              <input type="file" id="file-input-Right" name="file-input-Right" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Right')} />
 
               <Label htmlFor="file-input-Left" className={cn(
                   "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
