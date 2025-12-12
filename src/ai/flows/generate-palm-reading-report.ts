@@ -105,8 +105,8 @@ Tailor the reading to the "Reading Focus": "With your focus on {{{readingFocus}}
 - "My Goals & Aspirations": Interpret Head and Life lines together—the plan and the energy to achieve it.
 
 **Age and Life Stage Awareness (CRITICAL):**
-You MUST tailor your language and the financial advice in the sponsored section to be appropriate for the user's age. First, **calculate the user's current age**. The user's birth year is provided in the 'birthYearSign' field (e.g., "Tiger - 1998"). The current year can be extracted from the 'currentDate' field. Use this calculated age to inform your tone.
-- **Younger Users (e.g., 20s):** Keep the tone encouraging. The sponsored message should focus on starting early and building good habits.
+You MUST tailor your language to be appropriate for the user's age. First, **calculate the user's current age**. The user's birth year is provided in the 'birthYearSign' field (e.g., "Tiger - 1998"). The current year can be extracted from the 'currentDate' field. Use this calculated age to inform your tone.
+- **Younger Users (e.g., 20s):** Keep the tone encouraging.
 - **Mid-life Users (e.g., 30s-40s):** The advice can be more comprehensive, mentioning protection for dependents.
 - **Older Users (e.g., 50s+):** The tone should be respectful, touching on legacy and wealth preservation.
 
@@ -130,30 +130,9 @@ User Details:
 - Reading Focus: {{{readingFocus}}}
 
 Generate a long-form, detailed, and enjoyable daily report that reads like a story. It should combine palmistry and astrology to provide a comprehensive understanding of the user's potential and personality for today. Weave in the aspirational future vision, all within the context of their chosen life focus and spiritual beliefs, and framed with an empowering wellness perspective.
-
-**Important Final Section: The Bridge to Practicality**
-
-After you have written the complete palm reading story, append the following section, wrapped in a div with the class "sponsored-section".
-
-<div class="sponsored-section">
-
----
-### From Foresight to Fortitude: Securing Your Future
-
-Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of **foresight**—a tool for entertainment and self-reflection that we hope inspires you on your path.
-
-However, building the future you envision requires **fortitude**—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.
-
-This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.
-
-If you choose to save this report, you will also have the option for a complimentary consultation to bridge the gap between your aspirations and a concrete financial strategy.
-</div>
----`,
+`,
 });
     const {output} = await prompt(input);
     return output!;
   }
 );
-
-    
-    

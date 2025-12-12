@@ -137,31 +137,17 @@ const AnimatedWords = () => {
 
 const parseMarkdown = (markdown: string, readingFocus: string) => {
   if (!markdown) return '';
-
-  const sponsoredMarker = '<div class="sponsored-section">';
-  const [mainContent, sponsoredContent] = markdown.split(sponsoredMarker);
   
   const escapedFocus = readingFocus.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const focusRegex = new RegExp(`(${escapedFocus})`, 'gi');
 
-  const formattedMainContent = mainContent
+  return markdown
     .replace(/^### (.*$)/gim, '<h3 class="text-2xl font-bold mt-6 mb-3 text-primary/90">$1</h3>')
     .replace(/^## (.*$)/gim, '<h2 class="text-3xl font-bold mt-8 mb-4">$1</h2>')
     .replace(/\*\*(.*?)\*\*/gim, '<strong class="text-accent">$1</strong>')
     .replace(/\*(.*?)\*/gim, '<em>$1</em>')
     .replace(focusRegex, '<strong class="text-accent">$1</strong>')
     .replace(/\n/g, '<br />');
-
-  if (sponsoredContent) {
-    const formattedSponsoredContent = sponsoredMarker + sponsoredContent
-      .replace(/---/g, '<hr class="border-border/50 my-6" />')
-      .replace(/^### (.*$)/gim, '<h3 class="text-2xl font-bold mt-6 mb-3 text-primary/90">$1</h3>')
-      .replace(/\*\*(.*?)\*\*/gim, '<strong class="text-accent">$1</strong>')
-      .replace(/\n/g, '<br />');
-    return formattedMainContent + formattedSponsoredContent;
-  }
-
-  return formattedMainContent;
 };
 
 
@@ -497,49 +483,6 @@ export default function ReadingPage() {
   const allAnswered = form.formState.isValid && currentStepIndex === steps.length;
   const processedReport = useMemo(() => fullReport ? parseMarkdown(fullReport, form.getValues('readingFocus')) : '', [fullReport, form]);
 
-  const renderFormStep = (step: ReadingStep) => {
-    if (!step) return null;
-    const config = stepConfig[step];
-
-    const renderField = () => {
-      switch(step) {
-        case 'sign':
-          return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
-        case 'birthYearSign':
-          return <Select onValueChange={(v) => handleValueChange('birthYearSign', v)} value={form.watch('birthYearSign')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Select your birth year and sign..." /></SelectTrigger><SelectContent>{birthYearSignOptions.map(z => <SelectItem key={z.value} value={z.value}>{z.label}</SelectItem>)}</SelectContent></Select>;
-        case 'gender':
-          return <Select onValueChange={(v) => handleValueChange('gender', v)} value={form.watch('gender')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Select your gender..." /></SelectTrigger><SelectContent>{genders.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select>;
-        case 'dependents':
-          return <Select onValueChange={(v) => handleValueChange('dependents', v)} value={form.watch('dependents')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{dependentsOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
-        case 'lifeStage':
-          return <Select onValueChange={(v) => handleValueChange('lifeStage', v)} value={form.watch('lifeStage')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
-        case 'financialPath':
-          return <Select onValueChange={(v) => handleValueChange('financialPath', v)} value={form.watch('financialPath')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
-        case 'financialStyle':
-            return <Select onValueChange={(v) => handleValueChange('financialStyle', v)} value={form.watch('financialStyle')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Select your financial style..." /></SelectTrigger><SelectContent>{financialStyleOptions.map(item => <SelectItem key={item} value={item}><span className="whitespace-normal">{item}</span></SelectItem>)}</SelectContent></Select>;
-        case 'religion':
-          return <Select onValueChange={(v) => handleValueChange('religion', v)} value={form.watch('religion')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Select your belief system..." /></SelectTrigger><SelectContent>{religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
-        case 'focus':
-          return <Select onValueChange={(v) => handleValueChange('readingFocus', v)} value={form.watch('readingFocus')}><SelectTrigger className="text-xl py-8"><SelectValue placeholder="Choose a focus..." /></SelectTrigger><SelectContent>{readingFocusOptions.map(opt => <SelectItem key={opt.value} value={opt.value}><div className="flex items-center gap-2"><opt.icon className="h-5 w-5 text-muted-foreground" /><span>{opt.label}</span></div></SelectItem>)}</SelectContent></Select>;
-        default: return null;
-      }
-    }
-    
-    return (
-        <Card className="shadow-lg overflow-hidden bg-card/70 w-full">
-            <CardHeader className="flex flex-row items-center justify-between bg-muted/30 p-4">
-                <div className="flex items-center gap-3">
-                <config.icon className="h-8 w-8 text-accent" />
-                <CardTitle className="font-headline text-4xl">{config.title}</CardTitle>
-                </div>
-            </CardHeader>
-            <CardContent className="p-6">
-                {renderField()}
-            </CardContent>
-        </Card>
-    );
-  }
-
   const renderContent = () => {
     switch (view) {
       case 'loading':
@@ -552,9 +495,9 @@ export default function ReadingPage() {
         );
       case 'report':
         return (
-          <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto">
+          <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto space-y-8">
             <GlowingCard>
-                <div className="text-center p-8 pb-0">
+                <div className="text-center p-8 pb-4">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
                     <div className="mt-4">
@@ -562,19 +505,33 @@ export default function ReadingPage() {
                     </div>
                 </div>
                 
-                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-lg text-white/80 leading-relaxed p-8 pt-0"
+                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-lg text-white/80 leading-relaxed px-8"
                      dangerouslySetInnerHTML={{ __html: processedReport }} />
 
-                <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
+                <div className="flex-col sm:flex-row gap-4 px-8 pb-8 justify-center flex mt-8">
                     <Button onClick={handleCopy} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
                     <Button onClick={handlePrint} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
                     <Button onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground"><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
                 </div>
             </GlowingCard>
 
+            <Card className="bg-primary/10 border-primary/20 text-center">
+              <CardHeader>
+                <div className="flex items-center gap-3 justify-center">
+                  <ForesightIcon className="h-12 w-12" />
+                  <CardTitle className="font-headline text-3xl">From Foresight to Fortitude</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent className="text-lg text-foreground/80 max-w-3xl mx-auto space-y-4">
+                  <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
+                  <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
+                  <p className="italic text-sm text-muted-foreground">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
+              </CardContent>
+            </Card>
+
             <AnimatePresence>
             {!subForm.formState.isSubmitSuccessful && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }} className="mt-8">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }}>
                 <Card className="max-w-2xl mx-auto bg-card/70">
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
@@ -841,5 +798,3 @@ export default function ReadingPage() {
     </>
   );
 }
-
-    
