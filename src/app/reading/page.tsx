@@ -23,9 +23,9 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
-import { useAuth, useFirebase, useUser } from '@/firebase';
-import { collection, serverTimestamp } from 'firebase/firestore';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { useAuth, useFirebase, useUser, useDoc, useMemoFirebase } from '@/firebase';
+import { collection, serverTimestamp, doc } from 'firebase/firestore';
+import { addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
 import { initiateAnonymousSignIn, linkAnonymousUserWithEmail } from '@/firebase/non-blocking-login';
 import LiveDateTime from '@/components/home/LiveDateTime';
@@ -115,6 +115,12 @@ const parseMarkdown = (markdown: string) => {
         .replace(/\n/g, '<br />');
 };
 
+type UserProfile = {
+    displayName: string;
+    astrologicalSign?: string;
+    birthYearSign?: string;
+    gender?: string;
+}
 
 export default function ReadingPage() {
   const [steps, setSteps] = useState<ReadingStep[]>([]);
@@ -134,6 +140,12 @@ export default function ReadingPage() {
   const { firestore, auth } = useFirebase();
   const { user, isUserLoading } = useUser();
 
+  const userProfileRef = useMemoFirebase(() => {
+    if (!firestore || !user?.uid || user.isAnonymous) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [firestore, user?.uid, user?.isAnonymous]);
+  
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc<UserProfile>(userProfileRef);
 
   const form = useForm<z.infer<typeof readingFormSchema>>({
     resolver: zodResolver(readingFormSchema),
@@ -269,6 +281,8 @@ export default function ReadingPage() {
 
 
   useEffect(() => {
+    if(isProfileLoading) return;
+
     const storedImage = localStorage.getItem('palmImageUri');
     const storedReport = localStorage.getItem('fullReport');
     const storedFormData = localStorage.getItem('palmReadingFormData');
@@ -292,49 +306,69 @@ export default function ReadingPage() {
     } 
     setPalmImageUri(storedImage);
 
+    let initialFormData;
     if (storedFormData) {
         try {
-            const data = JSON.parse(storedFormData);
-            const hand = data.hand;
-            
-            if (!hand) {
-              router.push('/');
-              return;
-            }
-            
-            form.reset(data);
-
-            const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
-            setSteps(activeSteps);
-            
-            let lastAnsweredStepIndex = -1;
-            for(let i = 0; i < activeSteps.length; i++) {
-                const step = activeSteps[i];
-                const config = stepConfig[step];
-                const field = config.field;
-                
-                const value = data[field as keyof typeof data];
-                if (value) {
-                    lastAnsweredStepIndex = i;
-                } else {
-                    break;
-                }
-            }
-            
-            if (lastAnsweredStepIndex < activeSteps.length - 1) {
-                setCurrentStepIndex(lastAnsweredStepIndex + 1);
-            } else {
-                 setCurrentStepIndex(activeSteps.length);
-            }
+            initialFormData = JSON.parse(storedFormData);
         } catch (e) {
             console.error("Failed to parse saved form data", e);
             localStorage.removeItem('palmReadingFormData');
             router.push('/');
+            return;
         }
     } else {
-       router.push('/');
+        router.push('/');
+        return;
     }
-  }, [form, router]);
+    
+    const hand = initialFormData.hand;
+    if (!hand) {
+      router.push('/');
+      return;
+    }
+    
+    const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
+    setSteps(activeSteps);
+
+    if (userProfile) {
+        // Logged-in user with a profile, pre-fill and skip to focus.
+        const mergedData = { 
+            ...initialFormData, 
+            astrologicalSign: userProfile.astrologicalSign || initialFormData.astrologicalSign,
+            birthYearSign: userProfile.birthYearSign || initialFormData.birthYearSign,
+            gender: userProfile.gender || initialFormData.gender,
+        };
+        form.reset(mergedData);
+        // Skip right to the 'focus' question
+        const focusIndex = activeSteps.indexOf('focus');
+        if (focusIndex !== -1) {
+            setCurrentStepIndex(focusIndex);
+        }
+    } else {
+        // Anonymous user or new logged-in user, proceed with normal flow
+        form.reset(initialFormData);
+        let lastAnsweredStepIndex = -1;
+        for(let i = 0; i < activeSteps.length; i++) {
+            const step = activeSteps[i];
+            const config = stepConfig[step];
+            const field = config.field;
+            
+            const value = initialFormData[field as keyof typeof initialFormData];
+            if (value) {
+                lastAnsweredStepIndex = i;
+            } else {
+                break;
+            }
+        }
+        
+        if (lastAnsweredStepIndex < activeSteps.length - 1) {
+            setCurrentStepIndex(lastAnsweredStepIndex + 1);
+        } else {
+            setCurrentStepIndex(activeSteps.length);
+        }
+    }
+
+  }, [form, router, user, userProfile, isProfileLoading]);
 
   useEffect(() => {
     if (fullReport) {
@@ -397,15 +431,24 @@ export default function ReadingPage() {
       return;
     }
 
+    // Save the reading submission
     const submissionData = {
       ...readingValues,
       ...submissionValues,
       userId: finalUserId,
       submittedAt: serverTimestamp(),
     };
-
     const readingsCollection = collection(firestore, 'users', finalUserId, 'readings');
     addDocumentNonBlocking(readingsCollection, submissionData);
+
+    // Also update the main user profile with the latest basic info
+    const userProfileRef = doc(firestore, 'users', finalUserId);
+    setDocumentNonBlocking(userProfileRef, {
+        astrologicalSign: readingValues.astrologicalSign,
+        birthYearSign: readingValues.birthYearSign,
+        gender: readingValues.gender
+    }, { merge: true });
+
     
     setIsSubmitting(false);
     toast({
@@ -678,7 +721,7 @@ export default function ReadingPage() {
           </motion.div>
         );
       case 'form':
-        if (steps.length === 0) {
+        if (steps.length === 0 || (user && !user.isAnonymous && isProfileLoading)) {
             return (
                  <div className="flex flex-col items-center gap-6 p-12 text-center">
                     <LoaderCircle className="w-16 h-16 animate-spin text-primary" />

@@ -46,6 +46,18 @@
           "type": "string",
           "description": "The user's chosen name or handle."
         },
+        "astrologicalSign": {
+          "type": "string",
+          "description": "The user's astrological sign."
+        },
+        "birthYearSign": {
+          "type": "string",
+          "description": "The user's birth year and Chinese Zodiac sign."
+        },
+        "gender": {
+          "type": "string",
+          "description": "The user's gender."
+        },
         "lifePhilosophy": {
           "type": "string",
           "description": "A brief description of the user's outlook on life."
@@ -248,4 +260,3 @@
     ]
   }
 }
-    

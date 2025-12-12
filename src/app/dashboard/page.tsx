@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
-import { collection, doc, Timestamp } from 'firebase/firestore';
+import { collection, doc, Timestamp, query, orderBy, limit } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,12 +24,18 @@ import { useToast } from '@/hooks/use-toast';
 type Reading = {
   id: string;
   readingFocus: string;
-  submittedAt: Timestamp; // Changed from a function to a Timestamp
+  submittedAt: Timestamp;
   hand: 'Left' | 'Right';
+  astrologicalSign: string;
+  birthYearSign: string;
+  gender: string;
 };
 
 const profileSchema = z.object({
   displayName: z.string().min(2, { message: 'Display name must be at least 2 characters.' }).max(50, { message: 'Display name cannot exceed 50 characters.' }),
+  astrologicalSign: z.string().optional(),
+  birthYearSign: z.string().optional(),
+  gender: z.string().optional(),
   lifePhilosophy: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
   stressRelievers: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
   motivationSource: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
@@ -60,7 +66,7 @@ function ReadingHistoryItem({ reading }: { reading: Reading }) {
   );
 }
 
-function UserProfileForm({ user, profileData }: { user: any; profileData: UserProfile | null }) {
+function UserProfileForm({ user, profileData, latestReading }: { user: any; profileData: UserProfile | null, latestReading: Reading | null }) {
   const firestore = useFirestore();
   const { toast } = useToast();
   
@@ -68,6 +74,9 @@ function UserProfileForm({ user, profileData }: { user: any; profileData: UserPr
     resolver: zodResolver(profileSchema),
     defaultValues: {
       displayName: '',
+      astrologicalSign: '',
+      birthYearSign: '',
+      gender: '',
       lifePhilosophy: '',
       stressRelievers: '',
       motivationSource: '',
@@ -75,12 +84,25 @@ function UserProfileForm({ user, profileData }: { user: any; profileData: UserPr
   });
 
   useEffect(() => {
+    // Set initial form values based on a priority:
+    // 1. Existing profile data from Firestore
+    // 2. Data from the most recent reading
+    // 3. Default based on user's email for display name
     if (profileData) {
       form.reset(profileData);
-    } else if (user?.email) {
+    } else if (latestReading) {
+        form.reset({
+            ...form.getValues(),
+            displayName: user.email.split('@')[0],
+            astrologicalSign: latestReading.astrologicalSign,
+            birthYearSign: latestReading.birthYearSign,
+            gender: latestReading.gender,
+        });
+    }
+     else if (user?.email) {
       form.setValue('displayName', user.email.split('@')[0]);
     }
-  }, [profileData, user, form]);
+  }, [profileData, latestReading, user, form]);
 
   const onSubmit = (values: UserProfile) => {
     if (!firestore || !user?.uid) return;
@@ -99,7 +121,7 @@ function UserProfileForm({ user, profileData }: { user: any; profileData: UserPr
     <Card className="bg-card/70">
       <CardHeader>
         <CardTitle className="font-headline text-3xl">Your Profile</CardTitle>
-        <CardDescription>This information helps personalize your experience.</CardDescription>
+        <CardDescription>This information helps personalize your experience and makes future readings faster.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -117,6 +139,29 @@ function UserProfileForm({ user, profileData }: { user: any; profileData: UserPr
                 </FormItem>
               )}
             />
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                 <FormField control={form.control} name="astrologicalSign" render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Astrological Sign</FormLabel>
+                        <FormControl><Input {...field} placeholder="e.g. Aries" /></FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )} />
+                <FormField control={form.control} name="birthYearSign" render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Birth Year & Sign</FormLabel>
+                        <FormControl><Input {...field} placeholder="e.g. Tiger - 1998" /></FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )} />
+                <FormField control={form.control} name="gender" render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Gender</FormLabel>
+                        <FormControl><Input {...field} placeholder="e.g. Female" /></FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )} />
+             </div>
             <FormField
               control={form.control}
               name="lifePhilosophy"
@@ -182,10 +227,25 @@ export default function DashboardPage() {
 
   const readingsQuery = useMemoFirebase(() => {
     if (!firestore || !user?.uid) return null;
-    return collection(firestore, 'users', user.uid, 'readings');
+    return query(
+      collection(firestore, 'users', user.uid, 'readings'),
+      orderBy('submittedAt', 'desc')
+    );
   }, [firestore, user?.uid]);
 
   const { data: readings, isLoading: areReadingsLoading } = useCollection<Reading>(readingsQuery);
+  
+  const latestReadingQuery = useMemoFirebase(() => {
+    if (!firestore || !user?.uid) return null;
+    return query(
+      collection(firestore, 'users', user.uid, 'readings'),
+      orderBy('submittedAt', 'desc'),
+      limit(1)
+    );
+  }, [firestore, user?.uid]);
+
+  const { data: latestReadingData, isLoading: isLatestReadingLoading } = useCollection<Reading>(latestReadingQuery);
+  const latestReading = latestReadingData?.[0] || null;
 
   if (isUserLoading) {
     return (
@@ -233,10 +293,10 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
           
-          {isProfileLoading ? (
+          {isProfileLoading || isLatestReadingLoading ? (
              <Skeleton className="h-96 w-full" />
           ) : (
-             <UserProfileForm user={user} profileData={userProfile} />
+             <UserProfileForm user={user} profileData={userProfile} latestReading={latestReading} />
           )}
 
           <div>
@@ -251,7 +311,6 @@ export default function DashboardPage() {
               <div className="space-y-4">
                 {readings
                   .filter(r => r.submittedAt) // Filter out readings that don't have a timestamp yet
-                  .sort((a,b) => b.submittedAt.toMillis() - a.submittedAt.toMillis())
                   .map((reading) => (
                     <ReadingHistoryItem key={reading.id} reading={reading} />
                 ))}
