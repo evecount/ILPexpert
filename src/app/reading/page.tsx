@@ -126,11 +126,11 @@ const AnimatedWords = () => {
                         y: [0, (i-1.5)*-50, (i-1.5)*50, 0],
                     }}
                     transition={{
-                        duration: 6 + i*2, // faster and slower
+                        duration: 12 + i*4, // Slower animation
                         ease: "easeInOut",
                         repeat: Infinity,
                         repeatType: "mirror", // "bouncing" effect
-                        delay: i * 1.5,
+                        delay: i * 3,
                     }}
                 >
                     {word}
