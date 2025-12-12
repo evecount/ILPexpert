@@ -69,5 +69,3 @@ export async function linkAnonymousUserWithEmail(auth: Auth, email: string, name
     throw error;
   }
 }
-
-    
