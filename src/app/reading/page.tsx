@@ -108,17 +108,17 @@ const AnimatedWords = () => {
     const words = ["Fortune", "Foresight", "Fortitude"];
     
     return (
-        <div className="relative w-64 h-64 flex items-center justify-center">
-             <ForesightIcon className="h-32 w-32" />
+        <div className="relative w-80 h-80 flex items-center justify-center">
+             <ForesightIcon className="h-48 w-48" />
              {words.map((word, i) => (
                 <motion.div
                     key={word}
-                    className="absolute font-headline text-xl"
+                    className="absolute font-headline text-2xl"
                     initial={{ opacity: 0, x: 0, y: 0 }}
                     animate={{
                         opacity: [0, 1, 1, 0, 0],
-                        x: [0, (i - 1) * 110, (i - 1.5) * 70, (i - 1) * -110, 0],
-                        y: [0, (i - 1.5) * -90, (i - 1) * 80, (i - 1.5) * 70, 0],
+                        x: [0, (i - 1) * 150, (i - 1.5) * 100, (i - 1) * -150, 0],
+                        y: [0, (i - 1.5) * -120, (i - 1) * 110, (i - 1.5) * 100, 0],
                     }}
                     transition={{
                         duration: 9,
