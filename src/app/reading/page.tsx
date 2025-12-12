@@ -402,14 +402,7 @@ export default function ReadingPage() {
 
     try {
         await linkAnonymousUserWithEmail(auth, submissionValues.email);
-        
-        // At this point, the onAuthStateChanged listener will trigger,
-        // and the `user` object from the useUser() hook will update.
-        // We can proceed assuming the user is now the permanent one.
-        
     } catch (error: any) {
-        // Handle errors like 'auth/email-already-in-use'
-        // For simplicity, we'll just toast. A real app might guide the user to sign in.
         toast({
             variant: "destructive",
             title: "Could Not Save Profile",
@@ -419,6 +412,9 @@ export default function ReadingPage() {
         return;
     }
     
+    // The onAuthStateChanged listener will handle the user update.
+    // We can proceed assuming the user is now the permanent one.
+    // We get the most up-to-date user ID directly from the auth instance.
     const finalUserId = auth.currentUser?.uid;
 
     if (!finalUserId) {
