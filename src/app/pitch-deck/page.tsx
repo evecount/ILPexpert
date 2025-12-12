@@ -3,7 +3,7 @@
 
 import Header from '@/components/layout/Header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Hand, Target, MessageSquare, BrainCircuit, Users } from 'lucide-react';
+import { Hand, Target, MessageSquare, BrainCircuit, Users, Scaling } from 'lucide-react';
 
 export default function PitchDeckPage() {
   return (
@@ -77,6 +77,21 @@ export default function PitchDeckPage() {
               </ul>
               <p className="text-lg text-foreground/80 leading-relaxed">
                 This allows financial advisors to start relationships based on insight and understanding, positioning them as thoughtful partners, not salespeople. This is the future of intelligent, ethical, and effective client acquisition in the fintech and insurtech space.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-3xl text-primary flex items-center gap-3"><Scaling className="w-8 h-8" /> The Pipeline: A Multi-Billion Dollar Engine</h2>
+              <p className="text-lg text-foreground/80 leading-relaxed">
+                Palm Reading Club is more than a single application; it's a proof-of-concept for a highly adaptable core pipeline. This system, which turns cold data collection into a warm and engaging experience, can be applied to virtually any industry that suffers from low engagement on intake forms.
+              </p>
+              <ul className="list-disc list-inside space-y-2 text-lg text-foreground/80 leading-relaxed">
+                <li><strong className="text-accent">Healthcare & Telemedicine:</strong> An AI-powered symptom checker that starts with a photo and asks interactive questions to provide a preliminary analysis and triage recommendation.</li>
+                <li><strong className="text-accent">Mental Health & Therapy:</strong> A reflective AI journal that responds to entries with gentle, Socratic questions, helping users track moods and prepare for sessions with a human therapist.</li>
+                <li><strong className="text-accent">Diet & Nutrition:</strong> An instant meal analyzer that begins with a photo of a meal and asks about health goals to provide an immediate nutritional breakdown and coaching.</li>
+              </ul>
+              <p className="text-lg text-foreground/80 leading-relaxed">
+                By mastering this pipeline, we are not just building one application; we are building a repeatable engine for turning curiosity into high-quality, qualified data across a multitude of high-value industries.
               </p>
             </section>
             
