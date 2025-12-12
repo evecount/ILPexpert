@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              <strong>Last updated: [Date of Last Update]</strong>
+              <strong>Last updated: December 12, 2024</strong>
             </p>
             
             <p className="p-4 border-l-4 border-destructive bg-destructive/10 text-destructive-foreground">
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
 
             <h3>10. Contact Us</h3>
             <p>
-              If you have any questions or concerns about this privacy policy, please contact us at [Your Contact Email Address].
+              If you have any questions or concerns about this privacy policy, please contact our Data Protection Officer at gwen@evecount.com.
             </p>
           </CardContent>
         </Card>
