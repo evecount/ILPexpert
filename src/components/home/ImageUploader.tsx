@@ -116,7 +116,6 @@ export default function ImageUploader() {
       }
       
     } catch (err) {
-      console.error(err);
       let errorMessage = 'An unknown error occurred while processing the image.';
       if (err instanceof Error) {
           errorMessage = `Failed to process image. ${err.message}`;
@@ -378,5 +377,3 @@ export default function ImageUploader() {
     </div>
   );
 }
-
-    
