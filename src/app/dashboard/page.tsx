@@ -294,7 +294,7 @@ export default function DashboardPage() {
           </Card>
           
           {isProfileLoading || isLatestReadingLoading ? (
-             <Skeleton className="h-96 w-full" />
+             <Skeleton className="h-[700px] w-full" />
           ) : (
              <UserProfileForm user={user} profileData={userProfile} latestReading={latestReading} />
           )}
@@ -328,3 +328,5 @@ export default function DashboardPage() {
     </>
   );
 }
+
+    
