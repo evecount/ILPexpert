@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
@@ -120,11 +118,11 @@ const AnimatedWords = () => {
                         y: [0, (i - 1.5) * -100, (i - 1) * 90, (i - 1.5) * 80, 0],
                     }}
                     transition={{
-                        duration: 3,
+                        duration: 15,
                         ease: "easeInOut",
                         repeat: Infinity,
                         repeatType: "loop",
-                        delay: i * 0.75,
+                        delay: i * 2,
                     }}
                 >
                     {word}
@@ -225,7 +223,7 @@ export default function ReadingPage() {
         let errorMessage = 'An unknown error occurred.';
         if (err instanceof Error) {
             if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded') || err.message.includes('429')) {
-                errorMessage = 'Our AI mystic is currently overwhelmed with requests. Please try again in a few moments.';
+                errorMessage = 'The celestial energies are overwhelmed. Please try again in a few moments.';
             } else {
                 errorMessage = `An error occurred while generating your reading. Please try again.`;
             }
@@ -521,7 +519,7 @@ export default function ReadingPage() {
           <div className="flex flex-col items-center gap-6 p-12 text-center">
             <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
             <h2 className="font-headline text-3xl">Conjuring Your Reading...</h2>
-            <p className="text-muted-foreground max-w-md text-lg">The celestial energies are aligning. Our AI mystic is weaving together the threads of your past, present, and future from your palm and the stars.</p>
+            <p className="text-muted-foreground max-w-md text-lg">Your revelations are weaving together the threads of your past, present, and future from your palm and the stars.</p>
           </div>
         );
       case 'report':
@@ -671,7 +669,7 @@ export default function ReadingPage() {
                     className={cn(
                         "text-lg font-bold px-12 py-8 text-primary-foreground transition-all duration-300",
                         "bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto]",
-                        "animate-[animated-bg-glow_3s_ease-in-out_infinite] hover:shadow-2xl hover:shadow-accent/50"
+                        "animate-[animated-bg-glow_15s_ease-in-out_infinite] hover:shadow-2xl hover:shadow-accent/50"
                     )}
                     >
                         {isGenerating ? <LoaderCircle className="animate-spin" /> : "Claim Your Full Reading"}
@@ -798,8 +796,3 @@ export default function ReadingPage() {
     </>
   );
 }
-
-
-
-
-
