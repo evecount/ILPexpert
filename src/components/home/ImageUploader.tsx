@@ -41,10 +41,11 @@ export default function ImageUploader() {
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        setHasCameraPermission(true);
+
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
         }
-        setHasCameraPermission(true);
       } catch (error) {
         console.error('Error accessing camera:', error);
         setHasCameraPermission(false);
@@ -427,5 +428,3 @@ export default function ImageUploader() {
     </div>
   );
 }
-
-    
