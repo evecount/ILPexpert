@@ -23,10 +23,12 @@ export default function Home() {
           <Card className="relative text-center rounded-xl overflow-hidden p-8 min-h-[400px] flex items-center justify-center bg-transparent border-0 shadow-xl">
             <CardHeader className="flex flex-col items-center text-center">
               <div className="relative z-10 max-w-3xl mx-auto">
-                <h3 className="font-headline text-accent md:text-4xl mb-2">{today}</h3>
-                <h1 className="font-headline text-5xl md:text-7xl font-bold mb-4 tracking-wider">
-                  Your Free Daily Reading
+                <h1 className="font-headline text-accent text-5xl md:text-7xl mb-2 tracking-wide">
+                  {today}
                 </h1>
+                <h2 className="font-headline text-4xl md:text-5xl font-bold mb-4">
+                  Your Free Daily Reading
+                </h2>
                 <h4 className="text-lg md:text-xl text-foreground/80 mt-4">
                   Cross the digital threshold and chart the path of your future. A new destiny awaits every day. Upload an image to begin.
                 </h4>
