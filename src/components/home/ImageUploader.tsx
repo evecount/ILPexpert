@@ -314,14 +314,7 @@ export default function ImageUploader() {
                         </div>
                     </div>
                 )}
-                {error && (
-                    <Alert variant="destructive">
-                        <AlertTriangle className="h-4 w-4" />
-                        <AlertTitle>Image Not Valid</AlertTitle>
-                        <AlertDescription>{error}</AlertDescription>
-                    </Alert>
-                )}
-                {previewReport && !error && (
+                {previewReport && !isLoading && (
                     <GlowingCard>
                         <CardHeader>
                             <div className="flex items-center gap-3">
@@ -332,14 +325,24 @@ export default function ImageUploader() {
                         <CardContent>
                             <p className="text-xl leading-relaxed">{previewReport}</p>
                         </CardContent>
-                        <CardFooter className="flex-col sm:flex-row gap-2">
-                           <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading} disabled={!isPreviewable}>
-                                Get My Full Reading <ArrowRight className="ml-2 h-5 w-5" />
-                            </Button>
-                            <Button size="lg" variant="outline" className="w-full sm:w-auto" onClick={handleShare}>
-                                <Share2 className="mr-2 h-5 w-5" /> Share Preview
-                            </Button>
-                        </CardFooter>
+                        {isPreviewable ? (
+                            <CardFooter className="flex-col sm:flex-row gap-4">
+                               <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading} disabled={!isPreviewable}>
+                                    Get My Full Reading <ArrowRight className="ml-2 h-5 w-5" />
+                                </Button>
+                                <Button size="lg" variant="outline" className="w-full sm:w-auto" onClick={handleShare}>
+                                    <Share2 className="mr-2 h-5 w-5" /> Share Preview
+                                </Button>
+                            </CardFooter>
+                        ) : (
+                            <CardFooter>
+                                <Alert variant="destructive">
+                                    <AlertTriangle className="h-4 w-4" />
+                                    <AlertTitle>Reading Not Possible</AlertTitle>
+                                    <AlertDescription>{error || "This image cannot be read. Please try a different photo."}</AlertDescription>
+                                </Alert>
+                            </CardFooter>
+                        )}
                     </GlowingCard>
                 )}
             </div>
