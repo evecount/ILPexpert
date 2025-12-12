@@ -27,7 +27,7 @@ export default function Home() {
                   {today}
                 </h1>
                 <h2 className="font-headline text-4xl md:text-5xl font-bold mb-4">
-                  Your Free Daily Reading
+                  Your Free Daily Palm Reading
                 </h2>
                 <h4 className="text-lg md:text-xl text-foreground/80 mt-4">
                   Cross the digital threshold and chart the path of your future. A new destiny awaits every day. Upload an image to begin.
