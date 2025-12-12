@@ -106,12 +106,23 @@ export default function Header() {
     
     // 4. Fallback for when there is no user at all (fully logged out).
     return (
-      <Button asChild variant="outline" size="icon" className="rounded-full">
-        <Link href="/login">
-          <User />
-          <span className="sr-only">Sign In</span>
-        </Link>
-      </Button>
+       <div className="relative rounded-full p-[1px]">
+        <div className="absolute inset-[-1000%] w-[400%] h-[400%] animate-[animated-border-glow_8s_linear_infinite] [animation-play-state:running]">
+          <div
+            className="absolute inset-0 w-full h-full rounded-full"
+            style={{
+              background:
+                'conic-gradient(from 180deg at 50% 50%, hsl(var(--accent)) 0deg, hsl(var(--primary)) 180deg, hsl(var(--accent)) 360deg)',
+            }}
+          />
+        </div>
+        <Button asChild variant="outline" size="icon" className="relative z-10 w-10 h-10 rounded-full">
+            <Link href="/login">
+              <User />
+              <span className="sr-only">Sign In</span>
+            </Link>
+        </Button>
+      </div>
     );
   }
 
