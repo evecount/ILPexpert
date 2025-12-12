@@ -12,25 +12,24 @@ export default function Home() {
   return (
     <>
       <Header />
-      <div className="container mx-auto px-4 py-8 md:py-16">
-        <GlowingCard className="mb-12">
-          <Card className="relative text-center rounded-xl overflow-hidden p-8 min-h-[400px] flex items-center justify-center bg-transparent border-0 shadow-xl">
+      <div className="container mx-auto px-4 py-8 md:py-16 flex items-center justify-center flex-grow">
+        <GlowingCard className="w-full max-w-5xl">
+          <Card className="relative text-center rounded-xl overflow-hidden p-8 bg-transparent border-0 shadow-xl">
             <CardHeader className="flex flex-col items-center text-center">
               <div className="relative z-10 max-w-3xl mx-auto">
                 <LiveDateTime />
-                <h2 className="font-headline text-4xl md:text-5xl font-bold mb-4">
+                <h2 className="font-headline text-4xl md:text-5xl font-bold mb-2">
                   Your Free Daily Palm Reading
                 </h2>
-                <h4 className="text-lg md:text-xl text-foreground/80 mt-4">
-                  The answer is in your hand. A new destiny awaits every day. Upload an image to begin.
+                <h4 className="text-lg md:text-xl text-foreground/80 mt-2">
+                  The answer is in your hand. A new destiny awaits every day.
                 </h4>
               </div>
             </CardHeader>
+            <CardContent>
+                <ImageUploader />
+            </CardContent>
           </Card>
-        </GlowingCard>
-
-        <GlowingCard>
-          <ImageUploader />
         </GlowingCard>
       </div>
     </>
