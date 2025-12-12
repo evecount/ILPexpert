@@ -464,7 +464,7 @@ export default function ReadingPage() {
     }
   
     return (
-      <Card className="w-full max-w-lg mx-auto">
+      <Card className="w-full max-w-lg mx-auto bg-card/70">
         <CardHeader>
           <div className="flex items-center gap-3">
             <config.icon className="w-6 h-6 text-primary" />
@@ -822,5 +822,7 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
 
     
