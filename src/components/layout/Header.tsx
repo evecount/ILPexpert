@@ -39,7 +39,7 @@ export default function Header() {
         <Link href="/" className="flex items-center gap-3">
           <Logo />
           <span className="font-headline text-2xl font-bold tracking-wide">
-            PalmReaderAI
+            Palm Reading Club
           </span>
         </Link>
 

@@ -1,7 +1,7 @@
 
 # PsalmReader: A Fork for Personal Reflection
 
-This document outlines the conceptual plan for a forked version of the PalmReaderAI application, tentatively named "PsalmReader." This version is intended as a private, personal gift for the user's mother, adapting the core mechanics of the original app into a digital confessional or a space for spiritual reflection.
+This document outlines the conceptual plan for a forked version of the Palm Reading Club application, tentatively named "PsalmReader." This version is intended as a private, personal gift for the user's mother, adapting the core mechanics of the original app into a digital confessional or a space for spiritual reflection.
 
 ## Core Vision: From Mysticism to Contemplation
 

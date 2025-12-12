@@ -1,6 +1,6 @@
-# The PalmReaderAI Pipeline: A Total Addressable Market (TAM) Analysis
+# The Palm Reading Club Pipeline: A Total Addressable Market (TAM) Analysis
 
-The PalmReaderAI application is more than a single product; it is a proof-of-concept for a highly adaptable and valuable core pipeline. The true product is the system itself, which transforms cold data collection into a warm, engaging, and value-first user experience.
+The Palm Reading Club application is more than a single product; it is a proof-of-concept for a highly adaptable and valuable core pipeline. The true product is the system itself, which transforms cold data collection into a warm, engaging, and value-first user experience.
 
 This pipeline has a massive Total Addressable Market (TAM) because it can be applied to virtually any industry that relies on initial client data gathering (intake forms, questionnaires, etc.) but suffers from low user engagement and poor data quality.
 

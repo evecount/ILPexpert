@@ -1,5 +1,5 @@
 /**
- * This ruleset enforces a strict, user-centric data ownership model for the PalmReaderAI application.
+ * This ruleset enforces a strict, user-centric data ownership model for the Palm Reading Club application.
  *
  * Core Philosophy:
  * The security model is built on the principle that users have exclusive control over their own data.

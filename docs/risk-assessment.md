@@ -1,6 +1,6 @@
-# Risk Assessment for PalmReaderAI
+# Risk Assessment for Palm Reading Club
 
-This document provides an assessment of the potential risks associated with the PalmReaderAI application and the steps taken to mitigate them.
+This document provides an assessment of the potential risks associated with the Palm Reading Club application and the steps taken to mitigate them.
 
 ### 1. Legal & Regulatory Risk
 

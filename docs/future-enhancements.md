@@ -1,4 +1,4 @@
-# Future Enhancements for PalmReaderAI
+# Future Enhancements for Palm Reading Club
 
 This document outlines potential high-impact features that can be developed after the core application functionality, including the user dashboard, is complete and stable.
 

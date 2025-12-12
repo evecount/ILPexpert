@@ -1,4 +1,4 @@
-# PalmReaderAI: A Manifesto
+# Palm Reading Club: A Manifesto
 
 **Tagline: The answer is in your hand.**
 
@@ -12,7 +12,7 @@ This approach is broken. It yields low-quality engagement and forces professiona
 
 ## Our Vision: From Insight to Conversation
 
-PalmReaderAI is our answer. It is a sophisticated client acquisition and qualification engine disguised as a delightful, personal, and magical experience.
+Palm Reading Club is our answer. It is a sophisticated client acquisition and qualification engine disguised as a delightful, personal, and magical experience.
 
 We believe that the best way to understand someone's future is to first understand their present. By wrapping "Know Your Customer" (KYC) principles in the mystical art of palmistry, we transform a boring form-fill into an act of self-discovery.
 

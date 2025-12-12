@@ -1,6 +1,6 @@
-# PalmReaderAI: Strategic Avenues
+# Palm Reading Club: Strategic Avenues
 
-This document outlines the key strategic pillars that define the PalmReaderAI application, ensuring it is not only effective but also responsible, secure, and legally sound.
+This document outlines the key strategic pillars that define the Palm Reading Club application, ensuring it is not only effective but also responsible, secure, and legally sound.
 
 ### 1. Legal & Compliance
 

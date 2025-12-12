@@ -8,9 +8,9 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import ConstellationBackground from '@/components/ConstellationBackground';
 import Footer from '@/components/layout/Footer';
 
-const AppName = "PalmReaderAI";
+const AppName = "Palm Reading Club";
 const AppDescription = "A sophisticated client acquisition engine disguised as a delightful, personal, and magical palm reading experience. Turn data into dialogue and capture imaginations, not just leads.";
-const AppURL = process.env.NEXT_PUBLIC_APP_URL || "https://example.com";
+const AppURL = "https://www.palmreadingclub.com";
 
 
 export const metadata: Metadata = {

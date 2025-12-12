@@ -1,11 +1,11 @@
-# The Psychological Framework of PalmReaderAI
+# The Psychological Framework of Palm Reading Club
 
-This document outlines the key psychological principles and behavioral science concepts that underpin the design of the PalmReaderAI application. It serves as an internal "research" document to explain *why* the application is architected for maximum user engagement and conversion, transforming a standard lead-capture form into a compelling psychological journey.
+This document outlines the key psychological principles and behavioral science concepts that underpin the design of the Palm Reading Club application. It serves as an internal "research" document to explain *why* the application is architected for maximum user engagement and conversion, transforming a standard lead-capture form into a compelling psychological journey.
 
 ### 1. The Principle of Reciprocity
 
 -   **Concept:** People feel obligated to give back to others who have first given to them.
--   **Implementation:** PalmReaderAI leads with value. Before asking for anything significant (like an email), it provides:
+-   **Implementation:** Palm Reading Club leads with value. Before asking for anything significant (like an email), it provides:
     1.  An instant **AI Preview** of the reading.
     2.  Personalized, insightful **AI Snippets** after *every single question*.
 -   **Psychological Impact:** The user receives multiple small, delightful "gifts" of insight. This builds a sense of positive obligation, making them far more likely to "reciprocate" by providing their email address to receive the full report. We give first, so they are happy to give back.
@@ -38,4 +38,4 @@ This document outlines the key psychological principles and behavioral science c
 
 ### Conclusion
 
-PalmReaderAI is not just a "funnel"; it's a carefully constructed psychological journey. By leveraging these principles, we transform a transactional lead capture process into a relational and emotional experience. This is why it succeeds where traditional forms fail: it respects the user's intelligence, rewards their attention, and makes them the hero of their own story long before the first sales call is ever made.
+Palm Reading Club is not just a "funnel"; it's a carefully constructed psychological journey. By leveraging these principles, we transform a transactional lead capture process into a relational and emotional experience. This is why it succeeds where traditional forms fail: it respects the user's intelligence, rewards their attention, and makes them the hero of their own story long before the first sales call is ever made.
