@@ -29,7 +29,7 @@
   .dark {
     --background: 262 25% 10%;
     --foreground: 300 30% 92%;
-    --card: 262 25% 12%;
+    --card: 262 25% 15%; /* Made card slightly darker for better separation */
     --card-foreground: 300 30% 92%;
     --popover: 262 25% 12%;
     --popover-foreground: 300 30% 92%;
