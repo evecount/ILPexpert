@@ -77,6 +77,7 @@ const readingFormSchema = z.object({
 });
 
 const submissionFormSchema = z.object({
+  name: z.string().optional(),
   email: z.string().email("Please enter a valid email address."),
   phoneNumber: z.string().optional(),
   consentToCall: z.boolean().optional(),
@@ -191,6 +192,7 @@ export default function ReadingPage() {
   const subForm = useForm<z.infer<typeof submissionFormSchema>>({
     resolver: zodResolver(submissionFormSchema),
     defaultValues: {
+      name: "",
       email: "",
       consentToCall: false,
       consentToPolicy: false,
@@ -648,7 +650,16 @@ export default function ReadingPage() {
                           )} />
                           
                           {subForm.watch('consentToCall') && (
-                              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg">
+                              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg space-y-4">
+                                  <FormField control={subForm.control} name="name" render={({ field }) => (
+                                      <FormItem>
+                                          <FormLabel className="flex items-center gap-2 text-lg"><User className="w-5 h-5 text-muted-foreground"/> Your Name</FormLabel>
+                                          <FormControl>
+                                          <Input {...field} placeholder="Jane Doe" className="text-lg py-7" />
+                                          </FormControl>
+                                          <FormMessage />
+                                      </FormItem>
+                                  )} />
                                   <FormField control={subForm.control} name="phoneNumber" render={({ field }) => (
                                       <FormItem>
                                           <FormLabel className="flex items-center gap-2 text-lg"><Phone className="w-5 h-5 text-muted-foreground"/> Phone Number</FormLabel>
@@ -824,3 +835,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
