@@ -16,7 +16,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { GlowingCard } from "@/components/ui/glowing-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw, ShieldQuestion, Check, Send } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw, ShieldQuestion, Check, Send, LogIn } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Image from 'next/image';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -143,7 +143,6 @@ const parseMarkdown = (markdown: string, readingFocus: string) => {
   let mainContent = parts[0];
   const sponsoredContentHtml = parts.length > 1 ? sponsoredMarker + parts[1] : '';
 
-  // Escape readingFocus for use in regex
   const escapedFocus = readingFocus.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const focusRegex = new RegExp(`(${escapedFocus})`, 'gi');
 
@@ -169,6 +168,7 @@ export default function ReadingPage() {
   const [isSnippetLoading, setIsSnippetLoading] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showExistingUserPrompt, setShowExistingUserPrompt] = useState(false);
   const [view, setView] = useState<'form' | 'loading' | 'report'>('form');
   const [showForesightModal, setShowForesightModal] = useState(false);
   const router = useRouter();
@@ -215,11 +215,9 @@ export default function ReadingPage() {
     setError(null);
 
     try {
-        const todaysDate = new Date();
         const reportInput = {
             ...values,
             palmImageUri: palmImageUri,
-            currentDate: todaysDate.toDateString(),
         };
         
         const reportResult = await generatePalmReadingReport(reportInput);
@@ -397,42 +395,49 @@ export default function ReadingPage() {
   };
   
   async function onFinalSubmit(submissionValues: z.infer<typeof submissionFormSchema>) {
-    const readingValues = form.getValues();
-
     if (!auth) {
-        toast({ variant: "destructive", title: "Authentication service not available." });
-        return;
+      toast({ variant: "destructive", title: "Authentication service not available." });
+      return;
     }
     
     setIsSubmitting(true);
+    setShowExistingUserPrompt(false);
 
     try {
-        await linkAnonymousUserWithEmail(auth, submissionValues.email);
+      await linkAnonymousUserWithEmail(auth, submissionValues.email);
+      // If linkAnonymousUserWithEmail succeeds, an onAuthStateChanged event will fire.
+      // We can then proceed with saving the data under the now-permanent user.
+      saveReadingData(submissionValues);
     } catch (error: any) {
+      if (error.name === 'ExistingUserError') {
+        // This is our custom error. Show the sign-in prompt.
+        setShowExistingUserPrompt(true);
+      } else {
         toast({
-            variant: "destructive",
-            title: "Could Not Save Profile",
-            description: error.message || "An unexpected error occurred during signup.",
+          variant: "destructive",
+          title: "Could Not Save Profile",
+          description: error.message || "An unexpected error occurred during signup.",
         });
-        setIsSubmitting(false);
-        return;
+      }
+    } finally {
+      setIsSubmitting(false);
     }
-    
-    // The onAuthStateChanged listener will handle the user update.
-    // We can proceed assuming the user is now the permanent one.
-    // We get the most up-to-date user ID directly from the auth instance.
-    const finalUserId = auth.currentUser?.uid;
+  }
 
-    if (!finalUserId) {
-        toast({
-            variant: "destructive",
-            title: "Incomplete Information",
-            description: "Could not save reading. Your session may have expired.",
-        });
-        setIsSubmitting(false);
-        return;
+  const saveReadingData = (submissionValues: z.infer<typeof submissionFormSchema>) => {
+    const readingValues = form.getValues();
+    const finalUserId = auth?.currentUser?.uid;
+
+    if (!finalUserId || !firestore) {
+      toast({
+        variant: "destructive",
+        title: "Incomplete Information",
+        description: "Could not save reading. Your session may have expired.",
+      });
+      setIsSubmitting(false);
+      return;
     }
-    
+
     const submissionData = {
       ...readingValues,
       ...submissionValues,
@@ -440,19 +445,26 @@ export default function ReadingPage() {
       submittedAt: serverTimestamp(),
     };
 
-    if (firestore) {
-        const readingsCollection = collection(firestore, 'users', finalUserId, 'readings');
-        addDocumentNonBlocking(readingsCollection, submissionData);
-    }
+    const readingsCollection = collection(firestore, 'users', finalUserId, 'readings');
+    addDocumentNonBlocking(readingsCollection, submissionData);
     
     setIsSubmitting(false);
     toast({
       title: "Report Saved!",
-      description: "A copy of your reading has been sent to your email and your profile is created.",
+      description: "A copy of your reading has been saved to your profile.",
     });
     
     subForm.reset(submissionValues, { keepValues: true });
-  }
+  };
+  
+  // This effect runs when the user changes, such as after a successful login.
+  // If the form has been submitted and we now have a non-anonymous user, save the data.
+  useEffect(() => {
+    if (subForm.formState.isSubmitSuccessful && user && !user.isAnonymous) {
+      saveReadingData(subForm.getValues());
+    }
+  }, [user, subForm.formState.isSubmitSuccessful]);
+
 
   const handlePrint = () => window.print();
 
@@ -537,7 +549,6 @@ export default function ReadingPage() {
                 <div className="text-center p-8">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
-                    <p className="text-xl text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
                     <div className="mt-4">
                         <LiveDateTime />
                     </div>
@@ -559,88 +570,103 @@ export default function ReadingPage() {
                 <Card className="max-w-2xl mx-auto bg-card/70">
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
-                        <CardDescription className="text-lg">Enter your email to receive a copy of this reading.</CardDescription>
+                        <CardDescription className="text-lg">Enter your email to receive a copy of this reading and save it to your profile.</CardDescription>
                     </CardHeader>
                     <CardContent>
                     <Form {...subForm}>
                     <form onSubmit={subForm.handleSubmit(onFinalSubmit)} className="space-y-6">
-                        <FormField control={subForm.control} name="email" render={({ field }) => (
-                            <FormItem>
-                                <FormLabel className="flex items-center gap-2 text-lg"><Mail className="w-5 h-5 text-muted-foreground"/> Email Address</FormLabel>
-                                <FormControl>
-                                    <Input {...field} placeholder="your.email@example.com" className="text-lg py-7" />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )} />
+                        {showExistingUserPrompt ? (
+                          <div className="p-4 border-l-4 border-accent bg-accent/10 text-accent-foreground/90 rounded-r-lg">
+                            <h3 className="font-bold text-lg flex items-center gap-2"><AlertCircle /> Existing Account</h3>
+                            <p className="mt-2">This email address is already associated with an account. Please sign in to save this reading to your history.</p>
+                            <Button asChild className="mt-4">
+                              <Link href="/login">
+                                <LogIn className="mr-2 h-4 w-4"/>
+                                Sign In
+                              </Link>
+                            </Button>
+                          </div>
+                        ) : (
+                        <>
+                          <FormField control={subForm.control} name="email" render={({ field }) => (
+                              <FormItem>
+                                  <FormLabel className="flex items-center gap-2 text-lg"><Mail className="w-5 h-5 text-muted-foreground"/> Email Address</FormLabel>
+                                  <FormControl>
+                                      <Input {...field} placeholder="your.email@example.com" className="text-lg py-7" />
+                                  </FormControl>
+                                  <FormMessage />
+                              </FormItem>
+                          )} />
 
-                        <FormField control={subForm.control} name="consentToPolicy" render={({ field }) => (
-                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                            <FormControl>
-                                <Checkbox checked={field.value} onCheckedChange={field.onChange}/>
-                            </FormControl>
-                            <div className="space-y-1 leading-none">
-                                <FormLabel className="text-lg">
-                                    I agree to the <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>.
-                                </FormLabel>
-                                <FormMessage />
-                            </div>
-                        </FormItem>
-                        )} />
+                          <FormField control={subForm.control} name="consentToPolicy" render={({ field }) => (
+                          <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                              <FormControl>
+                                  <Checkbox checked={field.value} onCheckedChange={field.onChange}/>
+                              </FormControl>
+                              <div className="space-y-1 leading-none">
+                                  <FormLabel className="text-lg">
+                                      I agree to the <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>.
+                                  </FormLabel>
+                                  <FormMessage />
+                              </div>
+                          </FormItem>
+                          )} />
 
-                        <FormField control={subForm.control} name="consentToCall" render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                            <Checkbox
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                                id="consentToCall"
-                                className="sr-only"
-                            />
-                            </FormControl>
-                            <FormLabel
-                            htmlFor="consentToCall"
-                            className={cn(
-                                "flex p-4 rounded-lg border-2 cursor-pointer transition-all items-start gap-4",
-                                field.value
-                                ? "border-primary bg-primary/10"
-                                : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
-                            )}
-                            >
-                            <div className={cn(
-                                "flex items-center justify-center h-6 w-6 rounded-md border mt-1 shrink-0",
-                                field.value ? "bg-primary border-primary-foreground" : "bg-card border-border"
-                            )}>
-                            {field.value && <Check className="h-4 w-4 text-primary-foreground"/>}
-                            </div>
-                            <div className="space-y-1 leading-none">
-                                <span className="font-semibold text-xl text-foreground">I would like a complimentary financial consultation.</span>
-                                <FormDescription className="text-lg">
-                                    By checking this, you agree to be contacted via phone to schedule a meeting. You'll also qualify for special events related to wellness and financial literacy.
-                                </FormDescription>
-                            </div>
-                            </FormLabel>
-                        </FormItem>
-                        )} />
-                        
-                        {subForm.watch('consentToCall') && (
-                            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg">
-                                <FormField control={subForm.control} name="phoneNumber" render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel className="flex items-center gap-2 text-lg"><Phone className="w-5 h-5 text-muted-foreground"/> Phone Number</FormLabel>
-                                        <FormControl>
-                                        <Input {...field} placeholder="+65 1234 5678" className="text-lg py-7" />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )} />
-                            </motion.div>
+                          <FormField control={subForm.control} name="consentToCall" render={({ field }) => (
+                          <FormItem>
+                              <FormControl>
+                              <Checkbox
+                                  checked={field.value}
+                                  onCheckedChange={field.onChange}
+                                  id="consentToCall"
+                                  className="sr-only"
+                              />
+                              </FormControl>
+                              <FormLabel
+                              htmlFor="consentToCall"
+                              className={cn(
+                                  "flex p-4 rounded-lg border-2 cursor-pointer transition-all items-start gap-4",
+                                  field.value
+                                  ? "border-primary bg-primary/10"
+                                  : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
+                              )}
+                              >
+                              <div className={cn(
+                                  "flex items-center justify-center h-6 w-6 rounded-md border mt-1 shrink-0",
+                                  field.value ? "bg-primary border-primary-foreground" : "bg-card border-border"
+                              )}>
+                              {field.value && <Check className="h-4 w-4 text-primary-foreground"/>}
+                              </div>
+                              <div className="space-y-1 leading-none">
+                                  <span className="font-semibold text-xl text-foreground">I would like a complimentary financial consultation.</span>
+                                  <FormDescription className="text-lg">
+                                      By checking this, you agree to be contacted via phone to schedule a meeting. You'll also qualify for special events related to wellness and financial literacy.
+                                  </FormDescription>
+                              </div>
+                              </FormLabel>
+                          </FormItem>
+                          )} />
+                          
+                          {subForm.watch('consentToCall') && (
+                              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg">
+                                  <FormField control={subForm.control} name="phoneNumber" render={({ field }) => (
+                                      <FormItem>
+                                          <FormLabel className="flex items-center gap-2 text-lg"><Phone className="w-5 h-5 text-muted-foreground"/> Phone Number</FormLabel>
+                                          <FormControl>
+                                          <Input {...field} placeholder="+65 1234 5678" className="text-lg py-7" />
+                                          </FormControl>
+                                          <FormMessage />
+                                      </FormItem>
+                                  )} />
+                              </motion.div>
+                          )}
+                          <div className="flex justify-end">
+                            <Button type="submit" size="lg" disabled={isSubmitting || subForm.formState.isSubmitSuccessful}>
+                                {isSubmitting ? <LoaderCircle className="animate-spin" /> : subForm.formState.isSubmitSuccessful ? <><CheckCircle className="mr-2"/> Submitted</> : <>Save and Send <Send className="ml-2 h-4 w-4" /></>}
+                            </Button>
+                          </div>
+                        </>
                         )}
-                        <div className="flex justify-end">
-                          <Button type="submit" size="lg" disabled={isSubmitting || subForm.formState.isSubmitSuccessful}>
-                              {isSubmitting ? <LoaderCircle className="animate-spin" /> : subForm.formState.isSubmitSuccessful ? <><CheckCircle className="mr-2"/> Submitted</> : <>Save and Send <Send className="ml-2 h-4 w-4" /></>}
-                          </Button>
-                        </div>
                     </form>
                     </Form>
                     </CardContent>

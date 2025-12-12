@@ -30,7 +30,6 @@ const GeneratePalmReadingReportInputSchema = z.object({
   readingFocus: z
     .string()
     .describe('The area of life the user wants the reading to focus on.'),
-  currentDate: z.string().describe("The current date for which to generate the reading."),
 });
 export type GeneratePalmReadingReportInput = z.infer<typeof GeneratePalmReadingReportInputSchema>;
 
@@ -42,19 +41,29 @@ export type GeneratePalmReadingReportOutput = z.infer<typeof GeneratePalmReading
 export async function generatePalmReadingReport(
   input: GeneratePalmReadingReportInput
 ): Promise<GeneratePalmReadingReportOutput> {
-  return generatePalmReadingReportFlow(input);
+  // We can calculate the current date on the server to ensure it's always correct.
+  const inputWithDate = {
+    ...input,
+    currentDate: new Date().toDateString(),
+  };
+  return generatePalmReadingReportFlow(inputWithDate);
 }
+
+
+const GeneratePalmReadingReportFlowSchema = GeneratePalmReadingReportInputSchema.extend({
+    currentDate: z.string().describe("The current date for which to generate the reading."),
+});
 
 const generatePalmReadingReportFlow = ai.defineFlow(
   {
     name: 'generatePalmReadingReportFlow',
-    inputSchema: GeneratePalmReadingReportInputSchema,
+    inputSchema: GeneratePalmReadingReportFlowSchema,
     outputSchema: GeneratePalmReadingReportOutputSchema,
   },
   async input => {
     const prompt = ai.definePrompt({
   name: 'generatePalmReadingReportPrompt',
-  input: {schema: GeneratePalmReadingReportInputSchema },
+  input: {schema: GeneratePalmReadingReportFlowSchema },
   output: {schema: GeneratePalmReadingReportOutputSchema},
   config: {
     safetySettings: [
@@ -68,7 +77,7 @@ const generatePalmReadingReportFlow = ai.defineFlow(
 
 This is a personalized, empowering daily report. This is not a deterministic prediction of the future. You are interpreting the user's "life story" as written in their hand, combined with their choices and their astrological fingerprint. Frame all analysis as an interpretation of potential, personality, and life paths. It's a tool for self-reflection, not a promise of what will be. Make it a longer, enjoyable read, using Markdown for formatting (e.g., ## for headings, ** for bold).
 
-Your analysis MUST be contextualized for the provided current date, {{{currentDate}}}. Act as an astrologer and consider what planetary positions and retrogrades are significant for today and weave those insights into the reading.
+Your analysis MUST be contextualized for the provided current date. Act as an astrologer and consider what planetary positions and retrogrades are significant for today and weave those insights into the reading.
 
 **Hand Interpretation (CRITICAL):**
 This is the most critical distinction and MUST frame the entire narrative.
