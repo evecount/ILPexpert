@@ -39,25 +39,8 @@ export default function Header() {
       return <Skeleton className="h-10 w-10 rounded-full" />;
     }
 
-    // 2. If there is no user at all (fully logged out), show a simple "Sign In" button.
-    if (!user) {
-      return (
-        <Button
-          variant="outline"
-          size="icon"
-          className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
-          asChild
-        >
-          <Link href="/login">
-            <LogIn />
-            <span className="sr-only">Sign In</span>
-          </Link>
-        </Button>
-      );
-    }
-    
-    // 3. If the user is a permanent, registered user (not anonymous).
-    if (!user.isAnonymous) {
+    // 2. If the user is a permanent, registered user (not anonymous).
+    if (user && !user.isAnonymous) {
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -87,9 +70,9 @@ export default function Header() {
         </DropdownMenu>
       );
     }
-
-    // 4. If the user is an anonymous guest.
-    if (user.isAnonymous) {
+    
+    // 3. If the user is an anonymous guest.
+    if (user && user.isAnonymous) {
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -120,8 +103,15 @@ export default function Header() {
       );
     }
     
-    // Fallback just in case.
-    return null;
+    // 4. Fallback for when there is no user at all (fully logged out).
+    return (
+      <Button asChild>
+        <Link href="/login">
+          <LogIn className="mr-2 h-4 w-4" />
+          Sign In
+        </Link>
+      </Button>
+    );
   }
 
   return (
