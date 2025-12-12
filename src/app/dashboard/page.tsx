@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/layout/Header';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Hand, ArrowRight, BookOpen, LoaderCircle, Save } from 'lucide-react';
+import { Hand, ArrowRight, BookOpen, LoaderCircle, Save, Sparkles, Briefcase, Heart, Activity, Target } from 'lucide-react';
 import { format } from 'date-fns';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -76,7 +76,13 @@ const lifeStageOptions = ["Building my career", "Starting a family", "Planning f
 const financialPathOptions = ["Fortifying My Foundations", "Cultivating Growth & Opportunity", "Designing My Legacy", "Engineering Financial Freedom"];
 const financialStyleOptions = ["The Steady Guardian (I prioritize safety and stability)", "The Balanced Builder (I'm comfortable with moderate risk for steady growth)", "The Daring Pioneer (I embrace higher risks for greater potential returns)"];
 const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
-
+const readingFocusOptions = [
+    { value: "My Purpose", label: "My Purpose", icon: BookOpen },
+    { value: "My Career & Ambition", label: "My Career & Ambition", icon: Briefcase },
+    { value: "My Heart & Relationships", label: "My Heart & Relationships", icon: Heart },
+    { value: "My Health & Wellness", label: "My Health & Wellness", icon: Activity },
+    { value: "My Goals & Aspirations", label: "My Goals & Aspirations", icon: Target },
+];
 
 function ReadingHistoryItem({ reading }: { reading: Reading }) {
   const displayDate = reading.submittedAt ? format(reading.submittedAt.toDate(), 'MMMM d, yyyy, h:mm a') : 'Date not available';
@@ -124,10 +130,6 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
   });
 
   useEffect(() => {
-    // Set initial form values based on a priority:
-    // 1. Existing profile data from Firestore
-    // 2. Data from the most recent reading
-    // 3. Default based on user's email for display name
     if (profileData) {
       form.reset(profileData);
     } else if (latestReading) {
@@ -141,7 +143,6 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
             financialPath: latestReading.financialPath,
             financialStyle: latestReading.financialStyle,
             religion: latestReading.religion,
-            // Keep the deeper questions empty by default
             lifePhilosophy: '',
             stressRelievers: '',
             motivationSource: '',
@@ -351,6 +352,8 @@ export default function DashboardPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const router = useRouter();
+  const [dailyFocus, setDailyFocus] = useState('');
+
 
   const userProfileRef = useMemoFirebase(() => {
     if (!firestore || !user?.uid) return null;
@@ -382,7 +385,7 @@ export default function DashboardPage() {
   const latestReading = latestReadingData?.[0] || null;
 
   useEffect(() => {
-    if (isUserLoading) return; // Wait until user status is resolved
+    if (isUserLoading) return;
     if (!user) {
       router.push('/login');
     }
@@ -398,9 +401,14 @@ export default function DashboardPage() {
   }
 
   const handleStartNewReading = () => {
+    if (!dailyFocus) return;
     localStorage.removeItem('palmImageUri');
-    localStorage.removeItem('palmReadingFormData');
     localStorage.removeItem('fullReport');
+
+    // Store the selected focus to be picked up by the reading page
+    const newReadingData = { readingFocus: dailyFocus };
+    localStorage.setItem('palmReadingFormData', JSON.stringify(newReadingData));
+
     router.push('/');
   }
 
@@ -415,17 +423,34 @@ export default function DashboardPage() {
           </div>
 
           <Card className="bg-primary/10 border-primary shadow-lg">
-            <CardContent className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <CardContent className="p-6 space-y-4">
               <div className="flex items-center gap-4">
                 <Hand className="h-10 w-10 text-primary" />
                 <div>
                   <h2 className="font-headline text-2xl">Start Your Free Daily Reading</h2>
-                  <p className="text-foreground">A new destiny awaits every day. See what's written in your hands.</p>
+                  <p className="text-foreground">A new destiny awaits every day. First, select your focus.</p>
                 </div>
               </div>
-              <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md">
-                Get My Daily Read <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                 <Select onValueChange={setDailyFocus} value={dailyFocus}>
+                    <SelectTrigger className="flex-grow text-lg py-6">
+                        <SelectValue placeholder="What do you want to focus on today?" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {readingFocusOptions.map(opt => (
+                            <SelectItem key={opt.value} value={opt.value} className="text-lg">
+                                <div className="flex items-center gap-2">
+                                    <opt.icon className="w-4 h-4" />
+                                    {opt.label}
+                                </div>
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+                <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md w-full sm:w-auto" disabled={!dailyFocus}>
+                  Get My Daily Read <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
             </CardContent>
           </Card>
 
@@ -440,7 +465,7 @@ export default function DashboardPage() {
             ) : readings && readings.length > 0 ? (
               <div className="space-y-4">
                 {readings
-                  .filter(r => r.submittedAt) // Filter out readings that don't have a timestamp yet
+                  .filter(r => r.submittedAt) 
                   .map((reading) => (
                     <ReadingHistoryItem key={reading.id} reading={reading} />
                 ))}
