@@ -197,7 +197,7 @@ export default function ImageUploader() {
 
                 <Label htmlFor="file-input-Left" className={cn(
                     "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
-                    "border-primary/30 bg-card/50 hover:bg-card/80 hover:border-primary"
+                    "border-primary/50 bg-card/50 hover:bg-card/80 hover:border-primary"
                     )}>
                     <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
                     <span className="font-headline text-xl md:text-2xl mb-2">Upload Left Hand</span>
@@ -205,7 +205,7 @@ export default function ImageUploader() {
                 </Label>
                 <Label htmlFor="file-input-Right" className={cn(
                     "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
-                    "border-primary/30 bg-card/50 hover:bg-card/80 hover:border-primary"
+                    "border-primary/50 bg-card/50 hover:bg-card/80 hover:border-primary"
                     )}>
                     <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
                     <span className="font-headline text-xl md:text-2xl mb-2">Upload Right Hand</span>
@@ -292,3 +292,5 @@ export default function ImageUploader() {
     </div>
   );
 }
+
+    

@@ -73,7 +73,7 @@ export default function LoginPage() {
     try {
       await initiateEmailSignUp(auth, values.email, values.password);
       toast({ title: 'Account Created!', description: "We've created your account. You are now signed in." });
-      router.push('/');
+      router.push('/dashboard');
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Sign Up Failed', description: error.message });
     } finally {
@@ -87,7 +87,7 @@ export default function LoginPage() {
     try {
       await initiateEmailSignIn(auth, values.email, values.password);
       toast({ title: 'Signed In', description: 'Welcome back!' });
-      router.push('/');
+      router.push('/dashboard');
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Sign In Failed', description: error.message });
     } finally {
@@ -101,7 +101,7 @@ export default function LoginPage() {
     try {
       await initiateGoogleSignIn(auth);
       toast({ title: 'Signed In with Google', description: 'Welcome!' });
-      router.push('/');
+      router.push('/dashboard');
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Google Sign In Failed', description: error.message });
     } finally {
@@ -133,8 +133,12 @@ export default function LoginPage() {
                         {isGoogleLoading ? <LoaderCircle className="animate-spin" /> : <><GoogleIcon /> Sign in with Google</>}
                     </Button>
                     <div className="relative">
-                        <Separator />
-                        <span className="absolute left-1/2 -translate-x-1/2 top-[-10px] bg-card px-2 text-sm text-muted-foreground">OR</span>
+                        <div className="absolute inset-0 flex items-center">
+                          <span className="w-full border-t" />
+                        </div>
+                        <div className="relative flex justify-center text-xs uppercase">
+                          <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                        </div>
                     </div>
                     <Form {...signInForm}>
                       <form onSubmit={signInForm.handleSubmit(handleSignIn)} className="space-y-4">
@@ -184,8 +188,12 @@ export default function LoginPage() {
                         {isGoogleLoading ? <LoaderCircle className="animate-spin" /> : <><GoogleIcon /> Sign up with Google</>}
                     </Button>
                     <div className="relative">
-                        <Separator />
-                        <span className="absolute left-1/2 -translate-x-1/2 top-[-10px] bg-card px-2 text-sm text-muted-foreground">OR</span>
+                       <div className="absolute inset-0 flex items-center">
+                          <span className="w-full border-t" />
+                        </div>
+                        <div className="relative flex justify-center text-xs uppercase">
+                          <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                        </div>
                     </div>
                     <Form {...signUpForm}>
                       <form onSubmit={signUpForm.handleSubmit(handleSignUp)} className="space-y-4">
@@ -231,3 +239,5 @@ export default function LoginPage() {
     </>
   );
 }
+
+    
