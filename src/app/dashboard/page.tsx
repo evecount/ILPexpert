@@ -318,7 +318,7 @@ export default function DashboardPage() {
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="mb-8">
             <h1 className="font-headline text-4xl md:text-5xl">Welcome Back, {userProfile?.displayName || user.email}</h1>
-            <p className="text-lg text-muted-foreground mt-2">Your journey continues. What answers do you seek today?</p>
+            <p className="text-lg text-accent mt-2">Your journey continues. What answers do you seek today?</p>
           </div>
 
           <Card className="bg-primary/10 border-primary shadow-lg">
@@ -327,7 +327,7 @@ export default function DashboardPage() {
                 <Hand className="h-10 w-10 text-primary" />
                 <div>
                   <h2 className="font-headline text-2xl">Start Your Free Daily Reading</h2>
-                  <p className="text-muted-foreground">A new destiny awaits every day. See what's written in your hands.</p>
+                  <p className="text-foreground">A new destiny awaits every day. See what's written in your hands.</p>
                 </div>
               </div>
               <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md">
