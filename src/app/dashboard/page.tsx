@@ -4,8 +4,9 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase, setDocumentNonBlocking } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
+import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
+import { collection, doc, Timestamp } from 'firebase/firestore';
+import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/layout/Header';
@@ -23,9 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 type Reading = {
   id: string;
   readingFocus: string;
-  submittedAt: {
-    toDate: () => Date;
-  };
+  submittedAt: Timestamp; // Changed from a function to a Timestamp
   hand: 'Left' | 'Right';
 };
 
@@ -39,6 +38,8 @@ const profileSchema = z.object({
 type UserProfile = z.infer<typeof profileSchema>;
 
 function ReadingHistoryItem({ reading }: { reading: Reading }) {
+  const displayDate = reading.submittedAt ? format(reading.submittedAt.toDate(), 'MMMM d, yyyy, h:mm a') : 'Date not available';
+  
   return (
     <Link href={`/reading/${reading.id}`} passHref>
       <Card className="hover:border-primary hover:shadow-lg transition-all cursor-pointer bg-card/70">
@@ -48,7 +49,7 @@ function ReadingHistoryItem({ reading }: { reading: Reading }) {
             <div>
               <p className="font-semibold">{reading.readingFocus}</p>
               <p className="text-sm text-muted-foreground">
-                {reading.submittedAt ? format(reading.submittedAt.toDate(), 'MMMM d, yyyy, h:mm a') : 'Date not available'}
+                {displayDate}
               </p>
             </div>
           </div>
@@ -248,8 +249,11 @@ export default function DashboardPage() {
               </div>
             ) : readings && readings.length > 0 ? (
               <div className="space-y-4">
-                {readings.sort((a,b) => b.submittedAt.toDate().getTime() - a.submittedAt.toDate().getTime()).map((reading) => (
-                  <ReadingHistoryItem key={reading.id} reading={reading} />
+                {readings
+                  .filter(r => r.submittedAt) // Filter out readings that don't have a timestamp yet
+                  .sort((a,b) => b.submittedAt.toMillis() - a.submittedAt.toMillis())
+                  .map((reading) => (
+                    <ReadingHistoryItem key={reading.id} reading={reading} />
                 ))}
               </div>
             ) : (
