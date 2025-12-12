@@ -107,10 +107,12 @@ export default function Header() {
     // 4. Fallback for when there is no user at all (fully logged out).
     return (
       <GlowingButton>
-        <Link href="/login" className="flex items-center gap-2">
-          <LogIn className="mr-2 h-4 w-4" />
-          Sign In
-        </Link>
+        <Button asChild variant="link" className="text-primary-foreground">
+            <Link href="/login">
+            <LogIn className="mr-2 h-4 w-4" />
+            Sign In
+            </Link>
+        </Button>
       </GlowingButton>
     );
   }
