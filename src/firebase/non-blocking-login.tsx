@@ -9,6 +9,8 @@ import {
   EmailAuthProvider,
   fetchSignInMethodsForEmail,
   updateProfile,
+  signInWithPopup,
+  GoogleAuthProvider,
 } from 'firebase/auth';
 
 /** Initiate anonymous sign-in (non-blocking). */
@@ -24,6 +26,12 @@ export async function initiateEmailSignUp(authInstance: Auth, email: string, pas
 /** Initiate email/password sign-in (non-blocking). */
 export async function initiateEmailSignIn(authInstance: Auth, email: string, password: string): Promise<void> {
   await signInWithEmailAndPassword(authInstance, email, password);
+}
+
+/** Initiate Google Sign-In with a popup. */
+export async function initiateGoogleSignIn(authInstance: Auth): Promise<void> {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(authInstance, provider);
 }
 
 /**
