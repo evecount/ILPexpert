@@ -1,8 +1,8 @@
 export const firebaseConfig = {
-  apiKey: "AIzaSyD3L1Goq_SUa1QpfXPPoRB2Y95K9Kx_Dt8",
-  authDomain: "studio-7633080646-bda58.firebaseapp.com",
-  projectId: "studio-7633080646-bda58",
-  storageBucket: "studio-7633080646-bda58.appspot.com",
-  messagingSenderId: "587993792166",
-  appId: "1:587993792166:web:a88515239e4755a1833e67"
+  apiKey: "AIzaSyCQagyhWAYZ6UkN1D03PaWmhBLVoQIl-Qg",
+  authDomain: "palmreaderai2-97720101-232e3.firebaseapp.com",
+  projectId: "palmreaderai2-97720101-232e3",
+  storageBucket: "palmreaderai2-97720101-232e3.appspot.com",
+  messagingSenderId: "680283572024",
+  appId: "1:680283572024:web:49ea6894b8bc427b9c23cd"
 };
