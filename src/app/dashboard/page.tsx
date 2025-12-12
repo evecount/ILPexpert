@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from '@/components/ui/separator';
 
 type Reading = {
   id: string;
@@ -30,6 +31,11 @@ type Reading = {
   astrologicalSign: string;
   birthYearSign: string;
   gender: string;
+  dependents?: string;
+  lifeStage?: string;
+  financialPath?: string;
+  financialStyle?: string;
+  religion?: string;
 };
 
 const profileSchema = z.object({
@@ -37,6 +43,11 @@ const profileSchema = z.object({
   astrologicalSign: z.string().optional(),
   birthYearSign: z.string().optional(),
   gender: z.string().optional(),
+  dependents: z.string().optional(),
+  lifeStage: z.string().optional(),
+  financialPath: z.string().optional(),
+  financialStyle: z.string().optional(),
+  religion: z.string().optional(),
   lifePhilosophy: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
   stressRelievers: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
   motivationSource: z.string().max(500, { message: 'Cannot exceed 500 characters.' }).optional(),
@@ -46,7 +57,6 @@ type UserProfile = z.infer<typeof profileSchema>;
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
-
 const generateZodiacYears = () => {
   const currentYear = new Date().getFullYear();
   const zodiacs = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
@@ -61,6 +71,11 @@ const generateZodiacYears = () => {
   return years;
 };
 const birthYearSignOptions = generateZodiacYears();
+const dependentsOptions = ["Just myself for now", "My partner", "My children", "My family & loved ones"];
+const lifeStageOptions = ["Building my career", "Starting a family", "Planning for the future", "Enjoying the fruits of my labor"];
+const financialPathOptions = ["Fortifying My Foundations", "Cultivating Growth & Opportunity", "Designing My Legacy", "Engineering Financial Freedom"];
+const financialStyleOptions = ["The Steady Guardian (I prioritize safety and stability)", "The Balanced Builder (I'm comfortable with moderate risk for steady growth)", "The Daring Pioneer (I embrace higher risks for greater potential returns)"];
+const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
 
 
 function ReadingHistoryItem({ reading }: { reading: Reading }) {
@@ -97,6 +112,11 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
       astrologicalSign: '',
       birthYearSign: '',
       gender: '',
+      dependents: '',
+      lifeStage: '',
+      financialPath: '',
+      financialStyle: '',
+      religion: '',
       lifePhilosophy: '',
       stressRelievers: '',
       motivationSource: '',
@@ -112,11 +132,19 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
       form.reset(profileData);
     } else if (latestReading) {
         form.reset({
-            ...form.getValues(),
             displayName: user.email.split('@')[0],
             astrologicalSign: latestReading.astrologicalSign,
             birthYearSign: latestReading.birthYearSign,
             gender: latestReading.gender,
+            dependents: latestReading.dependents,
+            lifeStage: latestReading.lifeStage,
+            financialPath: latestReading.financialPath,
+            financialStyle: latestReading.financialStyle,
+            religion: latestReading.religion,
+            // Keep the deeper questions empty by default
+            lifePhilosophy: '',
+            stressRelievers: '',
+            motivationSource: '',
         });
     }
      else if (user?.email) {
@@ -141,11 +169,11 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
     <Card className="bg-card/70">
       <CardHeader>
         <CardTitle className="font-headline text-3xl">Your Profile</CardTitle>
-        <CardDescription>This information helps personalize your experience and makes future readings faster.</CardDescription>
+        <CardDescription>This information helps personalize your experience and makes future readings faster. Keep it updated to ensure the most accurate insights.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <FormField
               control={form.control}
               name="displayName"
@@ -203,47 +231,112 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
                     </FormItem>
                 )} />
              </div>
-            <FormField
-              control={form.control}
-              name="lifePhilosophy"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>What's your life philosophy?</FormLabel>
-                  <FormControl>
-                    <Textarea {...field} placeholder="e.g., 'Live and let live', 'Carpe diem'..." />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="stressRelievers"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>How do you relieve stress?</FormLabel>
-                  <FormControl>
-                    <Textarea {...field} placeholder="e.g., 'Exercise', 'Meditation', 'Creative hobbies'..." />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="motivationSource"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>What is your primary motivation?</FormLabel>
-                  <FormControl>
-                    <Textarea {...field} placeholder="e.g., 'My family', 'Achieving my goals', 'Making a difference'..." />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <div className="flex justify-end">
-              <Button type="submit">
+             
+             <Separator />
+
+            <div className="space-y-4">
+                <h4 className="text-lg font-medium text-accent">Your Life & Path</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField control={form.control} name="lifeStage" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Your Current Chapter</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl><SelectTrigger><SelectValue placeholder="Select your current chapter..." /></SelectTrigger></FormControl>
+                                <SelectContent>{lifeStageOptions.map(opt => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}</SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                    <FormField control={form.control} name="dependents" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Who Shares Your Journey?</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl><SelectTrigger><SelectValue placeholder="Select an answer..." /></SelectTrigger></FormControl>
+                                <SelectContent>{dependentsOptions.map(opt => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}</SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                    <FormField control={form.control} name="financialPath" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Your Path to Abundance</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl><SelectTrigger><SelectValue placeholder="Select your financial path..." /></SelectTrigger></FormControl>
+                                <SelectContent>{financialPathOptions.map(opt => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}</SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                    <FormField control={form.control} name="financialStyle" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Your Approach to Fortune</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl><SelectTrigger><SelectValue placeholder="Select your financial style..." /></SelectTrigger></FormControl>
+                                <SelectContent>{financialStyleOptions.map(opt => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}</SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                </div>
+            </div>
+
+            <Separator />
+            
+            <div className="space-y-4">
+                <h4 className="text-lg font-medium text-accent">Your Inner World</h4>
+                <FormField control={form.control} name="religion" render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Your Spirituality</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                            <FormControl><SelectTrigger><SelectValue placeholder="Select your spiritual belief..." /></SelectTrigger></FormControl>
+                            <SelectContent>{religions.map(opt => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}</SelectContent>
+                        </Select>
+                        <FormMessage />
+                    </FormItem>
+                )} />
+                <FormField
+                  control={form.control}
+                  name="lifePhilosophy"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>What's your life philosophy?</FormLabel>
+                      <FormControl>
+                        <Textarea {...field} placeholder="e.g., 'Live and let live', 'Carpe diem'..." />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="stressRelievers"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>How do you relieve stress?</FormLabel>
+                      <FormControl>
+                        <Textarea {...field} placeholder="e.g., 'Exercise', 'Meditation', 'Creative hobbies'..." />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="motivationSource"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>What is your primary motivation?</FormLabel>
+                      <FormControl>
+                        <Textarea {...field} placeholder="e.g., 'My family', 'Achieving my goals', 'Making a difference'..." />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+            </div>
+
+            <div className="flex justify-end pt-4">
+              <Button type="submit" size="lg">
                 <Save className="mr-2 h-4 w-4" /> Save Profile
               </Button>
             </div>
@@ -336,7 +429,7 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
 
-          <div>
+          <div id="reading-history">
             <h3 className="font-headline text-3xl mb-4">Your Reading History</h3>
             {areReadingsLoading ? (
               <div className="space-y-4">
@@ -363,7 +456,7 @@ export default function DashboardPage() {
           
           <div id="profile-section" className="scroll-mt-20">
             {isProfileLoading || isLatestReadingLoading ? (
-              <Skeleton className="h-[700px] w-full" />
+              <Skeleton className="h-[900px] w-full" />
             ) : (
               <UserProfileForm user={user} profileData={userProfile} latestReading={latestReading} />
             )}
@@ -374,3 +467,5 @@ export default function DashboardPage() {
     </>
   );
 }
+
+    
