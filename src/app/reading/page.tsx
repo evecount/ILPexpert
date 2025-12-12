@@ -670,8 +670,8 @@ export default function ReadingPage() {
             </DialogContent>
           </Dialog>
 
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="w-full max-w-md mx-auto md:max-w-none flex flex-col items-center justify-center gap-4">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
+            <div className="w-full max-w-md mx-auto md:max-w-none flex flex-col items-center gap-4">
                 <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
                      <AnimatePresence>
@@ -756,13 +756,13 @@ export default function ReadingPage() {
                         <motion.div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
                             <GlowingCard className="text-center">
                                 <CardHeader className="items-center">
-                                    <ForesightIcon className="w-16 h-16 text-green-500 mx-auto mb-4"/>
+                                    <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
                                     <CardTitle className="font-headline text-4xl">Ready for Your Reading?</CardTitle>
                                     <CardDescription className="text-xl">All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
                                 </CardHeader>
                                 <CardFooter className="justify-center p-6">
-                                    <Button size="lg" onClick={form.handleSubmit(proceedToReport)} disabled={isGenerating}>
-                                        {isGenerating ? <LoaderCircle className="animate-spin" /> : "Generate My Daily Reading"}
+                                     <Button onClick={() => setShowForesightModal(true)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg">
+                                        Generate My Daily Reading
                                     </Button>
                                 </CardFooter>
                             </GlowingCard>
@@ -787,4 +787,3 @@ export default function ReadingPage() {
     </>
   );
 }
-```
