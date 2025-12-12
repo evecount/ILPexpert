@@ -8,3 +8,7 @@ runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
   maxInstances: 1
+
+# This section is added to ensure the build process is aware of the database dependency.
+database:
+  instance: palmreaderai2-97720101-232e3

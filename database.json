@@ -1,0 +1,9 @@
+
+{
+  "hosting": {
+    "database": {
+      "instance": "palmreaderai2-97720101-232e3",
+      "type": "firebase_rules"
+    }
+  }
+}
