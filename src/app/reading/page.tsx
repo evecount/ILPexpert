@@ -445,6 +445,7 @@ export default function ReadingPage() {
     // Also update the main user profile with the latest basic info
     const userProfileRef = doc(firestore, 'users', finalUserId);
     setDocumentNonBlocking(userProfileRef, {
+        displayName: submissionValues.name || user?.displayName || user?.email?.split('@')[0],
         astrologicalSign: readingValues.astrologicalSign,
         birthYearSign: readingValues.birthYearSign,
         gender: readingValues.gender
@@ -473,10 +474,11 @@ export default function ReadingPage() {
 
   const handleCopy = () => {
     if (fullReport) {
-      navigator.clipboard.writeText(fullReport);
+      const plainText = fullReport.replace(/<br \/>/g, '\n').replace(/<[^>]+>/g, '');
+      navigator.clipboard.writeText(plainText);
       toast({
         title: "Copied to Clipboard",
-        description: "Your reading has been copied.",
+        description: "Your reading has been copied as plain text.",
       });
     }
   }
@@ -869,5 +871,3 @@ export default function ReadingPage() {
     </>
   );
 }
-
-    

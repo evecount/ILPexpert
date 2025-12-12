@@ -45,21 +45,21 @@ export async function linkAnonymousUserWithEmail(auth: Auth, email: string): Pro
   // Generate a random, secure password. The user will never use this.
   const magicPassword = Math.random().toString(36).slice(-16);
 
-  const credential = EmailAuthProvider.credential(email, magicPassword);
-
   try {
-    // Attempt to link the anonymous account with the new email and magic password.
-    await linkWithCredential(auth.currentUser, credential);
-  } catch (error: any) {
-    if (error.code === 'auth/email-already-in-use') {
-      // This is the critical change. Instead of trying to sign in, we throw a
-      // custom, identifiable error that the UI can catch and use to prompt the user.
+    // Check if the email is already linked to an account
+    const userExists = await fetchSignInMethodsForEmail(auth, email);
+    if (userExists.length > 0) {
       const identifiableError = new Error("Existing user");
       identifiableError.name = "ExistingUserError";
       throw identifiableError;
-    } else {
-      // Re-throw other errors (e.g., 'auth/invalid-email').
-      throw error;
     }
+    
+    // If email doesn't exist, create a new credential and link it.
+    const credential = EmailAuthProvider.credential(email, magicPassword);
+    await linkWithCredential(auth.currentUser, credential);
+    
+  } catch (error: any) {
+    // Re-throw our custom error or any other errors from Firebase.
+    throw error;
   }
 }

@@ -196,7 +196,7 @@
       "properties": {
         "userId": {
           "type": "string",
-          "description": "The ID of the user who made the submission."
+          "description": "The ID of the user who made the submission. This is the foreign key linking to the users collection."
         },
         "hand": {
           "type": "string",
