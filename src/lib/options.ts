@@ -1,5 +1,5 @@
 
-import { BookOpen, Briefcase, Heart, Activity, Target, Star, User, HandHeart, Users, Milestone, PiggyBank, ShieldQuestion, PawPrint } from "lucide-react";
+import { BookOpen, Briefcase, Heart, Activity, Target, Star, User, HandHeart, Users, Milestone, PiggyBank, ShieldQuestion, PawPrint, Sparkles } from "lucide-react";
 import * as z from "zod";
 
 export const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
