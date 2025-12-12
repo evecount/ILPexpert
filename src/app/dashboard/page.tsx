@@ -422,11 +422,9 @@ export default function DashboardPage() {
   }
 
   const handleStartNewReading = () => {
-    if (!dailyFocus || !isProfileComplete || !userProfile) {
-        if (!isProfileComplete) {
-            // Optional: You can show a toast here if you want more aggressive feedback.
-            // toast({ variant: "destructive", title: "Profile Incomplete", description: "Please complete your profile to get a daily reading." });
-        }
+    // We only need dailyFocus to be selected to proceed.
+    // The profile completeness is handled by the visible alert.
+    if (!dailyFocus) {
         return;
     }
     
@@ -435,11 +433,11 @@ export default function DashboardPage() {
     localStorage.removeItem('fullReport');
     localStorage.removeItem('palmReadingFormData');
   
-    // Pre-populate the form data for the reading page from the user's saved profile
+    // Pre-populate the form data for the reading page from the user's saved profile.
+    // If the profile doesn't exist yet, it will be an empty object, which is fine.
     const newReadingData = {
-      ...userProfile, // Spread all fields from the saved profile
+      ...(userProfile || {}),
       readingFocus: dailyFocus,
-      // We explicitly set the hand to null/undefined so the user must choose one.
       hand: undefined, 
     };
     
@@ -493,7 +491,7 @@ export default function DashboardPage() {
                           ))}
                       </SelectContent>
                   </Select>
-                  <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md w-full sm:w-auto" disabled={!dailyFocus || !isProfileComplete}>
+                  <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md w-full sm:w-auto" disabled={!dailyFocus}>
                     Get My Daily Read <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </div>
@@ -548,7 +546,3 @@ export default function DashboardPage() {
     </>
   );
 }
-
-    
-
-    
