@@ -17,6 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { LoaderCircle } from 'lucide-react';
 import { GlowingCard } from '@/components/ui/glowing-card';
+import { GlowingButton } from '@/components/ui/glowing-button';
 
 const signUpSchema = z.object({
   email: z.string().email({ message: 'Invalid email address.' }),
@@ -119,9 +120,9 @@ export default function LoginPage() {
                             </FormItem>
                           )}
                         />
-                        <Button type="submit" className="w-full" disabled={isLoading}>
+                        <GlowingButton type="submit" disabled={isLoading}>
                           {isLoading ? <LoaderCircle className="animate-spin" /> : 'Sign In'}
-                        </Button>
+                        </GlowingButton>
                       </form>
                     </Form>
                   </div>
@@ -163,9 +164,9 @@ export default function LoginPage() {
                             </FormItem>
                           )}
                         />
-                        <Button type="submit" className="w-full" disabled={isLoading}>
+                        <GlowingButton type="submit" disabled={isLoading}>
                           {isLoading ? <LoaderCircle className="animate-spin" /> : 'Create Account'}
-                        </Button>
+                        </GlowingButton>
                       </form>
                     </Form>
                   </div>
