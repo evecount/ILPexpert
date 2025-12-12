@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route } from 'lucide-react';
+import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2, AlertTriangle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -234,7 +234,7 @@ export default function ImageUploader() {
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
                 <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
-                <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary transform -scale-x-100" />
                 <span className="font-headline text-xl md:text-2xl mb-2">Action & Future</span>
                 <span className="text-base font-normal text-muted-foreground">Chart the path you are currently paving.</span>
               </Label>
