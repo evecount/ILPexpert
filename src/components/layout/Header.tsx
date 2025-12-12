@@ -3,14 +3,35 @@
 
 import Link from 'next/link';
 import Logo from '@/components/Logo';
-import { useUser } from '@/firebase';
+import { useUser, useAuth } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { User } from 'lucide-react';
+import { User, LogOut } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { cn } from '@/lib/utils';
+import { signOut } from 'firebase/auth';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const { toast } = useToast();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    if (auth) {
+      await signOut(auth);
+      toast({ title: 'Signed Out', description: 'You have been successfully signed out.' });
+      router.push('/');
+    }
+  };
 
   return (
     <header className="py-4 px-4 md:px-6 border-b">
@@ -25,6 +46,30 @@ export default function Header() {
         <div className="flex items-center gap-4">
           {isUserLoading ? (
             <Skeleton className="h-10 w-10 rounded-full" />
+          ) : user ? (
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
+                >
+                  <User />
+                  <span className="sr-only">User Profile</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>{user.isAnonymous ? 'Guest' : user.email}</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="#">My Profile</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleSignOut}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Sign Out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <Button
               variant="outline"
@@ -32,9 +77,9 @@ export default function Header() {
               className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
               asChild
             >
-              <Link href="#">
+              <Link href="/login">
                 <User />
-                <span className="sr-only">User Profile</span>
+                <span className="sr-only">Sign In</span>
               </Link>
             </Button>
           )}
