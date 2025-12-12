@@ -6,7 +6,7 @@ import { FirebaseClientProvider } from '@/firebase';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const metadata: Metadata = {
-  title: 'PalmReaderAI',
+  title: 'Palm Reading Club',
   description: 'Unveil your destiny with AI-powered palm readings.',
 };
 
