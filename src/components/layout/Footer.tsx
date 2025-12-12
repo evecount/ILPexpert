@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="py-6 px-4 md:px-6 mt-12 border-t">
+    <footer className="py-6 px-4 md:px-6 mt-auto border-t bg-background/50 backdrop-blur-sm relative z-10">
       <div className="container mx-auto text-center text-muted-foreground flex flex-col justify-center items-center gap-4">
         <div className="flex justify-center items-center gap-4 flex-wrap">
           <p>Property of Eve Count Pte Ltd - Singapore 2026</p>

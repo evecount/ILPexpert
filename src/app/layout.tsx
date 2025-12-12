@@ -5,6 +5,7 @@ import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import ConstellationBackground from '@/components/ConstellationBackground';
+import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: 'Palm Reading Club',
@@ -38,8 +39,11 @@ export default function RootLayout({
           />
         )}
         <FirebaseClientProvider>
-          <div className="flex-grow relative z-10">
-            {children}
+          <div className="flex flex-col flex-grow relative z-10">
+            <main className="flex-grow">
+              {children}
+            </main>
+            <Footer />
           </div>
           <Toaster />
         </FirebaseClientProvider>

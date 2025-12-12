@@ -1,12 +1,11 @@
 "use client";
 
 import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <>
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
         <Card className="max-w-4xl mx-auto shadow-lg">
@@ -120,7 +119,6 @@ export default function PrivacyPolicyPage() {
           </CardContent>
         </Card>
       </main>
-      <Footer />
-    </div>
+    </>
   );
 }

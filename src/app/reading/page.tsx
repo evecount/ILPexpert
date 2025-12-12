@@ -19,7 +19,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw, ShieldQuestion, Check, Send } from "lucide-react";
 import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -755,14 +754,13 @@ export default function ReadingPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <>
       <Header />
-      <main className="flex-grow container mx-auto px-4 py-8 md:py-16 flex items-center justify-center">
+      <div className="container mx-auto px-4 py-8 md:py-16 flex items-center justify-center flex-grow">
         <div className="w-full">
             {renderContent()}
         </div>
-      </main>
-      <Footer />
-    </div>
+      </div>
+    </>
   );
 }
