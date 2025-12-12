@@ -34,34 +34,6 @@ export default function Home() {
           </Card>
         </GlowingCard>
 
-        <div className="w-full max-w-5xl grid md:grid-cols-2 gap-8 text-center">
-          <Card className="bg-card/50">
-            <CardHeader>
-              <div className="flex items-center justify-center gap-3">
-                <Map className="w-8 h-8 text-primary" />
-                <CardTitle className="font-headline text-3xl">The Left Hand</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-lg text-muted-foreground">
-                This is the map you were born with. It reveals your innate potential, natural talents, and your private, inner world. Choose this hand to explore the journey your soul was destined for.
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-card/50">
-            <CardHeader>
-              <div className="flex items-center justify-center gap-3">
-                <Route className="w-8 h-8 text-accent" />
-                <CardTitle className="font-headline text-3xl">The Right Hand</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-lg text-muted-foreground">
-                This is the path you are currently paving. It shows your actions, worldly achievements, and how you express your potential in the world. Choose this hand to understand the story you are actively writing.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </>
   );
