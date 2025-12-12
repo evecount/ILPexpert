@@ -4,5 +4,6 @@ export const firebaseConfig = {
   projectId: "palmreaderai2-97720101-232e3",
   storageBucket: "palmreaderai2-97720101-232e3.appspot.com",
   messagingSenderId: "680283572024",
-  appId: "1:680283572024:web:49ea6894b8bc427b9c23cd"
+  appId: "1:680283572024:web:49ea6894b8bc427b9c23cd",
+  measurementId: "G-99LP990D4D"
 };
