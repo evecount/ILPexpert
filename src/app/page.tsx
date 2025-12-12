@@ -34,7 +34,7 @@ export default function Home() {
         </Card>
 
         <GlowingCard>
-          <CardContent className="p-6 md:p-10 bg-card/70 rounded-lg">
+          <CardContent className="p-6 md:p-10 rounded-lg">
             <ImageUploader />
           </CardContent>
         </GlowingCard>
