@@ -1,4 +1,16 @@
-<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M68.5 95.5H31.5C26.8056 95.5 23 91.6944 23 87V59C23 54.3056 26.8056 50.5 31.5 50.5H34C34.8284 50.5 35.5 49.8284 35.5 49V25.5C35.5 20.2533 39.7533 16 45 16H51C56.2467 16 60.5 20.2533 60.5 25.5V49C60.5 49.8284 61.1716 50.5 62 50.5H68.5C73.1944 50.5 77 54.3056 77 59V87C77 91.6944 73.1944 95.5 68.5 95.5Z" stroke="#673AB7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M48 4.5L52.5 13.5L63 15L55.5 22.5L57.5 33L48 28L38.5 33L40.5 22.5L33 15L43.5 13.5L48 4.5Z" fill="#009688" stroke="#673AB7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="hsl(262 72% 67%)"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0" />
+  <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2" />
+  <path d="M10 10.5V6a2 2-0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
+  <path d="M18 8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4.5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
 </svg>
