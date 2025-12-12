@@ -40,10 +40,10 @@ export default function PitchDeckPage() {
               </p>
               <ul className="list-disc list-inside space-y-2 text-lg text-foreground/80 leading-relaxed">
                 <li>
-                  <strong className="text-primary">For the User:</strong> It's a free, fun, and shareable moment of introspection. It's a daily ritual that offers a spark of insight.
+                  <strong className="text-accent">For the User:</strong> It's a free, fun, and shareable moment of introspection. It's a daily ritual that offers a spark of insight.
                 </li>
                 <li>
-                  <strong className="text-primary">For the Professional:</strong> It's a revolutionary tool that delivers pre-qualified prospects with rich, contextual data about their mindset, life stage, and financial personality, enabling hyper-personalized first contact.
+                  <strong className="text-accent">For the Professional:</strong> It's a revolutionary tool that delivers pre-qualified prospects with rich, contextual data about their mindset, life stage, and financial personality, enabling hyper-personalized first contact.
                 </li>
               </ul>
               <p className="text-lg text-foreground/80 leading-relaxed">
@@ -57,10 +57,10 @@ export default function PitchDeckPage() {
                 Our application is built on established principles of behavioral science to create a compelling psychological journey that maximizes engagement and encourages transparent data sharing.
               </p>
               <ul className="list-disc list-inside space-y-2 text-lg text-foreground/80 leading-relaxed">
-                  <li><strong className="text-primary">Reciprocity:</strong> We provide immediate value with AI snippets after every question, making users feel valued and more willing to share in return.</li>
-                  <li><strong className="text-primary">The Endowment Effect:</strong> Users actively co-create their own reading, increasing their investment in the outcome and their desire to see the final report.</li>
-                  <li><strong className="text-primary">Narrative Transportation:</strong> The journey is framed as a story of self-discovery, making the process emotionally engaging rather than a chore.</li>
-                  <li><strong className="text-primary">Rewarding Feedback Loops:</strong> Instant, rewarding feedback after each action creates a satisfying, game-like loop that pulls the user through the process.</li>
+                  <li><strong className="text-accent">Reciprocity:</strong> We provide immediate value with AI snippets after every question, making users feel valued and more willing to share in return.</li>
+                  <li><strong className="text-accent">The Endowment Effect:</strong> Users actively co-create their own reading, increasing their investment in the outcome and their desire to see the final report.</li>
+                  <li><strong className="text-accent">Narrative Transportation:</strong> The journey is framed as a story of self-discovery, making the process emotionally engaging rather than a chore.</li>
+                  <li><strong className="text-accent">Rewarding Feedback Loops:</strong> Instant, rewarding feedback after each action creates a satisfying, game-like loop that pulls the user through the process.</li>
               </ul>
             </section>
 
@@ -70,10 +70,10 @@ export default function PitchDeckPage() {
                 This tool provides a multi-dimensional "soft KYC" profile before the first conversation even begins. We gather invaluable qualitative data, such as:
               </p>
               <ul className="list-disc list-inside space-y-2 text-lg text-foreground/80 leading-relaxed">
-                <li><strong className="text-primary">Investment Horizon:</strong> Inferred from their 'Current Chapter'.</li>
-                <li><strong className="text-primary">Risk Tolerance:</strong> Understood through their 'Financial Style' archetype.</li>
-                <li><strong className="text-primary">Dependents & Responsibilities:</strong> Revealed by 'Who Shares Your Journey?'.</li>
-                <li><strong className="text-primary">Financial Priorities:</strong> Gleaned from their chosen 'Financial Path'.</li>
+                <li><strong className="text-accent">Investment Horizon:</strong> Inferred from their 'Current Chapter'.</li>
+                <li><strong className="text-accent">Risk Tolerance:</strong> Understood through their 'Financial Style' archetype.</li>
+                <li><strong className="text-accent">Dependents & Responsibilities:</strong> Revealed by 'Who Shares Your Journey?'.</li>
+                <li><strong className="text-accent">Financial Priorities:</strong> Gleaned from their chosen 'Financial Path'.</li>
               </ul>
               <p className="text-lg text-foreground/80 leading-relaxed">
                 This allows financial advisors to start relationships based on insight and understanding, positioning them as thoughtful partners, not salespeople. This is the future of intelligent, ethical, and effective client acquisition in the fintech and insurtech space.
