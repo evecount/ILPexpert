@@ -116,15 +116,15 @@ const AnimatedWords = () => {
                     initial={{ opacity: 0, x: 0, y: 0 }}
                     animate={{
                         opacity: [0, 1, 1, 0, 0],
-                        x: [0, (i - 1) * 80, (i - 1.5) * 50, (i - 1) * -80, 0],
-                        y: [0, (i - 1.5) * -70, (i - 1) * 60, (i - 1.5) * 50, 0],
+                        x: [0, (i - 1) * 90, (i - 1.5) * 60, (i - 1) * -90, 0],
+                        y: [0, (i - 1.5) * -80, (i - 1) * 70, (i - 1.5) * 60, 0],
                     }}
                     transition={{
-                        duration: 8,
+                        duration: 6,
                         ease: "easeInOut",
                         repeat: Infinity,
                         repeatType: "loop",
-                        delay: i * 2,
+                        delay: i * 1.5,
                     }}
                 >
                     {word}
@@ -664,8 +664,17 @@ export default function ReadingPage() {
                   </DialogDescription>
                 </DialogHeader>
                 <div className="flex flex-col items-center justify-center p-4">
-                  <Button size="lg" onClick={form.handleSubmit(proceedToReport)} disabled={isGenerating}>
-                    {isGenerating ? <LoaderCircle className="animate-spin" /> : "Claim Your Full Reading"}
+                  <Button
+                    size="lg"
+                    onClick={form.handleSubmit(proceedToReport)}
+                    disabled={isGenerating}
+                    className={cn(
+                        "text-lg font-bold px-12 py-8 text-primary-foreground transition-all duration-300",
+                        "bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto]",
+                        "animate-[animated-bg-glow_3s_ease-in-out_infinite] hover:shadow-2xl hover:shadow-accent/50"
+                    )}
+                    >
+                        {isGenerating ? <LoaderCircle className="animate-spin" /> : "Claim Your Full Reading"}
                   </Button>
                   <p className="text-xs text-muted-foreground mt-2">[Free. No email or credit card required.]</p>
                 </div>
@@ -789,5 +798,6 @@ export default function ReadingPage() {
     </>
   );
 }
+
 
 
