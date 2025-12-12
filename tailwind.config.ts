@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -10,9 +11,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Literata', 'serif'],
+        body: ['Lato', 'sans-serif'],
         headline: ['Belleza', 'sans-serif'],
         code: ['monospace'],
+        serif: ['Georgia', 'serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

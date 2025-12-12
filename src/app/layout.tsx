@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Toaster } from "@/components/ui/toaster"
@@ -24,7 +25,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
         <ConstellationBackground />
@@ -40,7 +41,7 @@ export default function RootLayout({
         )}
         <FirebaseClientProvider>
           <div className="flex flex-col flex-grow relative z-10">
-            <main className="flex-grow">
+            <main className="flex-grow flex flex-col">
               {children}
             </main>
             <Footer />

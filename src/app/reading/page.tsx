@@ -504,20 +504,22 @@ export default function ReadingPage() {
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-                <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
-                <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
-                <p className="text-xl text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
-            </div>
-            
-            <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-lg text-white/80 leading-relaxed"
-                 dangerouslySetInnerHTML={{ __html: processedReport }} />
+             <GlowingCard>
+                <div className="text-center p-8">
+                    <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
+                    <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
+                    <p className="text-xl text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
+                </div>
+                
+                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-lg text-white/80 leading-relaxed p-8"
+                     dangerouslySetInnerHTML={{ __html: processedReport }} />
 
-            <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
-                <Button onClick={handleCopy} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
-                <Button onClick={handlePrint} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
-                <Button onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground"><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
-            </div>
+                <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
+                    <Button onClick={handleCopy} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
+                    <Button onClick={handlePrint} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
+                    <Button onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground"><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
+                </div>
+            </GlowingCard>
 
             <AnimatePresence>
             {!subForm.formState.isSubmitSuccessful && (
