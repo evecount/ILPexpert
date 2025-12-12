@@ -2,13 +2,23 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { cn } from '@/lib/utils';
 
 const LiveDateTime = () => {
   const [now, setNow] = useState(new Date());
+  const colors = ['text-primary', 'text-accent'];
+  const [colorIndex, setColorIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(timer);
+    const colorTimer = setInterval(() => {
+      setColorIndex(prevIndex => (prevIndex + 1) % colors.length);
+    }, 5000); // Change color every 5 seconds
+
+    return () => {
+      clearInterval(timer);
+      clearInterval(colorTimer);
+    };
   }, []);
 
   const dateString = now.toLocaleDateString('en-US', {
@@ -26,12 +36,9 @@ const LiveDateTime = () => {
   });
 
   return (
-    <div className="font-display text-center mb-4 text-primary">
+    <div className={cn("font-display text-center mb-4 transition-colors duration-1000", colors[colorIndex])}>
       <div className="text-xl">
-        {dateString}
-      </div>
-      <div className="text-lg mt-2">
-        {timeString}
+        {dateString} <span className="ml-2 opacity-80 text-lg">{timeString}</span>
       </div>
     </div>
   );
