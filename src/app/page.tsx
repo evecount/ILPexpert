@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from 'react';
@@ -16,13 +17,15 @@ export default function Home() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
 
-  useEffect(() => {
-    if (!isUserLoading && user && !user.isAnonymous) {
-      router.push('/dashboard');
-    }
-  }, [user, isUserLoading, router]);
+  // THIS LOGIC WAS FAULTY AND HAS BEEN REMOVED.
+  // The home page should be accessible to all users to start a reading.
+  // useEffect(() => {
+  //   if (!isUserLoading && user && !user.isAnonymous) {
+  //     router.push('/dashboard');
+  //   }
+  // }, [user, isUserLoading, router]);
 
-  if (isUserLoading || (user && !user.isAnonymous)) {
+  if (isUserLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen">
         <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
