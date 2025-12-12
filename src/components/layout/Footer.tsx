@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 
 export default function Footer() {
@@ -6,6 +7,10 @@ export default function Footer() {
       <div className="container mx-auto text-center text-muted-foreground flex flex-col justify-center items-center gap-4">
         <div className="flex justify-center items-center gap-4 flex-wrap">
           <p>Property of Eve Count Pte Ltd - Singapore 2026</p>
+          <span className="text-border hidden sm:inline">|</span>
+           <Link href="/pitch-deck" className="hover:text-primary transition-colors">
+            Our Philosophy
+          </Link>
           <span className="text-border hidden sm:inline">|</span>
           <Link href="/privacy" className="hover:text-primary transition-colors">
             Privacy Policy
