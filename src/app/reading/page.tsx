@@ -639,10 +639,11 @@ export default function ReadingPage() {
                     A reading offers foresight, but only you can provide the fortitude to seek your fortune. Your future is built by the choices you make today.
                   </DialogDescription>
                 </DialogHeader>
-                <div className="flex justify-center p-4">
+                <div className="flex flex-col items-center justify-center p-4">
                   <Button size="lg" onClick={form.handleSubmit(proceedToReport)} disabled={isGenerating}>
                     {isGenerating ? <LoaderCircle className="animate-spin" /> : "Claim Your Full Reading"}
                   </Button>
+                  <p className="text-xs text-muted-foreground mt-2">[Free. No email or credit card required.]</p>
                 </div>
             </DialogContent>
           </Dialog>
