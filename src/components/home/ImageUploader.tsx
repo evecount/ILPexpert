@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useRef, type DragEvent } from 'react';
@@ -240,7 +239,6 @@ export default function ImageUploader() {
             </div>
 
             <div className="w-full md:w-2/3">
-                <h3 className="font-headline text-3xl mb-4">Your Free Glimpse</h3>
                 {isLoading && (
                     <div className="flex items-center justify-center p-12 text-center border rounded-lg bg-muted/50">
                         <div className="flex flex-col items-center gap-4">
@@ -287,5 +285,3 @@ export default function ImageUploader() {
     </div>
   );
 }
-
-    
