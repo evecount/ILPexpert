@@ -28,7 +28,7 @@ export default function Home() {
                   Your Free Daily Reading
                 </h1>
                 <p className="text-lg md:text-xl text-foreground/80">
-                  Cross the digital threshold and let our AI mystic gaze into your palm. A new destiny awaits every day. Upload an image to begin.
+                  Cross the digital threshold and chart the path of your future. A new destiny awaits every day. Upload an image to begin.
                 </p>
               </div>
             </CardHeader>
