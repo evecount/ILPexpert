@@ -31,12 +31,9 @@ service cloud.firestore {
 
     // The top-level 'users' collection can't be listed by anyone.
     match /users/{userId} {
-      allow read, write: if false;
-
       // A user can create, read, update, and delete their own user profile document.
-      // (Assuming a user profile document is stored directly under /users/{userId})
-      // allow read, update, delete: if request.auth.uid == userId;
-      // allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
+      allow read, update, delete: if request.auth.uid == userId;
+      allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
 
       // Rules for the 'readings' sub-collection
       match /readings/{readingId} {
