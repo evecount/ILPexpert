@@ -150,7 +150,7 @@ const parseMarkdown = (markdown: string, readingFocus: string) => {
   const formattedMainContent = mainContent
     .replace(/^### (.*$)/gim, '<h3 class="text-2xl font-bold mt-6 mb-3 text-primary/90">$1</h3>')
     .replace(/^## (.*$)/gim, '<h2 class="text-3xl font-bold mt-8 mb-4">$1</h2>')
-    .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
+    .replace(/\*\*(.*?)\*\*/gim, '<strong class="text-accent">$1</strong>')
     .replace(/\*(.*?)\*/gim, '<em>$1</em>')
     .replace(focusRegex, '<strong class="text-accent">$1</strong>')
     .replace(/\n/g, '<br />');
@@ -835,5 +835,3 @@ export default function ReadingPage() {
     </>
   );
 }
-
-    
