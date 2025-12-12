@@ -214,7 +214,7 @@ export default function ImageUploader() {
               <Label htmlFor="hand-left" className={cn(
                   "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
                   selectedHand === 'Left'
-                    ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
+                    ? "border-primary bg-primary/10 text-foreground shadow-lg"
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
                 <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
@@ -225,7 +225,7 @@ export default function ImageUploader() {
               <Label htmlFor="hand-right" className={cn(
                   "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
                   selectedHand === 'Right'
-                    ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
+                    ? "border-primary bg-primary/10 text-foreground shadow-lg"
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
                 <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
