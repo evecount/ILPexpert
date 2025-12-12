@@ -40,11 +40,14 @@ export default function RootLayout({
         )}
         <ConstellationBackground />
         <FirebaseClientProvider>
-          <div className="flex flex-col flex-grow relative z-10">
-            <main className="flex-grow flex flex-col">
-              {children}
-            </main>
-            <Footer />
+          {/* This new div creates a scrollable container for the content */}
+          <div className="absolute inset-0 overflow-y-auto">
+            <div className="flex flex-col flex-grow relative z-10 min-h-full">
+              <main className="flex-grow flex flex-col">
+                {children}
+              </main>
+              <Footer />
+            </div>
           </div>
           <Toaster />
         </FirebaseClientProvider>
