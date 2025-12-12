@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/layout/Header';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Hand, ArrowRight, BookOpen, LoaderCircle, Save, Sparkles, Briefcase, Heart, Activity, Target, Info } from 'lucide-react';
+import { Hand, ArrowRight, BookOpen, LoaderCircle, Save, Info } from 'lucide-react';
 import { format } from 'date-fns';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,6 +23,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from '@/components/ui/separator';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { readingFocusOptions } from '@/lib/options';
+
 
 type Reading = {
   id: string;
@@ -77,13 +79,7 @@ const lifeStageOptions = ["Building my career", "Starting a family", "Planning f
 const financialPathOptions = ["Fortifying My Foundations", "Cultivating Growth & Opportunity", "Designing My Legacy", "Engineering Financial Freedom"];
 const financialStyleOptions = ["The Steady Guardian (I prioritize safety and stability)", "The Balanced Builder (I'm comfortable with moderate risk for steady growth)", "The Daring Pioneer (I embrace higher risks for greater potential returns)"];
 const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
-const readingFocusOptions = [
-    { value: "My Purpose", label: "My Purpose", icon: BookOpen },
-    { value: "My Career & Ambition", label: "My Career & Ambition", icon: Briefcase },
-    { value: "My Heart & Relationships", label: "My Heart & Relationships", icon: Heart },
-    { value: "My Health & Wellness", label: "My Health & Wellness", icon: Activity },
-    { value: "My Goals & Aspirations", label: "My Goals & Aspirations", icon: Target },
-];
+
 
 function ReadingHistoryItem({ reading }: { reading: Reading }) {
   const displayDate = reading.submittedAt ? format(reading.submittedAt.toDate(), 'MMMM d, yyyy, h:mm a') : 'Date not available';
@@ -108,7 +104,7 @@ function ReadingHistoryItem({ reading }: { reading: Reading }) {
   );
 }
 
-function UserProfileForm({ user, profileData, latestReading }: { user: any; profileData: UserProfile | null, latestReading: Reading | null }) {
+function UserProfileForm({ user, profileData, latestReading, isLoading }: { user: any; profileData: UserProfile | null, latestReading: Reading | null, isLoading: boolean }) {
   const firestore = useFirestore();
   const { toast } = useToast();
   
@@ -131,38 +127,58 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
   });
 
   useEffect(() => {
+    // This effect populates the form with the right data in the right order of priority
+    if (isLoading) return; // Don't do anything while data is loading
+
+    // Priority 1: If a full user profile exists, use it as the source of truth.
     if (profileData) {
       form.reset(profileData);
-    } else if (latestReading) {
+      return;
+    }
+    
+    // Priority 2: If no profile, but there's a past reading, use it to bootstrap the profile.
+    if (latestReading) {
         form.reset({
-            displayName: user.email.split('@')[0],
-            astrologicalSign: latestReading.astrologicalSign,
-            birthYearSign: latestReading.birthYearSign,
-            gender: latestReading.gender,
-            dependents: latestReading.dependents,
-            lifeStage: latestReading.lifeStage,
-            financialPath: latestReading.financialPath,
-            financialStyle: latestReading.financialStyle,
-            religion: latestReading.religion,
+            displayName: user?.email?.split('@')[0] || '',
+            astrologicalSign: latestReading.astrologicalSign || '',
+            birthYearSign: latestReading.birthYearSign || '',
+            gender: latestReading.gender || '',
+            dependents: latestReading.dependents || '',
+            lifeStage: latestReading.lifeStage || '',
+            financialPath: latestReading.financialPath || '',
+            financialStyle: latestReading.financialStyle || '',
+            religion: latestReading.religion || '',
             lifePhilosophy: '',
             stressRelievers: '',
             motivationSource: '',
         });
+        return;
     }
-     else if (user?.email) {
-      form.setValue('displayName', user.email.split('@')[0]);
+
+    // Priority 3: If no profile and no readings, just use the user's email for the display name.
+    if (user?.email) {
+      form.reset({
+        ...form.getValues(), // keep any other default values
+        displayName: user.email.split('@')[0],
+      });
     }
-  }, [profileData, latestReading, user, form]);
+
+  }, [profileData, latestReading, user, form, isLoading]);
 
   const onSubmit = (values: UserProfile) => {
     if (!firestore || !user?.uid) return;
     const profileRef = doc(firestore, 'users', user.uid);
+    // Use { merge: true } to update the document without overwriting existing fields
     setDocumentNonBlocking(profileRef, values, { merge: true });
     toast({
       title: "Profile Saved",
       description: "Your information has been successfully updated.",
     });
   };
+
+  if (isLoading) {
+      return <Skeleton className="h-[900px] w-full" />;
+  }
 
   return (
     <Card className="bg-card/70">
@@ -405,23 +421,31 @@ export default function DashboardPage() {
   }
 
   const handleStartNewReading = () => {
-    if (!dailyFocus || !isProfileComplete || !userProfile) return;
+    if (!dailyFocus || !isProfileComplete || !userProfile) {
+        if (!isProfileComplete) {
+            // Optional: You can show a toast here if you want more aggressive feedback.
+            // toast({ variant: "destructive", title: "Profile Incomplete", description: "Please complete your profile to get a daily reading." });
+        }
+        return;
+    }
     
-    // Clear any previous session data
+    // Clear any previous session data from the reading flow
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('fullReport');
     localStorage.removeItem('palmReadingFormData');
   
-    // Pre-populate the form data from the user's saved profile
+    // Pre-populate the form data for the reading page from the user's saved profile
     const newReadingData = {
       ...userProfile, // Spread all fields from the saved profile
       readingFocus: dailyFocus,
-      // Ensure we don't carry over fields that aren't part of the reading form
-      // (though spreading the whole profile is often fine if the reading form ignores extra fields)
+      // We explicitly set the hand to null/undefined so the user must choose one.
+      hand: undefined, 
     };
     
+    // Save this pre-populated data to localStorage so the reading page can pick it up.
     localStorage.setItem('palmReadingFormData', JSON.stringify(newReadingData));
   
+    // Redirect to the main page to start the image upload and reading flow.
     router.push('/');
   };
 
@@ -501,11 +525,12 @@ export default function DashboardPage() {
           </div>
           
           <div id="profile-section" className="scroll-mt-20">
-            {isProfileLoading || isLatestReadingLoading ? (
-              <Skeleton className="h-[900px] w-full" />
-            ) : (
-              <UserProfileForm user={user} profileData={userProfile} latestReading={latestReading} />
-            )}
+              <UserProfileForm 
+                user={user} 
+                profileData={userProfile} 
+                latestReading={latestReading} 
+                isLoading={isProfileLoading || isLatestReadingLoading} 
+              />
           </div>
 
         </div>

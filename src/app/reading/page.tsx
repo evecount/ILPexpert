@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm, useForm as useSubForm } from "react-hook-form"
+import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { motion, AnimatePresence } from "framer-motion";
 import { generatePalmReadingReport } from '@/ai/flows/generate-palm-reading-report';
@@ -16,7 +16,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { GlowingCard } from "@/components/ui/glowing-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Briefcase, Heart, Star, User, BookOpen, Printer, Copy, HandHeart, Users, Milestone, PiggyBank, Target, Mail, Activity, CheckCircle, Phone, PawPrint, RefreshCcw, ShieldQuestion, Check, Send, LogIn } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Printer, Copy, CheckCircle, Phone, RefreshCcw, Check, Send, LogIn } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Image from 'next/image';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -27,42 +27,13 @@ import { useAuth, useFirebase, useUser, useDoc, useMemoFirebase } from '@/fireba
 import { collection, serverTimestamp, doc } from 'firebase/firestore';
 import { addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
-import { initiateAnonymousSignIn, linkAnonymousUserWithEmail, fetchSignInMethodsForEmail } from '@/firebase/non-blocking-login';
+import { initiateAnonymousSignIn, linkAnonymousUserWithEmail } from '@/firebase/non-blocking-login';
 import LiveDateTime from '@/components/home/LiveDateTime';
-import { Separator } from '@/components/ui/separator';
+import { stepConfig, readingFocusOptions, astrologicalSigns, birthYearSignOptions, genders, dependentsOptions, lifeStageOptions, financialPathOptions, financialStyleOptions, religions, type ReadingStep } from '@/lib/options';
 
 
-const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
-
-const generateZodiacYears = () => {
-  const currentYear = new Date().getFullYear();
-  const zodiacs = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
-  const years = [];
-  const startYear = currentYear - 18;
-  for (let i = 0; i < 82; i++) {
-    const year = startYear - i;
-    const zodiacIndex = (year - 1924) % 12;
-    const zodiac = zodiacs[zodiacIndex < 0 ? zodiacIndex + 12 : zodiacIndex];
-    years.push({ label: `${zodiac} - ${year}`, value: `${zodiac} - ${year}` });
-  }
-  return years;
-};
-
-const birthYearSignOptions = generateZodiacYears();
-
-const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
-const dependentsOptions = ["Just myself for now", "My partner", "My children", "My family & loved ones"];
-const lifeStageOptions = ["Building my career", "Starting a family", "Planning for the future", "Enjoying the fruits of my labor"];
-const financialPathOptions = ["Fortifying My Foundations", "Cultivating Growth & Opportunity", "Designing My Legacy", "Engineering Financial Freedom"];
-const financialStyleOptions = ["The Steady Guardian (I prioritize safety and stability)", "The Balanced Builder (I'm comfortable with moderate risk for steady growth)", "The Daring Pioneer (I embrace higher risks for greater potential returns)"];
-const religions = ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism", "Spiritual but not religious", "Agnostic", "Atheist", "Prefer not to say"];
-const readingFocusOptions = [
-    { value: "My Purpose", label: "My Purpose", icon: BookOpen },
-    { value: "My Career & Ambition", label: "My Career & Ambition", icon: Briefcase },
-    { value: "My Heart & Relationships", label: "My Heart & Relationships", icon: Heart },
-    { value: "My Health & Wellness", label: "My Health & Wellness", icon: Activity },
-    { value: "My Goals & Aspirations", label: "My Goals & Aspirations", icon: Target },
-];
+const leftHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'gender', 'lifeStage', 'religion', 'focus'];
+const rightHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'gender', 'dependents', 'financialPath', 'financialStyle', 'focus'];
 
 const readingFormSchema = z.object({
   hand: z.enum(["Left", "Right"]),
@@ -87,24 +58,6 @@ const submissionFormSchema = z.object({
   }),
 });
 
-
-type ReadingStep = 'sign' | 'birthYearSign' | 'gender' | 'dependents' | 'lifeStage' | 'financialPath' | 'financialStyle' | 'religion' | 'focus';
-
-const leftHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'gender', 'lifeStage', 'religion', 'focus'];
-const rightHandSteps: ReadingStep[] = ['sign', 'birthYearSign', 'gender', 'dependents', 'financialPath', 'financialStyle', 'focus'];
-
-const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; field: keyof z.infer<typeof readingFormSchema> }> = {
-  sign: { title: 'Your Astrological Sign', icon: Star, field: 'astrologicalSign' },
-  birthYearSign: { title: 'Your Birth Year & Sign', icon: PawPrint, field: 'birthYearSign' },
-  gender: { title: 'Your Gender', icon: User, field: 'gender' },
-  dependents: { title: 'Who Shares Your Journey?', icon: Users, field: 'dependents' },
-  lifeStage: { title: 'Your Current Chapter', icon: Milestone, field: 'lifeStage' },
-  financialPath: { title: 'Your Path to Abundance', icon: PiggyBank, field: 'financialPath' },
-  financialStyle: { title: 'Your Approach to Fortune', icon: ShieldQuestion, field: 'financialStyle' },
-  religion: { title: 'Your Spirituality', icon: HandHeart, field: 'religion' },
-  focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
-};
-
 const parseMarkdown = (markdown: string) => {
     if (!markdown) return '';
     return markdown
@@ -115,11 +68,11 @@ const parseMarkdown = (markdown: string) => {
         .replace(/\n/g, '<br />');
 };
 
-type UserProfile = {
+type UserProfile = z.infer<typeof readingFormSchema> & {
     displayName: string;
-    astrologicalSign?: string;
-    birthYearSign?: string;
-    gender?: string;
+    lifePhilosophy?: string;
+    stressRelievers?: string;
+    motivationSource?: string;
 }
 
 export default function ReadingPage() {
@@ -192,6 +145,10 @@ export default function ReadingPage() {
         const reportInput = {
             ...values,
             palmImageUri: palmImageUri,
+            // Pass the inner world data if it exists from a logged-in user
+            lifePhilosophy: userProfile?.lifePhilosophy,
+            stressRelievers: userProfile?.stressRelievers,
+            motivationSource: userProfile?.motivationSource,
         };
         
         const reportResult = await generatePalmReadingReport(reportInput);
@@ -266,7 +223,7 @@ export default function ReadingPage() {
         setIsSnippetLoading(false);
         advanceStep();
     }
-  }, [palmImageUri, form, steps, currentStepIndex]);
+  }, [palmImageUri, form, advanceStep]);
 
   useEffect(() => {
     if (auth && !user && !isUserLoading) {
@@ -276,17 +233,24 @@ export default function ReadingPage() {
 
 
   useEffect(() => {
-    if(isProfileLoading) return;
+    if (isProfileLoading) return;
 
     const storedImage = localStorage.getItem('palmImageUri');
     const storedReport = localStorage.getItem('fullReport');
     const storedFormData = localStorage.getItem('palmReadingFormData');
 
+    // If a full report exists in storage, we're resuming a completed session.
     if (storedReport && storedFormData) {
         try {
             setFullReport(storedReport);
             const data = JSON.parse(storedFormData);
             form.reset(data);
+            if (userProfile?.displayName) {
+                subForm.setValue('name', userProfile.displayName);
+            }
+            if(user?.email) {
+                subForm.setValue('email', user.email);
+            }
             setView('report');
         } catch (e) {
             localStorage.clear();
@@ -295,12 +259,14 @@ export default function ReadingPage() {
         return;
     }
 
+    // If no report, but an image exists, we're in the middle of the questionnaire.
     if (!storedImage) {
       router.push('/');
       return;
     } 
     setPalmImageUri(storedImage);
 
+    // Get the form data saved from the dashboard or previous steps.
     let initialFormData;
     if (storedFormData) {
         try {
@@ -312,58 +278,40 @@ export default function ReadingPage() {
             return;
         }
     } else {
+        // No form data means the user landed here incorrectly.
         router.push('/');
         return;
     }
     
     const hand = initialFormData.hand;
     if (!hand) {
-      router.push('/');
-      return;
+        // If hand isn't chosen yet (which it should be), send back.
+        router.push('/');
+        return;
     }
     
     const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
     setSteps(activeSteps);
 
-    if (userProfile) {
-        // Logged-in user with a profile, pre-fill and skip to focus.
-        const mergedData = { 
-            ...initialFormData, 
-            astrologicalSign: userProfile.astrologicalSign || initialFormData.astrologicalSign,
-            birthYearSign: userProfile.birthYearSign || initialFormData.birthYearSign,
-            gender: userProfile.gender || initialFormData.gender,
-        };
-        form.reset(mergedData);
-        // Skip right to the 'focus' question
-        const focusIndex = activeSteps.indexOf('focus');
-        if (focusIndex !== -1) {
-            setCurrentStepIndex(focusIndex);
-        }
+    // If the user is logged in and has a profile, merge the profile data.
+    // The dashboard has already pre-populated `initialFormData` with profile data,
+    // so this acts as a final merge and sets the form state.
+    const mergedData = { ...initialFormData, ...(userProfile || {}) };
+    form.reset(mergedData);
+    
+    if (mergedData.readingFocus) {
+        // If readingFocus is already set (from the dashboard), skip to the end.
+        setCurrentStepIndex(activeSteps.length);
     } else {
-        // Anonymous user or new logged-in user, proceed with normal flow
-        form.reset(initialFormData);
-        let lastAnsweredStepIndex = -1;
-        for(let i = 0; i < activeSteps.length; i++) {
-            const step = activeSteps[i];
-            const config = stepConfig[step];
-            const field = config.field;
-            
-            const value = initialFormData[field as keyof typeof initialFormData];
-            if (value) {
-                lastAnsweredStepIndex = i;
-            } else {
-                break;
-            }
-        }
-        
-        if (lastAnsweredStepIndex < activeSteps.length - 1) {
-            setCurrentStepIndex(lastAnsweredStepIndex + 1);
-        } else {
-            setCurrentStepIndex(activeSteps.length);
-        }
+        // Otherwise, find the first unanswered step.
+        let firstUnansweredIndex = activeSteps.findIndex(step => {
+            const field = stepConfig[step].field;
+            return !mergedData[field];
+        });
+        setCurrentStepIndex(firstUnansweredIndex >= 0 ? firstUnansweredIndex : 0);
     }
 
-  }, [form, router, user, userProfile, isProfileLoading]);
+  }, [form, router, user, userProfile, isProfileLoading, subForm]);
 
   useEffect(() => {
     if (fullReport) {
@@ -375,9 +323,11 @@ export default function ReadingPage() {
   const handleValueChange = (field: keyof z.infer<typeof readingFormSchema>, value: string | boolean) => {
     if (value === '' || value === undefined) return;
     
-    // @ts-ignore
     form.setValue(field, value, { shouldValidate: true });
-    localStorage.setItem('palmReadingFormData', JSON.stringify(form.getValues()));
+    // Persist progress to local storage
+    const currentData = JSON.parse(localStorage.getItem('palmReadingFormData') || '{}');
+    const updatedData = { ...currentData, [field]: value };
+    localStorage.setItem('palmReadingFormData', JSON.stringify(updatedData));
     
     generateSnippet(field, value);
   };
@@ -392,13 +342,14 @@ export default function ReadingPage() {
     setShowExistingUserPrompt(false);
 
     try {
-      await linkAnonymousUserWithEmail(auth, submissionValues.email);
-      // If linkAnonymousUserWithEmail succeeds, an onAuthStateChanged event will fire.
-      // We can then proceed with saving the data under the now-permanent user.
-      saveReadingData(submissionValues);
+      await linkAnonymousUserWithEmail(auth, submissionValues.email, submissionValues.name);
+      // onAuthStateChanged will trigger the save operation now that the user is permanent.
+      toast({
+        title: "Account Synced!",
+        description: "Your reading is being saved to your new profile.",
+      });
     } catch (error: any) {
       if (error.name === 'ExistingUserError') {
-        // This is our custom error. Show the sign-in prompt.
         setShowExistingUserPrompt(true);
       } else {
         toast({
@@ -412,7 +363,7 @@ export default function ReadingPage() {
     }
   }
 
-  const saveReadingData = (submissionValues: z.infer<typeof submissionFormSchema>) => {
+  const saveReadingData = useCallback((submissionValues: z.infer<typeof submissionFormSchema>) => {
     const readingValues = form.getValues();
     const finalUserId = auth?.currentUser?.uid;
 
@@ -420,30 +371,33 @@ export default function ReadingPage() {
       toast({
         variant: "destructive",
         title: "Incomplete Information",
-        description: "Could not save reading. Your session may have expired or the report is missing.",
+        description: "Could not save reading. Your session may have expired.",
       });
       setIsSubmitting(false);
       return;
     }
 
-    // Save the reading submission including the report text
     const submissionData = {
       ...readingValues,
       ...submissionValues,
       userId: finalUserId,
       submittedAt: serverTimestamp(),
-      report: fullReport, // Save the AI-generated report
+      report: fullReport,
     };
     const readingsCollection = collection(firestore, 'users', finalUserId, 'readings');
     addDocumentNonBlocking(readingsCollection, submissionData);
 
-    // Also update the main user profile with the latest basic info
     const userProfileRef = doc(firestore, 'users', finalUserId);
     setDocumentNonBlocking(userProfileRef, {
-        displayName: submissionValues.name || user?.displayName || user?.email?.split('@')[0],
+        displayName: submissionValues.name || auth?.currentUser?.displayName,
         astrologicalSign: readingValues.astrologicalSign,
         birthYearSign: readingValues.birthYearSign,
-        gender: readingValues.gender
+        gender: readingValues.gender,
+        dependents: readingValues.dependents,
+        lifeStage: readingValues.lifeStage,
+        financialPath: readingValues.financialPath,
+        financialStyle: readingValues.financialStyle,
+        religion: readingValues.religion,
     }, { merge: true });
 
     
@@ -453,16 +407,18 @@ export default function ReadingPage() {
       description: "A copy of your reading has been saved to your profile.",
     });
     
-    subForm.reset(submissionValues, { keepValues: true });
-  };
+    // Mark the form as successfully submitted to prevent re-submission.
+    subForm.reset(submissionValues, { keepValues: true, keepIsSubmitSuccessful: true });
+
+  }, [auth, firestore, fullReport, form, subForm, toast]);
   
-  // This effect runs when the user changes, such as after a successful login.
-  // If the form has been submitted and we now have a non-anonymous user, save the data.
   useEffect(() => {
-    if (subForm.formState.isSubmitSuccessful && user && !user.isAnonymous) {
+    // This effect listens for the user to become permanent after login/linking
+    // and then saves the data.
+    if (subForm.formState.isSubmitting && user && !user.isAnonymous) {
       saveReadingData(subForm.getValues());
     }
-  }, [user, subForm.formState.isSubmitSuccessful]);
+  }, [user, subForm.formState.isSubmitting, subForm, saveReadingData]);
 
 
   const handlePrint = () => window.print();
@@ -623,7 +579,7 @@ export default function ReadingPage() {
                         <>
                           <FormField control={subForm.control} name="email" render={({ field }) => (
                               <FormItem>
-                                  <FormLabel className="flex items-center gap-2 text-lg"><Mail className="w-5 h-5 text-muted-foreground"/> Email Address</FormLabel>
+                                  <FormLabel className="text-lg">Email Address</FormLabel>
                                   <FormControl>
                                       <Input {...field} placeholder="your.email@example.com" className="text-lg py-7" />
                                   </FormControl>
@@ -684,7 +640,7 @@ export default function ReadingPage() {
                               <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg space-y-4">
                                   <FormField control={subForm.control} name="name" render={({ field }) => (
                                       <FormItem>
-                                          <FormLabel className="flex items-center gap-2 text-lg"><User className="w-5 h-5 text-muted-foreground"/> Your Name</FormLabel>
+                                          <FormLabel className="text-lg">Your Name</FormLabel>
                                           <FormControl>
                                           <Input {...field} placeholder="Jane Doe" className="text-lg py-7" />
                                           </FormControl>
@@ -693,7 +649,7 @@ export default function ReadingPage() {
                                   )} />
                                   <FormField control={subForm.control} name="phoneNumber" render={({ field }) => (
                                       <FormItem>
-                                          <FormLabel className="flex items-center gap-2 text-lg"><Phone className="w-5 h-5 text-muted-foreground"/> Phone Number</FormLabel>
+                                          <FormLabel className="text-lg">Phone Number</FormLabel>
                                           <FormControl>
                                           <Input {...field} placeholder="+65 1234 5678" className="text-lg py-7" />
                                           </FormControl>
