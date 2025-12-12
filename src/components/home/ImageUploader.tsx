@@ -48,6 +48,11 @@ export default function ImageUploader() {
       } catch (error) {
         console.error('Error accessing camera:', error);
         setHasCameraPermission(false);
+        toast({
+          variant: 'destructive',
+          title: 'Camera Access Denied',
+          description: 'Please enable camera permissions in your browser settings to use this app.',
+        });
       }
     };
 
@@ -62,7 +67,7 @@ export default function ImageUploader() {
             clearInterval(countdownIntervalRef.current);
         }
     }
-  }, []);
+  }, [toast]);
 
   const processImage = (dataUrl: string): Promise<string> => {
     return new Promise((resolve, reject) => {
