@@ -89,6 +89,7 @@ export default function PitchDeckPage() {
                 <li><strong className="text-accent">Healthcare & Telemedicine:</strong> An AI-powered symptom checker that starts with a photo and asks interactive questions to provide a preliminary analysis and triage recommendation.</li>
                 <li><strong className="text-accent">Mental Health & Therapy:</strong> A reflective AI journal that responds to entries with gentle, Socratic questions, helping users track moods and prepare for sessions with a human therapist.</li>
                 <li><strong className="text-accent">Diet & Nutrition:</strong> An instant meal analyzer that begins with a photo of a meal and asks about health goals to provide an immediate nutritional breakdown and coaching.</li>
+                <li><strong className="text-accent">Scientific R&D:</strong> A sophisticated "inject method" for a research AI. Our interactive flow allows human experts to guide a generative AI through complex problems (like materials design or drug discovery), creating a rapid, intuitive, human-in-the-loop system for "accumulative testing" and accelerated innovation.</li>
               </ul>
               <p className="text-lg text-foreground/80 leading-relaxed">
                 By mastering this pipeline, we are not just building one application; we are building a repeatable engine for turning curiosity into high-quality, qualified data across a multitude of high-value industries.
