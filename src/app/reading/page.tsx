@@ -371,7 +371,7 @@ export default function ReadingPage() {
     } else {
        router.push('/');
     }
-  }, [firestore, form, router]);
+  }, [form, router]);
 
   useEffect(() => {
     if (fullReport) {
@@ -789,3 +789,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
