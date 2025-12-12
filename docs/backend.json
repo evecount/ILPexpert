@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -191,26 +192,86 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "ReadingSubmission",
       "type": "object",
-      "description": "Represents a completed user submission for a palm reading.",
+      "description": "Represents a completed user submission for a palm reading, including all their answers and the final generated report. This is the complete record of a single reading event.",
       "properties": {
-        "userId": { "type": "string", "description": "The ID of the user who made the submission."},
-        "hand": { "type": "string" },
-        "astrologicalSign": { "type": "string" },
-        "birthYearSign": { "type": "string" },
-        "gender": { "type": "string" },
-        "dependents": { "type": "string" },
-        "lifeStage": { "type": "string" },
-        "financialPath": { "type": "string" },
-        "financialStyle": { "type": "string" },
-        "religion": { "type": "string" },
-        "readingFocus": { "type": "string" },
-        "email": { "type": "string", "format": "email" },
-        "phoneNumber": { "type": "string" },
-        "consentToCall": { "type": "boolean" },
-        "submittedAt": { "type": "string", "format": "date-time" },
-        "report": { "type": "string", "description": "The full, AI-generated report text for this reading." }
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who made the submission."
+        },
+        "hand": {
+          "type": "string",
+          "description": "Which hand was submitted, 'Left' for potential or 'Right' for action."
+        },
+        "astrologicalSign": {
+          "type": "string",
+          "description": "The user's Western Zodiac sign."
+        },
+        "birthYearSign": {
+          "type": "string",
+          "description": "The user's birth year and Chinese Zodiac sign."
+        },
+        "gender": {
+          "type": "string",
+          "description": "The user's self-identified gender."
+        },
+        "dependents": {
+          "type": "string",
+          "description": "Context about the user's dependents (e.g., 'My children'). From the 'Right Hand' path."
+        },
+        "lifeStage": {
+          "type": "string",
+          "description": "The user's current life chapter (e.g., 'Building my career'). From the 'Left Hand' path."
+        },
+        "financialPath": {
+          "type": "string",
+          "description": "The user's current financial priority (e.g., 'Fortifying My Foundations'). From the 'Right Hand' path."
+        },
+        "financialStyle": {
+          "type": "string",
+          "description": "The user's financial risk archetype (e.g., 'The Daring Pioneer'). From the 'Right Hand' path."
+        },
+        "religion": {
+          "type": "string",
+          "description": "The user's spiritual beliefs. From the 'Left Hand' path."
+        },
+        "readingFocus": {
+          "type": "string",
+          "description": "The specific life area the user chose for their reading (e.g., 'My Career & Ambition')."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The email address provided to receive the report."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The user's phone number, provided only with explicit consent."
+        },
+        "consentToCall": {
+          "type": "boolean",
+          "description": "Explicit consent from the user to be contacted for a consultation."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The server timestamp when the submission was saved."
+        },
+        "report": {
+          "type": "string",
+          "description": "The full, AI-generated report text for this reading."
+        }
       },
-      "required": ["userId", "hand", "astrologicalSign", "birthYearSign", "readingFocus", "email", "submittedAt", "report"]
+      "required": [
+        "userId",
+        "hand",
+        "astrologicalSign",
+        "birthYearSign",
+        "gender",
+        "readingFocus",
+        "email",
+        "submittedAt",
+        "report"
+      ]
     }
   },
   "auth": {
@@ -261,5 +322,3 @@
     ]
   }
 }
-
-    
