@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
@@ -132,7 +133,7 @@ const AnimatedWords = () => {
     );
 };
 
-const parseMarkdown = (markdown: string) => {
+const parseMarkdown = (markdown: string, readingFocus: string) => {
   if (!markdown) return '';
 
   const sponsoredMarker = '<div class="sponsored-section">';
@@ -141,10 +142,16 @@ const parseMarkdown = (markdown: string) => {
   let mainContent = parts[0];
   const sponsoredContentHtml = parts.length > 1 ? sponsoredMarker + parts[1] : '';
 
+  // Escape readingFocus for use in regex
+  const escapedFocus = readingFocus.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const focusRegex = new RegExp(`(${escapedFocus})`, 'gi');
+
   const formattedMainContent = mainContent
+    .replace(/^### (.*$)/gim, '<h3 class="text-2xl font-bold mt-6 mb-3 text-primary/90">$1</h3>')
     .replace(/^## (.*$)/gim, '<h2 class="text-3xl font-bold mt-8 mb-4">$1</h2>')
     .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
     .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+    .replace(focusRegex, '<strong class="text-accent">$1</strong>')
     .replace(/\n/g, '<br />');
 
   return formattedMainContent + sponsoredContentHtml;
@@ -467,7 +474,7 @@ export default function ReadingPage() {
   
   const currentStep = steps[currentStepIndex];
   const allAnswered = form.formState.isValid && currentStepIndex === steps.length;
-  const processedReport = useMemo(() => fullReport ? parseMarkdown(fullReport) : '', [fullReport]);
+  const processedReport = useMemo(() => fullReport ? parseMarkdown(fullReport, form.getValues('readingFocus')) : '', [fullReport, form]);
 
   const renderFormStep = (step: ReadingStep) => {
     if (!step) return null;
