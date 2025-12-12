@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route, Upload } from 'lucide-react';
+import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route, Upload, ShieldCheck } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Label } from "@/components/ui/label"
 import { cn } from '@/lib/utils';
@@ -77,7 +77,6 @@ export default function ImageUploader() {
           setPalmImage(null);
         }
       } catch (aiError) {
-          console.error("AI Preview Generation Failed:", aiError);
           setError(`The AI mystic is having trouble reading this image. Please try a different photo.`);
           setIsPreviewable(false); 
           setPalmImage(null);
@@ -184,7 +183,7 @@ export default function ImageUploader() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="p-0 md:p-8"
+          className="p-0 md:p-8 space-y-6"
         >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                 <input type="file" id="file-input-Left" name="file-input-Left" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Left')} />
@@ -206,6 +205,10 @@ export default function ImageUploader() {
                     <span className="font-headline text-xl md:text-2xl mb-2">Upload Right Hand</span>
                     <span className="text-base font-normal text-muted-foreground">The path you are paving.</span>
                 </Label>
+            </div>
+            <div className="flex items-center justify-center gap-2 text-muted-foreground text-sm p-4 rounded-lg bg-muted/50 border border-border/50">
+              <ShieldCheck className="h-5 w-5 text-accent" />
+              <p>We value your privacy. Your camera is never activated. Please upload an image to begin.</p>
             </div>
         </motion.div>
       ) : (
