@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/layout/Header';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Hand, ArrowRight, BookOpen, LoaderCircle, Save, Sparkles, Briefcase, Heart, Activity, Target } from 'lucide-react';
+import { Hand, ArrowRight, BookOpen, LoaderCircle, Save, Sparkles, Briefcase, Heart, Activity, Target, Info } from 'lucide-react';
 import { format } from 'date-fns';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,6 +22,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from '@/components/ui/separator';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 type Reading = {
   id: string;
@@ -384,6 +385,12 @@ export default function DashboardPage() {
   const { data: latestReadingData, isLoading: isLatestReadingLoading } = useCollection<Reading>(latestReadingQuery);
   const latestReading = latestReadingData?.[0] || null;
 
+  const isProfileComplete = useMemo(() => {
+    if (!userProfile) return false;
+    // Check for some key fields to determine if the profile is "complete enough"
+    return userProfile.displayName && userProfile.astrologicalSign && userProfile.birthYearSign && userProfile.gender;
+  }, [userProfile]);
+
   useEffect(() => {
     if (isUserLoading) return;
     if (!user) {
@@ -401,16 +408,22 @@ export default function DashboardPage() {
   }
 
   const handleStartNewReading = () => {
-    if (!dailyFocus) return;
+    if (!dailyFocus || !isProfileComplete) return;
+    
+    // Clear any previous session data
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('fullReport');
-
-    // Store the selected focus to be picked up by the reading page
-    const newReadingData = { readingFocus: dailyFocus };
+  
+    // Pre-populate the form data from the user's saved profile
+    const newReadingData = {
+      ...userProfile, // Spread all fields from the saved profile
+      readingFocus: dailyFocus,
+    };
+    
     localStorage.setItem('palmReadingFormData', JSON.stringify(newReadingData));
-
+  
     router.push('/');
-  }
+  };
 
   return (
     <>
@@ -447,14 +460,22 @@ export default function DashboardPage() {
                         ))}
                     </SelectContent>
                 </Select>
-                <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md w-full sm:w-auto" disabled={!dailyFocus}>
+                <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md w-full sm:w-auto" disabled={!dailyFocus || !isProfileComplete}>
                   Get My Daily Read <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </div>
+              {!isProfileLoading && !isProfileComplete && (
+                  <Alert variant="default" className="mt-4 bg-accent/10 border-accent/50 text-accent-foreground">
+                    <Info className="h-4 w-4" />
+                    <AlertDescription>
+                      To get the most accurate daily reading, please <a href="#profile-section" className="font-bold underline">complete your profile</a> below first.
+                    </AlertDescription>
+                  </Alert>
+              )}
             </CardContent>
           </Card>
 
-          <div id="reading-history">
+          <div id="reading-history" className="scroll-mt-20">
             <h3 className="font-headline text-3xl mb-4">Your Reading History</h3>
             {areReadingsLoading ? (
               <div className="space-y-4">
