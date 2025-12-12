@@ -28,12 +28,6 @@ export async function initiateEmailSignIn(authInstance: Auth, email: string, pas
   await signInWithEmailAndPassword(authInstance, email, password);
 }
 
-/** Initiate Google Sign-In with a popup. */
-export async function initiateGoogleSignIn(authInstance: Auth): Promise<void> {
-    const provider = new GoogleAuthProvider();
-    await signInWithPopup(authInstance, provider);
-}
-
 /**
  * Links an anonymous user to a permanent email account. If the email is already in
  * use, it throws a specific error to prompt the user to sign in.
