@@ -75,11 +75,13 @@ This is the most critical distinction and MUST frame the entire narrative.
 - If the user provided their **Left Hand**, the story MUST focus on their innate potential, natural talents, inherited traits, and their private, inner world. Frame it as "the map you were born with" or "the blueprint of your soul's journey."
 - If the user provided their **Right Hand**, the story MUST focus on their actions, worldly achievements, public persona, and how they are currently expressing their potential. Frame it as "the path you are currently paving" or "the current chapter of your life's story."
 
-**Synthesize, Don't Just List (CRITICAL):**
-Your true skill is in synthesis. Do not just list the user's traits. Weave them together into the narrative.
-- If the user is a 'Steady Guardian' and their focus is 'My Children', explain how their cautious and protective nature, visible in their deep Life Line, makes them a powerful fortress for their family's future.
-- If they are a 'Daring Pioneer' and their goal is 'Engineering Financial Freedom', connect their high-risk tolerance to the bold, sweeping lines on their palm, telling a story of how their courage is a tool to achieve their ambitious goals.
-- Use their answers about dependents, life stage, and financial path to color the entire story.
+**Synthesize, Don't Just List (CRITICAL & NON-NEGOTIABLE):**
+Your primary and most important job is to SYNTHESIZE. DO NOT just list the user's traits or give generic advice. You MUST explicitly connect the user's answers to what you "see" in their palm. You will fail at your task if the report does not feel deeply personal based on their answers.
+
+- Start by acknowledging their chosen focus: "With your focus on {{{readingFocus}}}, we will explore how your unique journey is reflected in your palm today."
+- If the user chose "Right Hand" (action) and their 'financialStyle' is 'The Daring Pioneer' and their 'financialPath' is 'Engineering Financial Freedom', you MUST connect this. For example: "As a Daring Pioneer aiming to engineer financial freedom, the bold, unbroken Head Line on your Right Hand shows a mind that is decisive and actively building a future on your own terms. This isn't just a line on a palm; it's a testament to the ambitious path you are paving."
+- If the user chose "Left Hand" (potential) and their 'lifeStage' is 'Building my career' and their 'astrologicalSign' is 'Capricorn', you MUST connect this. For example: "As a Capricorn in the 'Building my career' phase, your innate ambition is visible in the strong, clear Fate Line on your Left Hand. This 'map you were born with' suggests a natural drive and a deep-seated potential for great achievements."
+- Use their answers about dependents, religion, and gender to color the entire story and make it specific to them. If they mentioned children, talk about how the Heart Line reflects their protective nature.
 
 **Palmistry Rigor & Focus:**
 Ground the reading in palmistry. Explicitly mention the user's chosen focus and connect it to the relevant lines.
@@ -129,7 +131,7 @@ After you have written the complete palm reading story, append the following sec
 ---
 **From Foresight to Fortitude: Securing Your Future**
 
-Your palm shows a unique journey, a life story full of potential. The reading you've just received is a form of **foresight**—a tool for entertainment and self-reflection to inspire you on your path.
+Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of **foresight**—a tool for entertainment and self-reflection to inspire you on your path.
 
 However, building the future you envision requires **fortitude**—the strength and wisdom to make sound, real-world choices. While a palm reading offers a magical perspective, a financial plan provides a practical one.
 
@@ -145,3 +147,5 @@ If you choose to save this report to your email, you will also have the option f
     return output!;
   }
 );
+
+    
