@@ -124,13 +124,19 @@ export default function ImageUploader() {
   
   const handleGetFullReading = () => {
     if (palmImage && selectedHand && isPreviewable) {
-      localStorage.removeItem('fullReport'); // CRITICAL: Clear stale data
-      localStorage.setItem('palmImageUri', palmImage);
-      const formData = { hand: selectedHand };
-      localStorage.setItem('palmReadingFormData', JSON.stringify(formData));
-      router.push('/reading');
+        localStorage.removeItem('fullReport'); // Clear any stale report
+        localStorage.setItem('palmImageUri', palmImage);
+        
+        // ** THE FIX IS HERE **
+        // Read the existing data from the dashboard flow, and MERGE the new hand selection.
+        const existingFormData = JSON.parse(localStorage.getItem('palmReadingFormData') || '{}');
+        const updatedFormData = { ...existingFormData, hand: selectedHand };
+        
+        localStorage.setItem('palmReadingFormData', JSON.stringify(updatedFormData));
+        
+        router.push('/reading');
     }
-  }
+}
 
   const handleFileSelect = (file: File, hand: 'Left' | 'Right') => {
     if (!file.type.startsWith('image/')) {
@@ -150,7 +156,7 @@ export default function ImageUploader() {
     if (!previewReport) return;
 
     const shareData = {
-      title: 'PalmReaderAI - My Reading Glimpse',
+      title: 'Palm Reading Club - My Reading Glimpse',
       text: `${previewReport}\n\nI just got a free AI palm reading glimpse! See what your future holds:`,
       url: window.location.origin,
     };
@@ -286,3 +292,5 @@ export default function ImageUploader() {
     </div>
   );
 }
+
+    
