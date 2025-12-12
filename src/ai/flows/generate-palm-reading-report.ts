@@ -110,8 +110,8 @@ You MUST tailor your language and the financial advice in the sponsored section 
 - **Mid-life Users (e.g., 30s-40s):** The advice can be more comprehensive, mentioning protection for dependents.
 - **Older Users (e.g., 50s+):** The tone should be respectful, touching on legacy and wealth preservation.
 
-**Future Projection & Empowerment (CRITICAL):**
-This is the climax of your story. Based on all their choices and their **calculated current age**, project an empowering, positive vision of their future 10-20 years from now. **You MUST use their calculated age to state their future age accurately.** For example, if they are 28 now, you might say, "Imagine yourself in your late thirties or early forties...". If they are 45, you might say "Imagine yourself in your late fifties or early sixties...". Do not use generic, wide ranges. Frame this future as the natural, beautiful outcome of them continuing on their current path. Show them how their unique traits are the very tools they will use to reap the benefits of their journey. This should be encouraging and aspirational.
+**Future Projection & Empowerment (CRITICAL AND NON-NEGOTIABLE):**
+This is the climax of your story. Based on all their choices and their **calculated current age**, project an empowering, positive vision of their future 10-20 years from now. **You MUST use their calculated age to state their future age with precision.** For example, if the user is 28, you MUST state their future age accurately, like "Imagine yourself at 38..." or "When you are 45...". **DO NOT use vague ranges like 'in your late thirties' or 'in your forties'.** Be specific. This precision is what makes the reading feel magical and personal. Frame this future as the natural, beautiful outcome of them continuing on their current path. Show them how their unique traits are the very tools they will use to reap the benefits of their journey. This should be encouraging and aspirational.
 
 **Cultural and Spiritual Sensitivity:**
 If a religion is provided, subtly weave its themes into the reading in a respectful way. If not, maintain a neutral, universally empowering tone.
@@ -154,3 +154,5 @@ If you choose to save this report, you will also have the option for a complimen
     return output!;
   }
 );
+
+    
