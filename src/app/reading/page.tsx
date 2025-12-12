@@ -114,11 +114,11 @@ const AnimatedWords = () => {
                     initial={{ opacity: 0, x: 0, y: 0 }}
                     animate={{
                         opacity: [0, 1, 1, 0, 0],
-                        x: [0, (i - 1) * 120, (i - 1.5) * 80, (i - 1) * -120, 0],
-                        y: [0, (i - 1.5) * -100, (i - 1) * 90, (i - 1.5) * 80, 0],
+                        x: [0, (i - 1) * 80, (i - 1.5) * 50, (i - 1) * -80, 0],
+                        y: [0, (i - 1.5) * -70, (i - 1) * 60, (i - 1.5) * 50, 0],
                     }}
                     transition={{
-                        duration: 15,
+                        duration: 8,
                         ease: "easeInOut",
                         repeat: Infinity,
                         repeatType: "loop",
@@ -223,9 +223,9 @@ export default function ReadingPage() {
         let errorMessage = 'An unknown error occurred.';
         if (err instanceof Error) {
             if (err.message.includes('503') || err.message.toLowerCase().includes('overloaded') || err.message.includes('429')) {
-                errorMessage = 'The celestial energies are overwhelmed. Please try again in a few moments.';
+                errorMessage = 'The threads of destiny are tangled right now. Please try again in a few moments.';
             } else {
-                errorMessage = `An error occurred while generating your reading. Please try again.`;
+                errorMessage = `An error occurred while weaving your reading. Please try again.`;
             }
         }
         setError(errorMessage);
@@ -518,8 +518,8 @@ export default function ReadingPage() {
         return (
           <div className="flex flex-col items-center gap-6 p-12 text-center">
             <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
-            <h2 className="font-headline text-3xl">Conjuring Your Reading...</h2>
-            <p className="text-muted-foreground max-w-md text-lg">Your revelations are weaving together the threads of your past, present, and future from your palm and the stars.</p>
+            <h2 className="font-headline text-3xl">Weaving Your Reading...</h2>
+            <p className="text-muted-foreground max-w-md text-lg">The threads of your destiny are being woven together from your palm and the stars. Please wait a moment.</p>
           </div>
         );
       case 'report':
@@ -662,17 +662,8 @@ export default function ReadingPage() {
                   </DialogDescription>
                 </DialogHeader>
                 <div className="flex flex-col items-center justify-center p-4">
-                  <Button
-                    size="lg"
-                    onClick={form.handleSubmit(proceedToReport)}
-                    disabled={isGenerating}
-                    className={cn(
-                        "text-lg font-bold px-12 py-8 text-primary-foreground transition-all duration-300",
-                        "bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto]",
-                        "animate-[animated-bg-glow_15s_ease-in-out_infinite] hover:shadow-2xl hover:shadow-accent/50"
-                    )}
-                    >
-                        {isGenerating ? <LoaderCircle className="animate-spin" /> : "Claim Your Full Reading"}
+                  <Button size="lg" onClick={form.handleSubmit(proceedToReport)} disabled={isGenerating}>
+                    {isGenerating ? <LoaderCircle className="animate-spin" /> : "Claim Your Full Reading"}
                   </Button>
                   <p className="text-xs text-muted-foreground mt-2">[Free. No email or credit card required.]</p>
                 </div>
@@ -770,8 +761,8 @@ export default function ReadingPage() {
                                     <CardDescription className="text-xl">All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
                                 </CardHeader>
                                 <CardFooter className="justify-center p-6">
-                                     <Button onClick={() => setShowForesightModal(true)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg">
-                                        Generate My Daily Reading
+                                    <Button size="lg" onClick={form.handleSubmit(proceedToReport)} disabled={isGenerating}>
+                                        {isGenerating ? <LoaderCircle className="animate-spin" /> : "Generate My Daily Reading"}
                                     </Button>
                                 </CardFooter>
                             </GlowingCard>
@@ -796,3 +787,4 @@ export default function ReadingPage() {
     </>
   );
 }
+```
