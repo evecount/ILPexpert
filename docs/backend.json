@@ -207,9 +207,10 @@
         "email": { "type": "string", "format": "email" },
         "phoneNumber": { "type": "string" },
         "consentToCall": { "type": "boolean" },
-        "submittedAt": { "type": "string", "format": "date-time" }
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "report": { "type": "string", "description": "The full, AI-generated report text for this reading." }
       },
-      "required": ["userId", "hand", "astrologicalSign", "birthYearSign", "readingFocus", "email", "submittedAt"]
+      "required": ["userId", "hand", "astrologicalSign", "birthYearSign", "readingFocus", "email", "submittedAt", "report"]
     }
   },
   "auth": {
@@ -260,3 +261,5 @@
     ]
   }
 }
+
+    

@@ -421,22 +421,23 @@ export default function ReadingPage() {
     const readingValues = form.getValues();
     const finalUserId = auth?.currentUser?.uid;
 
-    if (!finalUserId || !firestore) {
+    if (!finalUserId || !firestore || !fullReport) {
       toast({
         variant: "destructive",
         title: "Incomplete Information",
-        description: "Could not save reading. Your session may have expired.",
+        description: "Could not save reading. Your session may have expired or the report is missing.",
       });
       setIsSubmitting(false);
       return;
     }
 
-    // Save the reading submission
+    // Save the reading submission including the report text
     const submissionData = {
       ...readingValues,
       ...submissionValues,
       userId: finalUserId,
       submittedAt: serverTimestamp(),
+      report: fullReport, // Save the AI-generated report
     };
     const readingsCollection = collection(firestore, 'users', finalUserId, 'readings');
     addDocumentNonBlocking(readingsCollection, submissionData);
@@ -868,3 +869,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
