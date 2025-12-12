@@ -24,6 +24,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from '@/components/ui/separator';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { readingFocusOptions } from '@/lib/options';
+import { motion } from 'framer-motion';
 
 
 type Reading = {
@@ -449,57 +450,66 @@ export default function DashboardPage() {
     router.push('/');
   };
 
+  const animationProps = {
+    initial: { opacity: 0, y: 50 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: { duration: 0.5, ease: 'easeOut' },
+  };
+
   return (
     <>
       <Header />
       <main className="container mx-auto px-4 py-8 md:py-12 flex-grow">
         <div className="max-w-4xl mx-auto space-y-8">
-          <div className="mb-8">
+          <motion.div {...animationProps} className="mb-8">
             <h1 className="font-headline text-4xl md:text-5xl">Welcome Back, {userProfile?.displayName || user.email}</h1>
             <p className="text-lg text-accent mt-2">Your journey continues. What answers do you seek today?</p>
-          </div>
+          </motion.div>
 
-          <Card className="bg-primary/10 border-primary shadow-lg">
-            <CardContent className="p-6 space-y-4">
-              <div className="flex items-center gap-4">
-                <Hand className="h-10 w-10 text-primary" />
-                <div>
-                  <h2 className="font-headline text-2xl">Start Your Free Daily Reading</h2>
-                  <p className="text-foreground">A new destiny awaits every day. First, select your focus.</p>
+          <motion.div {...animationProps} >
+            <Card className="bg-primary/10 border-primary shadow-lg">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-4">
+                  <Hand className="h-10 w-10 text-primary" />
+                  <div>
+                    <h2 className="font-headline text-2xl">Start Your Free Daily Reading</h2>
+                    <p className="text-foreground">A new destiny awaits every day. First, select your focus.</p>
+                  </div>
                 </div>
-              </div>
-              <div className="flex flex-col sm:flex-row items-center gap-4">
-                 <Select onValueChange={setDailyFocus} value={dailyFocus}>
-                    <SelectTrigger className="flex-grow text-lg py-6">
-                        <SelectValue placeholder="What do you want to focus on today?" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {readingFocusOptions.map(opt => (
-                            <SelectItem key={opt.value} value={opt.value} className="text-lg">
-                                <div className="flex items-center gap-2">
-                                    <opt.icon className="w-4 h-4" />
-                                    {opt.label}
-                                </div>
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
-                <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md w-full sm:w-auto" disabled={!dailyFocus || !isProfileComplete}>
-                  Get My Daily Read <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </div>
-              {!isProfileLoading && !isProfileComplete && (
-                  <Alert variant="default" className="mt-4 bg-accent/10 border-accent/50 text-accent-foreground">
-                    <Info className="h-4 w-4" />
-                    <AlertDescription>
-                      To get the most accurate daily reading, please <a href="#profile-section" className="font-bold underline">complete your profile</a> below first.
-                    </AlertDescription>
-                  </Alert>
-              )}
-            </CardContent>
-          </Card>
+                <div className="flex flex-col sm:flex-row items-center gap-4">
+                  <Select onValueChange={setDailyFocus} value={dailyFocus}>
+                      <SelectTrigger className="flex-grow text-lg py-6">
+                          <SelectValue placeholder="What do you want to focus on today?" />
+                      </SelectTrigger>
+                      <SelectContent>
+                          {readingFocusOptions.map(opt => (
+                              <SelectItem key={opt.value} value={opt.value} className="text-lg">
+                                  <div className="flex items-center gap-2">
+                                      <opt.icon className="w-4 h-4" />
+                                      {opt.label}
+                                  </div>
+                              </SelectItem>
+                          ))}
+                      </SelectContent>
+                  </Select>
+                  <Button size="lg" onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg shadow-md w-full sm:w-auto" disabled={!dailyFocus || !isProfileComplete}>
+                    Get My Daily Read <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </div>
+                {!isProfileLoading && !isProfileComplete && (
+                    <Alert variant="default" className="mt-4 bg-accent/10 border-accent/50 text-accent-foreground">
+                      <Info className="h-4 w-4" />
+                      <AlertDescription>
+                        To get the most accurate daily reading, please <a href="#profile-section" className="font-bold underline">complete your profile</a> below first.
+                      </AlertDescription>
+                    </Alert>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
 
-          <div id="reading-history" className="scroll-mt-20">
+          <motion.div {...animationProps} id="reading-history" className="scroll-mt-20">
             <h3 className="font-headline text-3xl mb-4">Your Reading History</h3>
             {areReadingsLoading ? (
               <div className="space-y-4">
@@ -522,21 +532,23 @@ export default function DashboardPage() {
                 </CardContent>
               </Card>
             )}
-          </div>
+          </motion.div>
           
-          <div id="profile-section" className="scroll-mt-20">
+          <motion.div {...animationProps} id="profile-section" className="scroll-mt-20">
               <UserProfileForm 
                 user={user} 
                 profileData={userProfile} 
                 latestReading={latestReading} 
                 isLoading={isProfileLoading || isLatestReadingLoading} 
               />
-          </div>
+          </motion.div>
 
         </div>
       </main>
     </>
   );
 }
+
+    
 
     
