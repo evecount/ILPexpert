@@ -138,7 +138,7 @@ After you have written the complete palm reading story, append the following sec
 <div class="sponsored-section">
 
 ---
-**From Foresight to Fortitude: Securing Your Future**
+### From Foresight to Fortitude: Securing Your Future
 
 Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of **foresight**—a tool for entertainment and self-reflection that we hope inspires you on your path.
 
@@ -155,4 +155,5 @@ If you choose to save this report, you will also have the option for a complimen
   }
 );
 
+    
     

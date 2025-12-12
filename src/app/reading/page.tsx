@@ -139,11 +139,8 @@ const parseMarkdown = (markdown: string, readingFocus: string) => {
   if (!markdown) return '';
 
   const sponsoredMarker = '<div class="sponsored-section">';
-  const parts = markdown.split(sponsoredMarker);
+  const [mainContent, sponsoredContent] = markdown.split(sponsoredMarker);
   
-  let mainContent = parts[0];
-  const sponsoredContentHtml = parts.length > 1 ? sponsoredMarker + parts[1] : '';
-
   const escapedFocus = readingFocus.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const focusRegex = new RegExp(`(${escapedFocus})`, 'gi');
 
@@ -155,7 +152,16 @@ const parseMarkdown = (markdown: string, readingFocus: string) => {
     .replace(focusRegex, '<strong class="text-accent">$1</strong>')
     .replace(/\n/g, '<br />');
 
-  return formattedMainContent + sponsoredContentHtml;
+  if (sponsoredContent) {
+    const formattedSponsoredContent = sponsoredMarker + sponsoredContent
+      .replace(/---/g, '<hr class="border-border/50 my-6" />')
+      .replace(/^### (.*$)/gim, '<h3 class="text-2xl font-bold mt-6 mb-3 text-primary/90">$1</h3>')
+      .replace(/\*\*(.*?)\*\*/gim, '<strong class="text-accent">$1</strong>')
+      .replace(/\n/g, '<br />');
+    return formattedMainContent + formattedSponsoredContent;
+  }
+
+  return formattedMainContent;
 };
 
 
@@ -548,7 +554,7 @@ export default function ReadingPage() {
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto">
             <GlowingCard>
-                <div className="text-center p-8">
+                <div className="text-center p-8 pb-0">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
                     <div className="mt-4">
@@ -835,3 +841,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
