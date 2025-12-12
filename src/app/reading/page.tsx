@@ -564,7 +564,7 @@ export default function ReadingPage() {
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto space-y-8">
-            <Card className="bg-card/80 backdrop-blur-sm">
+            <Card className="bg-card/70 backdrop-blur-sm">
                 <div className="text-center p-8 pb-4">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-foreground">Your Daily Reading</h1>
@@ -583,14 +583,14 @@ export default function ReadingPage() {
                 </div>
             </Card>
 
-            <Card className="max-w-3xl mx-auto bg-card/80 backdrop-blur-sm">
+            <Card className="max-w-3xl mx-auto bg-card/70 backdrop-blur-sm">
               <CardContent className="p-8 space-y-4">
                 <div className="flex items-center gap-4 justify-center">
                     <ForesightIcon className="h-16 w-16" />
                     <h2 className="font-headline text-3xl text-foreground">From Foresight to Fortitude</h2>
                 </div>
                 <div className="text-lg text-center text-foreground/80 max-w-3xl mx-auto space-y-4">
-                    <p>Your palm shows a unique journey, a life story full of potential. The reading you'vereceived is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
+                    <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
                     <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
                     <p className="italic text-sm text-foreground/60">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
                 </div>
@@ -600,7 +600,7 @@ export default function ReadingPage() {
             <AnimatePresence>
             {!subForm.formState.isSubmitSuccessful && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }}>
-                <Card className="max-w-2xl mx-auto bg-card/80">
+                <Card className="max-w-2xl mx-auto bg-card/70">
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
                         <CardDescription className="text-lg">Enter your email to receive a copy of this reading and save it to your profile.</CardDescription>
@@ -866,3 +866,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
