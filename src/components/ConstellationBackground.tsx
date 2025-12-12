@@ -15,54 +15,66 @@ const ConstellationBackground = () => {
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
-    
-    let stars: { x: number; y: number; radius: number; alpha: number; dAlpha: number }[] = [];
 
-    // Increase the number of stars for a denser "pixel" feel
-    const numStars = Math.floor((width * height) / 4000);
+    const stars: { x: number; y: number; radius: number; alpha: number; dAlpha: number }[] = [];
+    const numStars = Math.floor((width * height) / 6000);
 
     function createStars() {
-        stars = [];
-        for (let i = 0; i < numStars; i++) {
-            stars.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                radius: Math.random() * 1.2, // Smaller stars for a "pixel" look
-                alpha: Math.random() * 0.5 + 0.1, // Start with lower opacity
-                dAlpha: Math.random() * 0.005 - 0.0025, // Slower twinkle
-            });
-        }
+      for (let i = 0; i < numStars; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.5 + 0.5,
+          alpha: Math.random() * 0.5 + 0.3,
+          dAlpha: Math.random() * 0.01 - 0.005,
+        });
+      }
     }
 
     function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
 
-      // Draw stars and update alpha for twinkling
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+
       stars.forEach(star => {
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        // Use a low opacity to not overwhelm the nebula
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha * 0.7})`; 
+        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
         ctx.fill();
 
         star.alpha += star.dAlpha;
-        if (star.alpha <= 0.1 || star.alpha >= 0.8) { // Keep alpha in a subtle range
+        if (star.alpha <= 0.1 || star.alpha >= 1) {
           star.dAlpha *= -1;
         }
+
+        // Draw lines to nearby stars
+        stars.forEach(otherStar => {
+          const dist = Math.hypot(star.x - otherStar.x, star.y - otherStar.y);
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.moveTo(star.x, star.y);
+            ctx.lineTo(otherStar.x, otherStar.y);
+            ctx.lineWidth = 0.5;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(star.alpha, otherStar.alpha, (100 - dist) / 100) * 0.5})`;
+            ctx.stroke();
+          }
+        });
       });
     }
-    
+
     let animationFrameId: number;
 
     function animate() {
       draw();
       animationFrameId = requestAnimationFrame(animate);
     }
-    
+
     function init() {
         width = canvas!.width = window.innerWidth;
         height = canvas!.height = window.innerHeight;
+        stars.length = 0; // Clear existing stars
         createStars();
         if (animationFrameId) {
             cancelAnimationFrame(animationFrameId);
@@ -86,7 +98,7 @@ const ConstellationBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed top-0 left-0 w-full h-full z-[-1]" // Correct z-index to be on top of nebula
+      className="fixed top-0 left-0 w-full h-full z-[-1]"
       style={{ pointerEvents: 'none' }}
     />
   );

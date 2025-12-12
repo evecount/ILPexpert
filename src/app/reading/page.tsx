@@ -104,37 +104,6 @@ const stepConfig: Record<ReadingStep, { title: string; icon: React.ElementType; 
   focus: { title: 'Aspect to Focus On', icon: Sparkles, field: 'readingFocus' },
 };
 
-const AnimatedWords = () => {
-    const words = ["Fortune", "Foresight", "Fortitude"];
-    
-    return (
-        <div className="relative w-80 h-80 flex items-center justify-center">
-             <ForesightIcon className="h-48 w-48" />
-             {words.map((word, i) => (
-                <motion.div
-                    key={word}
-                    className="absolute font-headline text-2xl"
-                    initial={{ opacity: 0, x: 0, y: 0 }}
-                    animate={{
-                        opacity: [0, 1, 1, 0, 0],
-                        x: [0, (i - 1) * 150, (i - 1.5) * 100, (i - 1) * -150, 0],
-                        y: [0, (i - 1.5) * -120, (i - 1) * 110, (i - 1.5) * 100, 0],
-                    }}
-                    transition={{
-                        duration: 9,
-                        ease: "easeInOut",
-                        repeat: Infinity,
-                        repeatType: "loop",
-                        delay: i * 3,
-                    }}
-                >
-                    {word}
-                </motion.div>
-            ))}
-        </div>
-    );
-};
-
 const parseMarkdown = (markdown: string, readingFocus: string) => {
   if (!markdown) return '';
   
@@ -547,8 +516,8 @@ export default function ReadingPage() {
       case 'loading':
         return (
           <div className="flex flex-col items-center gap-6 p-12 text-center">
-            <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
-            <h2 className="font-headline text-3xl">Weaving Your Reading...</h2>
+            <ForesightIcon className="w-24 h-24" />
+            <h2 className="font-headline text-3xl mt-4">Weaving Your Reading...</h2>
             <p className="text-muted-foreground max-w-md text-lg">The threads of your destiny are being woven together from your palm and the stars. Please wait a moment.</p>
           </div>
         );
@@ -724,7 +693,7 @@ export default function ReadingPage() {
           <Dialog open={showForesightModal} onOpenChange={setShowForesightModal}>
             <DialogContent className="max-w-lg">
                 <DialogHeader className="text-center items-center pt-8">
-                  <AnimatedWords />
+                  <ForesightIcon className="h-24 w-24" />
                   <DialogTitle className="font-headline text-3xl mt-4">Fortune, Foresight, & Fortitude</DialogTitle>
                    <p className="text-lg font-headline text-accent">A Message From Our Sponsor</p>
                   <DialogDescription className="text-xl text-muted-foreground max-w-sm mx-auto">
@@ -857,5 +826,4 @@ export default function ReadingPage() {
     </>
   );
 }
-
     
