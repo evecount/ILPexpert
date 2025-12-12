@@ -89,20 +89,20 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Orbitron:wght@400..900&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased h-screen w-screen overflow-hidden">
+      <body className={cn("font-body antialiased h-screen w-screen overflow-hidden", "animate-fade-in-content")}>
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover z-[-2] opacity-40 animate-fade-in-nebula"
+            className={cn("object-cover z-[-2]", "animate-fade-in-nebula")}
             data-ai-hint={heroImage.imageHint}
             priority
           />
         )}
         <ConstellationBackground className="animate-fade-in-constellations" />
         <FirebaseClientProvider>
-          <div className="h-full w-full overflow-y-auto animate-fade-in-content">
+          <div className="h-full w-full overflow-y-auto">
             <div className="flex flex-col min-h-full">
                 {children}
               <Footer />
