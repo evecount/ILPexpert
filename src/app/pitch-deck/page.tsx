@@ -18,7 +18,7 @@ export default function PitchDeckPage() {
           <CardContent className="px-4 md:px-8 py-6 space-y-12">
             
             <div className="p-6 border-l-4 border-primary bg-primary/10 rounded-r-lg">
-                <p className="text-2xl italic text-primary-foreground/90">
+                <p className="text-2xl italic text-foreground/90">
                     "We believe the best way to understand someone's future is to first understand their present. We've wrapped 'Know Your Customer' (KYC) principles in the mystical art of palmistry, transforming a boring form-fill into an act of self-discovery."
                 </p>
             </div>
