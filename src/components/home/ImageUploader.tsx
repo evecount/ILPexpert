@@ -200,7 +200,7 @@ export default function ImageUploader() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="space-y-8"
+          className="flex flex-col gap-8"
         >
           <div className="text-center">
             <h2 className="font-headline text-3xl md:text-4xl font-bold mb-2">First, which hand will you reveal?</h2>
@@ -215,7 +215,7 @@ export default function ImageUploader() {
                 "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
                 selectedHand === 'Left'
                   ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
-                  : "border-border bg-card/50 hover:bg-card hover:border-accent"
+                  : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
               )}>
               <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
               <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary" />
@@ -226,7 +226,7 @@ export default function ImageUploader() {
                 "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
                 selectedHand === 'Right'
                   ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
-                  : "border-border bg-card/50 hover:bg-card hover:border-accent"
+                  : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
               )}>
               <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
               <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary transform -scale-x-100" />
@@ -244,7 +244,7 @@ export default function ImageUploader() {
               className={cn(
                 `border-2 border-dashed rounded-lg p-8 text-center transition-colors duration-300`,
                 isDragging ? 'border-primary bg-primary/10' : 'border-border',
-                selectedHand ? 'cursor-pointer hover:border-primary/50 hover:bg-muted' : 'cursor-not-allowed opacity-50'
+                selectedHand ? 'cursor-pointer hover:border-primary/50 hover:bg-card/70' : 'cursor-not-allowed opacity-50'
               )}
               onDragOver={onDragOver}
               onDragLeave={onDragLeave}
