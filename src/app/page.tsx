@@ -25,10 +25,10 @@ export default function Home() {
                   The answer is in your hand. A new destiny awaits every day.
                 </h4>
               </div>
-            </CardHeader>
-            <CardContent>
+              <div className="mt-8 w-full">
                 <ImageUploader />
-            </CardContent>
+              </div>
+            </CardHeader>
           </Card>
         </GlowingCard>
       </div>
