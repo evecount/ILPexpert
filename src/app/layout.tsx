@@ -34,7 +34,7 @@ export default function RootLayout({
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover z-[-1] opacity-30"
+            className="object-cover z-[-1] opacity-30 fixed inset-0"
             data-ai-hint={heroImage.imageHint}
             priority
           />

@@ -120,11 +120,11 @@ const AnimatedWords = () => {
                         y: [0, (i - 1.5) * -100, (i - 1) * 90, (i - 1.5) * 80, 0],
                     }}
                     transition={{
-                        duration: 4,
+                        duration: 3,
                         ease: "easeInOut",
                         repeat: Infinity,
                         repeatType: "loop",
-                        delay: i * 1,
+                        delay: i * 0.75,
                     }}
                 >
                     {word}
@@ -681,8 +681,8 @@ export default function ReadingPage() {
             </DialogContent>
           </Dialog>
 
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
-            <div className="w-full max-w-md mx-auto md:max-w-none flex flex-col items-center gap-4">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="w-full max-w-md mx-auto md:max-w-none flex flex-col items-center justify-center gap-4">
                 <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
                      <AnimatePresence>
@@ -798,6 +798,7 @@ export default function ReadingPage() {
     </>
   );
 }
+
 
 
 
