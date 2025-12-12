@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -6,6 +7,7 @@ import { useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { User } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
@@ -24,7 +26,12 @@ export default function Header() {
           {isUserLoading ? (
             <Skeleton className="h-10 w-10 rounded-full" />
           ) : (
-            <Button variant="ghost" size="icon" asChild>
+            <Button
+              variant="outline"
+              size="icon"
+              className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
+              asChild
+            >
               <Link href="#">
                 <User />
                 <span className="sr-only">User Profile</span>
