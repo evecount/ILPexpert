@@ -540,7 +540,7 @@ export default function ReadingPage() {
                     <Button onClick={handlePrint} variant="outline" className="bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
                     <Button onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground"><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
                 </div>
-            </Card>>
+            </Card>
 
             <Card className="max-w-3xl mx-auto bg-card/70 backdrop-blur-sm">
               <CardContent className="p-8 space-y-4">
@@ -825,5 +825,3 @@ export default function ReadingPage() {
     </>
   );
 }
-
-    
