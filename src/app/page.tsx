@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/layout/Header';
@@ -20,7 +21,7 @@ export default function Home() {
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
         <GlowingCard className="mb-12">
-          <Card className="relative text-center rounded-xl overflow-hidden p-8 min-h-[300px] flex items-center justify-center bg-transparent border-0 shadow-xl">
+          <Card className="relative text-center rounded-xl overflow-hidden p-8 min-h-[400px] flex items-center justify-center bg-transparent border-0 shadow-xl">
             <CardHeader className="flex flex-col items-center text-center">
               <div className="relative z-10 max-w-3xl mx-auto">
                 <p className="font-headline text-accent md:text-xl mb-2">{today}</p>
@@ -36,9 +37,7 @@ export default function Home() {
         </GlowingCard>
 
         <GlowingCard>
-          <CardContent className="p-0 rounded-lg">
-            <ImageUploader />
-          </CardContent>
+          <ImageUploader />
         </GlowingCard>
       </main>
       <Footer />
