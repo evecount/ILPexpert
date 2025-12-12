@@ -25,9 +25,11 @@ export default function ImageUploader() {
   const [isPreviewable, setIsPreviewable] = useState(false);
   const [selectedHand, setSelectedHand] = useState<'Left' | 'Right' | null>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const [countdown, setCountdown] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const countdownIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -55,6 +57,9 @@ export default function ImageUploader() {
         if (videoRef.current && videoRef.current.srcObject) {
             const stream = videoRef.current.srcObject as MediaStream;
             stream.getTracks().forEach(track => track.stop());
+        }
+        if (countdownIntervalRef.current) {
+            clearInterval(countdownIntervalRef.current);
         }
     }
   }, []);
@@ -145,24 +150,44 @@ export default function ImageUploader() {
     reader.readAsDataURL(file);
   };
 
-  const handleScanPalm = (hand: 'Left' | 'Right') => {
-    if (videoRef.current && canvasRef.current && hasCameraPermission) {
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg');
-        generatePreviewForImage(dataUrl, hand);
-      }
-    } else {
-        toast({
+  const startCountdownAndScan = (hand: 'Left' | 'Right') => {
+    if (!videoRef.current || !canvasRef.current || !hasCameraPermission) {
+       toast({
             variant: "destructive",
             title: "Camera Not Ready",
             description: "Could not scan palm. Please ensure camera permissions are enabled."
         });
+        return;
+    }
+
+    setCountdown(3);
+
+    countdownIntervalRef.current = setInterval(() => {
+        setCountdown(prev => {
+            if (prev === null || prev <= 1) {
+                if (countdownIntervalRef.current) {
+                    clearInterval(countdownIntervalRef.current);
+                }
+                captureImage(hand);
+                return null;
+            }
+            return prev - 1;
+        });
+    }, 1000);
+  }
+
+  const captureImage = (hand: 'Left' | 'Right') => {
+    if (videoRef.current && canvasRef.current) {
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg');
+            generatePreviewForImage(dataUrl, hand);
+        }
     }
   };
 
@@ -249,6 +274,19 @@ export default function ImageUploader() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <div className="relative col-span-1 md:col-span-2 rounded-lg border-2 border-primary/20 p-4 bg-card/50 overflow-hidden">
                 <video ref={videoRef} className={cn("w-full aspect-video rounded-md", hasCameraPermission === false ? 'hidden' : '')} autoPlay muted playsInline />
+                 <AnimatePresence>
+                  {countdown !== null && (
+                    <motion.div
+                      key="countdown"
+                      initial={{ opacity: 0, scale: 2 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.5 }}
+                      className="absolute inset-0 flex items-center justify-center bg-black/50"
+                    >
+                      <span className="text-white text-9xl font-bold drop-shadow-lg">{countdown}</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
                  {hasCameraPermission === null && (
                     <div className="w-full aspect-video flex flex-col items-center justify-center bg-muted/30 rounded-md">
                         <LoaderCircle className="w-8 h-8 animate-spin text-primary"/>
@@ -266,11 +304,11 @@ export default function ImageUploader() {
                  )}
             </div>
 
-            <Button size="lg" variant="outline" onClick={() => handleScanPalm('Left')} disabled={!hasCameraPermission}>
+            <Button size="lg" variant="outline" onClick={() => startCountdownAndScan('Left')} disabled={!hasCameraPermission || countdown !== null}>
                 <Hand className="w-6 h-6" />
                 Scan Left Hand
             </Button>
-            <Button size="lg" variant="outline" onClick={() => handleScanPalm('Right')} disabled={!hasCameraPermission}>
+            <Button size="lg" variant="outline" onClick={() => startCountdownAndScan('Right')} disabled={!hasCameraPermission || countdown !== null}>
                  <Hand className="w-6 h-6 transform -scale-x-100" />
                 Scan Right Hand
             </Button>
@@ -377,3 +415,5 @@ export default function ImageUploader() {
     </div>
   );
 }
+
+    
