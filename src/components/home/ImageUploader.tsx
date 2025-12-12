@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2, AlertTriangle } from 'lucide-react';
+import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -222,9 +222,9 @@ export default function ImageUploader() {
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
                 <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
-                <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
-                <span className="font-headline text-xl md:text-2xl mb-2">The Left Hand</span>
-                <span className="text-base font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world.</span>
+                <Map className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                <span className="font-headline text-xl md:text-2xl mb-2">Past & Potential</span>
+                <span className="text-base font-normal text-muted-foreground">Explore the map you were born with.</span>
               </Label>
               <Label htmlFor="hand-right" className={cn(
                   "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
@@ -233,9 +233,9 @@ export default function ImageUploader() {
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
                 <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
-                <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary transform -scale-x-100" />
-                <span className="font-headline text-xl md:text-2xl mb-2">The Right Hand</span>
-                <span className="text-base font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona.</span>
+                <Route className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                <span className="font-headline text-xl md:text-2xl mb-2">Action & Future</span>
+                <span className="text-base font-normal text-muted-foreground">Chart the path you are currently paving.</span>
               </Label>
             </RadioGroup>
 
@@ -284,7 +284,7 @@ export default function ImageUploader() {
           className="flex flex-col md:flex-row gap-8 items-start p-0 md:p-8"
         >
             <div className="w-full md:w-1/3">
-                <h3 className="font-headline text-3xl mb-4">Your {selectedHand} Hand</h3>
+                <h3 className="font-headline text-3xl mb-4">Your Chosen Path: {selectedHand === 'Left' ? 'Past & Potential' : 'Action & Future'}</h3>
                 <div className="relative aspect-square w-full max-w-sm mx-auto rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                     <Image
                     src={imagePreview}
