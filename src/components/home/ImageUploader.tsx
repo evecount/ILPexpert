@@ -9,9 +9,8 @@ import { Button } from '@/components/ui/button';
 import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2, AlertTriangle } from 'lucide-react';
+import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -24,7 +23,6 @@ export default function ImageUploader() {
   const [error, setError] = useState<string | null>(null);
   const [previewReport, setPreviewReport] = useState<string | null>(null);
   const [isPreviewable, setIsPreviewable] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
   const [selectedHand, setSelectedHand] = useState<'Left' | 'Right' | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -51,13 +49,13 @@ export default function ImageUploader() {
     });
   };
 
-  const handleFileSelect = (file: File) => {
+  const handleFileSelect = (file: File, hand: 'Left' | 'Right') => {
     if (!file.type.startsWith('image/')) {
       setError('Please select an image file.');
       return;
     }
     
-    if (!selectedHand) return;
+    setSelectedHand(hand);
 
     const reader = new FileReader();
     reader.onload = async (e) => {
@@ -74,7 +72,7 @@ export default function ImageUploader() {
         try {
           const result = await generateReadingPreview({ 
             palmImage: processedDataUrl,
-            selectedHand: selectedHand 
+            selectedHand: hand 
           });
           
           if (result.isPreviewable) {
@@ -90,7 +88,7 @@ export default function ImageUploader() {
         } catch (aiError) {
             console.error("AI Preview Generation Failed:", aiError);
             const errorMessage = aiError instanceof Error ? aiError.message : 'An unexpected error occurred.';
-            setError(`The AI mystic is having trouble reading this image. ${errorMessage}`);
+            setError(`The AI mystic is having trouble reading this image. Please try a different photo.`);
             setIsPreviewable(false); 
             setPalmImage(null);
         }
@@ -114,40 +112,17 @@ export default function ImageUploader() {
     reader.readAsDataURL(file);
   };
 
-  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>, hand: 'Left' | 'Right') => {
     const file = e.target.files?.[0];
     if (file) {
-      handleFileSelect(file);
+      handleFileSelect(file, hand);
     }
   };
 
-  const onDragOver = (e: DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    if (selectedHand) {
-      setIsDragging(true);
-    }
-  };
-
-  const onDragLeave = (e: DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setIsDragging(false);
-  };
-
-  const onDrop = (e: DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    if (selectedHand) {
-      setIsDragging(false);
-      const file = e.dataTransfer.files?.[0];
-      if (file) {
-        handleFileSelect(file);
-      }
-    }
-  };
-
-  const openFileDialog = () => {
-    if (selectedHand) {
-      fileInputRef.current?.click();
-    }
+  const openFileDialog = (hand: 'Left' | 'Right') => {
+    setSelectedHand(hand);
+    const input = document.getElementById(`file-input-${hand}`) as HTMLInputElement;
+    input?.click();
   };
 
   const resetUploader = () => {
@@ -158,9 +133,12 @@ export default function ImageUploader() {
     setIsLoading(false);
     setIsPreviewable(false);
     setSelectedHand(null);
-    if(fileInputRef.current) {
-        fileInputRef.current.value = "";
-    }
+
+    const leftInput = document.getElementById('file-input-Left') as HTMLInputElement;
+    if(leftInput) leftInput.value = "";
+    
+    const rightInput = document.getElementById('file-input-Right') as HTMLInputElement;
+    if(rightInput) rightInput.value = "";
   };
   
   const handleGetFullReading = () => {
@@ -209,72 +187,28 @@ export default function ImageUploader() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
+          className="p-0 md:p-8"
         >
-          <div className="p-0 md:p-8">
-            <RadioGroup
-              onValueChange={(value: 'Left' | 'Right') => setSelectedHand(value)}
-              value={selectedHand || ''}
-              className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
-            >
-              <Label htmlFor="hand-left" className={cn(
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+              <input type="file" id="file-input-Left" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Left')} />
+              <input type="file" id="file-input-Right" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Right')} />
+
+              <Label htmlFor="file-input-Left" className={cn(
                   "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
-                  selectedHand === 'Left'
-                    ? "border-primary bg-primary/10 text-foreground shadow-lg"
-                    : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
+                  "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
-                <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
                 <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
                 <span className="font-headline text-xl md:text-2xl mb-2">Past & Potential</span>
                 <span className="text-base font-normal text-muted-foreground">Explore the map you were born with.</span>
               </Label>
-              <Label htmlFor="hand-right" className={cn(
+              <Label htmlFor="file-input-Right" className={cn(
                   "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
-                  selectedHand === 'Right'
-                    ? "border-primary bg-primary/10 text-foreground shadow-lg"
-                    : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
+                  "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
-                <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
                 <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary transform -scale-x-100" />
                 <span className="font-headline text-xl md:text-2xl mb-2">Action & Future</span>
                 <span className="text-base font-normal text-muted-foreground">Chart the path you are currently paving.</span>
               </Label>
-            </RadioGroup>
-
-            <motion.div
-              initial={false}
-              animate={{ height: selectedHand ? 'auto' : 0, opacity: selectedHand ? 1 : 0 }}
-              className="overflow-hidden mt-8"
-            >
-              <div
-                className={cn(
-                  `border-2 border-dashed rounded-lg p-8 text-center transition-colors duration-300`,
-                  isDragging ? 'border-primary bg-primary/10' : 'border-border',
-                  selectedHand ? 'cursor-pointer hover:border-primary/50 hover:bg-card/70' : 'cursor-not-allowed opacity-50'
-                )}
-                onDragOver={onDragOver}
-                onDragLeave={onDragLeave}
-                onDrop={onDrop}
-                onClick={openFileDialog}
-                role="button"
-                aria-label="Upload palm image"
-              >
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={onFileChange}
-                  className="hidden"
-                  accept="image/*"
-                  disabled={!selectedHand}
-                />
-                <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                  <UploadCloud className="w-10 h-10 text-primary" />
-                  <p className="font-headline text-lg font-semibold text-foreground">
-                    Drag & drop your palm image here
-                  </p>
-                  <p className="text-sm">or click to browse files</p>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </motion.div>
       ) : (
@@ -327,17 +261,17 @@ export default function ImageUploader() {
                             <p className="text-xl leading-relaxed">{previewReport}</p>
                         </CardContent>
                         {isPreviewable ? (
-                            <CardFooter className="flex-col sm:flex-row gap-4 flex-wrap">
-                               <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading} disabled={!isPreviewable}>
+                            <CardFooter className="flex-wrap gap-4">
+                               <Button size="lg" className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading} disabled={!isPreviewable}>
                                     Get My Full Reading <ArrowRight className="ml-2 h-5 w-5" />
                                 </Button>
-                                <Button size="lg" variant="outline" className="w-full sm:w-auto" onClick={handleShare}>
+                                <Button size="lg" variant="outline" className="flex-1" onClick={handleShare}>
                                     <Share2 className="mr-2 h-5 w-5" /> Share Preview
                                 </Button>
                             </CardFooter>
                         ) : (
                             <CardFooter>
-                                <Alert variant="destructive">
+                                <Alert variant="destructive" className="w-full">
                                     <AlertTriangle className="h-4 w-4" />
                                     <AlertTitle>Reading Not Possible</AlertTitle>
                                     <AlertDescription>{error || "This image cannot be read. Please try a different photo."}</AlertDescription>
@@ -353,3 +287,5 @@ export default function ImageUploader() {
     </div>
   );
 }
+
+    
