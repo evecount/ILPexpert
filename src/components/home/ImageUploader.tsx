@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef, type DragEvent } from 'react';
+import { useState, useRef, type DragEvent, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { generateReadingPreview } from '@/ai/flows/generate-reading-preview';
@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route } from 'lucide-react';
+import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route, Camera, Upload } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Label } from "@/components/ui/label"
 import { cn } from '@/lib/utils';
@@ -24,9 +24,40 @@ export default function ImageUploader() {
   const [previewReport, setPreviewReport] = useState<string | null>(null);
   const [isPreviewable, setIsPreviewable] = useState(false);
   const [selectedHand, setSelectedHand] = useState<'Left' | 'Right' | null>(null);
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const { toast } = useToast();
+
+  useEffect(() => {
+    const getCameraPermission = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setHasCameraPermission(false);
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        setHasCameraPermission(true);
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        setHasCameraPermission(false);
+      }
+    };
+
+    getCameraPermission();
+    
+    return () => {
+        if (videoRef.current && videoRef.current.srcObject) {
+            const stream = videoRef.current.srcObject as MediaStream;
+            stream.getTracks().forEach(track => track.stop());
+        }
+    }
+  }, []);
 
   const processImage = (dataUrl: string): Promise<string> => {
     return new Promise((resolve, reject) => {
@@ -49,68 +80,93 @@ export default function ImageUploader() {
     });
   };
 
+  const generatePreviewForImage = async (dataUrl: string, hand: 'Left' | 'Right') => {
+    setIsLoading(true);
+    setError(null);
+    setPreviewReport(null);
+    setIsPreviewable(false);
+    setSelectedHand(hand);
+    
+    try {
+      const processedDataUrl = await processImage(dataUrl);
+      setImagePreview(processedDataUrl);
+      
+      try {
+        const result = await generateReadingPreview({ 
+          palmImage: processedDataUrl,
+          selectedHand: hand 
+        });
+        
+        if (result.isPreviewable) {
+          setPreviewReport(result.report);
+          setIsPreviewable(true);
+          setPalmImage(processedDataUrl);
+        } else {
+          setError(result.report);
+          setPreviewReport(result.report);
+          setIsPreviewable(false);
+          setPalmImage(null);
+        }
+      } catch (aiError) {
+          console.error("AI Preview Generation Failed:", aiError);
+          const errorMessage = aiError instanceof Error ? aiError.message : 'An unexpected error occurred.';
+          setError(`The AI mystic is having trouble reading this image. Please try a different photo.`);
+          setIsPreviewable(false); 
+          setPalmImage(null);
+      }
+      
+    } catch (err) {
+      console.error(err);
+      let errorMessage = 'An unknown error occurred while processing the image.';
+      if (err instanceof Error) {
+          errorMessage = `Failed to process image. ${err.message}`;
+      }
+      setError(errorMessage);
+      toast({
+        variant: 'destructive',
+        title: 'Image Processing Failed',
+        description: 'There was an issue preparing your image.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   const handleFileSelect = (file: File, hand: 'Left' | 'Right') => {
     if (!file.type.startsWith('image/')) {
       setError('Please select an image file.');
       return;
     }
     
-    setSelectedHand(hand);
-
     const reader = new FileReader();
-    reader.onload = async (e) => {
+    reader.onload = (e) => {
       const originalDataUrl = e.target?.result as string;
-      setIsLoading(true);
-      setError(null);
-      setPreviewReport(null);
-      setIsPreviewable(false);
-      
-      try {
-        const processedDataUrl = await processImage(originalDataUrl);
-        setImagePreview(processedDataUrl);
-        
-        try {
-          const result = await generateReadingPreview({ 
-            palmImage: processedDataUrl,
-            selectedHand: hand 
-          });
-          
-          if (result.isPreviewable) {
-            setPreviewReport(result.report);
-            setIsPreviewable(true);
-            setPalmImage(processedDataUrl);
-          } else {
-            setError(result.report);
-            setPreviewReport(result.report);
-            setIsPreviewable(false);
-            setPalmImage(null);
-          }
-        } catch (aiError) {
-            console.error("AI Preview Generation Failed:", aiError);
-            const errorMessage = aiError instanceof Error ? aiError.message : 'An unexpected error occurred.';
-            setError(`The AI mystic is having trouble reading this image. Please try a different photo.`);
-            setIsPreviewable(false); 
-            setPalmImage(null);
-        }
-        
-      } catch (err) {
-        console.error(err);
-        let errorMessage = 'An unknown error occurred while processing the image.';
-        if (err instanceof Error) {
-            errorMessage = `Failed to process image. ${err.message}`;
-        }
-        setError(errorMessage);
-        toast({
-          variant: 'destructive',
-          title: 'Image Processing Failed',
-          description: 'There was an issue preparing your image.',
-        });
-      } finally {
-        setIsLoading(false);
-      }
+      generatePreviewForImage(originalDataUrl, hand);
     };
     reader.readAsDataURL(file);
   };
+
+  const handleScanPalm = (hand: 'Left' | 'Right') => {
+    if (videoRef.current && canvasRef.current && hasCameraPermission) {
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg');
+        generatePreviewForImage(dataUrl, hand);
+      }
+    } else {
+        toast({
+            variant: "destructive",
+            title: "Camera Not Ready",
+            description: "Could not scan palm. Please ensure camera permissions are enabled."
+        });
+    }
+  };
+
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>, hand: 'Left' | 'Right') => {
     const file = e.target.files?.[0];
@@ -181,6 +237,7 @@ export default function ImageUploader() {
 
   return (
     <div className="w-full">
+      <canvas ref={canvasRef} className="hidden" />
       <AnimatePresence mode="wait">
       {!imagePreview ? (
         <motion.div
@@ -191,6 +248,40 @@ export default function ImageUploader() {
           className="p-0 md:p-8"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <div className="relative col-span-1 md:col-span-2 rounded-lg border-2 border-primary/20 p-4 bg-card/50 overflow-hidden">
+                <video ref={videoRef} className={cn("w-full aspect-video rounded-md", hasCameraPermission === false ? 'hidden' : '')} autoPlay muted playsInline />
+                 {hasCameraPermission === null && (
+                    <div className="w-full aspect-video flex flex-col items-center justify-center bg-muted/30 rounded-md">
+                        <LoaderCircle className="w-8 h-8 animate-spin text-primary"/>
+                        <p className="mt-2 text-muted-foreground">Waking up the camera...</p>
+                    </div>
+                )}
+                 {hasCameraPermission === false && (
+                    <Alert variant="destructive" className="w-full aspect-video flex flex-col items-center justify-center text-center">
+                        <Camera className="h-8 w-8 mb-4"/>
+                        <AlertTitle>Camera Access Required</AlertTitle>
+                        <AlertDescription>
+                            Please allow camera access in your browser settings to use the live scan feature. You can still upload a photo.
+                        </AlertDescription>
+                    </Alert>
+                 )}
+            </div>
+
+            <Button size="lg" variant="outline" onClick={() => handleScanPalm('Left')} disabled={!hasCameraPermission}>
+                <Hand className="w-6 h-6" />
+                Scan Left Hand
+            </Button>
+            <Button size="lg" variant="outline" onClick={() => handleScanPalm('Right')} disabled={!hasCameraPermission}>
+                 <Hand className="w-6 h-6 transform -scale-x-100" />
+                Scan Right Hand
+            </Button>
+            
+             <div className="col-span-1 md:col-span-2 text-center text-muted-foreground flex items-center gap-4">
+                <div className="flex-grow border-t border-border"></div>
+                <span className="shrink-0">Or Upload a Photo</span>
+                <div className="flex-grow border-t border-border"></div>
+             </div>
+
               <input type="file" id="file-input-Left" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Left')} />
               <input type="file" id="file-input-Right" className="hidden" accept="image/*" onChange={(e) => onFileChange(e, 'Right')} />
 
@@ -198,17 +289,17 @@ export default function ImageUploader() {
                   "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
                   "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
-                <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
-                <span className="font-headline text-xl md:text-2xl mb-2">Past & Potential</span>
-                <span className="text-base font-normal text-muted-foreground">Explore the map you were born with.</span>
+                <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                <span className="font-headline text-xl md:text-2xl mb-2">Upload Left Hand</span>
+                <span className="text-base font-normal text-muted-foreground">The map you were born with.</span>
               </Label>
               <Label htmlFor="file-input-Right" className={cn(
                   "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
                   "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                 )}>
-                <Hand className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary transform -scale-x-100" />
-                <span className="font-headline text-xl md:text-2xl mb-2">Action & Future</span>
-                <span className="text-base font-normal text-muted-foreground">Chart the path you are currently paving.</span>
+                <Upload className="w-8 h-8 md:w-10 md:h-10 mb-3 text-primary" />
+                <span className="font-headline text-xl md:text-2xl mb-2">Upload Right Hand</span>
+                <span className="text-base font-normal text-muted-foreground">The path you are paving.</span>
               </Label>
           </div>
         </motion.div>
@@ -287,3 +378,5 @@ export default function ImageUploader() {
     </div>
   );
 }
+
+    
