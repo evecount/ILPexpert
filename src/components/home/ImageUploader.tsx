@@ -160,7 +160,7 @@ export default function ImageUploader() {
         return;
     }
 
-    setCountdown(3);
+    setCountdown(5);
 
     countdownIntervalRef.current = setInterval(() => {
         setCountdown(prev => {
@@ -273,7 +273,7 @@ export default function ImageUploader() {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <div className="relative col-span-1 md:col-span-2 rounded-lg border-2 border-primary/20 p-4 bg-card/50 overflow-hidden">
-                <video ref={videoRef} className={cn("w-full aspect-video rounded-md", hasCameraPermission === false ? 'hidden' : '')} autoPlay muted playsInline />
+                <video ref={videoRef} className="w-full aspect-video rounded-md" autoPlay muted playsInline />
                  <AnimatePresence>
                   {countdown !== null && (
                     <motion.div
@@ -288,19 +288,21 @@ export default function ImageUploader() {
                   )}
                 </AnimatePresence>
                  {hasCameraPermission === null && (
-                    <div className="w-full aspect-video flex flex-col items-center justify-center bg-muted/30 rounded-md">
+                    <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-muted/30 rounded-md">
                         <LoaderCircle className="w-8 h-8 animate-spin text-primary"/>
                         <p className="mt-2 text-muted-foreground">Waking up the camera...</p>
                     </div>
                 )}
                  {hasCameraPermission === false && (
-                    <Alert variant="destructive" className="w-full aspect-video flex flex-col items-center justify-center text-center">
-                        <Camera className="h-8 w-8 mb-4"/>
-                        <AlertTitle>Camera Access Required</AlertTitle>
-                        <AlertDescription>
-                            Please allow camera access in your browser settings to use the live scan feature. You can still upload a photo.
-                        </AlertDescription>
-                    </Alert>
+                    <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center">
+                        <Alert variant="destructive" className="text-center">
+                            <Camera className="h-8 w-8 mb-4 mx-auto"/>
+                            <AlertTitle>Camera Access Required</AlertTitle>
+                            <AlertDescription>
+                                Please allow camera access in your browser settings to use the live scan feature. You can still upload a photo.
+                            </AlertDescription>
+                        </Alert>
+                    </div>
                  )}
             </div>
 
@@ -415,5 +417,3 @@ export default function ImageUploader() {
     </div>
   );
 }
-
-    
