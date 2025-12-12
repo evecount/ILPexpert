@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -16,11 +17,9 @@ const ConstellationBackground = () => {
     let height = (canvas.height = window.innerHeight);
     
     let stars: { x: number; y: number; radius: number; alpha: number; dAlpha: number }[] = [];
-    let constellations: number[][] = [];
 
-    const numStars = Math.floor((width * height) / 8000);
-    const connectionRadius = Math.min(width, height) * 0.15;
-
+    // Increase the number of stars for a denser "pixel" feel
+    const numStars = Math.floor((width * height) / 4000);
 
     function createStars() {
         stars = [];
@@ -28,55 +27,11 @@ const ConstellationBackground = () => {
             stars.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                radius: Math.random() * 1.5 + 0.5,
-                alpha: Math.random() * 0.5 + 0.2,
-                dAlpha: Math.random() * 0.01 - 0.005,
+                radius: Math.random() * 1.2, // Smaller stars for a "pixel" look
+                alpha: Math.random() * 0.5 + 0.1, // Start with lower opacity
+                dAlpha: Math.random() * 0.005 - 0.0025, // Slower twinkle
             });
         }
-    }
-
-    function createConstellations() {
-        const tempStars = [...stars];
-        const newConstellations = [];
-
-        // Simple algorithm to form a few constellations
-        for(let i = 0; i < 3; i++) {
-            if (tempStars.length < 3) break;
-            const startNodeIndex = Math.floor(Math.random() * tempStars.length);
-            const startNode = tempStars.splice(startNodeIndex, 1)[0];
-            
-            if (!startNode) continue;
-            
-            const constellation = [stars.indexOf(startNode)];
-            let currentNode = startNode;
-
-            for(let j = 0; j < Math.floor(Math.random() * 4) + 2; j++) { // 3-6 stars per constellation
-                let closestNodeIndex = -1;
-                let minDistance = Infinity;
-
-                tempStars.forEach((star, index) => {
-                    const distance = Math.hypot(currentNode.x - star.x, currentNode.y - star.y);
-                    if (distance > 0 && distance < minDistance && distance < connectionRadius * 2) {
-                        minDistance = distance;
-                        closestNodeIndex = index;
-                    }
-                });
-                
-                if (closestNodeIndex !== -1) {
-                    const nextNode = tempStars.splice(closestNodeIndex, 1)[0];
-                    if (nextNode) {
-                        constellation.push(stars.indexOf(nextNode));
-                        currentNode = nextNode;
-                    }
-                } else {
-                    break;
-                }
-            }
-            if(constellation.length > 2) {
-                newConstellations.push(constellation);
-            }
-        }
-        constellations = newConstellations;
     }
 
     function draw() {
@@ -87,28 +42,13 @@ const ConstellationBackground = () => {
       stars.forEach(star => {
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+        // Use a low opacity to not overwhelm the nebula
+        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha * 0.7})`; 
         ctx.fill();
 
         star.alpha += star.dAlpha;
-        if (star.alpha <= 0.1 || star.alpha >= 1) {
+        if (star.alpha <= 0.1 || star.alpha >= 0.8) { // Keep alpha in a subtle range
           star.dAlpha *= -1;
-        }
-      });
-
-      // Draw constellations
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.lineWidth = 0.5;
-      constellations.forEach(constellation => {
-        for(let i = 0; i < constellation.length - 1; i++) {
-            const startStar = stars[constellation[i]];
-            const endStar = stars[constellation[i+1]];
-            if (startStar && endStar) {
-                ctx.beginPath();
-                ctx.moveTo(startStar.x, startStar.y);
-                ctx.lineTo(endStar.x, endStar.y);
-                ctx.stroke();
-            }
         }
       });
     }
@@ -124,7 +64,6 @@ const ConstellationBackground = () => {
         width = canvas!.width = window.innerWidth;
         height = canvas!.height = window.innerHeight;
         createStars();
-        createConstellations();
         if (animationFrameId) {
             cancelAnimationFrame(animationFrameId);
         }
@@ -147,7 +86,7 @@ const ConstellationBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed top-0 left-0 w-full h-full z-[-2]"
+      className="fixed top-0 left-0 w-full h-full z-[-1]" // Correct z-index to be on top of nebula
       style={{ pointerEvents: 'none' }}
     />
   );

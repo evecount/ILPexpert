@@ -28,17 +28,17 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Orbitron:wght@400..900&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
-        <ConstellationBackground />
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover z-[-1] opacity-30 fixed inset-0"
+            className="object-cover z-[-2] opacity-40 fixed inset-0"
             data-ai-hint={heroImage.imageHint}
             priority
           />
         )}
+        <ConstellationBackground />
         <FirebaseClientProvider>
           <div className="flex flex-col flex-grow relative z-10">
             <main className="flex-grow flex flex-col">
