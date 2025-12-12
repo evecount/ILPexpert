@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, type DragEvent } from 'react';
@@ -142,6 +143,7 @@ export default function ImageUploader() {
   
   const handleGetFullReading = () => {
     if (palmImage && selectedHand && isPreviewable) {
+      localStorage.removeItem('fullReport'); // CRITICAL: Clear stale data
       localStorage.setItem('palmImageUri', palmImage);
       const formData = { hand: selectedHand };
       localStorage.setItem('palmReadingFormData', JSON.stringify(formData));
