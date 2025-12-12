@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2 } from 'lucide-react';
+import { Hand, Sparkles, UploadCloud, X, LoaderCircle, ArrowRight, Share2, AlertTriangle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -56,37 +56,42 @@ export default function ImageUploader() {
       setError('Please select an image file.');
       return;
     }
-    setError(null);
+    
+    if (!selectedHand) return;
+
     const reader = new FileReader();
     reader.onload = async (e) => {
       const originalDataUrl = e.target?.result as string;
-      if (!selectedHand) return;
+      setIsLoading(true);
+      setError(null);
+      setPreviewReport(null);
+      setIsPreviewable(false);
       
       try {
         const processedDataUrl = await processImage(originalDataUrl);
         setImagePreview(processedDataUrl);
         
-        setIsLoading(true);
-        setPreviewReport(null);
-        setIsPreviewable(false);
-
         try {
           const result = await generateReadingPreview({ 
             palmImage: processedDataUrl,
             selectedHand: selectedHand 
           });
+          
           setPreviewReport(result.report);
           setIsPreviewable(result.isPreviewable);
+          
           if (result.isPreviewable) {
             setPalmImage(processedDataUrl);
           } else {
+            setError(result.report); // Use the AI's witty remark as the error message.
             setPalmImage(null);
           }
         } catch (aiError) {
-            console.error("AI Preview Generation Failed (Gracefully Handled):", aiError);
-            setPreviewReport("Your palm is ready for analysis. Proceed to the next step to begin your journey.");
-            setIsPreviewable(true); 
-            setPalmImage(processedDataUrl);
+            console.error("AI Preview Generation Failed:", aiError);
+            const errorMessage = aiError instanceof Error ? aiError.message : 'An unexpected error occurred.';
+            setError(`The AI mystic is having trouble reading this image. ${errorMessage}`);
+            setIsPreviewable(false); 
+            setPalmImage(null);
         }
         
       } catch (err) {
@@ -158,7 +163,7 @@ export default function ImageUploader() {
   };
   
   const handleGetFullReading = () => {
-    if (palmImage && selectedHand) {
+    if (palmImage && selectedHand && isPreviewable) {
       localStorage.setItem('palmImageUri', palmImage);
       const formData = { hand: selectedHand };
       localStorage.setItem('palmReadingFormData', JSON.stringify(formData));
@@ -288,9 +293,9 @@ export default function ImageUploader() {
                     className="object-cover"
                     />
                     <Button
-                    variant="destructive"
+                    variant="default"
                     size="icon"
-                    className="absolute top-2 right-2 rounded-full h-8 w-8 z-10"
+                    className="absolute top-2 right-2 rounded-full h-8 w-8 z-10 bg-black/50 hover:bg-black/70 text-white"
                     onClick={resetUploader}
                     >
                     <X className="h-4 w-4" />
@@ -311,13 +316,12 @@ export default function ImageUploader() {
                 )}
                 {error && (
                     <Alert variant="destructive">
-                        <Sparkles className="h-4 w-4" />
-                        <AlertTitle>An Error Occurred</AlertTitle>
-
+                        <AlertTriangle className="h-4 w-4" />
+                        <AlertTitle>Image Not Valid</AlertTitle>
                         <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 )}
-                {previewReport && (
+                {previewReport && !error && (
                     <GlowingCard>
                         <CardHeader>
                             <div className="flex items-center gap-3">
@@ -345,5 +349,3 @@ export default function ImageUploader() {
     </div>
   );
 }
-
-    
