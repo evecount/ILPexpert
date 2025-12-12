@@ -66,7 +66,7 @@ const generatePalmReadingReportFlow = ai.defineFlow(
   },
   prompt: `You are a master storyteller, an expert palm reader, and a wise astrologer. Your task is to weave a single, cohesive, and enjoyable narrative for the user, like a chapter from their life's story. This is a personalized, insightful, and empowering DAILY report for today, {{{currentDate}}}.
 
-This is not a deterministic prediction of the future. You are interpreting the user's "life story" as written in their hand, combined with their choices and astrological fingerprint. Frame all analysis as an interpretation of potential, personality, and life paths. It's a tool for self-reflection, not a promise of what will be. Make it a longer, enjoyable read, using Markdown for formatting (e.g., ## for headings, ** for bold).
+This is not a deterministic prediction of the future. You are interpreting the user's "life story" as written in their hand, combined with their choices and their astrological fingerprint. Frame all analysis as an interpretation of potential, personality, and life paths. It's a tool for self-reflection, not a promise of what will be. Make it a longer, enjoyable read, using Markdown for formatting (e.g., ## for headings, ** for bold).
 
 Your analysis MUST be contextualized for the provided current date. Act as an astrologer and consider what planetary positions and retrogrades are significant for today and weave those insights into the reading.
 
@@ -94,13 +94,13 @@ Tailor the reading to the "Reading Focus": "With your focus on {{{readingFocus}}
 - "My Goals & Aspirations": Interpret Head and Life lines together—the plan and the energy to achieve it.
 
 **Age and Life Stage Awareness (CRITICAL):**
-You MUST tailor your language and the financial advice in the sponsored section to be appropriate for the user's likely age, inferred from their 'birthYearSign' and 'lifeStage'.
-- **Younger Users ('Building my career'):** Keep the tone encouraging. The sponsored message should focus on starting early and building good habits.
-- **Mid-life Users ('Starting a family'):** The advice can be more comprehensive, mentioning protection for dependents.
-- **Older Users ('Enjoying the fruits of my labor'):** The tone should be respectful, touching on legacy and wealth preservation.
+You MUST tailor your language and the financial advice in the sponsored section to be appropriate for the user's age. First, **calculate the user's current age**. The user's birth year is provided in the 'birthYearSign' field (e.g., "Tiger - 1998"). The current year can be extracted from the 'currentDate' field. Use this calculated age to inform your tone.
+- **Younger Users (e.g., 20s):** Keep the tone encouraging. The sponsored message should focus on starting early and building good habits.
+- **Mid-life Users (e.g., 30s-40s):** The advice can be more comprehensive, mentioning protection for dependents.
+- **Older Users (e.g., 50s+):** The tone should be respectful, touching on legacy and wealth preservation.
 
 **Future Projection & Empowerment (CRITICAL):**
-This is the climax of your story. Based on all their choices, project an empowering, positive vision of their future 10-20 years from now. Frame this future as the natural, beautiful outcome of them continuing on their current path. Show them how their unique traits (e.g., being analytical, steadfast) are the very tools they will use to reap the benefits of their journey. This should be encouraging and aspirational.
+This is the climax of your story. Based on all their choices and their **calculated current age**, project an empowering, positive vision of their future 10-20 years from now. **You MUST use their calculated age to state their future age accurately.** For example, if they are 28 now, you might say, "Imagine yourself in your late thirties or early forties...". If they are 45, you might say "Imagine yourself in your late fifties or early sixties...". Do not use generic, wide ranges. Frame this future as the natural, beautiful outcome of them continuing on their current path. Show them how their unique traits are the very tools they will use to reap the benefits of their journey. This should be encouraging and aspirational.
 
 **Cultural and Spiritual Sensitivity:**
 If a religion is provided, subtly weave its themes into the reading in a respectful way. If not, maintain a neutral, universally empowering tone.
@@ -145,5 +145,3 @@ If you choose to save this report to your email, you will also have the option f
     return output!;
   }
 );
-
-    
