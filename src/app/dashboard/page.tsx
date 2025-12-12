@@ -20,6 +20,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type Reading = {
   id: string;
@@ -42,6 +43,25 @@ const profileSchema = z.object({
 });
 
 type UserProfile = z.infer<typeof profileSchema>;
+
+const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
+
+const generateZodiacYears = () => {
+  const currentYear = new Date().getFullYear();
+  const zodiacs = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
+  const years = [];
+  const startYear = currentYear - 18;
+  for (let i = 0; i < 82; i++) {
+    const year = startYear - i;
+    const zodiacIndex = (year - 1924) % 12;
+    const zodiac = zodiacs[zodiacIndex < 0 ? zodiacIndex + 12 : zodiacIndex];
+    years.push({ label: `${zodiac} - ${year}`, value: `${zodiac} - ${year}` });
+  }
+  return years;
+};
+const birthYearSignOptions = generateZodiacYears();
+
 
 function ReadingHistoryItem({ reading }: { reading: Reading }) {
   const displayDate = reading.submittedAt ? format(reading.submittedAt.toDate(), 'MMMM d, yyyy, h:mm a') : 'Date not available';
@@ -143,21 +163,42 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
                  <FormField control={form.control} name="astrologicalSign" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Astrological Sign</FormLabel>
-                        <FormControl><Input {...field} placeholder="e.g. Aries" /></FormControl>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger><SelectValue placeholder="Select your sign" /></SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                {astrologicalSigns.map(sign => <SelectItem key={sign} value={sign}>{sign}</SelectItem>)}
+                            </SelectContent>
+                        </Select>
                         <FormMessage />
                     </FormItem>
                 )} />
                 <FormField control={form.control} name="birthYearSign" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Birth Year & Sign</FormLabel>
-                        <FormControl><Input {...field} placeholder="e.g. Tiger - 1998" /></FormControl>
+                         <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger><SelectValue placeholder="Select your birth year" /></SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                {birthYearSignOptions.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>)}
+                            </SelectContent>
+                        </Select>
                         <FormMessage />
                     </FormItem>
                 )} />
                 <FormField control={form.control} name="gender" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Gender</FormLabel>
-                        <FormControl><Input {...field} placeholder="e.g. Female" /></FormControl>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger><SelectValue placeholder="Select your gender" /></SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                {genders.map(gender => <SelectItem key={gender} value={gender}>{gender}</SelectItem>)}
+                            </SelectContent>
+                        </Select>
                         <FormMessage />
                     </FormItem>
                 )} />
@@ -247,18 +288,20 @@ export default function DashboardPage() {
   const { data: latestReadingData, isLoading: isLatestReadingLoading } = useCollection<Reading>(latestReadingQuery);
   const latestReading = latestReadingData?.[0] || null;
 
-  if (isUserLoading) {
+  useEffect(() => {
+    if (isUserLoading) return; // Wait until user status is resolved
+    if (!user) {
+      router.push('/login');
+    }
+  }, [isUserLoading, user, router]);
+
+  if (isUserLoading || !user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen">
         <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
         <p className="mt-4 text-muted-foreground">Loading Your Dashboard...</p>
       </div>
     );
-  }
-
-  if (!user) {
-    router.push('/login');
-    return null;
   }
 
   const handleStartNewReading = () => {
@@ -292,12 +335,6 @@ export default function DashboardPage() {
               </Button>
             </CardContent>
           </Card>
-          
-          {isProfileLoading || isLatestReadingLoading ? (
-             <Skeleton className="h-[700px] w-full" />
-          ) : (
-             <UserProfileForm user={user} profileData={userProfile} latestReading={latestReading} />
-          )}
 
           <div>
             <h3 className="font-headline text-3xl mb-4">Your Reading History</h3>
@@ -323,6 +360,13 @@ export default function DashboardPage() {
               </Card>
             )}
           </div>
+          
+          {isProfileLoading || isLatestReadingLoading ? (
+             <Skeleton className="h-[700px] w-full" />
+          ) : (
+             <UserProfileForm user={user} profileData={userProfile} latestReading={latestReading} />
+          )}
+
         </div>
       </main>
     </>
