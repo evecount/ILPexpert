@@ -26,7 +26,7 @@ const LiveDateTime = () => {
   });
 
   return (
-    <div className="font-display text-center mb-4 text-accent">
+    <div className="font-display text-center mb-4 text-primary">
       <div className="text-xl">
         {dateString}
       </div>
