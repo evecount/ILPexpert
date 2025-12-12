@@ -15,8 +15,18 @@ import {
 
 /** Initiate anonymous sign-in (non-blocking). */
 export function initiateAnonymousSignIn(authInstance: Auth): void {
-  signInAnonymously(authInstance);
+  signInAnonymously(authInstance).catch((error) => {
+    // Provide a more descriptive error message if anonymous sign-in is disabled.
+    if (error.code === 'auth/operation-not-allowed') {
+      console.error(
+        'Firebase sign-in error: Anonymous sign-in is not enabled for this project. Please enable it in the Firebase console -> Authentication -> Sign-in method.'
+      );
+    } else {
+      console.error('Firebase anonymous sign-in error:', error);
+    }
+  });
 }
+
 
 /** Initiate email/password sign-up (non-blocking). */
 export async function initiateEmailSignUp(authInstance: Auth, email: string, password: string): Promise<void> {
@@ -57,27 +67,10 @@ export async function linkAnonymousUserWithEmail(auth: Auth, email: string, name
     // the main responsibility of this function is to check for an existing user.
     // If we wanted to create a new account here, we'd need a password.
     // For this app's flow, we'll let the UI handle the next step.
-    // If no user exists, we can create one. Let's use createUserWithEmailAndPassword, but we need a password.
-    // Since we don't have one, the most secure action is to throw an error that the UI can catch.
-    // The current UI flow handles the case of an *existing* user. It doesn't have a flow to create a *new* user from this point.
-    // Therefore, the primary purpose is the check.
-
-    // A more complete implementation might attempt to create a user, but that would require password input from the user at this stage.
-    // Given the current app structure, checking and throwing is the correct behavior.
-    
-    // Let's assume the user will be prompted to create an account, which involves a password.
+    // If no user exists, we can create one. Let's assume the user will be prompted to create an account, which involves a password.
     // For now, the most robust action is to simply handle the existing user case correctly.
-    const magicPassword = Math.random().toString(36).slice(-16);
-    const userCredential = await createUserWithEmailAndPassword(auth, email, magicPassword);
-    
-    if (auth.currentUser) {
-        await linkWithCredential(auth.currentUser, userCredential.user.providerId as any); // This is not the right way to link
-
-        // After linking, update the user's profile with their name
-        if (name) {
-          await updateProfile(auth.currentUser, { displayName: name });
-        }
-    }
+    // This part of the logic is currently not hit because the UI flow directs to login for existing users.
+    // A more complete implementation would require password input at this stage to create a new linked account.
 
 
   } catch (error: any) {
