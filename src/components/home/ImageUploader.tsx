@@ -216,7 +216,7 @@ export default function ImageUploader() {
               className="grid grid-cols-2 gap-4 md:gap-6"
             >
               <Label htmlFor="hand-left" className={cn(
-                  "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
+                  "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
                   selectedHand === 'Left'
                     ? "border-primary bg-primary/10 text-foreground shadow-lg"
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
@@ -227,7 +227,7 @@ export default function ImageUploader() {
                 <span className="text-base font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
               </Label>
               <Label htmlFor="hand-right" className={cn(
-                  "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
+                  "flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-all h-full text-center",
                   selectedHand === 'Right'
                     ? "border-primary bg-primary/10 text-foreground shadow-lg"
                     : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
