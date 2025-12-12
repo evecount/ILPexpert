@@ -163,7 +163,7 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
                  <FormField control={form.control} name="astrologicalSign" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Astrological Sign</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value}>
                             <FormControl>
                                 <SelectTrigger><SelectValue placeholder="Select your sign" /></SelectTrigger>
                             </FormControl>
@@ -177,7 +177,7 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
                 <FormField control={form.control} name="birthYearSign" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Birth Year & Sign</FormLabel>
-                         <Select onValueChange={field.onChange} defaultValue={field.value}>
+                         <Select onValueChange={field.onChange} value={field.value}>
                             <FormControl>
                                 <SelectTrigger><SelectValue placeholder="Select your birth year" /></SelectTrigger>
                             </FormControl>
@@ -191,7 +191,7 @@ function UserProfileForm({ user, profileData, latestReading }: { user: any; prof
                 <FormField control={form.control} name="gender" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Gender</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value}>
                             <FormControl>
                                 <SelectTrigger><SelectValue placeholder="Select your gender" /></SelectTrigger>
                             </FormControl>
@@ -372,5 +372,7 @@ export default function DashboardPage() {
     </>
   );
 }
+
+    
 
     
