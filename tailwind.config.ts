@@ -13,6 +13,7 @@ export default {
       fontFamily: {
         body: ['Lato', 'sans-serif'],
         headline: ['Belleza', 'sans-serif'],
+        display: ['Orbitron', 'sans-serif'],
         code: ['monospace'],
         serif: ['Georgia', 'serif'],
       },
