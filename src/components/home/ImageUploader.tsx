@@ -200,89 +200,89 @@ export default function ImageUploader() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="flex flex-col gap-8"
         >
-          <div className="text-center">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold mb-2">First, which hand will you reveal?</h2>
-            <p className="text-muted-foreground text-lg">Your choice determines the focus of your reading.</p>
-          </div>
-          <RadioGroup
-            onValueChange={(value: 'Left' | 'Right') => setSelectedHand(value)}
-            value={selectedHand || ''}
-            className="grid grid-cols-2 gap-4 md:gap-6"
-          >
-            <Label htmlFor="hand-left" className={cn(
-                "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
-                selectedHand === 'Left'
-                  ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
-                  : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
-              )}>
-              <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
-              <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary" />
-              <span className="font-headline text-2xl md:text-3xl mb-2">The Left Hand</span>
-              <span className="text-center text-base font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
-            </Label>
-             <Label htmlFor="hand-right" className={cn(
-                "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
-                selectedHand === 'Right'
-                  ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
-                  : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
-              )}>
-              <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
-              <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary transform -scale-x-100" />
-              <span className="font-headline text-2xl md:text-3xl mb-2">The Right Hand</span>
-              <span className="text-center text-base font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
-            </Label>
-          </RadioGroup>
-
-          <motion.div
-            initial={false}
-            animate={{ height: selectedHand ? 'auto' : 0, opacity: selectedHand ? 1 : 0 }}
-            className="overflow-hidden"
-          >
-            <div
-              className={cn(
-                `border-2 border-dashed rounded-lg p-8 text-center transition-colors duration-300`,
-                isDragging ? 'border-primary bg-primary/10' : 'border-border',
-                selectedHand ? 'cursor-pointer hover:border-primary/50 hover:bg-card/70' : 'cursor-not-allowed opacity-50'
-              )}
-              onDragOver={onDragOver}
-              onDragLeave={onDragLeave}
-              onDrop={onDrop}
-              onClick={openFileDialog}
-              role="button"
-              aria-label="Upload palm image"
-            >
-              <input
-                type="file"
-                ref={fileInputRef}
-                onChange={onFileChange}
-                className="hidden"
-                accept="image/*"
-                disabled={!selectedHand}
-              />
-              <div className="flex flex-col items-center gap-4 text-muted-foreground">
-                <UploadCloud className="w-12 h-12 text-primary" />
-                <p className="font-headline text-xl font-semibold text-foreground">
-                  Drag & drop your palm image here
-                </p>
-                <p>or click to browse files</p>
-                <p className="text-base mt-2 font-semibold">Tip: For the best reading, take a clear photo with your fingers pointing up to the sky!</p>
-                <Button variant="outline" className="mt-2 pointer-events-none">
-                    <Hand className="mr-2 h-4 w-4" />
-                    Choose a File
-                </Button>
-              </div>
+          <div className="p-8">
+            <div className="text-center mb-8">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold mb-2">First, which hand will you reveal?</h2>
+              <p className="text-muted-foreground text-lg">Your choice determines the focus of your reading.</p>
             </div>
-          </motion.div>
+            <RadioGroup
+              onValueChange={(value: 'Left' | 'Right') => setSelectedHand(value)}
+              value={selectedHand || ''}
+              className="grid grid-cols-2 gap-4 md:gap-6"
+            >
+              <Label htmlFor="hand-left" className={cn(
+                  "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
+                  selectedHand === 'Left'
+                    ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
+                    : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
+                )}>
+                <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
+                <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary" />
+                <span className="font-headline text-2xl md:text-3xl mb-2">The Left Hand</span>
+                <span className="text-center text-base font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
+              </Label>
+              <Label htmlFor="hand-right" className={cn(
+                  "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
+                  selectedHand === 'Right'
+                    ? "border-primary bg-primary/10 text-primary-foreground shadow-lg"
+                    : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
+                )}>
+                <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
+                <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary transform -scale-x-100" />
+                <span className="font-headline text-2xl md:text-3xl mb-2">The Right Hand</span>
+                <span className="text-center text-base font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
+              </Label>
+            </RadioGroup>
 
+            <motion.div
+              initial={false}
+              animate={{ height: selectedHand ? 'auto' : 0, opacity: selectedHand ? 1 : 0 }}
+              className="overflow-hidden mt-8"
+            >
+              <div
+                className={cn(
+                  `border-2 border-dashed rounded-lg p-8 text-center transition-colors duration-300`,
+                  isDragging ? 'border-primary bg-primary/10' : 'border-border',
+                  selectedHand ? 'cursor-pointer hover:border-primary/50 hover:bg-card/70' : 'cursor-not-allowed opacity-50'
+                )}
+                onDragOver={onDragOver}
+                onDragLeave={onDragLeave}
+                onDrop={onDrop}
+                onClick={openFileDialog}
+                role="button"
+                aria-label="Upload palm image"
+              >
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={onFileChange}
+                  className="hidden"
+                  accept="image/*"
+                  disabled={!selectedHand}
+                />
+                <div className="flex flex-col items-center gap-4 text-muted-foreground">
+                  <UploadCloud className="w-12 h-12 text-primary" />
+                  <p className="font-headline text-xl font-semibold text-foreground">
+                    Drag & drop your palm image here
+                  </p>
+                  <p>or click to browse files</p>
+                  <p className="text-base mt-2 font-semibold">Tip: For the best reading, take a clear photo with your fingers pointing up to the sky!</p>
+                  <Button variant="outline" className="mt-2 pointer-events-none">
+                      <Hand className="mr-2 h-4 w-4" />
+                      Choose a File
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </motion.div>
       ) : (
         <motion.div
           key="preview"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="flex flex-col md:flex-row gap-8 items-start"
+          className="flex flex-col md:flex-row gap-8 items-start p-8"
         >
             <div className="w-full md:w-1/3">
                 <h3 className="font-headline text-3xl mb-4">Your {selectedHand} Hand</h3>
