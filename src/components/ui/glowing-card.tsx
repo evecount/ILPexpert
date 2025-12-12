@@ -13,7 +13,7 @@ const GlowingCard = React.forwardRef<
     className={cn("relative p-[2px] overflow-hidden rounded-lg", className)}
     {...props}
   >
-    <div className="absolute inset-[-100%] w-[300%] h-[300%] animate-[animated-border-glow_8s_linear_infinite]">
+    <div className="absolute inset-[-100%] w-[300%] h-[300%] animate-[animated-border-glow_6s_linear_infinite]">
       <div 
         className="absolute inset-0 w-full h-full"
         style={{
