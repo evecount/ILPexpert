@@ -136,14 +136,21 @@ const AnimatedWords = () => {
 };
 
 const parseMarkdown = (markdown: string) => {
-    let html = markdown
-      .replace(/^## (.*$)/gim, '<h2>$1</h2>') // H2
-      .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>') // Bold
-      
-    // Handle the sponsored section specifically to ensure it gets styled
-    html = html.replace(/<div class="sponsored-section">/g, '<div class="sponsored-section">');
-      
-    return html.replace(/\n/g, '<br />'); // New lines
+  // Split the content by the sponsored section to handle it separately
+  const sponsoredMarker = '<div class="sponsored-section">';
+  const parts = markdown.split(sponsoredMarker);
+  
+  let mainContent = parts[0];
+  const sponsoredContent = parts.length > 1 ? sponsoredMarker + parts[1] : '';
+
+  // Process the main content for Markdown
+  mainContent = mainContent
+    .replace(/^## (.*$)/gim, '<h2>$1</h2>')      // H2
+    .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>') // Bold
+    .replace(/\n/g, '<br />');                     // New lines
+
+  // Re-combine the processed main content with the (untouched) sponsored section
+  return mainContent + sponsoredContent;
 };
 
 
@@ -627,7 +634,7 @@ export default function ReadingPage() {
         return (
           <>
           <Dialog open={showForesightModal} onOpenChange={setShowForesightModal}>
-            <DialogContent className="max-w-lg bg-card/80">
+            <DialogContent className="max-w-lg">
                 <DialogHeader className="text-center items-center pt-8">
                   <AnimatedWords />
                   <DialogTitle className="font-headline text-3xl mt-4">Fortune, Foresight, & Fortitude</DialogTitle>
@@ -762,3 +769,5 @@ export default function ReadingPage() {
     </div>
   );
 }
+
+    
