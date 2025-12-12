@@ -361,18 +361,16 @@ export default function DashboardPage() {
             )}
           </div>
           
-          {isProfileLoading || isLatestReadingLoading ? (
-             <Skeleton className="h-[700px] w-full" />
-          ) : (
-             <UserProfileForm user={user} profileData={userProfile} latestReading={latestReading} />
-          )}
+          <div id="profile-section" className="scroll-mt-20">
+            {isProfileLoading || isLatestReadingLoading ? (
+              <Skeleton className="h-[700px] w-full" />
+            ) : (
+              <UserProfileForm user={user} profileData={userProfile} latestReading={latestReading} />
+            )}
+          </div>
 
         </div>
       </main>
     </>
   );
 }
-
-    
-
-    

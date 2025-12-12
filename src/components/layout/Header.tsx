@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Logo from '@/components/Logo';
 import { useUser, useAuth } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { User, LogOut } from 'lucide-react';
+import { User, LogOut, Edit } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { signOut } from 'firebase/auth';
 import {
@@ -62,7 +62,10 @@ export default function Header() {
                 <DropdownMenuLabel>{user.isAnonymous ? 'Guest' : user.email}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="/dashboard">My Profile</Link>
+                  <Link href="/dashboard#profile-section">
+                    <Edit className="mr-2 h-4 w-4" />
+                    <span>Edit My Profile</span>
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleSignOut}>
                   <LogOut className="mr-2 h-4 w-4" />
