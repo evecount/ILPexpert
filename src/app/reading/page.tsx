@@ -29,6 +29,7 @@ import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
 import { initiateAnonymousSignIn, linkAnonymousUserWithEmail } from '@/firebase/non-blocking-login';
 import LiveDateTime from '@/components/home/LiveDateTime';
+import { Separator } from '@/components/ui/separator';
 
 
 const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
@@ -536,6 +537,22 @@ export default function ReadingPage() {
                 <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-lg text-white/80 leading-relaxed px-8"
                      dangerouslySetInnerHTML={{ __html: processedReport }} />
 
+                <div className="px-8 py-8">
+                  <Separator className="bg-primary/20" />
+                </div>
+
+                <div className="px-8 space-y-4">
+                  <div className="flex items-center gap-3 justify-center">
+                      <ForesightIcon className="h-12 w-12" />
+                      <h2 className="font-headline text-3xl text-white">From Foresight to Fortitude</h2>
+                  </div>
+                  <div className="text-lg text-center text-white/80 max-w-3xl mx-auto space-y-4">
+                      <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
+                      <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
+                      <p className="italic text-sm text-white/60">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
+                  </div>
+                </div>
+
                 <div className="flex-col sm:flex-row gap-4 px-8 pb-8 justify-center flex mt-8">
                     <Button onClick={handleCopy} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Copy className="mr-2 h-4 w-4" /> Copy Report</Button>
                     <Button onClick={handlePrint} variant="outline" className="bg-transparent text-white hover:bg-white/10 hover:text-white"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
@@ -543,20 +560,6 @@ export default function ReadingPage() {
                 </div>
             </GlowingCard>
             
-            <Card className="bg-primary/10 border-primary/20">
-              <CardHeader className="text-center">
-                  <div className="flex items-center gap-3 justify-center">
-                      <ForesightIcon className="h-12 w-12" />
-                      <CardTitle className="font-headline text-3xl">From Foresight to Fortitude</CardTitle>
-                  </div>
-              </CardHeader>
-              <CardContent className="text-lg text-foreground/80 max-w-3xl mx-auto space-y-4 text-center">
-                  <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
-                  <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
-                  <p className="italic text-sm text-muted-foreground">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
-              </CardContent>
-            </Card>
-
             <AnimatePresence>
             {!subForm.formState.isSubmitSuccessful && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }}>
@@ -826,3 +829,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
