@@ -10,7 +10,7 @@ import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: 'Palm Reading Club',
-  description: 'Unveil your destiny with AI-powered palm readings.',
+  description: 'The answer is in your hand.',
 };
 
 export default function RootLayout({

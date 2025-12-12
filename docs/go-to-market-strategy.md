@@ -16,7 +16,7 @@ Our primary target audience consists of digitally-savvy individuals in Singapore
 
 ### 3. Unique Value Proposition (UVP)
 
-**"Your future is in your hands. We just help you read the map."**
+**"The answer is in your hand."**
 
 PalmReaderAI is not another boring financial calculator or "Free Consultation" form. It is a mystical, fun, and insightful experience that provides genuine entertainment value first. Its genius is that it doubles as a sophisticated "soft KYC" tool, gathering key psychological and demographic data (risk tolerance, life stage, dependents) voluntarily and contextually.
 

@@ -1,6 +1,6 @@
 # PalmReaderAI: A Manifesto
 
-**Tagline: Your future is in your hands. We just help you read the map.**
+**Tagline: The answer is in your hand.**
 
 This project is more than an application; it's a new philosophy for connection in the digital age.
 
