@@ -36,16 +36,21 @@ const astrologicalSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo"
 
 const generateZodiacYears = () => {
   const currentYear = new Date().getFullYear();
-  const zodiacs = ["Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"];
-  const startYear = currentYear - 18; // Start from 18 years ago
+  // The cycle is 12 years. 1924 was a Rat year.
+  // We can find the offset from 1924 to determine the correct starting animal.
+  const zodiacs = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
   const years = [];
-  for (let i = 0; i < 50; i++) { // Generate for the past 50 years
+  // Go back far enough to cover a reasonable age range (e.g., 100 years).
+  const startYear = currentYear - 18; // Minimum age is 18
+  for (let i = 0; i < 82; i++) { // From 18 to 100 years old
     const year = startYear - i;
-    const zodiac = zodiacs[(year - 4) % 12];
+    const zodiacIndex = (year - 1924) % 12;
+    const zodiac = zodiacs[zodiacIndex < 0 ? zodiacIndex + 12 : zodiacIndex];
     years.push({ label: `${zodiac} - ${year}`, value: `${zodiac} - ${year}` });
   }
   return years;
 };
+
 const birthYearSignOptions = generateZodiacYears();
 
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
@@ -136,21 +141,22 @@ const AnimatedWords = () => {
 };
 
 const parseMarkdown = (markdown: string) => {
-  // Split the content by the sponsored section to handle it separately
+  if (!markdown) return '';
+
   const sponsoredMarker = '<div class="sponsored-section">';
   const parts = markdown.split(sponsoredMarker);
   
   let mainContent = parts[0];
-  const sponsoredContent = parts.length > 1 ? sponsoredMarker + parts[1] : '';
+  const sponsoredContentHtml = parts.length > 1 ? sponsoredMarker + parts[1] : '';
 
   // Process the main content for Markdown
-  mainContent = mainContent
+  const formattedMainContent = mainContent
     .replace(/^## (.*$)/gim, '<h2>$1</h2>')      // H2
     .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>') // Bold
+    .replace(/\*(.*?)\*/gim, '<em>$1</em>')          // Italic
     .replace(/\n/g, '<br />');                     // New lines
 
-  // Re-combine the processed main content with the (untouched) sponsored section
-  return mainContent + sponsoredContent;
+  return formattedMainContent + sponsoredContentHtml;
 };
 
 
@@ -460,23 +466,23 @@ export default function ReadingPage() {
     const renderField = () => {
       switch(step) {
         case 'sign':
-          return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('astrologicalSign', v)} value={form.watch('astrologicalSign')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Select your sign..." /></SelectTrigger><SelectContent>{astrologicalSigns.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select>;
         case 'birthYearSign':
-          return <Select onValueChange={(v) => handleValueChange('birthYearSign', v)} value={form.watch('birthYearSign')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your birth year and sign..." /></SelectTrigger><SelectContent>{birthYearSignOptions.map(z => <SelectItem key={z.value} value={z.value}>{z.label}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('birthYearSign', v)} value={form.watch('birthYearSign')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Select your birth year and sign..." /></SelectTrigger><SelectContent>{birthYearSignOptions.map(z => <SelectItem key={z.value} value={z.value}>{z.label}</SelectItem>)}</SelectContent></Select>;
         case 'gender':
-          return <Select onValueChange={(v) => handleValueChange('gender', v)} value={form.watch('gender')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your gender..." /></SelectTrigger><SelectContent>{genders.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('gender', v)} value={form.watch('gender')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Select your gender..." /></SelectTrigger><SelectContent>{genders.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select>;
         case 'dependents':
-          return <Select onValueChange={(v) => handleValueChange('dependents', v)} value={form.watch('dependents')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{dependentsOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('dependents', v)} value={form.watch('dependents')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{dependentsOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'lifeStage':
-          return <Select onValueChange={(v) => handleValueChange('lifeStage', v)} value={form.watch('lifeStage')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('lifeStage', v)} value={form.watch('lifeStage')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{lifeStageOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'financialPath':
-          return <Select onValueChange={(v) => handleValueChange('financialPath', v)} value={form.watch('financialPath')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('financialPath', v)} value={form.watch('financialPath')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Select an answer..." /></SelectTrigger><SelectContent>{financialPathOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'financialStyle':
-            return <Select onValueChange={(v) => handleValueChange('financialStyle', v)} value={form.watch('financialStyle')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your financial style..." /></SelectTrigger><SelectContent>{financialStyleOptions.map(item => <SelectItem key={item} value={item}><span className="whitespace-normal">{item}</span></SelectItem>)}</SelectContent></Select>;
+            return <Select onValueChange={(v) => handleValueChange('financialStyle', v)} value={form.watch('financialStyle')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Select your financial style..." /></SelectTrigger><SelectContent>{financialStyleOptions.map(item => <SelectItem key={item} value={item}><span className="whitespace-normal">{item}</span></SelectItem>)}</SelectContent></Select>;
         case 'religion':
-          return <Select onValueChange={(v) => handleValueChange('religion', v)} value={form.watch('religion')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Select your belief system..." /></SelectTrigger><SelectContent>{religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('religion', v)} value={form.watch('religion')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Select your belief system..." /></SelectTrigger><SelectContent>{religions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent></Select>;
         case 'focus':
-          return <Select onValueChange={(v) => handleValueChange('readingFocus', v)} value={form.watch('readingFocus')}><SelectTrigger className="text-base py-6"><SelectValue placeholder="Choose a focus..." /></SelectTrigger><SelectContent>{readingFocusOptions.map(opt => <SelectItem key={opt.value} value={opt.value}><div className="flex items-center gap-2"><opt.icon className="h-4 w-4 text-muted-foreground" /><span>{opt.label}</span></div></SelectItem>)}</SelectContent></Select>;
+          return <Select onValueChange={(v) => handleValueChange('readingFocus', v)} value={form.watch('readingFocus')}><SelectTrigger className="text-lg py-7"><SelectValue placeholder="Choose a focus..." /></SelectTrigger><SelectContent>{readingFocusOptions.map(opt => <SelectItem key={opt.value} value={opt.value}><div className="flex items-center gap-2"><opt.icon className="h-4 w-4 text-muted-foreground" /><span>{opt.label}</span></div></SelectItem>)}</SelectContent></Select>;
         default: return null;
       }
     }
@@ -486,7 +492,7 @@ export default function ReadingPage() {
             <CardHeader className="flex flex-row items-center justify-between bg-muted/30 p-4">
                 <div className="flex items-center gap-3">
                 <config.icon className="h-6 w-6 text-accent" />
-                <CardTitle className="font-headline text-2xl">{config.title}</CardTitle>
+                <CardTitle className="font-headline text-3xl">{config.title}</CardTitle>
                 </div>
             </CardHeader>
             <CardContent className="p-6">
@@ -511,11 +517,11 @@ export default function ReadingPage() {
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
                 <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
-                <h1 className="font-headline text-4xl text-white">Your Daily Reading</h1>
-                <p className="text-lg text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
+                <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
+                <p className="text-xl text-white/80">An in-depth analysis based on your {form.getValues('hand')} Hand for today.</p>
             </div>
             
-            <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-white/80"
+            <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-white/90 text-white/80"
                  dangerouslySetInnerHTML={{ __html: processedReport }} />
 
             <div className="flex-col sm:flex-row gap-4 p-8 justify-center flex mt-8">
@@ -529,17 +535,17 @@ export default function ReadingPage() {
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }} className="mt-8">
                 <Card className="max-w-2xl mx-auto bg-card/70">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl">Save Your Report & Explore Your Future</CardTitle>
-                        <CardDescription>Enter your email to receive a copy of this reading and optionally consent to a complimentary, no-obligation financial consultation.</CardDescription>
+                        <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
+                        <CardDescription className="text-base">Enter your email to receive a copy of this reading and optionally consent to a complimentary, no-obligation financial consultation.</CardDescription>
                     </CardHeader>
                     <CardContent>
                     <Form {...subForm}>
                     <form onSubmit={subForm.handleSubmit(onFinalSubmit)} className="space-y-6">
                         <FormField control={subForm.control} name="email" render={({ field }) => (
                             <FormItem>
-                                <FormLabel className="flex items-center gap-2"><Mail className="w-4 h-4 text-muted-foreground"/> Email Address</FormLabel>
+                                <FormLabel className="flex items-center gap-2 text-base"><Mail className="w-4 h-4 text-muted-foreground"/> Email Address</FormLabel>
                                 <FormControl>
-                                    <Input {...field} placeholder="your.email@example.com" />
+                                    <Input {...field} placeholder="your.email@example.com" className="text-base py-6" />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -551,7 +557,7 @@ export default function ReadingPage() {
                                 <Checkbox checked={field.value} onCheckedChange={field.onChange}/>
                             </FormControl>
                             <div className="space-y-1 leading-none">
-                                <FormLabel>
+                                <FormLabel className="text-base">
                                     I agree to the <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>.
                                 </FormLabel>
                                 <FormMessage />
@@ -585,8 +591,8 @@ export default function ReadingPage() {
                             {field.value && <Check className="h-4 w-4 text-primary-foreground"/>}
                             </div>
                             <div className="space-y-1 leading-none">
-                                <span className="font-semibold text-base text-foreground">I would like a complimentary financial consultation.</span>
-                                <FormDescription className="text-sm">
+                                <span className="font-semibold text-lg text-foreground">I would like a complimentary financial consultation.</span>
+                                <FormDescription className="text-base">
                                     By checking this, you agree to be contacted via phone to schedule a meeting. You'll also qualify for special events related to wellness and financial literacy.
                                 </FormDescription>
                             </div>
@@ -598,9 +604,9 @@ export default function ReadingPage() {
                             <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg">
                                 <FormField control={subForm.control} name="phoneNumber" render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel className="flex items-center gap-2"><Phone className="w-4 h-4 text-muted-foreground"/> Phone Number</FormLabel>
+                                        <FormLabel className="flex items-center gap-2 text-base"><Phone className="w-4 h-4 text-muted-foreground"/> Phone Number</FormLabel>
                                         <FormControl>
-                                        <Input {...field} placeholder="+65 1234 5678" />
+                                        <Input {...field} placeholder="+65 1234 5678" className="text-base py-6" />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -639,7 +645,7 @@ export default function ReadingPage() {
                   <AnimatedWords />
                   <DialogTitle className="font-headline text-3xl mt-4">Fortune, Foresight, & Fortitude</DialogTitle>
                    <p className="text-sm font-headline text-accent">A Message From Our Sponsor</p>
-                  <DialogDescription className="text-base text-muted-foreground max-w-sm mx-auto">
+                  <DialogDescription className="text-lg text-muted-foreground max-w-sm mx-auto">
                     A reading offers foresight, but only you can provide the fortitude to seek your fortune. Your future is built by the choices you make today.
                   </DialogDescription>
                 </DialogHeader>
@@ -671,12 +677,12 @@ export default function ReadingPage() {
                                             {isSnippetLoading ? (
                                                 <>
                                                     <LoaderCircle className="w-8 h-8 animate-spin text-accent" />
-                                                    <p className="italic text-muted-foreground">The mystic considers...</p>
+                                                    <p className="italic text-muted-foreground text-lg">The mystic considers...</p>
                                                 </>
                                             ) : (
                                                 <>
                                                     <Sparkles className="w-8 h-8 text-accent" />
-                                                    <p className="italic text-lg text-foreground">{snippet}</p>
+                                                    <p className="italic text-xl text-foreground">{snippet}</p>
                                                 </>
                                             )}
                                         </div>
@@ -738,8 +744,8 @@ export default function ReadingPage() {
                             <GlowingCard className="text-center">
                                 <CardHeader>
                                     <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
-                                    <CardTitle className="font-headline text-3xl">Ready for Your Reading?</CardTitle>
-                                    <CardDescription>All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
+                                    <CardTitle className="font-headline text-4xl">Ready for Your Reading?</CardTitle>
+                                    <CardDescription className="text-lg">All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
                                 </CardHeader>
                                 <CardFooter className="justify-center p-6">
                                      <Button onClick={() => setShowForesightModal(true)} size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">

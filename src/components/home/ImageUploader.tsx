@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useRef, type DragEvent } from 'react';
@@ -202,8 +203,8 @@ export default function ImageUploader() {
           className="space-y-8"
         >
           <div className="text-center">
-            <h2 className="font-headline text-2xl md:text-3xl font-bold mb-2">First, which hand will you reveal?</h2>
-            <p className="text-muted-foreground">Your choice determines the focus of your reading.</p>
+            <h2 className="font-headline text-3xl md:text-4xl font-bold mb-2">First, which hand will you reveal?</h2>
+            <p className="text-muted-foreground text-lg">Your choice determines the focus of your reading.</p>
           </div>
           <RadioGroup
             onValueChange={(value: 'Left' | 'Right') => setSelectedHand(value)}
@@ -218,8 +219,8 @@ export default function ImageUploader() {
               )}>
               <RadioGroupItem value="Left" id="hand-left" className="sr-only" />
               <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary" />
-              <span className="font-headline text-xl md:text-2xl mb-2">The Left Hand</span>
-              <span className="text-center text-xs md:text-sm font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
+              <span className="font-headline text-2xl md:text-3xl mb-2">The Left Hand</span>
+              <span className="text-center text-base font-normal text-muted-foreground">Reveals your innate potential, natural talents, and inner world. This is the map you were born with.</span>
             </Label>
              <Label htmlFor="hand-right" className={cn(
                 "flex flex-col items-center justify-center p-4 md:p-6 rounded-lg border-2 cursor-pointer transition-all h-full",
@@ -229,8 +230,8 @@ export default function ImageUploader() {
               )}>
               <RadioGroupItem value="Right" id="hand-right" className="sr-only" />
               <Hand className="w-8 h-8 md:w-12 md:h-12 mb-4 text-primary transform -scale-x-100" />
-              <span className="font-headline text-xl md:text-2xl mb-2">The Right Hand</span>
-              <span className="text-center text-xs md:text-sm font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
+              <span className="font-headline text-2xl md:text-3xl mb-2">The Right Hand</span>
+              <span className="text-center text-base font-normal text-muted-foreground">Shows your actions, worldly achievements, and public persona. This is the path you are paving.</span>
             </Label>
           </RadioGroup>
 
@@ -266,7 +267,7 @@ export default function ImageUploader() {
                   Drag & drop your palm image here
                 </p>
                 <p>or click to browse files</p>
-                <p className="text-sm mt-2 font-semibold">Tip: For the best reading, take a clear photo with your fingers pointing up to the sky!</p>
+                <p className="text-base mt-2 font-semibold">Tip: For the best reading, take a clear photo with your fingers pointing up to the sky!</p>
                 <Button variant="outline" className="mt-2 pointer-events-none">
                     <Hand className="mr-2 h-4 w-4" />
                     Choose a File
@@ -284,7 +285,7 @@ export default function ImageUploader() {
           className="flex flex-col md:flex-row gap-8 items-start"
         >
             <div className="w-full md:w-1/3">
-                <h3 className="font-headline text-2xl mb-4">Your {selectedHand} Hand</h3>
+                <h3 className="font-headline text-3xl mb-4">Your {selectedHand} Hand</h3>
                 <div className="relative aspect-square w-full max-w-sm mx-auto rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
                     <Image
                     src={imagePreview}
@@ -305,7 +306,7 @@ export default function ImageUploader() {
             </div>
 
             <div className="w-full md:w-2/3">
-                <h3 className="font-headline text-2xl mb-4">Your Free Glimpse</h3>
+                <h3 className="font-headline text-3xl mb-4">Your Free Glimpse</h3>
                 {isLoading && (
                     <div className="flex items-center justify-center p-12 text-center border rounded-lg bg-muted/50">
                         <div className="flex flex-col items-center gap-4">
@@ -326,11 +327,11 @@ export default function ImageUploader() {
                         <CardHeader>
                             <div className="flex items-center gap-3">
                                 <Sparkles className="w-6 h-6 text-accent"/>
-                                <CardTitle className="font-headline text-2xl">A Peek into Your Destiny</CardTitle>
+                                <CardTitle className="font-headline text-3xl">A Peek into Your Destiny</CardTitle>
                             </div>
                         </CardHeader>
                         <CardContent>
-                            <p className="text-lg leading-relaxed">{previewReport}</p>
+                            <p className="text-xl leading-relaxed">{previewReport}</p>
                         </CardContent>
                         <CardFooter className="flex-col sm:flex-row gap-2">
                            <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleGetFullReading} disabled={!isPreviewable}>
