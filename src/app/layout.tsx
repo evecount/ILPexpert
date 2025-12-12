@@ -27,25 +27,22 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Orbitron:wght@400..900&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased min-h-screen flex flex-col">
+      <body className="font-body antialiased h-screen w-screen overflow-hidden">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover z-[-2] opacity-40 fixed inset-0"
+            className="object-cover z-[-2] opacity-40"
             data-ai-hint={heroImage.imageHint}
             priority
           />
         )}
         <ConstellationBackground />
         <FirebaseClientProvider>
-          {/* This new div creates a scrollable container for the content */}
-          <div className="absolute inset-0 overflow-y-auto">
-            <div className="flex flex-col flex-grow relative z-10 min-h-full">
-              <main className="flex-grow flex flex-col">
+          <div className="h-full w-full overflow-y-auto">
+            <div className="flex flex-col min-h-full">
                 {children}
-              </main>
               <Footer />
             </div>
           </div>
