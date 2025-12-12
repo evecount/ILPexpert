@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { GlowingButton } from '../ui/glowing-button';
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
@@ -105,12 +106,12 @@ export default function Header() {
     
     // 4. Fallback for when there is no user at all (fully logged out).
     return (
-      <Button asChild>
-        <Link href="/login">
+      <GlowingButton>
+        <Link href="/login" className="flex items-center gap-2">
           <LogIn className="mr-2 h-4 w-4" />
           Sign In
         </Link>
-      </Button>
+      </GlowingButton>
     );
   }
 
