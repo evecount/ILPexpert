@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { useToast } from '@/hooks/use-toast';
-import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route, Camera, Upload } from 'lucide-react';
+import { Hand, Sparkles, X, LoaderCircle, ArrowRight, Share2, AlertTriangle, Map, Route, Camera, Upload, Video } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Label } from "@/components/ui/label"
 import { cn } from '@/lib/utils';
@@ -25,6 +25,7 @@ export default function ImageUploader() {
   const [isPreviewable, setIsPreviewable] = useState(false);
   const [selectedHand, setSelectedHand] = useState<'Left' | 'Right' | null>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const [isCameraReady, setIsCameraReady] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -151,11 +152,11 @@ export default function ImageUploader() {
   };
 
   const startCountdownAndScan = (hand: 'Left' | 'Right') => {
-    if (!videoRef.current || !canvasRef.current || !hasCameraPermission) {
+    if (!videoRef.current || !canvasRef.current || !hasCameraPermission || !isCameraReady) {
        toast({
             variant: "destructive",
             title: "Camera Not Ready",
-            description: "Could not scan palm. Please ensure camera permissions are enabled."
+            description: "Could not scan palm. Please ensure camera permissions are enabled and the video feed is active."
         });
         return;
     }
@@ -273,7 +274,7 @@ export default function ImageUploader() {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <div className="relative col-span-1 md:col-span-2 rounded-lg border-2 border-primary/20 p-4 bg-card/50 overflow-hidden">
-                <video ref={videoRef} className="w-full aspect-video rounded-md" autoPlay muted playsInline />
+                <video ref={videoRef} className="w-full aspect-video rounded-md" autoPlay muted playsInline onCanPlay={() => setIsCameraReady(true)} />
                  <AnimatePresence>
                   {countdown !== null && (
                     <motion.div
@@ -304,14 +305,20 @@ export default function ImageUploader() {
                         </Alert>
                     </div>
                  )}
+                 {hasCameraPermission && !isCameraReady && (
+                    <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-black/30 backdrop-blur-sm">
+                        <LoaderCircle className="w-8 h-8 animate-spin text-primary"/>
+                        <p className="mt-2 text-white/80">Initializing video stream...</p>
+                    </div>
+                 )}
             </div>
 
-            <Button size="lg" variant="outline" onClick={() => startCountdownAndScan('Left')} disabled={!hasCameraPermission || countdown !== null}>
-                <Hand className="w-6 h-6" />
+            <Button size="lg" variant="outline" onClick={() => startCountdownAndScan('Left')} disabled={!isCameraReady || countdown !== null}>
+                <Video className="w-6 h-6" />
                 Scan Left Hand
             </Button>
-            <Button size="lg" variant="outline" onClick={() => startCountdownAndScan('Right')} disabled={!hasCameraPermission || countdown !== null}>
-                 <Hand className="w-6 h-6 transform -scale-x-100" />
+            <Button size="lg" variant="outline" onClick={() => startCountdownAndScan('Right')} disabled={!isCameraReady || countdown !== null}>
+                 <Video className="w-6 h-6" />
                 Scan Right Hand
             </Button>
             
@@ -417,3 +424,5 @@ export default function ImageUploader() {
     </div>
   );
 }
+
+    
