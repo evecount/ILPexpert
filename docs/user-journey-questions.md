@@ -2,7 +2,7 @@
 
 This document outlines the two distinct, branching paths a user will be taken through based on their initial choice of hand. This split-path approach is a key strategic decision designed to reduce user fatigue and create a more dynamic, tailored experience.
 
-## Path 1: The Left Hand (Potential & The Inner World)
+## Path 1: Past and Potential
 
 If a user chooses to submit their **Left Hand**, the questionnaire focuses on their innate potential, personality traits, and inner landscape. The narrative framing is "the map you were born with."
 
@@ -29,7 +29,7 @@ The questions are asked in the following order:
 7.  **Get Your Full Reading**
     *   *User provides their email, agrees to the privacy policy, and has the option to consent to a financial consultation.*
 
-## Path 2: The Right Hand (Action & The Outer World)
+## Path 2: Action and Future
 
 If a user chooses to submit their **Right Hand**, the questionnaire focuses on their actions, worldly achievements, and how they are currently expressing their potential. The narrative framing is "the path you are currently paving."
 
