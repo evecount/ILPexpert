@@ -544,17 +544,17 @@ export default function ReadingPage() {
             </GlowingCard>
             
             <Card className="bg-primary/10 border-primary/20">
-                <CardHeader className="text-center">
-                    <div className="flex items-center gap-3 justify-center">
-                        <ForesightIcon className="h-12 w-12" />
-                        <CardTitle className="font-headline text-3xl">From Foresight to Fortitude</CardTitle>
-                    </div>
-                </CardHeader>
-                <CardContent className="text-lg text-foreground/80 max-w-3xl mx-auto space-y-4 text-center">
-                    <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
-                    <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
-                    <p className="italic text-sm text-muted-foreground">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
-                </CardContent>
+              <CardHeader className="text-center">
+                  <div className="flex items-center gap-3 justify-center">
+                      <ForesightIcon className="h-12 w-12" />
+                      <CardTitle className="font-headline text-3xl">From Foresight to Fortitude</CardTitle>
+                  </div>
+              </CardHeader>
+              <CardContent className="text-lg text-foreground/80 max-w-3xl mx-auto space-y-4 text-center">
+                  <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
+                  <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
+                  <p className="italic text-sm text-muted-foreground">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
+              </CardContent>
             </Card>
 
             <AnimatePresence>
@@ -626,7 +626,7 @@ export default function ReadingPage() {
                               >
                               <div className={cn(
                                   "flex items-center justify-center h-6 w-6 rounded-md border mt-1 shrink-0",
-                                  field.value ? "bg-primary border-primary-foreground" : "bg-card border-border"
+                                  field.value ? "bg-primary border-primary" : "bg-card border-border"
                               )}>
                               {field.value && <Check className="h-4 w-4 text-primary-foreground"/>}
                               </div>
@@ -792,7 +792,7 @@ export default function ReadingPage() {
                         </motion.div>
                     )}
                      {allAnswered && !error &&(
-                        <motion.div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
+                        <motion..div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
                             <GlowingCard className="text-center">
                                 <CardHeader className="items-center">
                                     <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
@@ -826,4 +826,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
     
