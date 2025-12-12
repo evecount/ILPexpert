@@ -791,7 +791,7 @@ export default function ReadingPage() {
                         <motion.div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
                             <GlowingCard className="text-center">
                                 <CardHeader className="items-center">
-                                    <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4"/>
+                                    <ForesightIcon className="w-16 h-16 text-accent mx-auto mb-4"/>
                                     <CardTitle className="font-headline text-4xl">Ready for Your Reading?</CardTitle>
                                     <CardDescription className="text-xl">All the threads have been gathered. Your personalized report is just a click away.</CardDescription>
                                 </CardHeader>
@@ -822,6 +822,8 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
 
     
 
