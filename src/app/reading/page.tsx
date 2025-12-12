@@ -531,7 +531,7 @@ export default function ReadingPage() {
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto">
-             <GlowingCard>
+            <GlowingCard>
                 <div className="text-center p-8">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-white">Your Daily Reading</h1>
@@ -554,7 +554,7 @@ export default function ReadingPage() {
                 <Card className="max-w-2xl mx-auto bg-card/70">
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
-                        <CardDescription className="text-lg">Enter your email to receive a copy of this reading and optionally consent to a complimentary, no-obligation financial consultation.</CardDescription>
+                        <CardDescription className="text-lg">Enter your email to receive a copy of this reading.</CardDescription>
                     </CardHeader>
                     <CardContent>
                     <Form {...subForm}>
@@ -793,5 +793,3 @@ export default function ReadingPage() {
     </>
   );
 }
-
-    

@@ -133,15 +133,13 @@ After you have written the complete palm reading story, append the following sec
 ---
 **From Foresight to Fortitude: Securing Your Future**
 
-Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of **foresight**—a tool for entertainment and self-reflection to inspire you on your path.
+Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of **foresight**—a tool for entertainment and self-reflection that we hope inspires you on your path.
 
-However, building the future you envision requires **fortitude**—the strength and wisdom to make sound, real-world choices. While a palm reading offers a magical perspective, a financial plan provides a practical one.
+However, building the future you envision requires **fortitude**—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.
 
-This reading is sponsored by professional financial consultants who believe that a secure future is the foundation for a fulfilling life.
+This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.
 
-**A financial consultant is not a fortune teller.** Their advice is based on expertise, data, and proven strategies—not mysticism. They are here to provide accuracy and help you build a reliable plan to achieve your goals.
-
-If you choose to save this report to your email, you will also have the option for a complimentary consultation to bridge the gap between your aspirations and a concrete financial strategy.
+If you choose to save this report, you will also have the option for a complimentary consultation to bridge the gap between your aspirations and a concrete financial strategy.
 </div>
 ---`,
 });
@@ -149,5 +147,3 @@ If you choose to save this report to your email, you will also have the option f
     return output!;
   }
 );
-
-    
