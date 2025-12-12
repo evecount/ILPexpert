@@ -108,24 +108,24 @@ const AnimatedWords = () => {
     const words = ["Fortune", "Foresight", "Fortitude"];
     
     return (
-        <div className="relative w-48 h-48 flex items-center justify-center">
-             <ForesightIcon className="h-24 w-24" />
+        <div className="relative w-64 h-64 flex items-center justify-center">
+             <ForesightIcon className="h-32 w-32" />
              {words.map((word, i) => (
                 <motion.div
                     key={word}
-                    className="absolute font-headline text-lg"
+                    className="absolute font-headline text-xl"
                     initial={{ opacity: 0, x: 0, y: 0 }}
                     animate={{
                         opacity: [0, 1, 1, 0, 0],
-                        x: [0, (i - 1) * 80, (i - 1.5) * 50, (i - 1) * -80, 0],
-                        y: [0, (i - 1.5) * -70, (i - 1) * 60, (i - 1.5) * 50, 0],
+                        x: [0, (i - 1) * 110, (i - 1.5) * 70, (i - 1) * -110, 0],
+                        y: [0, (i - 1.5) * -90, (i - 1) * 80, (i - 1.5) * 70, 0],
                     }}
                     transition={{
-                        duration: 8,
+                        duration: 9,
                         ease: "easeInOut",
                         repeat: Infinity,
                         repeatType: "loop",
-                        delay: i * 2,
+                        delay: i * 3,
                     }}
                 >
                     {word}
@@ -483,6 +483,65 @@ export default function ReadingPage() {
   const allAnswered = form.formState.isValid && currentStepIndex === steps.length;
   const processedReport = useMemo(() => fullReport ? parseMarkdown(fullReport, form.getValues('readingFocus')) : '', [fullReport, form]);
 
+  const renderFormStep = (step: ReadingStep) => {
+    if (!step) return null;
+    const config = stepConfig[step];
+    const field = config.field;
+    let options: { value: string; label: string; icon?: React.ElementType }[] = [];
+  
+    switch (field) {
+      case 'astrologicalSign': options = astrologicalSigns.map(s => ({ value: s, label: s })); break;
+      case 'birthYearSign': options = birthYearSignOptions; break;
+      case 'gender': options = genders.map(s => ({ value: s, label: s })); break;
+      case 'dependents': options = dependentsOptions.map(s => ({ value: s, label: s })); break;
+      case 'lifeStage': options = lifeStageOptions.map(s => ({ value: s, label: s })); break;
+      case 'financialPath': options = financialPathOptions.map(s => ({ value: s, label: s })); break;
+      case 'financialStyle': options = financialStyleOptions.map(s => ({ value: s, label: s })); break;
+      case 'religion': options = religions.map(s => ({ value: s, label: s })); break;
+      case 'readingFocus': options = readingFocusOptions; break;
+    }
+  
+    return (
+      <Card className="w-full max-w-lg mx-auto">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <config.icon className="w-6 h-6 text-primary" />
+            <CardTitle className="font-headline text-3xl">{config.title}</CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <FormField
+            control={form.control}
+            name={field}
+            render={({ field: formField }) => (
+              <FormItem>
+                <Select onValueChange={(value) => handleValueChange(field, value)} defaultValue={formField.value}>
+                  <FormControl>
+                    <SelectTrigger className="w-full text-lg py-7">
+                      <SelectValue placeholder="Select an option..." />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {options.map((option) => (
+                      <SelectItem key={option.value} value={option.value} className="text-lg">
+                        <div className="flex items-center gap-2">
+                          {option.icon && <option.icon className="w-4 h-4" />}
+                          {option.label}
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </CardContent>
+      </Card>
+    );
+  };
+  
+
   const renderContent = () => {
     switch (view) {
       case 'loading':
@@ -514,19 +573,19 @@ export default function ReadingPage() {
                     <Button onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground"><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
                 </div>
             </GlowingCard>
-
-            <Card className="bg-primary/10 border-primary/20 text-center">
-              <CardHeader>
-                <div className="flex items-center gap-3 justify-center">
-                  <ForesightIcon className="h-12 w-12" />
-                  <CardTitle className="font-headline text-3xl">From Foresight to Fortitude</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="text-lg text-foreground/80 max-w-3xl mx-auto space-y-4">
-                  <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
-                  <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
-                  <p className="italic text-sm text-muted-foreground">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
-              </CardContent>
+            
+            <Card className="bg-primary/10 border-primary/20">
+                <CardHeader className="text-center">
+                    <div className="flex items-center gap-3 justify-center">
+                        <ForesightIcon className="h-12 w-12" />
+                        <CardTitle className="font-headline text-3xl">From Foresight to Fortitude</CardTitle>
+                    </div>
+                </CardHeader>
+                <CardContent className="text-lg text-foreground/80 max-w-3xl mx-auto space-y-4 text-center">
+                    <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
+                    <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
+                    <p className="italic text-sm text-muted-foreground">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
+                </CardContent>
             </Card>
 
             <AnimatePresence>
@@ -798,3 +857,5 @@ export default function ReadingPage() {
     </>
   );
 }
+
+    
