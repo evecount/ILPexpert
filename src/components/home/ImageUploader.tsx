@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState, useRef, type DragEvent } from 'react';
@@ -205,11 +204,11 @@ export default function ImageUploader() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
         >
+          <div className="text-center mb-8">
+            <h3 className="font-headline text-3xl font-bold mb-2">Get your palm read now</h3>
+            <p className="text-muted-foreground text-lg">First, choose which hand reveals your story.</p>
+          </div>
           <div className="p-0 md:p-8">
-            <div className="text-center mb-8">
-              <h3 className="font-headline text-2xl md:text-3xl font-bold mb-2">First, which hand reveals your story?</h3>
-              <p className="text-muted-foreground text-lg">Your choice determines the focus of your reading.</p>
-            </div>
             <RadioGroup
               onValueChange={(value: 'Left' | 'Right') => setSelectedHand(value)}
               value={selectedHand || ''}
@@ -349,5 +348,3 @@ export default function ImageUploader() {
     </div>
   );
 }
-
-    
