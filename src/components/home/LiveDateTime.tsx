@@ -27,10 +27,10 @@ const LiveDateTime = () => {
 
   return (
     <div className="font-display text-center mb-4 text-accent">
-      <h1 className="text-5xl md:text-7xl">
+      <div className="text-xl">
         {dateString}
-      </h1>
-      <div className="text-3xl md:text-5xl mt-2">
+      </div>
+      <div className="text-lg mt-2">
         {timeString}
       </div>
     </div>
