@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -279,7 +280,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                             Continuing your reflection on <strong className="text-accent">{selectedPassage.title}</strong>
                         </div>
                     </CardHeader>
-                    <CardContent className="space-y-6 max-h-[50vh] overflow-y-auto p-4">
+                    <CardContent className="space-y-6 p-4">
                         {conversationHistory.map((turn, index) => (
                             <div key={index} className={cn("group flex items-start gap-2", turn.role === 'user' ? 'justify-end' : 'justify-start')}>
                                 {turn.role === 'model' && <GeminiIcon className="h-6 w-6 text-primary shrink-0 mt-1" />}
