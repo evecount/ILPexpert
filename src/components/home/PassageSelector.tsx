@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -661,6 +662,85 @@ const passages = [
         book: 'Revelation',
         verse: '‘He will wipe every tear from their eyes. There will be no more death’ or mourning or crying or pain...',
         fullText: '‘He will wipe every tear from their eyes. There will be no more death’ or mourning or crying or pain, for the old order of things has passed away.',
+    },
+    // Family Names
+    {
+        id: 'isaac-genesis-21-6',
+        title: 'For Isaac (Laughter)',
+        book: 'Genesis',
+        verse: 'God has brought me laughter, and everyone who hears about this will laugh with me.',
+        fullText: 'Sarah said, “God has brought me laughter, and everyone who hears about this will laugh with me.”',
+    },
+    {
+        id: 'david-psalm-18-2',
+        title: 'For David (Beloved)',
+        book: 'Psalms',
+        verse: 'The Lord is my rock, my fortress and my deliverer; my God is my rock, in whom I take refuge.',
+        fullText: 'The Lord is my rock, my fortress and my deliverer; my God is my rock, in whom I take refuge, my shield and the horn of my salvation, my stronghold.',
+    },
+    {
+        id: 'john-1-5',
+        title: 'For John (Graced by God)',
+        book: 'John',
+        verse: 'The light shines in the darkness, and the darkness has not overcome it.',
+        fullText: 'The light shines in the darkness, and the darkness has not overcome it.',
+    },
+    {
+        id: 'sarah-genesis-17-16',
+        title: 'For Sarah (Princess)',
+        book: 'Genesis',
+        verse: 'I will bless her so that she will be the mother of nations; kings of peoples will come from her.',
+        fullText: 'And God said to Abraham, "As for Sarai your wife, you are no longer to call her Sarai; her name will be Sarah. I will bless her and will surely give you a son by her. I will bless her so that she will be the mother of nations; kings of peoples will come from her."',
+    },
+    {
+        id: 'benjamin-deuteronomy-33-12',
+        title: 'For Benjamin (Son of My Right Hand)',
+        book: 'Deuteronomy',
+        verse: 'Let the beloved of the Lord rest secure in Him, for He shields him all day long, and the one the Lord loves rests between His shoulders.',
+        fullText: 'About Benjamin he said: "Let the beloved of the Lord rest secure in Him, for He shields him all day long, and the one the Lord loves rests between His shoulders."',
+    },
+    {
+        id: 'christopher-galatians-6-2',
+        title: 'For Christopher (Christ-bearer)',
+        book: 'Galatians',
+        verse: 'Carry each other’s burdens, and in this way you will fulfill the law of Christ.',
+        fullText: 'Carry each other’s burdens, and in this way you will fulfill the law of Christ.',
+    },
+    // Thematic Names
+    {
+        id: 'amanda-1-john-3-1',
+        title: 'For Amanda (Worthy of Love)',
+        book: '1 John',
+        verse: 'See what great love the Father has lavished on us, that we should be called children of God!',
+        fullText: 'See what great love the Father has lavished on us, that we should be called children of God! And that is what we are! The reason the world does not know us is that it did not know Him.',
+    },
+    {
+        id: 'kristel-psalm-51-10',
+        title: 'For Kristel (Crystal/Pure)',
+        book: 'Psalms',
+        verse: 'Create in me a pure heart, O God, and renew a steadfast spirit within me.',
+        fullText: 'Create in me a pure heart, O God, and renew a steadfast spirit within me. Do not cast me from your presence or take your Holy Spirit from me. Restore to me the joy of your salvation and grant me a willing spirit, to sustain me.',
+    },
+    {
+        id: 'brandon-ephesians-6-10',
+        title: 'For Brandon (Prince/Chieftain)',
+        book: 'Ephesians',
+        verse: 'Finally, be strong in the Lord and in His mighty power.',
+        fullText: 'Finally, be strong in the Lord and in His mighty power. Put on the full armor of God, so that you can take your stand against the devil’s schemes.',
+    },
+    {
+        id: 'gwen-ephesians-1-3',
+        title: 'For Gwen (Blessed)',
+        book: 'Ephesians',
+        verse: 'Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.',
+        fullText: 'Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.',
+    },
+    {
+        id: 'chelsea-psalm-40-2',
+        title: 'For Chelsea (Safe Harbor)',
+        book: 'Psalms',
+        verse: 'He lifted me out of the slimy pit, out of the mud and mire; He set my feet on a rock and gave me a firm place to stand.',
+        fullText: 'He lifted me out of the slimy pit, out of the mud and mire; He set my feet on a rock and gave me a firm place to stand. He put a new song in my mouth, a hymn of praise to our God.',
     }
 ];
 
@@ -808,3 +888,5 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
+
+    
