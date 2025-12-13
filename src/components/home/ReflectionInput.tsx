@@ -122,13 +122,13 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
                     <CardHeader className="text-center">
                         <CardTitle className="font-headline text-3xl">What is on your heart today?</CardTitle>
-                        <CardDescription className="text-xl">
+                        <div className="text-muted-foreground text-xl">
                             With <TooltipProvider><Tooltip><TooltipTrigger>
                                 <strong className="text-accent cursor-pointer underline decoration-dotted">
                                     {selectedPassage.title}
                                 </strong>
                             </TooltipTrigger><TooltipContent className="max-w-xs text-base">{selectedPassage.fullText}</TooltipContent></Tooltip></TooltipProvider> in mind, share your thoughts. This is a private space.
-                        </CardDescription>
+                        </div>
                     </CardHeader>
                     <CardContent>
                         <Textarea
