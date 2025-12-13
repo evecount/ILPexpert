@@ -18,7 +18,7 @@ export default function AboutPage() {
             <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-6 text-lg">
               
               <div>
-                <h3>A Personal Gift, A Powerful Framework</h3>
+                <h3 className="font-bold">A Personal Gift, A Powerful Framework</h3>
                 <p>
                   At its heart, this application was created as a private, personal gift from a loving child to their mother. It is designed to be a quiet, contemplative, and deeply personal space for spiritual reflection—a modern-day journal where one can articulate thoughts and receive a compassionate, AI-generated reflection in return.
                 </p>
@@ -28,14 +28,14 @@ export default function AboutPage() {
               </div>
 
               <div>
-                <h3>From Mysticism to Contemplation</h3>
+                <h3 className="font-bold">From Mysticism to Contemplation</h3>
                 <p>
                   The core mechanics were adapted and its heart was changed for this personal version. Instead of analyzing an image, the journey here begins with scripture and a simple question: "What is on your heart today?" The AI's role was transformed from a witty analyst into a compassionate, wise listener. Its purpose is not to predict, but to reflect, comfort, and offer words of gentle encouragement.
                 </p>
               </div>
 
               <div>
-                <h3>A Sacred, Private Space</h3>
+                <h3 className="font-bold">A Sacred, Private Space</h3>
                 <p>
                   This public-facing version of the application is built with the absolute highest commitment to privacy. All data is handled temporarily and is not stored on our servers. There is no commercial aspect or lead generation. Its sole purpose is to serve the user in their moment of reflection. For more details, please see our <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>.
                 </p>
