@@ -168,7 +168,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                                 <strong className="text-accent cursor-pointer underline decoration-dotted">
                                     {selectedPassage.title}
                                 </strong>
-                            </TooltipTrigger><TooltipContent className="max-w-xs text-base"><p>{selectedPassage.fullText}</p></TooltipContent></Tooltip></TooltipProvider> in mind, share your thoughts. This is a private space.
+                            </TooltipTrigger><TooltipContent className="max-w-xs text-base">{selectedPassage.fullText}</TooltipContent></Tooltip></TooltipProvider> in mind, share your thoughts. This is a private space.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -234,5 +234,4 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
-
     
