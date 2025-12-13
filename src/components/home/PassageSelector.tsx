@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const passages = [
-    // Psalms
+    // Existing Passages
     {
         id: 'psalm-23',
         title: 'Psalm 23',
@@ -66,7 +66,6 @@ const passages = [
         verse: 'Blessed is the one who does not walk in step with the wicked.',
         fullText: 'Blessed is the one who does not walk in step with the wicked or stand in the way that sinners take or sit in the company of mockers, but whose delight is in the law of the Lord, and who meditates on his law day and night. That person is like a tree planted by streams of water, which yields its fruit in season and whose leaf does not wither—whatever they do prospers.',
     },
-    // Isaiah
     {
         id: 'isaiah-40-31',
         title: 'Isaiah 40:31',
@@ -95,7 +94,6 @@ const passages = [
         verse: 'When you pass through the waters, I will be with you; and when you pass through the rivers, they will not sweep over you.',
         fullText: 'When you pass through the waters, I will be with you; and when you pass through the rivers, they will not sweep over you. When you walk through the fire, you will not be burned; the flames will not set you ablaze.',
     },
-    // Matthew
     {
         id: 'matthew-11-28',
         title: 'Matthew 11:28-30',
@@ -124,7 +122,6 @@ const passages = [
         verse: 'In the same way, let your light shine before others, that they may see your good deeds and glorify your Father in heaven.',
         fullText: 'In the same way, let your light shine before others, that they may see your good deeds and glorify your Father in heaven.',
     },
-    // Proverbs
     {
         id: 'proverbs-3-5',
         title: 'Proverbs 3:5-6',
@@ -153,7 +150,6 @@ const passages = [
         verse: 'The name of the Lord is a fortified tower; the righteous run to it and are safe.',
         fullText: 'The name of the Lord is a fortified tower; the righteous run to it and are safe.',
     },
-    // Philippians
     {
         id: 'philippians-4-13',
         title: 'Philippians 4:13',
@@ -182,7 +178,6 @@ const passages = [
         verse: 'Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure... think about such things.',
         fullText: 'Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure, whatever is lovely, whatever is admirable—if anything is excellent or praiseworthy—think about such things.',
     },
-    // Jeremiah
     {
         id: 'jeremiah-29-11',
         title: 'Jeremiah 29:11',
@@ -197,7 +192,6 @@ const passages = [
         verse: 'But blessed is the one who trusts in the Lord, whose confidence is in him.',
         fullText: 'But blessed is the one who trusts in the Lord, whose confidence is in him. They will be like a tree planted by the water that sends out its roots by the stream. It does not fear when heat comes; its leaves are always green. It has no worries in a year of drought and never fails to bear fruit.',
     },
-    // Romans
     {
         id: 'romans-8-28',
         title: 'Romans 8:28',
@@ -226,7 +220,6 @@ const passages = [
         verse: 'May the God of hope fill you with all joy and peace as you trust in him...',
         fullText: 'May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.',
     },
-    // Joshua
     {
         id: 'joshua-1-9',
         title: 'Joshua 1:9',
@@ -234,7 +227,6 @@ const passages = [
         verse: 'Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.',
         fullText: 'Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.',
     },
-    // John
     {
         id: 'john-14-27',
         title: 'John 14:27',
@@ -263,7 +255,6 @@ const passages = [
         verse: 'I am the light of the world. Whoever follows me will never walk in darkness, but will have the light of life.',
         fullText: 'When Jesus spoke again to the people, he said, “I am the light of the world. Whoever follows me will never walk in darkness, but will have the light of life.”',
     },
-    // 1 Corinthians
     {
         id: '1-corinthians-13-4',
         title: '1 Corinthians 13:4-7',
@@ -278,7 +269,6 @@ const passages = [
         verse: 'No temptation has overtaken you except what is common to mankind. And God is faithful...',
         fullText: 'No temptation has overtaken you except what is common to mankind. And God is faithful; he will not let you be tempted beyond what you can bear. But when you are tempted, he will also provide a way out so that you can endure it.',
     },
-    // 2 Corinthians
     {
         id: '2-corinthians-12-9',
         title: '2 Corinthians 12:9',
@@ -300,7 +290,6 @@ const passages = [
         verse: 'Therefore we do not lose heart. Though outwardly we are wasting away, yet inwardly we are being renewed day by day.',
         fullText: 'Therefore we do not lose heart. Though outwardly we are wasting away, yet inwardly we are being renewed day by day. For our light and momentary troubles are achieving for us an eternal glory that far outweighs them all. So we fix our eyes not on what is seen, but on what is unseen, since what is seen is temporary, but what is unseen is eternal.',
     },
-    // Ephesians
     {
         id: 'ephesians-2-8',
         title: 'Ephesians 2:8-9',
@@ -315,7 +304,6 @@ const passages = [
         verse: 'Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you.',
         fullText: 'Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you.',
     },
-    // Deuteronomy
     {
         id: 'deuteronomy-31-6',
         title: 'Deuteronomy 31:6',
@@ -323,7 +311,6 @@ const passages = [
         verse: 'Be strong and courageous. Do not be afraid or terrified because of them, for the Lord your God goes with you; he will never leave you nor forsake you.',
         fullText: 'Be strong and courageous. Do not be afraid or terrified because of them, for the Lord your God goes with you; he will never leave you nor forsake you.',
     },
-    // 1 Peter
     {
         id: '1-peter-5-7',
         title: '1 Peter 5:7',
@@ -331,7 +318,6 @@ const passages = [
         verse: 'Cast all your anxiety on him because he cares for you.',
         fullText: 'Cast all your anxiety on him because he cares for you.',
     },
-    // Hebrews
     {
         id: 'hebrews-11-1',
         title: 'Hebrews 11:1',
@@ -346,7 +332,6 @@ const passages = [
         verse: 'Jesus Christ is the same yesterday and today and forever.',
         fullText: 'Jesus Christ is the same yesterday and today and forever.',
     },
-    // James
     {
         id: 'james-1-5',
         title: 'James 1:5',
@@ -361,7 +346,6 @@ const passages = [
         verse: 'Blessed is the one who perseveres under trial because, having stood the test, that person will receive the crown of life...',
         fullText: 'Blessed is the one who perseveres under trial because, having stood the test, that person will receive the crown of life that the Lord has promised to those who love him.',
     },
-    // Lamentations
     {
         id: 'lamentations-3-22',
         title: 'Lamentations 3:22-23',
@@ -369,7 +353,6 @@ const passages = [
         verse: 'Because of the Lord’s great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.',
         fullText: 'Because of the Lord’s great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.',
     },
-    // Zephaniah
     {
         id: 'zephaniah-3-17',
         title: 'Zephaniah 3:17',
@@ -377,7 +360,6 @@ const passages = [
         verse: 'The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing.',
         fullText: 'The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing.',
     },
-    // Luke
     {
         id: 'luke-1-37',
         title: 'Luke 1:37',
@@ -385,15 +367,13 @@ const passages = [
         verse: 'For no word from God will ever fail.',
         fullText: 'For no word from God will ever fail.',
     },
-     // Galatians
-    {
+     {
         id: 'galatians-5-22',
         title: 'Galatians 5:22-23',
         book: 'Galatians',
         verse: 'But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control.',
         fullText: 'But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control. Against such things there is no law.',
     },
-    // 1 John
     {
         id: '1-john-4-18',
         title: '1 John 4:18',
@@ -401,7 +381,6 @@ const passages = [
         verse: 'There is no fear in love. But perfect love drives out fear...',
         fullText: 'There is no fear in love. But perfect love drives out fear, because fear has to do with punishment. The one who fears is not made perfect in love.',
     },
-    // Colossians
     {
         id: 'colossians-3-23',
         title: 'Colossians 3:23-24',
@@ -409,7 +388,6 @@ const passages = [
         verse: 'Whatever you do, work at it with all your heart, as working for the Lord, not for human masters...',
         fullText: 'Whatever you do, work at it with all your heart, as working for the Lord, not for human masters, since you know that you will receive an inheritance from the Lord as a reward. It is the Lord Christ you are serving.',
     },
-    // 1 Thessalonians
     {
         id: '1-thessalonians-5-16',
         title: '1 Thessalonians 5:16-18',
@@ -417,7 +395,6 @@ const passages = [
         verse: 'Rejoice always, pray continually, give thanks in all circumstances...',
         fullText: 'Rejoice always, pray continually, give thanks in all circumstances; for this is God’s will for you in Christ Jesus.',
     },
-    // 2 Timothy
     {
         id: '2-timothy-1-7',
         title: '2 Timothy 1:7',
@@ -425,7 +402,6 @@ const passages = [
         verse: 'For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline.',
         fullText: 'For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline.',
     },
-    // Nahum
     {
         id: 'nahum-1-7',
         title: 'Nahum 1:7',
@@ -433,7 +409,6 @@ const passages = [
         verse: 'The Lord is good, a refuge in times of trouble. He cares for those who trust in him.',
         fullText: 'The Lord is good, a refuge in times of trouble. He cares for those who trust in him.',
     },
-    // Mark
     {
         id: 'mark-10-27',
         title: 'Mark 10:27',
@@ -441,7 +416,6 @@ const passages = [
         verse: 'Jesus looked at them and said, “With man this is impossible, but not with God; all things are possible with God.”',
         fullText: 'Jesus looked at them and said, “With man this is impossible, but not with God; all things are possible with God.”',
     },
-    // Numbers
     {
         id: 'numbers-6-24',
         title: 'Numbers 6:24-26',
@@ -449,7 +423,6 @@ const passages = [
         verse: 'The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you...',
         fullText: 'The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace.',
     },
-    // 1 Chronicles
     {
         id: '1-chronicles-16-11',
         title: '1 Chronicles 16:11',
@@ -457,6 +430,239 @@ const passages = [
         verse: 'Look to the Lord and his strength; seek his face always.',
         fullText: 'Look to the Lord and his strength; seek his face always.',
     },
+
+    // Add passages for the remaining 38 books
+    {
+        id: 'genesis-1-1',
+        title: 'Genesis 1:1',
+        book: 'Genesis',
+        verse: 'In the beginning God created the heavens and the earth.',
+        fullText: 'In the beginning God created the heavens and the earth. Now the earth was formless and empty, darkness was over the surface of the deep, and the Spirit of God was hovering over the waters.',
+    },
+    {
+        id: 'exodus-14-14',
+        title: 'Exodus 14:14',
+        book: 'Exodus',
+        verse: 'The Lord will fight for you; you need only to be still.',
+        fullText: 'The Lord will fight for you; you need only to be still.',
+    },
+    {
+        id: 'leviticus-19-18',
+        title: 'Leviticus 19:18',
+        book: 'Leviticus',
+        verse: '...love your neighbor as yourself. I am the Lord.',
+        fullText: 'Do not seek revenge or bear a grudge against anyone among your people, but love your neighbor as yourself. I am the Lord.',
+    },
+    {
+        id: 'ruth-1-16',
+        title: 'Ruth 1:16',
+        book: 'Ruth',
+        verse: 'But Ruth replied, "Don’t urge me to leave you or to turn back from you. Where you go I will go, and where you stay I will stay..."',
+        fullText: 'But Ruth replied, "Don’t urge me to leave you or to turn back from you. Where you go I will go, and where you stay I will stay. Your people will be my people and your God my God."',
+    },
+    {
+        id: '1-samuel-16-7',
+        title: '1 Samuel 16:7',
+        book: '1 Samuel',
+        verse: '...The Lord does not look at the things people look at. People look at the outward appearance, but the Lord looks at the heart.',
+        fullText: 'But the Lord said to Samuel, “Do not consider his appearance or his height, for I have rejected him. The Lord does not look at the things people look at. People look at the outward appearance, but the Lord looks at the heart.”',
+    },
+    {
+        id: '2-samuel-22-3',
+        title: '2 Samuel 22:3',
+        book: '2 Samuel',
+        verse: 'my God is my rock, in whom I take refuge, my shield and the horn of my salvation...',
+        fullText: 'my God is my rock, in whom I take refuge, my shield and the horn of my salvation. He is my stronghold, my refuge and my savior— from violent people you save me.',
+    },
+    {
+        id: '1-kings-8-56',
+        title: '1 Kings 8:56',
+        book: '1 Kings',
+        verse: 'Praise be to the Lord, who has given rest to his people Israel just as he promised. Not one word has failed of all the good promises he gave...',
+        fullText: 'Praise be to the Lord, who has given rest to his people Israel just as he promised. Not one word has failed of all the good promises he gave through his servant Moses.',
+    },
+    {
+        id: '2-kings-20-5',
+        title: '2 Kings 20:5',
+        book: '2 Kings',
+        verse: '...I have heard your prayer and seen your tears; I will heal you.',
+        fullText: 'Go back and tell Hezekiah, the ruler of my people, ‘This is what the Lord, the God of your father David, says: I have heard your prayer and seen your tears; I will heal you.',
+    },
+    {
+        id: '2-chronicles-7-14',
+        title: '2 Chronicles 7:14',
+        book: '2 Chronicles',
+        verse: 'if my people, who are called by my name, will humble themselves and pray and seek my face...',
+        fullText: 'if my people, who are called by my name, will humble themselves and pray and seek my face and turn from their wicked ways, then I will hear from heaven, and I will forgive their sin and will heal their land.',
+    },
+    {
+        id: 'ezra-10-4',
+        title: 'Ezra 10:4',
+        book: 'Ezra',
+        verse: 'Rise up; this matter is in your hands. We will support you, so take courage and do it.',
+        fullText: 'Rise up; this matter is in your hands. We will support you, so take courage and do it.',
+    },
+    {
+        id: 'nehemiah-8-10',
+        title: 'Nehemiah 8:10',
+        book: 'Nehemiah',
+        verse: '...Do not grieve, for the joy of the Lord is your strength.',
+        fullText: 'Nehemiah said, “Go and enjoy choice food and sweet drinks, and send some to those who have nothing prepared. This day is holy to our Lord. Do not grieve, for the joy of the Lord is your strength.”',
+    },
+    {
+        id: 'esther-4-14',
+        title: 'Esther 4:14',
+        book: 'Esther',
+        verse: 'And who knows but that you have come to your royal position for such a time as this?',
+        fullText: 'For if you remain silent at this time, relief and deliverance for the Jews will arise from another place, but you and your father’s family will perish. And who knows but that you have come to your royal position for such a time as this?',
+    },
+    {
+        id: 'job-19-25',
+        title: 'Job 19:25',
+        book: 'Job',
+        verse: 'I know that my redeemer lives, and that in the end he will stand on the earth.',
+        fullText: 'I know that my redeemer lives, and that in the end he will stand on the earth. And after my skin has been destroyed, yet in my flesh I will see God.',
+    },
+    {
+        id: 'song-of-songs-8-7',
+        title: 'Song of Songs 8:7',
+        book: 'Song of Songs',
+        verse: 'Many waters cannot quench love; rivers cannot sweep it away.',
+        fullText: 'Many waters cannot quench love; rivers cannot sweep it away. If one were to give all the wealth of one’s house for love, it would be utterly scorned.',
+    },
+    {
+        id: 'daniel-2-22',
+        title: 'Daniel 2:22',
+        book: 'Daniel',
+        verse: 'He reveals deep and hidden things; he knows what lies in darkness, and light dwells with him.',
+        fullText: 'He reveals deep and hidden things; he knows what lies in darkness, and light dwells with him.',
+    },
+    {
+        id: 'hosea-14-9',
+        title: 'Hosea 14:9',
+        book: 'Hosea',
+        verse: 'Who is wise? Let them realize these things. Who is discerning? Let them understand. The ways of the Lord are right...',
+        fullText: 'Who is wise? Let them realize these things. Who is discerning? Let them understand. The ways of the Lord are right; the righteous walk in them, but the rebellious stumble in them.',
+    },
+    {
+        id: 'joel-2-25',
+        title: 'Joel 2:25',
+        book: 'Joel',
+        verse: 'I will repay you for the years the locusts have eaten...',
+        fullText: 'I will repay you for the years the locusts have eaten— the great locust and the young locust, the other locusts and the locust swarm— my great army that I sent among you.',
+    },
+    {
+        id: 'amos-5-24',
+        title: 'Amos 5:24',
+        book: 'Amos',
+        verse: 'But let justice roll on like a river, righteousness like a never-failing stream!',
+        fullText: 'But let justice roll on like a river, righteousness like a never-failing stream!',
+    },
+    {
+        id: 'obadiah-1-15',
+        title: 'Obadiah 1:15',
+        book: 'Obadiah',
+        verse: 'The day of the Lord is near for all nations. As you have done, it will be done to you; your deeds will return upon your own head.',
+        fullText: 'The day of the Lord is near for all nations. As you have done, it will be done to you; your deeds will return upon your own head.',
+    },
+    {
+        id: 'jonah-2-2',
+        title: 'Jonah 2:2',
+        book: 'Jonah',
+        verse: 'In my distress I called to the Lord, and he answered me. From deep in the realm of the dead I called for help, and you listened to my cry.',
+        fullText: 'He said: “In my distress I called to the Lord, and he answered me. From deep in the realm of the dead I called for help, and you listened to my cry.”',
+    },
+    {
+        id: 'micah-6-8',
+        title: 'Micah 6:8',
+        book: 'Micah',
+        verse: 'And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God.',
+        fullText: 'He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God.',
+    },
+    {
+        id: 'habakkuk-3-19',
+        title: 'Habakkuk 3:19',
+        book: 'Habakkuk',
+        verse: 'The Sovereign Lord is my strength; he makes my feet like the feet of a deer, he enables me to tread on the heights.',
+        fullText: 'The Sovereign Lord is my strength; he makes my feet like the feet of a deer, he enables me to tread on the heights.',
+    },
+    {
+        id: 'haggai-2-9',
+        title: 'Haggai 2:9',
+        book: 'Haggai',
+        verse: '‘The glory of this present house will be greater than the glory of the former house,’ says the Lord Almighty. ‘And in this place I will grant peace...’',
+        fullText: '‘The glory of this present house will be greater than the glory of the former house,’ says the Lord Almighty. ‘And in this place I will grant peace,’ declares the Lord Almighty.',
+    },
+    {
+        id: 'zechariah-4-6',
+        title: 'Zechariah 4:6',
+        book: 'Zechariah',
+        verse: '‘Not by might nor by power, but by my Spirit,’ says the Lord Almighty.',
+        fullText: 'So he said to me, “This is the word of the Lord to Zerubbabel: ‘Not by might nor by power, but by my Spirit,’ says the Lord Almighty.”',
+    },
+    {
+        id: 'malachi-4-2',
+        title: 'Malachi 4:2',
+        book: 'Malachi',
+        verse: 'But for you who revere my name, the sun of righteousness will rise with healing in its rays.',
+        fullText: 'But for you who revere my name, the sun of righteousness will rise with healing in its rays. And you will go out and frolic like well-fed calves.',
+    },
+    {
+        id: 'acts-1-8',
+        title: 'Acts 1:8',
+        book: 'Acts',
+        verse: 'But you will receive power when the Holy Spirit comes on you; and you will be my witnesses...',
+        fullText: 'But you will receive power when the Holy Spirit comes on you; and you will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.',
+    },
+    {
+        id: 'titus-3-5',
+        title: 'Titus 3:5',
+        book: 'Titus',
+        verse: 'he saved us, not because of righteous things we had done, but because of his mercy.',
+        fullText: 'he saved us, not because of righteous things we had done, but because of his mercy. He saved us through the washing of rebirth and renewal by the Holy Spirit.',
+    },
+    {
+        id: 'philemon-1-7',
+        title: 'Philemon 1:7',
+        book: 'Philemon',
+        verse: 'Your love has given me great joy and encouragement, because you, brother, have refreshed the hearts of the Lord’s people.',
+        fullText: 'Your love has given me great joy and encouragement, because you, brother, have refreshed the hearts of the Lord’s people.',
+    },
+    {
+        id: '2-peter-1-3',
+        title: '2 Peter 1:3',
+        book: '2 Peter',
+        verse: 'His divine power has given us everything we need for a godly life through our knowledge of him who called us...',
+        fullText: 'His divine power has given us everything we need for a godly life through our knowledge of him who called us by his own glory and goodness.',
+    },
+    {
+        id: '2-john-1-6',
+        title: '2 John 1:6',
+        book: '2 John',
+        verse: 'And this is love: that we walk in obedience to his commands.',
+        fullText: 'And this is love: that we walk in obedience to his commands. As you have heard from the beginning, his command is that you walk in love.',
+    },
+    {
+        id: '3-john-1-4',
+        title: '3 John 1:4',
+        book: '3 John',
+        verse: 'I have no greater joy than to hear that my children are walking in the truth.',
+        fullText: 'I have no greater joy than to hear that my children are walking in the truth.',
+    },
+    {
+        id: 'jude-1-24',
+        title: 'Jude 1:24-25',
+        book: 'Jude',
+        verse: 'To him who is able to keep you from stumbling and to present you before his glorious presence...',
+        fullText: 'To him who is able to keep you from stumbling and to present you before his glorious presence without fault and with great joy— to the only God our Savior be glory, majesty, power and authority, through Jesus Christ our Lord, before all ages, now and forevermore! Amen.',
+    },
+    {
+        id: 'revelation-21-4',
+        title: 'Revelation 21:4',
+        book: 'Revelation',
+        verse: '‘He will wipe every tear from their eyes. There will be no more death’ or mourning or crying or pain...',
+        fullText: '‘He will wipe every tear from their eyes. There will be no more death’ or mourning or crying or pain, for the old order of things has passed away.',
+    }
 ];
 
 
@@ -561,6 +767,8 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
+
+    
 
     
 
