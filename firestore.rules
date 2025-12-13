@@ -25,26 +25,19 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Rules for the 'users' collection
+    // Users can read/write their own top-level user document.
+    // This does NOT grant access to any subcollections.
     match /users/{userId} {
-      // Users can only read and write to their own user document.
-      // This rule does NOT grant access to subcollections.
       allow read, write: if request.auth.uid == userId;
+    }
 
-      // Rules for the 'reflections' sub-collection.
-      // This block governs access to the entire 'reflections' collection for a given user.
-      match /reflections/{reflectionId} {
-        
-        // A user can list and read their own reflections.
-        // These permissions must be on the collection path.
-        allow list, read: if request.auth.uid == userId;
-
-        // A user can create a new reflection if the `userId` in the new data matches their own auth ID.
-        allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
-        
-        // Explicitly deny updates and deletes to maintain an immutable history.
-        allow update, delete: if false;
-      }
+    // Rules for the 'reflections' sub-collection are defined separately for clarity.
+    // This rule allows a user to LIST and READ all documents in their own subcollection,
+    // and CREATE new ones, but not update or delete them.
+    match /users/{userId}/reflections/{reflectionId} {
+      allow list, read: if request.auth.uid == userId;
+      allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
+      allow update, delete: if false;
     }
   }
 }
