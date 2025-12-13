@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { LoaderCircle, Send, AlertTriangle, Feather } from 'lucide-react';
+import { LoaderCircle, Send, AlertTriangle, Feather, Edit } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -25,7 +25,20 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewState, setViewState] = useState<ViewState>('reading');
+  const [showWritePrompt, setShowWritePrompt] = useState(false);
   const { toast } = useToast();
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
+      const isHalfway = scrollTop / (scrollHeight - clientHeight) > 0.4;
+      if (isHalfway && !showWritePrompt) {
+        setShowWritePrompt(true);
+      }
+    }
+  };
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setReflectionText(e.target.value);
@@ -71,36 +84,49 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
   return (
     <div className="w-full max-w-3xl mx-auto flex flex-col items-center space-y-8">
       
-        <motion.div
-            key="psalm-text"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="w-full"
-        >
-            <Card className="bg-transparent border-0 shadow-none">
-                <CardHeader className="text-center">
-                    <CardTitle className="font-headline text-4xl text-primary">{selectedPsalm.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <blockquote className="text-center text-2xl text-foreground/80 leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary">
-                        {selectedPsalm.fullText}
-                    </blockquote>
-                </CardContent>
-            </Card>
-        </motion.div>
-      
       <AnimatePresence mode="wait">
         {viewState === 'reading' && (
              <motion.div
-                key="reveal-button"
+                key="psalm-reading"
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { delay: 0.5 } }}
-                exit={{ opacity: 0 }}
-             >
-                <Button size="lg" onClick={() => setViewState('writing')} className="text-lg">
-                    <Feather className="mr-2" />
-                    Share What's on Your Heart
-                </Button>
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, y: -50 }}
+                className="w-full relative"
+            >
+                <Card className="bg-transparent border-0 shadow-none">
+                    <CardHeader className="text-center">
+                        <CardTitle className="font-headline text-4xl text-primary">{selectedPsalm.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <div 
+                            ref={scrollRef}
+                            onScroll={handleScroll}
+                            className="relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto"
+                        >
+                            <p>{selectedPsalm.fullText}</p>
+
+                             <AnimatePresence>
+                                {showWritePrompt && (
+                                    <motion.div 
+                                        className="sticky bottom-4 right-4 flex justify-end"
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0 }}
+                                    >
+                                        <Button 
+                                            size="lg"
+                                            onClick={() => setViewState('writing')}
+                                            className="shadow-xl"
+                                        >
+                                            <Edit className="mr-2 h-5 w-5" />
+                                            Write a note to God
+                                        </Button>
+                                    </motion.div>
+                                )}
+                             </AnimatePresence>
+                        </div>
+                    </CardContent>
+                </Card>
             </motion.div>
         )}
 
@@ -110,7 +136,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                 className="w-full"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
+                exit={{ opacity: 0, y: -20, transition: { duration: 1, ease: 'easeOut' } }} // Fades out when sending
             >
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
                     <CardHeader className="text-center">
@@ -142,33 +168,30 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
             </motion.div>
         )}
 
-        {(viewState === 'sending' || viewState === 'sent') && (
+        {viewState === 'sending' && (
              <motion.div
                 key="sending-state"
-                initial={{ opacity: 1 }}
-                animate={{ opacity: viewState === 'sending' ? 1 : 0, y: viewState === 'sending' ? 0 : -50 }}
-                transition={{ duration: 1.5, ease: "easeInOut" }}
+                initial={{ opacity: 0, y: 20}}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
                 className="w-full"
              >
-                {viewState === 'sending' && (
-                    <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
-                         <CardHeader className="text-center">
-                            <CardTitle className="font-headline text-3xl">Sending your prayer...</CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex justify-center items-center py-8">
-                            <LoaderCircle className="animate-spin h-12 w-12 text-primary" />
-                        </CardContent>
-                    </Card>
-                )}
+                <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl w-full max-w-md mx-auto">
+                     <CardHeader className="text-center items-center">
+                        <CardTitle className="font-headline text-3xl">Sending your prayer...</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex justify-center items-center py-8">
+                        <LoaderCircle className="animate-spin h-12 w-12 text-primary" />
+                    </CardContent>
+                </Card>
              </motion.div>
         )}
-      </AnimatePresence>
 
        {viewState === 'sent' && (
             <motion.div
                 key="sent-confirmation"
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0, transition: { delay: 0.5, duration: 1 } }}
+                animate={{ opacity: 1, y: 0, transition: { duration: 1 } }}
                 className="text-center space-y-4 py-8"
             >
                 <Feather className="h-16 w-16 text-primary mx-auto" />
@@ -176,6 +199,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                 <p className="text-xl text-muted-foreground">May you find peace and comfort today.</p>
             </motion.div>
         )}
+      </AnimatePresence>
 
     </div>
   );
