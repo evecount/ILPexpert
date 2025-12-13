@@ -6,18 +6,14 @@ export default function Footer() {
     <footer className="py-6 px-4 md:px-6 mt-auto border-t bg-background/50 backdrop-blur-sm relative z-10">
       <div className="container mx-auto text-center text-muted-foreground flex flex-col justify-center items-center gap-4">
         <div className="flex justify-center items-center gap-4 flex-wrap">
-          <p>Property of Eve Count Pte Ltd - Singapore 2026</p>
+          <p>A personal project, created with love.</p>
           <span className="text-border hidden sm:inline">|</span>
-           <Link href="/pitch-deck" className="hover:text-primary transition-colors">
-            Our Philosophy
-          </Link>
-          <span className="text-border hidden sm:inline">|</span>
-          <Link href="/privacy" className="hover:text-primary transition-colors">
+           <Link href="/privacy" className="hover:text-primary transition-colors">
             Privacy Policy
           </Link>
         </div>
         <p className="text-sm max-w-2xl mt-2">
-          <strong>Disclaimer:</strong> This application is for entertainment and self-reflection only. It uses the art of palmistry as a framework for personal insight and is not intended to be a substitute for professional advice or to conflict with any belief system.
+          <strong>Disclaimer:</strong> This application is for personal reflection and entertainment only. It is intended to be a tool for spiritual journaling and is not a substitute for professional guidance.
         </p>
       </div>
     </footer>

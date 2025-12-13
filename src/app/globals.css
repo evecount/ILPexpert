@@ -1,51 +1,52 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 262 30% 96%;
-    --foreground: 262 30% 20%;
-    --card: 262 40% 99%;
-    --card-foreground: 262 30% 20%;
-    --popover: 262 40% 99%;
-    --popover-foreground: 262 30% 20%;
-    --primary: 262 62% 57%; /* Softer Purple */
-    --primary-foreground: 300 100% 99%;
-    --secondary: 262 25% 90%;
-    --secondary-foreground: 262 62% 57%;
-    --muted: 262 25% 90%;
-    --muted-foreground: 262 20% 50%;
-    --accent: 180 55% 45%; /* Deep Teal */
-    --accent-foreground: 180 50% 98%;
-    --destructive: 340 84.2% 60.2%; /* Softer Red/Pink for destructive */
-    --destructive-foreground: 340 0% 98%;
-    --border: 262 20% 88%;
-    --input: 262 20% 88%;
-    --ring: 262 62% 57%;
+    --background: 220 20% 96%; /* Soft Light Blue-Gray */
+    --foreground: 220 15% 25%;
+    --card: 220 25% 99%;
+    --card-foreground: 220 15% 25%;
+    --popover: 220 25% 99%;
+    --popover-foreground: 220 15% 25%;
+    --primary: 210 40% 50%; /* Gentle Blue */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 15% 90%;
+    --secondary-foreground: 210 40% 50%;
+    --muted: 220 15% 90%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 30 80% 60%; /* Warm Gold */
+    --accent-foreground: 30 80% 98%;
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 210 40% 50%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 262 25% 10%;
-    --foreground: 300 30% 92%;
-    --card: 262 25% 15%; /* Made card slightly darker for better separation */
-    --card-foreground: 300 30% 92%;
-    --popover: 262 25% 12%;
-    --popover-foreground: 300 30% 92%;
-    --primary: 262 72% 67%; /* Vibrant Purple */
-    --primary-foreground: 262 20% 15%;
-    --secondary: 262 20% 20%;
-    --secondary-foreground: 300 30% 92%;
-    --muted: 262 20% 20%;
-    --muted-foreground: 300 20% 60%;
-    --accent: 180 80% 60%; /* Vibrant Teal */
-    --accent-foreground: 180 100% 10%;
-    --destructive: 340 70% 50%; /* Softer Red/Pink for destructive */
-    --destructive-foreground: 340 0% 98%;
-    --border: 262 20% 25%;
-    --input: 262 20% 25%;
-    --ring: 262 72% 67%;
+    --background: 220 25% 10%;
+    --foreground: 220 15% 85%;
+    --card: 220 25% 14%;
+    --card-foreground: 220 15% 85%;
+    --popover: 220 25% 12%;
+    --popover-foreground: 220 15% 85%;
+    --primary: 210 50% 65%; /* Softer Blue */
+    --primary-foreground: 210 30% 10%;
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 220 15% 85%;
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 40 90% 70%; /* Luminous Gold */
+    --accent-foreground: 40 50% 10%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 210 50% 65%;
   }
 }
 

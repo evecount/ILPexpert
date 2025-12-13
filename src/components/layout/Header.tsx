@@ -14,7 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { LoaderCircle, LayoutDashboard, LogOut, User } from 'lucide-react';
+import { LoaderCircle, LayoutDashboard, LogOut, User, BookHeart } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 
@@ -26,7 +26,6 @@ export default function Header() {
   const handleSignOut = async () => {
     if (auth) {
       await signOut(auth);
-      // Redirect to home page after sign out
       router.push('/');
     }
   };
@@ -35,9 +34,9 @@ export default function Header() {
     <header className="py-4 px-4 md:px-6 border-b bg-background/50 backdrop-blur-sm sticky top-0 z-50">
       <div className="container mx-auto flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3">
-          <Logo />
+          <BookHeart className="h-10 w-10 text-primary" />
           <span className="font-headline text-2xl font-bold tracking-wide">
-            Palm Reading Club
+            Psalm Reading Club
           </span>
         </Link>
         <div className="flex items-center gap-4">

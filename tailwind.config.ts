@@ -15,7 +15,7 @@ export default {
         headline: ['Belleza', 'sans-serif'],
         display: ['Orbitron', 'sans-serif'],
         code: ['monospace'],
-        serif: ['Georgia', 'serif'],
+        serif: ['Literata', 'Georgia', 'serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

@@ -9,41 +9,33 @@ import ConstellationBackground from '@/components/ConstellationBackground';
 import Footer from '@/components/layout/Footer';
 import { cn } from '@/lib/utils';
 
-const AppName = "Palm Reading Club";
-const AppDescription = "A sophisticated client acquisition engine disguised as a delightful, personal, and magical palm reading experience. Turn data into dialogue and capture imaginations, not just leads.";
-const AppURL = "https://www.palmreadingclub.com";
+const AppName = "Psalm Reading Club";
+const AppDescription = "A private, personal space for spiritual reflection and contemplative prayer, powered by compassionate AI.";
+const AppURL = "https://www.psalmreading.club";
 
 
 export const metadata: Metadata = {
   applicationName: AppName,
   title: {
-    default: `${AppName} - The Answer Is In Your Hands`,
+    default: `${AppName} - A Space for Reflection`,
     template: `%s | ${AppName}`,
   },
   description: AppDescription,
   keywords: [
-    "palm reading",
-    "palmistry",
+    "psalm reading",
+    "reflection",
+    "prayer",
+    "spirituality",
     "AI",
     "generative AI",
-    "financial planning",
-    "lead generation",
-    "client acquisition",
-    "KYC",
-    "Know Your Customer",
-    "self-discovery",
-    "astrology",
-    "narrative",
-    "behavioral science",
-    "Singapore",
-    "financial advisor",
-    "wealth management",
-    "insurtech",
-    "fintech"
+    "meditation",
+    "journal",
+    "faith",
+    "Christianity"
   ],
-  authors: [{ name: "Eve Count Pte Ltd" }],
-  creator: "Eve Count Pte Ltd",
-  publisher: "Eve Count Pte Ltd",
+  authors: [{ name: "A Loving Child" }],
+  creator: "A Loving Child",
+  publisher: "A Loving Child",
   metadataBase: new URL(AppURL),
   openGraph: {
     type: "website",
@@ -52,15 +44,14 @@ export const metadata: Metadata = {
     description: AppDescription,
     siteName: AppName,
     images: [{
-      url: "/og-image.png", // Recommended: Create a 1200x630 image and place it in /public
+      url: "/og-image.png",
     }],
   },
   twitter: {
     card: "summary_large_image",
     title: AppName,
     description: AppDescription,
-    images: ["/twitter-image.png"], // Recommended: Create a 1200x600 image and place it in /public
-    creator: "@YourTwitterHandle", // Optional: Replace with your Twitter handle
+    images: ["/twitter-image.png"], 
   },
   robots: {
     index: true,
@@ -88,8 +79,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Orbitron:wght@400..900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet" />
       </head>
-      <body className={cn("font-body antialiased h-screen w-screen overflow-hidden", "animate-fade-in-content")}>
+      <body className={cn("font-serif antialiased h-screen w-screen overflow-hidden", "animate-fade-in-content")}>
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
