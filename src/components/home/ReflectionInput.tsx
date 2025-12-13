@@ -28,6 +28,52 @@ interface ReflectionInputProps {
 type ViewState = 'reading' | 'writing' | 'sending' | 'reflecting' | 'conversing';
 type ConversationTurn = { role: 'user' | 'model'; content: string };
 
+const WaveyText = ({ text }: { text: string }) => {
+    const sentences = text.split(/(?<=[.?!])\s+/).filter(Boolean); // Split by sentence
+  
+    const containerVariants = {
+      hidden: { opacity: 0 },
+      visible: {
+        opacity: 1,
+        transition: {
+          staggerChildren: 0.8, // Delay between each sentence
+        },
+      },
+    };
+  
+    const childVariants = {
+      hidden: { opacity: 0, y: 20 },
+      visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+          type: 'spring',
+          damping: 12,
+          stiffness: 100,
+        },
+      },
+    };
+  
+    return (
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="text-2xl text-foreground/90 max-w-2xl mx-auto italic"
+      >
+        {sentences.map((sentence, index) => (
+          <motion.span
+            key={index}
+            variants={childVariants}
+            className="block" // Each sentence on its own "line" for the animation
+          >
+            {`"${sentence}"`}
+          </motion.span>
+        ))}
+      </motion.div>
+    );
+};
+
 export default function ReflectionInput({ selectedPassage }: ReflectionInputProps) {
   const [reflectionText, setReflectionText] = useState('');
   const [conversationHistory, setConversationHistory] = useState<ConversationTurn[]>([]);
@@ -224,9 +270,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                 className="text-center space-y-8 py-8 w-full"
             >
                 {conversationHistory.length > 0 && (
-                    <p className="text-2xl text-foreground/90 max-w-2xl mx-auto italic">
-                        "{conversationHistory.find(turn => turn.role === 'model')?.content}"
-                    </p>
+                    <WaveyText text={conversationHistory.find(turn => turn.role === 'model')?.content || ''} />
                 )}
                 <div className="flex items-center justify-center gap-2 text-xl text-muted-foreground pt-4">
                   <span>May you find peace and comfort today.</span>
