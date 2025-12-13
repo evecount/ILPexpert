@@ -54,7 +54,7 @@ export default function PitchDeckPage() {
                     </div>
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
-                    <p>The Psalm Reading Club is more than a simple app; it is a sophisticated <strong className="text-accent">digital ministry engine</strong> disguised as a delightful, personal, and contemplative experience.</p>
+                    <p>The Psalm Reading Club is more than a simple app; it is a sophisticated <strong className="text-accent">digital ministry engine</strong> wrapped in a delightful, personal, and contemplative experience.</p>
                     <p>We believe the best way to open a heart to stewardship is to first feed the soul. By providing a beautiful, private space for daily scripture reflection, we help cultivate a spiritual habit. This consistent, positive engagement builds a foundation of trust and prepares the heart, making the conversation about giving a natural extension of a user's faith journey, not an interruption.</p>
                 </CardContent>
             </Card>
