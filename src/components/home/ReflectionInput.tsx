@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart, Sparkles, MessageSquare, RefreshCcw, Copy, Check } from 'lucide-react';
+import { LoaderCircle, Send, AlertTriangle, Feather, Sparkles, MessageSquare, RefreshCcw, Copy, Check } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -29,54 +29,8 @@ interface ReflectionInputProps {
     };
 }
 
-type ViewState = 'reading' | 'writing' | 'sending' | 'reflecting' | 'conversing';
+type ViewState = 'reading' | 'writing' | 'sending' | 'conversing';
 type ConversationTurn = { role: 'user' | 'model'; content: string };
-
-const WaveyText = ({ text }: { text: string }) => {
-    const sentences = text.split(/(?<=[.?!])\s+/).filter(Boolean); // Split by sentence
-  
-    const containerVariants = {
-      hidden: { opacity: 0 },
-      visible: {
-        opacity: 1,
-        transition: {
-          staggerChildren: 0.8, // Delay between each sentence
-        },
-      },
-    };
-  
-    const childVariants = {
-      hidden: { opacity: 0, y: 20 },
-      visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-          type: 'spring',
-          damping: 12,
-          stiffness: 100,
-        },
-      },
-    };
-  
-    return (
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="text-2xl text-foreground/90 max-w-2xl mx-auto italic"
-      >
-        {sentences.map((sentence, index) => (
-          <motion.span
-            key={index}
-            variants={childVariants}
-            className="block" // Each sentence on its own "line" for the animation
-          >
-            {sentence}
-          </motion.span>
-        ))}
-      </motion.div>
-    );
-};
 
 export default function ReflectionInput({ selectedPassage }: ReflectionInputProps) {
   const [reflectionText, setReflectionText] = useState('');
@@ -121,12 +75,12 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
         reflectionText: reflectionText,
       });
 
-      setConversationHistory([
+      const initialHistory: ConversationTurn[] = [
           { role: 'user', content: reflectionText },
           { role: 'model', content: result.acknowledgment }
-      ]);
+      ];
+      setConversationHistory(initialHistory);
       
-      // If the user is logged in, save the initial reflection
       if (user && firestore) {
         const reflectionData: Omit<ReflectionSubmission, 'id' | 'createdAt'> = {
           userId: user.uid,
@@ -136,7 +90,6 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
           aiAcknowledgment: result.acknowledgment,
         };
         const reflectionsCollection = collection(firestore, `users/${user.uid}/reflections`);
-        // We use a non-blocking add so the user doesn't have to wait.
         addDocumentNonBlocking(reflectionsCollection, {
             ...reflectionData,
             createdAt: serverTimestamp()
@@ -144,7 +97,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
       }
 
       setReflectionText('');
-      setViewState('reflecting');
+      setViewState('conversing');
 
     } catch (err) {
       let errorMessage = 'An unexpected error occurred while seeking a reflection.';
@@ -192,7 +145,6 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
   };
 
   const handleEndAndRestart = () => {
-    // A full page navigation is the cleanest way to reset all state.
     window.location.assign('/');
   };
 
@@ -302,38 +254,6 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
              </motion.div>
         )}
 
-       {viewState === 'reflecting' && (
-            <motion.div
-                key="sent-confirmation"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center space-y-8 py-8 w-full"
-            >
-                {conversationHistory.length > 0 && (
-                    <WaveyText text={conversationHistory.find(turn => turn.role === 'model')?.content || ''} />
-                )}
-                <div className="flex items-center justify-center gap-2 text-xl text-muted-foreground pt-4">
-                  <span>May you find peace and comfort today.</span>
-                  <GeminiIcon className="h-5 w-5 opacity-70" />
-                </div>
-                <div className="pt-4 flex flex-col items-center justify-center gap-4">
-                    <div className="flex justify-center gap-4">
-                        <Button asChild variant="outline" size="lg">
-                            <Link href="/">
-                                <RefreshCcw className="mr-2 h-4 w-4" />
-                                Reflect on another passage
-                            </Link>
-                        </Button>
-                        <Button onClick={() => setViewState('conversing')} size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                            <MessageSquare className="mr-2 h-4 w-4" />
-                            Continue Conversation
-                        </Button>
-                    </div>
-                    <p className="text-sm text-muted-foreground italic">This ongoing conversation is private and will not be saved.</p>
-                </div>
-            </motion.div>
-        )}
-
         {viewState === 'conversing' && (
              <motion.div
                 key="conversation-view"
@@ -362,6 +282,14 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                                 )}
                             </div>
                         ))}
+                        {isLoading && (
+                            <div className="flex justify-start gap-2">
+                                <GeminiIcon className="h-6 w-6 text-primary shrink-0 mt-1" />
+                                <div className="max-w-xl rounded-2xl p-4 text-lg bg-muted rounded-bl-none flex items-center">
+                                    <LoaderCircle className="animate-spin h-5 w-5 text-muted-foreground" />
+                                </div>
+                            </div>
+                        )}
                         <div ref={conversationEndRef} />
                     </CardContent>
                     <CardFooter className="pt-6 border-t flex-col items-stretch gap-4">
@@ -372,19 +300,30 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                             className="w-full min-h-[100px] text-lg bg-background/50"
                             rows={3}
                             disabled={isLoading}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' && !e.shiftKey) {
+                                    e.preventDefault();
+                                    handleFollowUpSubmit();
+                                }
+                            }}
                         />
                          {error && (
                             <p className="text-destructive mt-2 flex items-center gap-2">
                             <AlertTriangle className="h-4 w-4" /> {error}
                             </p>
                         )}
-                        <div className="flex justify-end gap-4">
-                            <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
-                                End &amp; Start New
-                            </Button>
-                            <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                                {isLoading ? <LoaderCircle className="animate-spin" /> : <><Send className="mr-2" /> Send</>}
-                            </Button>
+                        <div className="flex justify-between items-center gap-4">
+                            <p className="text-xs text-muted-foreground italic">
+                              {user ? "Your first reflection is saved, but this ongoing chat is not." : "This conversation is not saved. <Link href='/login' class='underline'>Sign in</Link> to save your history." }
+                            </p>
+                            <div className="flex gap-4">
+                                <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
+                                    End &amp; Start New
+                                </Button>
+                                <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading || reflectionText.trim().length === 0} className="bg-primary text-primary-foreground hover:bg-primary/90">
+                                    {isLoading ? <LoaderCircle className="animate-spin" /> : <><Send className="mr-2" /> Send</>}
+                                </Button>
+                            </div>
                         </div>
                     </CardFooter>
                 </Card>
@@ -395,3 +334,5 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
+
+    
