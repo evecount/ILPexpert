@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -21,29 +22,32 @@ export default function Footer() {
           </p>
         ) : (
           <div className="bg-card/40 p-6 rounded-2xl max-w-2xl w-full">
-            <div className="space-y-6">
-                <div>
-                    <p className="text-3xl">
-                        Lovingly Dedicated
-                    </p>
-                    <p className="font-calligraphy text-2xl text-accent">
-                        to the Su Sisters
-                    </p>
-                </div>
+            <div className="space-y-8">
+              <div>
+                <p className="text-3xl">
+                  Lovingly Dedicated
+                </p>
+              </div>
 
-                <div className="space-y-4">
-                  <p className="text-xl">Patricia, Lily, Daisy, Gracie, and Susan</p>
-                  <div>
-                    <p className="font-calligraphy text-3xl text-accent">Godparents</p>
-                    <p className="text-xl">James &amp; Maggie Kiong</p>
-                  </div>
-                  <div>
-                    <p className="text-xl">
-                        <span className="font-calligraphy text-3xl text-accent">Special Thanks</span> to Family &amp; Friends
-                    </p>
-                    <p className="text-xl">St Hilda's Church & St Peter's Church</p>
-                  </div>
+              <div className="space-y-2">
+                <p className="font-calligraphy text-2xl text-accent">
+                  to the Su Sisters
+                </p>
+                <p className="text-xl">Patricia, Lily, Daisy, Gracie, and Susan</p>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <p className="font-calligraphy text-3xl text-accent">Godparents</p>
+                  <p className="text-xl">James &amp; Maggie Kiong</p>
                 </div>
+                <div>
+                  <p className="text-xl">
+                    <span className="font-calligraphy text-3xl text-accent">Special Thanks</span> to Family &amp; Friends
+                  </p>
+                  <p className="text-xl">St Hilda's Church & St Peter's Church</p>
+                </div>
+              </div>
             </div>
           </div>
         )}
