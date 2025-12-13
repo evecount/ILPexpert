@@ -11,9 +11,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Lato', 'sans-serif'],
-        headline: ['Belleza', 'sans-serif'],
         serif: ['Literata', 'Georgia', 'serif'],
+        headline: ['Belleza', 'sans-serif'],
         calligraphy: ['Great Vibes', 'cursive'],
       },
       colors: {
