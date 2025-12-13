@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Snowfall } from './Snowfall';
 
 const passages = [
     // Existing Passages
@@ -693,9 +692,6 @@ export default function PassageSelector() {
     const [shuffledPassages, setShuffledPassages] = useState<Passage[]>([]);
     const [currentPassageIndex, setCurrentPassageIndex] = useState(0);
 
-    // State for petal animation
-    const [showSnow, setShowSnow] = useState(false);
-
 
     useEffect(() => {
         // Shuffle passages on initial client-side render only
@@ -717,24 +713,15 @@ export default function PassageSelector() {
             spinInterval.current = null;
         }
         
-        // Immediately determine the final passage and show its name
+        // Determine the final passage and select it
         const finalPassage = shuffledPassages[currentPassageIndex];
-        setFinalPassageName(finalPassage.title);
+        setSelectedPassage(finalPassage);
 
-        // Trigger the explosion
-        setShowSnow(true);
-    };
-
-    const handleAnimationComplete = () => {
-        setShowSnow(false);
-        // The final passage is already determined, now we officially select it to move to the next view
-        setSelectedPassage(shuffledPassages[currentPassageIndex]);
-
-        // Move to the next index for the next spin, and reshuffle if we've gone through the whole list
+        // Move to the next index for the next spin
         const nextIndex = currentPassageIndex + 1;
         if (nextIndex >= shuffledPassages.length) {
             setCurrentPassageIndex(0);
-            setShuffledPassages(shuffleArray([...passages])); // Reshuffle for the next cycle
+            setShuffledPassages(shuffleArray([...passages])); // Reshuffle
         } else {
             setCurrentPassageIndex(nextIndex);
         }
@@ -791,7 +778,6 @@ export default function PassageSelector() {
                 </Card>
                 
                 <div className="h-52 w-52 flex items-center justify-center relative">
-                     {showSnow && <Snowfall onComplete={handleAnimationComplete} />}
                     <motion.button
                         onMouseDown={startTumble}
                         onMouseUp={stopTumble}
@@ -803,7 +789,6 @@ export default function PassageSelector() {
                             "bg-primary/80 hover:bg-primary text-primary-foreground"
                         )}
                         whileTap={{ scale: 1.05 }}
-                        disabled={showSnow}
                     >
                         <AnimatePresence mode="wait">
                             <motion.div
