@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart, Sparkles, MessageSquare, RefreshCcw } from 'lucide-react';
+import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart, Sparkles, MessageSquare, RefreshCcw, Copy, Check } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -80,12 +80,23 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewState, setViewState] = useState<ViewState>('reading');
+  const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const { toast } = useToast();
   const conversationEndRef = useRef<HTMLDivElement>(null);
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setReflectionText(e.target.value);
     if (error) setError(null);
+  };
+
+  const handleCopy = (textToCopy: string, index: number) => {
+    navigator.clipboard.writeText(textToCopy);
+    setCopiedMessageIndex(index);
+    toast({
+        title: "Reflection Copied",
+        description: "The AI's response has been copied to your clipboard.",
+    });
+    setTimeout(() => setCopiedMessageIndex(null), 2000);
   };
 
   const handleInitialSubmit = async () => {
@@ -307,11 +318,16 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                     </CardHeader>
                     <CardContent className="space-y-6 max-h-[50vh] overflow-y-auto p-4">
                         {conversationHistory.map((turn, index) => (
-                            <div key={index} className={cn("flex items-start gap-4", turn.role === 'user' ? 'justify-end' : 'justify-start')}>
+                            <div key={index} className={cn("group flex items-start gap-2", turn.role === 'user' ? 'justify-end' : 'justify-start')}>
                                 {turn.role === 'model' && <GeminiIcon className="h-6 w-6 text-primary shrink-0 mt-1" />}
                                 <div className={cn("max-w-xl rounded-2xl p-4 text-lg", turn.role === 'user' ? 'bg-primary/90 text-primary-foreground rounded-br-none' : 'bg-muted rounded-bl-none')}>
                                     {turn.content}
                                 </div>
+                                {turn.role === 'model' && (
+                                    <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0 opacity-0 group-hover:opacity-70 transition-opacity" onClick={() => handleCopy(turn.content, index)}>
+                                        {copiedMessageIndex === index ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                                    </Button>
+                                )}
                             </div>
                         ))}
                         <div ref={conversationEndRef} />
