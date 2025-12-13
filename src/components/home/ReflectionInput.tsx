@@ -14,6 +14,10 @@ import { continueConversation, type ContinueConversationInput } from '@/ai/flows
 import GeminiIcon from '../ui/gemini-icon';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 import Link from 'next/link';
+import { useFirebase, useUser, addDocumentNonBlocking } from '@/firebase';
+import { collection, serverTimestamp } from 'firebase/firestore';
+import type { Reflection } from '@/lib/types';
+
 
 interface ReflectionInputProps {
     selectedPassage: {
@@ -83,6 +87,8 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const { toast } = useToast();
   const conversationEndRef = useRef<HTMLDivElement>(null);
+  const { firestore } = useFirebase();
+  const { user } = useUser();
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setReflectionText(e.target.value);
@@ -119,6 +125,24 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
           { role: 'user', content: reflectionText },
           { role: 'model', content: result.acknowledgment }
       ]);
+      
+      // If the user is logged in, save the initial reflection
+      if (user && firestore) {
+        const reflectionData: Omit<Reflection, 'id' | 'createdAt'> = {
+          userId: user.uid,
+          passageTitle: selectedPassage.title,
+          passageText: selectedPassage.fullText,
+          userReflection: reflectionText,
+          aiAcknowledgment: result.acknowledgment,
+        };
+        const reflectionsCollection = collection(firestore, `users/${user.uid}/reflections`);
+        // We use a non-blocking add so the user doesn't have to wait.
+        addDocumentNonBlocking(reflectionsCollection, {
+            ...reflectionData,
+            createdAt: serverTimestamp()
+        });
+      }
+
       setReflectionText('');
       setViewState('reflecting');
 
@@ -365,3 +389,5 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
+
+    
