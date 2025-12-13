@@ -362,7 +362,7 @@ export default function ReadingPage() {
     }
   
     return (
-      <Card className="w-full max-w-lg mx-auto bg-card/70 backdrop-blur-sm celestial-gradient">
+      <Card className="w-full max-w-lg mx-auto bg-transparent border-0 shadow-none">
         <CardHeader>
           <div className="flex items-center gap-3">
             <config.icon className="w-6 h-6 text-primary" />
@@ -508,20 +508,22 @@ export default function ReadingPage() {
     switch (view) {
       case 'loading':
         return (
-          <Card className="max-w-lg mx-auto bg-card/80 backdrop-blur-sm">
-            <CardContent className="flex flex-col items-center gap-6 p-12 text-center">
-              <ForesightIcon className="w-24 h-24" />
-              <h2 className="font-headline text-3xl mt-4">Weaving Your Reading...</h2>
-              <p className="text-muted-foreground max-w-md text-lg">The threads of your destiny are being woven together from your palm and the stars. Please wait a moment.</p>
-              <LoaderCircle className="w-8 h-8 animate-spin text-primary" />
-            </CardContent>
-          </Card>
+          <div className="w-full max-w-lg mx-auto glass-pane p-8 md:p-12">
+            <Card className="bg-transparent border-0 shadow-none">
+              <CardContent className="flex flex-col items-center gap-6 p-12 text-center">
+                <ForesightIcon className="w-24 h-24" />
+                <h2 className="font-headline text-3xl mt-4">Weaving Your Reading...</h2>
+                <p className="text-muted-foreground max-w-md text-lg">The threads of your destiny are being woven together from your palm and the stars. Please wait a moment.</p>
+                <LoaderCircle className="w-8 h-8 animate-spin text-primary" />
+              </CardContent>
+            </Card>
+          </div>
         );
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto space-y-8">
-            <Card className="bg-card/70 backdrop-blur-sm celestial-gradient">
-                <div className="text-center p-8 pb-4">
+            <div className="glass-pane p-8">
+                <div className="text-center pb-4">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-foreground">Your Daily Reading</h1>
                     <div className="mt-4">
@@ -529,7 +531,7 @@ export default function ReadingPage() {
                     </div>
                 </div>
                 
-                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-accent text-lg text-foreground/80 leading-relaxed px-8"
+                <div className="prose prose-xl dark:prose-invert max-w-none prose-headings:font-headline prose-headings:text-accent prose-strong:text-accent text-lg text-foreground/80 leading-relaxed px-4"
                      dangerouslySetInnerHTML={{ __html: processedReport }} />
 
                 <div className="flex-col sm:flex-row gap-4 px-8 pb-8 pt-8 justify-center flex mt-8">
@@ -537,21 +539,23 @@ export default function ReadingPage() {
                     <Button onClick={handlePrint} variant="outline" className="bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"><Printer className="mr-2 h-4 w-4" /> Print / Save PDF</Button>
                     <Button onClick={handleStartNewReading} className="bg-accent hover:bg-accent/90 text-accent-foreground"><RefreshCcw className="mr-2 h-4 w-4" /> New Reading</Button>
                 </div>
-            </Card>
+            </div>
 
-            <Card className="max-w-3xl mx-auto bg-card/70 backdrop-blur-sm celestial-gradient">
-              <CardContent className="p-8 space-y-4">
-                <div className="flex items-center gap-4 justify-center">
-                    <ForesightIcon className="h-16 w-16" />
-                    <h2 className="font-headline text-3xl text-foreground">From Foresight to Fortitude</h2>
-                </div>
-                <div className="text-lg text-center text-foreground/80 max-w-3xl mx-auto space-y-4">
-                    <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
-                    <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
-                    <p className="italic text-sm text-foreground/60">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="max-w-3xl mx-auto glass-pane p-8">
+              <Card className="bg-transparent border-0 shadow-none">
+                <CardContent className="space-y-4">
+                  <div className="flex items-center gap-4 justify-center">
+                      <ForesightIcon className="h-16 w-16" />
+                      <h2 className="font-headline text-3xl text-foreground">From Foresight to Fortitude</h2>
+                  </div>
+                  <div className="text-lg text-center text-foreground/80 max-w-3xl mx-auto space-y-4">
+                      <p>Your palm shows a unique journey, a life story full of potential. The reading you've received is a form of <strong className="text-accent">foresight</strong>—a tool for entertainment and self-reflection that we hope inspires you on your path.</p>
+                      <p>However, building the future you envision requires <strong className="text-accent">fortitude</strong>—the strength and wisdom to make sound, real-world choices. While your reading offers a magical perspective, true peace of mind comes from knowing you are protected against what you cannot control.</p>
+                      <p className="italic text-sm text-foreground/60">This reading is sponsored by professional financial consultants from a leading insurance company. They believe that while we should all strive for fortune, it is just as important to build fortitude. A financial plan is not about predicting the future; it's about securing it.</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
             
             <AnimatePresence>
               {!subForm.formState.isSubmitSuccessful && (
@@ -565,7 +569,7 @@ export default function ReadingPage() {
       case 'form':
         if (steps.length === 0 || isUserLoading || !user) {
             return (
-                 <div className="flex flex-col items-center gap-6 p-12 text-center">
+                 <div className="flex flex-col items-center gap-6 p-12 text-center glass-pane">
                     <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
                     <h2 className="font-headline text-3xl">Preparing your journey...</h2>
                  </div>
@@ -630,7 +634,7 @@ export default function ReadingPage() {
                 </div>
             </div>
 
-            <div className="relative md:min-h-[450px] flex items-center">
+            <div className="relative md:min-h-[450px] flex items-center glass-pane p-4">
                  <AnimatePresence>
                     {error && (
                         <motion.div
@@ -677,7 +681,7 @@ export default function ReadingPage() {
                     )}
                      {allAnswered && !error &&(
                         <motion.div key="submit-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="w-full">
-                            <GlowingCard className="text-center">
+                            <GlowingCard className="text-center bg-transparent">
                                 <CardHeader className="items-center">
                                     <ForesightIcon className="w-16 h-16 text-accent mx-auto mb-4"/>
                                     <CardTitle className="font-headline text-4xl">Ready for Your Reading?</CardTitle>
@@ -702,11 +706,11 @@ export default function ReadingPage() {
   return (
     <>
       <Header />
-      <div className="container mx-auto px-4 py-8 md:py-16 flex items-center justify-center flex-grow">
+      <main className="container mx-auto px-4 py-8 md:py-16 flex items-center justify-center flex-grow">
         <div className="w-full">
             {renderContent()}
         </div>
-      </div>
+      </main>
     </>
   );
 }

@@ -60,6 +60,10 @@
 }
 
 @layer utilities {
+  .glass-pane {
+    @apply bg-card/70 backdrop-blur-sm border rounded-xl shadow-lg;
+  }
+  
   @keyframes animated-border-glow {
     0% {
       transform: rotate(0deg);
