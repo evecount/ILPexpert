@@ -125,20 +125,24 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     setIsLoading(true);
     setError(null);
     
-    const newHistory: ConversationTurn[] = [...conversationHistory, { role: 'user', content: reflectionText }];
-    setConversationHistory(newHistory);
-    setReflectionText('');
-
+    const currentTurn: ConversationTurn = { role: 'user', content: reflectionText };
+    const historyForAI: ConversationTurn[] = [...conversationHistory, currentTurn];
+    
     try {
         const input: ContinueConversationInput = {
             passage: selectedPassage.fullText,
-            history: newHistory
+            history: historyForAI
         };
         const result = await continueConversation(input);
-        setConversationHistory(prev => [...prev, { role: 'model', content: result.response }]);
+        
+        // Only update history and clear input on success
+        setConversationHistory(prev => [...prev, currentTurn, { role: 'model', content: result.response }]);
+        setReflectionText('');
+
     } catch (err) {
         setError('There was an error continuing the conversation. Please try again.');
         toast({ variant: 'destructive', title: 'Error', description: 'Could not get a response.' });
+        // On error, do not add the user's message to history and do not clear the input
     } finally {
         setIsLoading(false);
     }
@@ -334,5 +338,3 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
-
-    
