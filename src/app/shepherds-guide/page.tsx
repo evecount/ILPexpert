@@ -55,7 +55,7 @@ export default function ShepherdsGuidePage() {
             </Card>
 
             <div className="space-y-8">
-                <h2 className="text-center font-headline text-4xl text-primary">The Business Model: A Partnership in Ministry</h2>
+                <h2 className="text-center font-headline text-4xl text-primary">A Partnership in Ministry</h2>
                 <div className="grid md:grid-cols-3 gap-6 text-center">
                     <Card className="bg-card/50 p-6">
                         <Scroll className="w-10 h-10 mx-auto text-primary mb-2" />
