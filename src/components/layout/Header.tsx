@@ -21,30 +21,6 @@ export default function Header() {
   const auth = useAuth();
   const { toast } = useToast();
 
-  const handleIconClick = () => {
-    // If user is logged in, do nothing on icon click.
-    if (user) return;
-
-    const now = Date.now();
-    
-    if (now - lastClickTime > TIME_LIMIT_MS) {
-      // If the time since the last click is too long, reset the count
-      setClickCount(1);
-    } else {
-      // Otherwise, increment the count
-      const newCount = clickCount + 1;
-      setClickCount(newCount);
-
-      if (newCount >= CLICK_THRESHOLD) {
-        // If the threshold is reached, navigate to the secret login page
-        router.push('/login');
-        setClickCount(0); // Reset for next time
-      }
-    }
-    
-    setLastClickTime(now);
-  };
-
   const handleSignOut = async () => {
     try {
       await signOut(auth);
@@ -63,15 +39,43 @@ export default function Header() {
     }
   };
 
+  const handleIconClick = () => {
+    const now = Date.now();
+    let currentClickCount = clickCount;
+    
+    if (now - lastClickTime > TIME_LIMIT_MS) {
+      // If the time since the last click is too long, reset the count
+      currentClickCount = 1;
+    } else {
+      // Otherwise, increment the count
+      currentClickCount += 1;
+    }
+    
+    setClickCount(currentClickCount);
+    setLastClickTime(now);
+
+    if (currentClickCount >= CLICK_THRESHOLD) {
+      if (user) {
+        // If user is logged in, sign them out
+        handleSignOut();
+      } else {
+        // If user is logged out, navigate to login
+        router.push('/login');
+      }
+      // Reset count after action
+      setClickCount(0);
+    }
+  };
+
   return (
     <header className="py-4 px-4 md:px-6 sticky top-0 z-50 bg-background/30 backdrop-blur-md border-b border-white/10">
       <div className="container mx-auto flex items-center justify-between">
-        <div /> 
+        <div className="w-24" /> 
         <div className="flex items-center gap-3">
           <Link href="/" className="font-headline text-2xl font-bold tracking-wide">
             Psalm
           </Link>
-          <div onClick={handleIconClick} className={user ? "cursor-default" : "cursor-pointer"}>
+          <div onClick={handleIconClick} className="cursor-pointer">
             <BookHeart className="h-10 w-10 text-primary" />
           </div>
           <Link href="/" className="font-headline text-2xl font-bold tracking-wide">
@@ -80,12 +84,7 @@ export default function Header() {
         </div>
 
         <div className="w-24 flex justify-end">
-          {user && (
-            <Button variant="ghost" onClick={handleSignOut} className="gap-2">
-              <LogOut className="h-5 w-5" />
-              Sign Out
-            </Button>
-          )}
+          {/* The sign out button is no longer needed as the icon click handles it */}
         </div>
       </div>
     </header>
