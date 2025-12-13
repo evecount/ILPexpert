@@ -1,13 +1,30 @@
 
+"use client";
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isBusinessPage = [
+    '/dashboard',
+    '/pitch-deck',
+    '/shepherds-guide',
+    '/sponsorship',
+  ].includes(pathname);
+
   return (
     <footer className="py-6 px-4 md:px-6 mt-auto relative z-10">
       <div className="container mx-auto text-center text-muted-foreground flex flex-col justify-center items-center space-y-4">
-        <p className="font-calligraphy text-3xl text-accent">
-          Lovingly dedicated to the Su Sisters, friends and family.
-        </p>
+        {isBusinessPage ? (
+           <p className="font-sans text-sm">
+              Property of Eve Count Pte Ltd - gwen@evecount.com
+          </p>
+        ) : (
+          <p className="font-calligraphy text-3xl text-accent">
+            Lovingly dedicated to the Su Sisters, friends and family.
+          </p>
+        )}
 
         <div className="w-48 h-px bg-primary/20 my-2"></div>
 
@@ -24,9 +41,11 @@ export default function Footer() {
             Privacy Policy
           </Link>
         </p>
-        <p className="text-sm">
-          The reflections are generated to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.
-        </p>
+        {!isBusinessPage && (
+            <p className="text-sm">
+                The reflections are generated to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.
+            </p>
+        )}
       </div>
     </footer>
   );
