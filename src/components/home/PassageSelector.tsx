@@ -441,11 +441,11 @@ const passages = [
         fullText: 'Her children arise and call her blessed; her husband also, and he praises her: "Many women do noble things, but you surpass them all."',
     },
     {
-        id: 'kong-kong-ecclesiastes-3-1',
+        id: 'kong-kong-proverbs-17-22',
         title: 'For Kong Kong',
-        book: 'Ecclesiastes',
-        verse: 'There is a time for everything, and a season for every activity under the heavens.',
-        fullText: 'There is a time for everything, and a season for every activity under the heavens: a time to be born and a time to die, a time to plant and a time to uproot, a time to kill and a time to heal, a time to tear down and a time to build.',
+        book: 'Proverbs',
+        verse: 'A cheerful heart is good medicine, but a crushed spirit dries up the bones.',
+        fullText: 'A cheerful heart is good medicine, but a crushed spirit dries up the bones.',
     },
     // Cousins
     {
@@ -629,11 +629,11 @@ const passages = [
         fullText: 'Be devoted to one another in love. Honor one another above yourselves. Never be lacking in zeal, but keep your spiritual fervor, serving the Lord.',
     },
     {
-        id: 'lily-matthew-6-28',
-        title: 'For Lily (Comfort)',
-        book: 'Matthew',
-        verse: 'And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these.',
-        fullText: 'And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these.',
+        id: 'lily-psalm-51-10',
+        title: 'For Lily (Steadfast Spirit)',
+        book: 'Psalms',
+        verse: 'Create in me a pure heart, O God, and renew a steadfast spirit within me.',
+        fullText: 'Create in me a pure heart, O God, and renew a steadfast spirit within me.'
     },
     {
         id: 'daisy-genesis-1-12',
@@ -802,3 +802,5 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
+
+    
