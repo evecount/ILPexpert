@@ -28,6 +28,13 @@ export default function AboutPage() {
               </div>
 
               <div>
+                <h3 className="font-bold">The Meaning of Our Name</h3>
+                <p>
+                  The name "Psalm Reading Club" carries a quiet double meaning. It's a space for reading scripture, but it also evokes the idea of holding a "psalm in your palm"—transforming your device into a tangible object of reflection, something personal and sacred held right in your hands.
+                </p>
+              </div>
+
+              <div>
                 <h3 className="font-bold">From Mysticism to Contemplation</h3>
                 <p>
                   The core mechanics were adapted and its heart was changed for this personal version. Instead of analyzing an image, the journey here begins with scripture and a simple question: "What is on your heart today?" The AI's role was transformed from a witty analyst into a compassionate, wise listener. Its purpose is not to predict, but to reflect, comfort, and offer words of gentle encouragement.
