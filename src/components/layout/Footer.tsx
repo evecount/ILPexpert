@@ -14,7 +14,7 @@ export default function Footer() {
 
   return (
     <footer className="py-6 px-4 md:px-6 mt-auto relative z-10">
-      <div className="container mx-auto text-center text-muted-foreground flex flex-col justify-center items-center space-y-4">
+      <div className="container mx-auto text-center text-muted-foreground flex flex-col justify-center items-center">
         {isBusinessPage ? (
            <p className="font-sans text-sm">
               Property of Eve Count Pte Ltd - gwen@evecount.com
@@ -29,21 +29,20 @@ export default function Footer() {
               </div>
 
               <div className="space-y-2">
-                <p className="font-calligraphy text-3xl text-accent">to the Su Sisters</p>
-                <p className="text-xl">Patricia, Lily, Daisy, Gracie &amp; Susan</p>
+                  <p className="font-calligraphy text-3xl text-accent">Su Sisters</p>
+                  <p className="text-xl">Patricia, Lily, Daisy, Gracie &amp; Susan</p>
               </div>
 
-              <div className="space-y-8">
-                <div className="space-y-2">
+              <div className="space-y-2">
                   <p className="font-calligraphy text-3xl text-accent">Godparents</p>
                   <p className="text-xl">James &amp; Maggie Kiong</p>
-                </div>
-                <div>
+              </div>
+              
+              <div>
                   <p className="text-xl">
                     <span className="font-calligraphy text-3xl text-accent">Special Thanks</span> to Family &amp; Friends
                   </p>
                   <p className="text-xl">St Hilda's Church &amp; St Peter's Church</p>
-                </div>
               </div>
             </div>
           </div>
