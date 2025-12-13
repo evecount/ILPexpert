@@ -34,9 +34,12 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
   const handleScroll = () => {
     if (scrollRef.current) {
       const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
+      if (scrollHeight <= clientHeight) { // No scrollbar
+        setShowPopupButton(false);
+        return;
+      }
       const scrollPercent = scrollTop / (scrollHeight - clientHeight);
       
-      // Show the button only within a specific scroll range (e.g., 40% to 70%)
       if (scrollPercent > 0.4 && scrollPercent < 0.7) {
         if (!showPopupButton) setShowPopupButton(true);
       } else {
@@ -116,7 +119,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                                         initial={{ opacity: 0, scale: 0.9 }}
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0, scale: 0.9 }}
-                                        className="fixed inset-0 flex items-center justify-center pointer-events-none"
+                                        className="fixed inset-0 flex items-center justify-center pointer-events-none z-20"
                                     >
                                         <Button
                                             size="lg"
@@ -129,7 +132,6 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                                     </motion.div>
                                 )}
                             </AnimatePresence>
-
                         </div>
                     </CardContent>
                     <CardFooter className="flex justify-center mt-4">
