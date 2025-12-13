@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="py-6 px-4 md:px-6 mt-auto relative z-10">
       <div className="container mx-auto text-center text-muted-foreground flex flex-col justify-center items-center gap-4">
         <div className="flex justify-center items-center gap-4 flex-wrap">
-          <p>A personal project, lovingly dedicated to the Su Sisters.</p>
+          <p>A family project, lovingly dedicated to the Su Sisters.</p>
           <span className="text-border hidden sm:inline">|</span>
            <Link href="/privacy" className="hover:text-primary transition-colors">
             Privacy Policy
