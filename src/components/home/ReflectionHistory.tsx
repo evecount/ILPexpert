@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { useFirebase, useMemoFirebase, useCollection } from '@/firebase';
 import { collection, query, orderBy, Timestamp } from 'firebase/firestore';
-import type { Reflection } from '@/lib/types';
+import type { ReflectionSubmission } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BookOpenText, LoaderCircle } from 'lucide-react';
@@ -32,7 +32,7 @@ export default function ReflectionHistory({ userId }: ReflectionHistoryProps) {
         );
     }, [firestore, userId]);
 
-    const { data: reflections, isLoading, error } = useCollection<Reflection>(reflectionsQuery);
+    const { data: reflections, isLoading, error } = useCollection<ReflectionSubmission>(reflectionsQuery);
 
     if (isLoading) {
         return (

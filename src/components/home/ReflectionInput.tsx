@@ -16,7 +16,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/
 import Link from 'next/link';
 import { useFirebase, useUser, addDocumentNonBlocking } from '@/firebase';
 import { collection, serverTimestamp } from 'firebase/firestore';
-import type { Reflection } from '@/lib/types';
+import type { ReflectionSubmission } from '@/lib/types';
 
 
 interface ReflectionInputProps {
@@ -128,7 +128,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
       
       // If the user is logged in, save the initial reflection
       if (user && firestore) {
-        const reflectionData: Omit<Reflection, 'id' | 'createdAt'> = {
+        const reflectionData: Omit<ReflectionSubmission, 'id' | 'createdAt'> = {
           userId: user.uid,
           passageTitle: selectedPassage.title,
           passageText: selectedPassage.fullText,

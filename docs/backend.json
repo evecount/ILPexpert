@@ -259,6 +259,47 @@
         "report"
       ]
     },
+    "ReflectionSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReflectionSubmission",
+      "type": "object",
+      "description": "Represents the initial submission of a user's reflection on a scripture passage. This is saved to an authenticated user's profile to create a history of their spiritual journey.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who made the submission. This is the foreign key linking to the users collection."
+        },
+        "passageTitle": {
+          "type": "string",
+          "description": "The title of the scripture passage, e.g., 'Psalm 23'."
+        },
+        "passageText": {
+          "type": "string",
+          "description": "The full text of the scripture that was reflected upon."
+        },
+        "userReflection": {
+          "type": "string",
+          "description": "The user's initial written thoughts or feelings on the passage."
+        },
+        "aiAcknowledgment": {
+          "type": "string",
+          "description": "The AI's first, compassionate response to the user's reflection."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The server timestamp when the reflection was saved."
+        }
+      },
+      "required": [
+        "userId",
+        "passageTitle",
+        "passageText",
+        "userReflection",
+        "aiAcknowledgment",
+        "createdAt"
+      ]
+    },
     "LeadSubmission": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "LeadSubmission",
@@ -339,6 +380,14 @@
               "description": "The unique identifier for the specific reading submission."
             }
           ]
+        }
+      },
+      {
+        "path": "/users/{userId}/reflections/{reflectionId}",
+        "definition": {
+            "entityName": "ReflectionSubmission",
+            "schema": { "$ref": "#/entities/ReflectionSubmission" },
+            "description": "Stores the initial reflection submission for a user. This collection is for saving the first interaction of a reflection session to build a user's spiritual journey history."
         }
       },
       {
