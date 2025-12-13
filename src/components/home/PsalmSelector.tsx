@@ -1,0 +1,98 @@
+
+"use client";
+
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import ReflectionInput from './ReflectionInput';
+import { CheckCircle } from 'lucide-react';
+
+const psalms = [
+    {
+        id: 'psalm-23',
+        title: 'Psalm 23',
+        verse: 'The Lord is my shepherd; I shall not want. He makes me lie down in green pastures...',
+        fullText: 'The Lord is my shepherd; I shall not want. He makes me to lie down in green pastures: he leads me beside the still waters. He restores my soul: he leads me in the paths of righteousness for his name\'s sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for you are with me; your rod and your staff they comfort me. You prepare a table before me in the presence of my enemies: you anoint my head with oil; my cup runs over. Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the Lord for ever.',
+    },
+    {
+        id: 'psalm-91',
+        title: 'Psalm 91',
+        verse: 'Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty...',
+        fullText: 'Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty. I will say of the Lord, “He is my refuge and my fortress, my God, in whom I trust.” Surely he will save you from the fowler’s snare and from the deadly pestilence. He will cover you with his feathers, and under his wings you will find refuge; his faithfulness will be your shield and rampart. You will not fear the terror of night, nor the arrow that flies by day, nor the pestilence that stalks in the darkness, nor the plague that destroys at midday. A thousand may fall at your side, ten thousand at your right hand, but it will not come near you. You will only observe with your eyes and see the punishment of the wicked. If you say, “The Lord is my refuge,” and you make the Most High your dwelling, no harm will overtake you, no disaster will come near your tent. For he will command his angels concerning you to guard you in all your ways; they will lift you up in their hands, so that you will not strike your foot against a stone. You will tread on the lion and the cobra; you will trample the great lion and the serpent. “Because he loves me,” says the Lord, “I will rescue him; I will protect him, for he acknowledges my name. He will call on me, and I will answer him; I will be with him in trouble, I will deliver him and honor him. With long life I will satisfy him and show him my salvation.”',
+    },
+    {
+        id: 'psalm-46',
+        title: 'Psalm 46',
+        verse: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear...',
+        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging. There is a river whose streams make glad the city of God, the holy place where the Most High dwells. God is within her, she will not fall; God will help her at break of day. Nations are in uproar, kingdoms fall; he lifts his voice, the earth melts. The Lord Almighty is with us; the God of Jacob is our fortress. Come and see what the Lord has done, the desolations he has brought on the earth. He makes wars cease to the ends of the earth. He breaks the bow and shatters the spear; he burns the shields with fire. He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.” The Lord Almighty is with us; the God of Jacob is our fortress.',
+    },
+];
+
+export default function PsalmSelector() {
+    const [selectedPsalm, setSelectedPsalm] = useState<typeof psalms[0] | null>(null);
+
+    const handleSelectPsalm = (psalm: typeof psalms[0]) => {
+        setSelectedPsalm(psalm);
+    };
+
+    return (
+        <AnimatePresence mode="wait">
+            {!selectedPsalm ? (
+                <motion.div
+                    key="psalm-selection"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                >
+                    <Card className="bg-transparent border-0 shadow-none text-center">
+                        <CardHeader>
+                            <CardTitle className="font-headline text-3xl">Choose a Psalm for Today's Reflection</CardTitle>
+                            <CardDescription className="text-lg">Select one of the passages below to center your thoughts.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid md:grid-cols-3 gap-6">
+                            {psalms.map((psalm) => (
+                                <motion.div
+                                    key={psalm.id}
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                >
+                                    <Card
+                                        onClick={() => handleSelectPsalm(psalm)}
+                                        className="h-full flex flex-col justify-between cursor-pointer hover:border-primary hover:shadow-primary/20 hover:shadow-lg transition-all bg-card/60 border-primary/20"
+                                    >
+                                        <CardHeader>
+                                            <CardTitle className="font-headline text-2xl text-primary">{psalm.title}</CardTitle>
+                                            <CardDescription className="text-md">{psalm.verse}</CardDescription>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <p className="text-sm text-muted-foreground">Click to select</p>
+                                        </CardContent>
+                                    </Card>
+                                </motion.div>
+                            ))}
+                        </CardContent>
+                    </Card>
+                </motion.div>
+            ) : (
+                <motion.div
+                    key="reflection-input"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    className="space-y-6"
+                >
+                     <Card className="bg-card/60 border-primary/20 max-w-3xl mx-auto">
+                        <CardHeader className="flex-row items-center gap-4">
+                           <CheckCircle className="w-8 h-8 text-green-500" />
+                            <div>
+                                <CardTitle className="font-headline text-2xl">You've selected {selectedPsalm.title}</CardTitle>
+                                <CardDescription className="text-md">Now, let's reflect on it.</CardDescription>
+                            </div>
+                        </CardHeader>
+                    </Card>
+                    <ReflectionInput selectedPsalm={selectedPsalm} />
+                </motion.div>
+            )}
+        </AnimatePresence>
+    );
+}

@@ -3,7 +3,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { generateInitialReflection } from '@/ai/flows/generate-initial-reflection';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { LoaderCircle, Send, AlertTriangle } from 'lucide-react';
@@ -11,7 +10,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
 
-export default function ReflectionInput() {
+interface ReflectionInputProps {
+    selectedPsalm: {
+        id: string;
+        title: string;
+        verse: string;
+        fullText: string;
+    };
+}
+
+export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps) {
   const [reflectionText, setReflectionText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,13 +40,9 @@ export default function ReflectionInput() {
     setError(null);
 
     try {
-      // We no longer need a preview, we just need to store the initial text
-      // and move to the next step. The AI validation can happen in the background
-      // or on the next page.
-      localStorage.setItem('initialReflection', reflectionText);
-      
-      // We'll create a new, simplified journey data object
       const journeyData = {
+        selectedPsalm: selectedPsalm.title,
+        psalmText: selectedPsalm.fullText,
         initialReflection: reflectionText
       };
       localStorage.setItem('psalmReadingFormData', JSON.stringify(journeyData));
@@ -72,7 +76,7 @@ export default function ReflectionInput() {
           <Card className="bg-card/60 border-primary/20">
             <CardHeader>
               <CardTitle className="font-headline text-3xl">What is on your heart today?</CardTitle>
-              <CardDescription className="text-lg">Share your thoughts, your worries, your joys. This is a safe and private space.</CardDescription>
+              <CardDescription className="text-lg">With {selectedPsalm.title} in mind, share your thoughts, your worries, your joys. This is a safe and private space.</CardDescription>
             </CardHeader>
             <CardContent>
               <Textarea
