@@ -1,11 +1,9 @@
-
-'use client';
+"use client";
 import {
   Auth, 
   signInAnonymously,
   GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult,
+  signInWithPopup,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   type UserCredential,
@@ -25,29 +23,18 @@ export function initiateAnonymousSignIn(authInstance: Auth): void {
   });
 }
 
-/** Initiates Google Sign-In redirect flow. */
-export async function initiateGoogleSignIn(authInstance: Auth) {
+/** Initiates Google Sign-In popup flow. */
+export async function initiateGoogleSignIn(authInstance: Auth): Promise<UserCredential> {
   const provider = new GoogleAuthProvider();
   try {
-    await signInWithRedirect(authInstance, provider);
+    const result = await signInWithPopup(authInstance, provider);
+    return result;
   } catch (error) {
-    console.error("Error during Google sign-in redirect:", error);
+    console.error("Error during Google sign-in popup:", error);
     // Re-throw the error to be handled by the calling component
     throw error;
   }
 }
-
-/** Handles the result of a Google Sign-In redirect. */
-export async function handleGoogleRedirectResult(authInstance: Auth) {
-    try {
-        const result = await getRedirectResult(authInstance);
-        return result;
-    } catch(error) {
-        console.error("Error getting redirect result:", error);
-        throw error;
-    }
-}
-
 
 /**
  * Creates a new user with email and password.
@@ -82,3 +69,5 @@ export async function initiateEmailSignIn(authInstance: Auth, email: string, pas
         throw error;
     }
 }
+
+    
