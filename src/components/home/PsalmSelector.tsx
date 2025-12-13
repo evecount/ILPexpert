@@ -6,9 +6,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
 import { BookHeart } from 'lucide-react';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 
 const psalms = [
     {
@@ -27,7 +26,7 @@ const psalms = [
         id: 'psalm-46',
         title: 'Psalm 46',
         verse: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear...',
-        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and ahe mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging. There is a river whose streams make glad the city of God, the holy place where the Most High dwells. God is within her, she will not fall; God will help her at break of day. Nations are in uproar, kingdoms fall; he lifts his voice, the earth melts. The Lord Almighty is with us; the God ofJacob is our fortress. Come and see what the Lord has done, the desolations he has brought on the earth. He makes wars cease to the ends of the earth. He breaks the bow and shatters the spear; he burns the shields with fire. He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.” The Lord Almighty is with us; the God of Jacob is our fortress.',
+        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and ahe mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging. There is a river whose streams make glad the city of God, the holy place where the Most High dwells. God is within her, she will not fall; God will help her at break of day. Nations are in uproar, kingdoms fall; he lifts his voice, the earth melts. The Lord Almighty is with us; the God ofJacob is our fortress. Come and see what the Lord has done, the desolations he has brought on the earth. He makes wars cease to the aends of the earth. He breaks the bow and shatters the spear; he burns the shields with fire. He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.” The Lord Almighty is with us; the God of Jacob is our fortress.',
     },
 ];
 
@@ -36,20 +35,36 @@ type Psalm = typeof psalms[0];
 export default function PsalmSelector() {
     const [selectedPsalm, setSelectedPsalm] = useState<Psalm | null>(null);
     const [api, setApi] = useState<CarouselApi>()
-    const [current, setCurrent] = useState(0)
- 
-    useEffect(() => {
-        if (!api) {
-            return
-        }
-    
-        setCurrent(api.selectedScrollSnap())
-    
-        api.on("select", () => {
-            setCurrent(api.selectedScrollSnap())
-        })
-    }, [api])
+    const [current, setCurrent] = useState(0);
+    const [isTumbling, setIsTumbling] = useState(false);
+    const [psalmFound, setPsalmFound] = useState(false);
 
+    useEffect(() => {
+        if (!api) return;
+        api.on("select", () => setCurrent(api.selectedScrollSnap()));
+    }, [api]);
+
+    const handleTumble = () => {
+        if (!api) return;
+        setIsTumbling(true);
+        setPsalmFound(false);
+        const totalSpins = 20;
+        let spinCount = 0;
+
+        const interval = setInterval(() => {
+            const nextIndex = (api.selectedScrollSnap() + 1) % psalms.length;
+            api.scrollTo(nextIndex);
+            spinCount++;
+            if (spinCount > totalSpins) {
+                clearInterval(interval);
+                const finalIndex = Math.floor(Math.random() * psalms.length);
+                api.scrollTo(finalIndex);
+                setCurrent(finalIndex);
+                setIsTumbling(false);
+                setPsalmFound(true);
+            }
+        }, 100);
+    };
 
     const handleSelectPsalm = () => {
         setSelectedPsalm(psalms[current]);
@@ -96,33 +111,50 @@ export default function PsalmSelector() {
                         <CardTitle className="font-headline text-3xl">Choose a Psalm for Today's Reflection</CardTitle>
                     </CardHeader>
                     <CardContent className="p-0 mt-8">
-                        <Carousel setApi={setApi} className="w-full">
+                        <Carousel setApi={setApi} className="w-full" opts={{
+                            loop: true,
+                            watchDrag: !isTumbling,
+                        }}>
                             <CarouselContent>
                                 {psalms.map((psalm, index) => (
                                     <CarouselItem key={index}>
-                                        <Card className="bg-primary/10 border-2 border-primary/60 min-h-[180px] flex flex-col justify-center">
-                                            <CardHeader>
-                                                <CardTitle className="font-headline text-4xl text-foreground">{psalm.title}</CardTitle>
-                                            </CardHeader>
-                                            <CardContent>
-                                                <p className="text-lg italic text-foreground/80">"{psalm.verse}"</p>
-                                            </CardContent>
-                                        </Card>
+                                        <motion.div
+                                            animate={{ scale: !isTumbling && psalmFound && current === index ? 1.05 : 1 }}
+                                            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                                        >
+                                            <Card className="bg-primary/10 border-2 border-primary/60 hover:border-primary min-h-[180px] flex flex-col justify-center transition-colors">
+                                                <CardHeader>
+                                                    <CardTitle className="font-headline text-4xl text-foreground">{psalm.title}</CardTitle>
+                                                </CardHeader>
+                                                <CardContent>
+                                                    <p className="text-lg italic text-foreground/80">"{psalm.verse}"</p>
+                                                </CardContent>
+                                            </Card>
+                                        </motion.div>
                                     </CarouselItem>
                                 ))}
                             </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
                         </Carousel>
                     </CardContent>
                 </Card>
-                <div className="mt-8">
-                    <Button onClick={handleSelectPsalm} size="lg" className="text-lg">
-                        Select this Psalm
-                    </Button>
+                <div className="mt-8 h-20 flex flex-col items-center justify-center">
+                    <AnimatePresence mode="wait">
+                        {!psalmFound ? (
+                             <motion.div key="find-button" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                                <Button onClick={handleTumble} size="lg" className="text-lg" disabled={isTumbling}>
+                                    {isTumbling ? 'Finding...' : "Find My Psalm for Today"}
+                                </Button>
+                            </motion.div>
+                        ) : (
+                            <motion.div key="select-button" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                                <Button onClick={handleSelectPsalm} size="lg" className="text-lg">
+                                    Select this Psalm
+                                </Button>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                 </div>
             </motion.div>
         </AnimatePresence>
     );
 }
-
