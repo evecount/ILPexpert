@@ -24,8 +24,11 @@ export default function Footer() {
           <div className="bg-card/40 p-6 rounded-2xl max-w-2xl w-full">
             <div className="space-y-4">
                 <div className="space-y-1">
-                    <p className="font-calligraphy text-4xl text-accent">
-                        Lovingly Dedicated To the Su Sisters,
+                    <p className="text-2xl">
+                        Lovingly Dedicated
+                    </p>
+                    <p className="font-calligraphy text-3xl text-accent">
+                        to the Su Sisters,
                     </p>
                     <p className="text-xl">Patricia, Lily, Daisy, Gracie, and Susan.</p>
                 </div>
@@ -36,10 +39,10 @@ export default function Footer() {
 
                 <div className="space-y-1 pt-2">
                   <div className="text-xl">
-                    <p>
-                        <span className="font-calligraphy text-3xl text-accent">Special Thanks</span> to Family & Friends
-                    </p>
-                    <p>St Hilda's Church & St Peter's Church</p>
+                      <p>
+                          <span className="font-calligraphy text-3xl text-accent">Special Thanks</span> to Family &amp; Friends
+                      </p>
+                      <p>St Hilda's Church & St Peter's Church</p>
                   </div>
                 </div>
             </div>
