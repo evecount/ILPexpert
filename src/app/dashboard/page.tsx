@@ -33,8 +33,8 @@ export default function DashboardPage() {
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
         <Card className="max-w-6xl mx-auto p-4 sm:p-6 md:p-8 bg-card">
             <div className="mb-8 text-left">
-                <h1 className="font-sans font-semibold text-5xl md:text-6xl text-foreground">Pastor's Dashboard</h1>
-                <p className="mt-2 font-sans text-2xl text-muted-foreground">
+                <h1 className="font-headline text-5xl md:text-6xl text-foreground">Pastor's Dashboard</h1>
+                <p className="mt-2 font-serif text-2xl text-muted-foreground">
                     Anonymous Insights into the Heart of the Flock
                 </p>
             </div>
@@ -44,8 +44,8 @@ export default function DashboardPage() {
                     <CardHeader className="flex-row items-center gap-4">
                         <AlertTriangle className="w-12 h-12 text-destructive" />
                         <div>
-                            <CardTitle className="font-sans text-2xl text-destructive">Demonstration Only</CardTitle>
-                            <CardDescription className="font-sans text-lg text-destructive/80">
+                            <CardTitle className="font-headline text-2xl text-destructive">Demonstration Only</CardTitle>
+                            <CardDescription className="font-serif text-lg text-destructive/80">
                                 This dashboard is a conceptual mock-up. All data shown is for illustrative purposes and is not real.
                             </CardDescription>
                         </div>
@@ -53,7 +53,7 @@ export default function DashboardPage() {
                 </Card>
 
                 <div className="space-y-4">
-                    <h2 className="font-sans text-3xl font-semibold text-foreground">Congregation Engagement</h2>
+                    <h2 className="font-headline text-3xl text-foreground">Congregation Engagement</h2>
                     <div className="grid gap-6 md:grid-cols-3">
                         <Card className="shadow-none border bg-background">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -89,7 +89,7 @@ export default function DashboardPage() {
                 </div>
 
                 <div className="space-y-4">
-                    <h2 className="font-sans text-3xl font-semibold text-foreground">Digital Ministry Metrics</h2>
+                    <h2 className="font-headline text-3xl text-foreground">Digital Ministry Metrics</h2>
                      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                         <Card className="shadow-none border bg-background">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -137,7 +137,7 @@ export default function DashboardPage() {
                 <div className="grid gap-6 lg:grid-cols-3">
                      <Card className="lg:col-span-2 shadow-none border bg-background">
                         <CardHeader>
-                            <CardTitle className="font-sans text-3xl font-semibold">Trending Scripture</CardTitle>
+                            <CardTitle className="font-headline text-3xl">Trending Scripture</CardTitle>
                             <CardDescription>Most frequently selected passages this week.</CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -164,7 +164,7 @@ export default function DashboardPage() {
                     </Card>
                     <Card className="shadow-none border bg-background">
                         <CardHeader>
-                            <CardTitle className="font-sans text-3xl font-semibold">Congregation Themes</CardTitle>
+                            <CardTitle className="font-headline text-3xl">Congregation Themes</CardTitle>
                             <CardDescription>Common topics from anonymous reflections.</CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -181,7 +181,7 @@ export default function DashboardPage() {
                 
                 <Card className="shadow-none border bg-background">
                     <CardHeader>
-                        <CardTitle className="font-sans text-3xl font-semibold">Upcoming Pastoral Connections</CardTitle>
+                        <CardTitle className="font-headline text-3xl">Upcoming Pastoral Connections</CardTitle>
                         <CardDescription>A look at the personal connections made this week.</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
