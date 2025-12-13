@@ -16,9 +16,6 @@ export default function Home() {
               <h2 className="font-headline text-4xl md:text-5xl font-bold mb-2">
                 A Space for Daily Reflection
               </h2>
-              <h4 className="text-lg md:text-xl text-foreground/80 mt-2">
-                "Be still, and know that I am God." - Psalm 46:10
-              </h4>
             </div>
             <div className="mt-8 w-full">
               <PsalmSelector />

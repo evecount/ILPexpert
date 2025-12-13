@@ -46,8 +46,7 @@ export default function PsalmSelector() {
                 >
                     <Card className="bg-transparent border-0 shadow-none text-center">
                         <CardHeader>
-                            <CardTitle className="font-headline text-3xl">Choose a Psalm for Today's Reflection</CardTitle>
-                            <CardDescription className="text-lg">Select one of the passages below to center your thoughts.</CardDescription>
+                            <CardTitle className="font-headline text-3xl">Choose a Psalm for your reflection.</CardTitle>
                         </CardHeader>
                         <CardContent className="grid md:grid-cols-3 gap-6">
                             {psalms.map((psalm) => (
