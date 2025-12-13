@@ -1,49 +1,39 @@
-# Future Enhancements for Palm Reading Club
+# Future Enhancements for Psalm Reading Club
 
 This document outlines potential high-impact features that can be developed after the core application functionality, including the user dashboard, is complete and stable.
 
-## 1. Dynamic Palm Line Highlighting
+## 1. Sermon & Content Integration
 
-### a. Vision: The "Wow" Factor
+### a. Vision: The "Connected Sunday to Monday" Experience
 
-To dramatically increase user engagement and the perceived "magic" of the reading, we can dynamically highlight the specific palm lines (e.g., Heart Line, Head Line, Life Line) on the user's uploaded image as the AI report discusses them.
+To transform the app from a general spiritual tool into a true extension of a specific church's ministry, we can integrate the church's own teachings directly into the reflection experience.
 
-Imagine the user is reading about their Heart Line, and at that exact moment, an animated SVG path draws itself over that line on their palm photo. This would make the experience feel incredibly personal, interactive, and technologically advanced.
+Imagine a church member reflects on a passage about forgiveness, and the AI gently responds by saying, "This reminds me of the point Pastor John made in his sermon last Sunday about letting go of resentment..." This creates a seamless spiritual journey from the Sunday service into the user's daily life, reinforcing the church's message and deepening its impact.
 
 ### b. High-Level Implementation Plan
 
-This is a two-part feature requiring both backend AI work and frontend development.
+This is a multi-part feature requiring a backend for pastors and an updated AI flow.
 
-1.  **AI Model Enhancement (Backend):**
-    *   **Objective:** Create a new, specialized Genkit flow that can identify the coordinates of key palm lines within an image.
+1.  **Pastor's Dashboard (Backend):**
+    *   **Objective:** Create a simple, secure web interface for church leaders.
     *   **Process:**
-        *   The flow would take the user's palm image URI as input.
-        *   The prompt would instruct the AI model (Gemini) to act as an image analysis expert. Its task would be to return a structured JSON object, not a text report.
-        *   **Example JSON Output:**
-            ```json
-            {
-              "heartLine": [
-                {"x": 120, "y": 250},
-                {"x": 150, "y": 240},
-                {"x": 200, "y": 235},
-                ...
-              ],
-              "headLine": [ ... ],
-              "lifeLine": [ ... ]
-            }
-            ```
-    *   This flow would be called *in addition* to the text-generation flows.
+        *   Pastors can log in and upload sermon transcripts, notes, or Bible study materials for the week.
+        *   They could also create "custom reflection tracks" for specific seasons (like Advent or Lent) or for small groups.
 
-2.  **UI/UX Implementation (Frontend):**
-    *   **Objective:** Overlay the coordinates from the AI onto the palm image as SVG paths.
+2.  **AI Model Enhancement (Backend):**
+    *   **Objective:** Update the AI flows to use the pastor's content as a primary source of context.
     *   **Process:**
-        *   On the `/reading` page, the component displaying the palm image would be wrapped in a container with a relative position.
-        *   An `<svg>` element would be positioned absolutely over the image.
-        *   As the main report text is streamed or displayed, the application would parse the content for keywords (e.g., "Heart Line").
-        *   When a keyword is detected, the corresponding array of coordinates from the AI's JSON output would be used to render or animate a `<path>` element within the SVG, visually highlighting the line on the user's palm.
+        *   When a user from a partner church begins a reflection, the AI flow will first retrieve the latest content uploaded by their pastor.
+        *   The prompt will be updated to instruct the AI to reference these specific teachings when relevant, creating a highly personalized and integrated reflection.
+
+3.  **Community Connection Hub (Frontend/Backend):**
+    *   **Objective:** Use the app as a gentle touchpoint for the church community.
+    *   **Process:**
+        *   The app can send reminders for upcoming services or special events.
+        *   For members who are unable to attend in person, it can provide a direct link to the livestream or a recording, ensuring they always feel connected and part of the flock.
 
 ### c. Status & Priority
 
 -   **Status:** **Idea Parked.**
--   **Priority:** **High** (Post-MVP).
--   **Reasoning:** While this feature offers a significant enhancement to the user experience, it introduces complexity. The immediate priority is to complete the core user journey and the financial planner's dashboard. We will revisit this feature once the primary objectives are met.
+-   **Priority:** **High** (Post-MVP for Church Partnerships).
+-   **Reasoning:** This feature is the key differentiator for the church-facing business model. It provides a unique and powerful reason for a church to partner with the platform, as it directly extends the reach and impact of their own ministry. This will be a central part of the pitch to potential church partners.
