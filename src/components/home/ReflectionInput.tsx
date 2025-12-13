@@ -214,8 +214,6 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                 animate={{ opacity: 1, y: 0 }}
                 className="text-center space-y-6 py-8"
             >
-                <Sparkles className="h-16 w-16 text-accent mx-auto" />
-                <h2 className="font-headline text-4xl text-primary">A Moment of Reflection</h2>
                 <p className="text-2xl text-foreground/90 max-w-2xl mx-auto italic">"{aiAcknowledgment}"</p>
                 <p className="text-xl text-muted-foreground pt-4">May you find peace and comfort today.</p>
             </motion.div>
