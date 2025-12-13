@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
 import { CheckCircle } from 'lucide-react';
 
@@ -43,12 +43,13 @@ export default function PsalmSelector() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
+                    className="w-full"
                 >
                     <Card className="bg-transparent border-0 shadow-none text-center">
-                        <CardHeader>
+                        <CardHeader className="p-0">
                             <CardTitle className="font-headline text-3xl">Choose a Psalm for your reflection.</CardTitle>
                         </CardHeader>
-                        <CardContent className="grid md:grid-cols-3 gap-6">
+                        <CardContent className="p-0 mt-8 grid md:grid-cols-3 gap-6">
                             {psalms.map((psalm) => (
                                 <motion.div
                                     key={psalm.id}
@@ -86,9 +87,9 @@ export default function PsalmSelector() {
                                     <CheckCircle className="w-7 h-7 text-green-500 shrink-0" />
                                     {selectedPsalm.title}
                                 </CardTitle>
-                                <CardDescription className="text-md italic text-foreground/80 pl-10">
+                                <p className="text-md italic text-foreground/80 pl-10">
                                     "{selectedPsalm.verse}"
-                                </CardDescription>
+                                </p>
                             </div>
                         </CardHeader>
                     </Card>
