@@ -24,7 +24,7 @@ export default function Footer() {
           <div className="bg-card/40 p-6 rounded-2xl max-w-2xl w-full">
             <div className="space-y-4">
                 <div className="space-y-1">
-                    <p className="text-3xl font-bold">
+                    <p className="text-3xl">
                         Lovingly Dedicated
                     </p>
                     <p className="font-calligraphy text-2xl text-accent">
