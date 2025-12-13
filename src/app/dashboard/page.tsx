@@ -5,7 +5,7 @@ import Header from '@/components/layout/Header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
-import { Users, BookOpenText, TrendingUp, AlertTriangle } from 'lucide-react';
+import { Users, BookOpenText, TrendingUp, AlertTriangle, DollarSign, Gem, UserPlus } from 'lucide-react';
 
 const trendingPassagesData = [
   { name: 'Psalm 91', reflections: 45, fill: 'hsl(var(--primary))' },
@@ -30,7 +30,7 @@ export default function DashboardPage() {
                 </p>
             </section>
 
-            <Card className="bg-destructive/10 border-destructive border-dashed">
+            <Card className="bg-destructive/20 border-destructive border-dashed">
                 <CardHeader className="flex-row items-center gap-4">
                     <AlertTriangle className="w-12 h-12 text-destructive" />
                     <div>
@@ -42,41 +42,80 @@ export default function DashboardPage() {
                 </CardHeader>
             </Card>
 
-            <div className="grid gap-6 md:grid-cols-3">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Active Members This Week</CardTitle>
-                        <Users className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">152</div>
-                        <p className="text-xs text-muted-foreground">+12% from last week</p>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Reflections This Week</CardTitle>
-                        <BookOpenText className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">489</div>
-                        <p className="text-xs text-muted-foreground">+23% from last week</p>
-                    </CardContent>
-                </Card>
-                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Mid-Week Engagement</CardTitle>
-                        <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">78%</div>
-                        <p className="text-xs text-muted-foreground">Mainly between 7-9am</p>
-                    </CardContent>
-                </Card>
+            <div className="space-y-4">
+                <h2 className="font-headline text-3xl text-center text-primary">Congregation Engagement</h2>
+                <div className="grid gap-6 md:grid-cols-3">
+                    <Card className="bg-card">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">Active Members This Week</CardTitle>
+                            <Users className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">152</div>
+                            <p className="text-xs text-muted-foreground">+12% from last week</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-card">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">Total Reflections This Week</CardTitle>
+                            <BookOpenText className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">489</div>
+                            <p className="text-xs text-muted-foreground">+23% from last week</p>
+                        </CardContent>
+                    </Card>
+                     <Card className="bg-card">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">Mid-Week Engagement</CardTitle>
+                            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">78%</div>
+                            <p className="text-xs text-muted-foreground">Mainly between 7-9am</p>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
+
+            <div className="space-y-4">
+                <h2 className="font-headline text-3xl text-center text-primary">Digital Tithe Metrics</h2>
+                <div className="grid gap-6 md:grid-cols-3">
+                    <Card className="bg-card">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">Monthly Recurring Revenue</CardTitle>
+                            <DollarSign className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">$4,825</div>
+                            <p className="text-xs text-muted-foreground">+5.2% from last month</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-card">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">Subscribing Members</CardTitle>
+                            <UserPlus className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">965</div>
+                            <p className="text-xs text-muted-foreground">+31 new this month</p>
+                        </CardContent>
+                    </Card>
+                     <Card className="bg-card">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">Projected Lifetime Value</CardTitle>
+                            <Gem className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">$250</div>
+                            <p className="text-xs text-muted-foreground">per subscribing member</p>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2">
-                 <Card>
+                 <Card className="bg-card">
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl">Trending Scripture</CardTitle>
                         <CardDescription>Most frequently selected passages this week.</CardDescription>
@@ -103,7 +142,7 @@ export default function DashboardPage() {
                         </ResponsiveContainer>
                     </CardContent>
                 </Card>
-                <Card>
+                <Card className="bg-card">
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl">Trending Congregation Themes</CardTitle>
                         <CardDescription>Common topics identified from anonymous reflections.</CardDescription>
