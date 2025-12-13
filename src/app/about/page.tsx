@@ -30,10 +30,10 @@ export default function AboutPage() {
               <div>
                 <h3>From Mysticism to Contemplation</h3>
                 <p>
-                  This project is a creative adaptation of a different concept called "Palm Reading Club," which was a more mystical, entertainment-focused application. The core technology was repurposed and its heart was changed. 
+                  This project is a creative adaptation of a different concept that was a more mystical, entertainment-focused application. The core technology was repurposed and its heart was changed. 
                 </p>
                 <p>
-                  Instead of a palm image, the journey here begins with a simple question: "What is on your heart today?" The AI's role has been transformed from a witty palm reader into a compassionate, wise listener. Its purpose is not to predict, but to reflect, comfort, and offer words of gentle encouragement, framed in a spiritual and prayerful context.
+                  Instead of analyzing an image, the journey here begins with a simple question: "What is on your heart today?" The AI's role has been transformed from a witty fortune-teller into a compassionate, wise listener. Its purpose is not to predict, but to reflect, comfort, and offer words of gentle encouragement, framed in a spiritual and prayerful context.
                 </p>
               </div>
 
