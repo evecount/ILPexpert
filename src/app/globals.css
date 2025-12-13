@@ -61,7 +61,7 @@
 
 @layer utilities {
   .glass-pane {
-    @apply bg-card/70 backdrop-blur-sm border rounded-xl shadow-lg;
+    @apply bg-card/90 backdrop-blur-md border rounded-xl shadow-lg;
   }
   
   @keyframes animated-border-glow {
