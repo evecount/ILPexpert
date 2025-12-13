@@ -57,7 +57,7 @@ export default function PsalmSelector() {
                                 >
                                     <Card
                                         onClick={() => handleSelectPsalm(psalm)}
-                                        className="h-full flex flex-col justify-between cursor-pointer hover:border-primary hover:shadow-primary/20 hover:shadow-lg transition-all bg-primary/10"
+                                        className="h-full flex flex-col justify-between cursor-pointer hover:shadow-primary/20 hover:shadow-lg transition-all bg-primary/20 border border-primary/30 hover:border-primary/60"
                                     >
                                         <CardHeader>
                                             <CardTitle className="font-headline text-2xl text-primary">{psalm.title}</CardTitle>
