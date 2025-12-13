@@ -263,7 +263,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "ReflectionSubmission",
       "type": "object",
-      "description": "Represents the initial submission of a user's reflection on a scripture passage. This is saved to an authenticated user's profile to create a history of their spiritual journey.",
+      "description": "Represents the submission of a user's reflection on a scripture passage, including the full conversation. This is saved to an authenticated user's profile to create a history of their spiritual journey.",
       "properties": {
         "userId": {
           "type": "string",
@@ -277,13 +277,22 @@
           "type": "string",
           "description": "The full text of the scripture that was reflected upon."
         },
-        "userReflection": {
-          "type": "string",
-          "description": "The user's initial written thoughts or feelings on the passage."
-        },
-        "aiAcknowledgment": {
-          "type": "string",
-          "description": "The AI's first, compassionate response to the user's reflection."
+        "conversationHistory": {
+          "type": "array",
+          "description": "The entire conversation history between the user and the AI.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": ["user", "model"]
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": ["role", "content"]
+          }
         },
         "createdAt": {
           "type": "string",
@@ -295,8 +304,7 @@
         "userId",
         "passageTitle",
         "passageText",
-        "userReflection",
-        "aiAcknowledgment",
+        "conversationHistory",
         "createdAt"
       ]
     },
@@ -387,7 +395,7 @@
         "definition": {
             "entityName": "ReflectionSubmission",
             "schema": { "$ref": "#/entities/ReflectionSubmission" },
-            "description": "Stores the initial reflection submission for a user. This collection is for saving the first interaction of a reflection session to build a user's spiritual journey history."
+            "description": "Stores the reflection submission for a user, including the full conversation history. This collection is for saving the first interaction of a reflection session to build a user's spiritual journey history."
         }
       },
       {

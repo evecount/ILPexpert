@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -14,9 +13,9 @@ import { continueConversation, type ContinueConversationInput } from '@/ai/flows
 import GeminiIcon from '../ui/gemini-icon';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 import Link from 'next/link';
-import { useFirebase, useUser, addDocumentNonBlocking } from '@/firebase';
-import { collection, serverTimestamp } from 'firebase/firestore';
-import type { ReflectionSubmission } from '@/lib/types';
+import { useFirebase, useUser, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
+import { collection, serverTimestamp, doc } from 'firebase/firestore';
+import type { ReflectionSubmission, ConversationTurn } from '@/lib/types';
 
 
 interface ReflectionInputProps {
@@ -30,7 +29,6 @@ interface ReflectionInputProps {
 }
 
 type ViewState = 'reading' | 'writing' | 'sending' | 'conversing';
-type ConversationTurn = { role: 'user' | 'model'; content: string };
 
 export default function ReflectionInput({ selectedPassage }: ReflectionInputProps) {
   const [reflectionText, setReflectionText] = useState('');
@@ -39,6 +37,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
   const [error, setError] = useState<string | null>(null);
   const [viewState, setViewState] = useState<ViewState>('reading');
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
+  const [reflectionDocId, setReflectionDocId] = useState<string | null>(null);
   const { toast } = useToast();
   const conversationEndRef = useRef<HTMLDivElement>(null);
   const { firestore } = useFirebase();
@@ -86,14 +85,16 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
           userId: user.uid,
           passageTitle: selectedPassage.title,
           passageText: selectedPassage.fullText,
-          userReflection: reflectionText,
-          aiAcknowledgment: result.acknowledgment,
+          conversationHistory: initialHistory,
         };
         const reflectionsCollection = collection(firestore, `users/${user.uid}/reflections`);
-        addDocumentNonBlocking(reflectionsCollection, {
+        const newDocRef = await addDocumentNonBlocking(reflectionsCollection, {
             ...reflectionData,
             createdAt: serverTimestamp()
         });
+        if (newDocRef) {
+          setReflectionDocId(newDocRef.id);
+        }
       }
 
       setReflectionText('');
@@ -126,23 +127,29 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     setError(null);
     
     const currentTurn: ConversationTurn = { role: 'user', content: reflectionText };
-    const historyForAI: ConversationTurn[] = [...conversationHistory, currentTurn];
+    const tempHistory: ConversationTurn[] = [...conversationHistory, currentTurn];
     
     try {
         const input: ContinueConversationInput = {
             passage: selectedPassage.fullText,
-            history: historyForAI
+            history: tempHistory
         };
         const result = await continueConversation(input);
         
-        // Only update history and clear input on success
-        setConversationHistory(prev => [...prev, currentTurn, { role: 'model', content: result.response }]);
+        const newHistory = [...tempHistory, { role: 'model', content: result.response }];
+        setConversationHistory(newHistory);
         setReflectionText('');
+
+        if (user && firestore && reflectionDocId) {
+            const docRef = doc(firestore, `users/${user.uid}/reflections/${reflectionDocId}`);
+            updateDocumentNonBlocking(docRef, {
+                conversationHistory: newHistory
+            });
+        }
 
     } catch (err) {
         setError('There was an error continuing the conversation. Please try again.');
         toast({ variant: 'destructive', title: 'Error', description: 'Could not get a response.' });
-        // On error, do not add the user's message to history and do not clear the input
     } finally {
         setIsLoading(false);
     }
@@ -318,7 +325,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                         )}
                         <div className="flex justify-between items-center gap-4">
                             <p className="text-xs text-muted-foreground italic">
-                              {user ? "Your first reflection is saved, but this ongoing chat is not." : "This conversation is not saved. <Link href='/login' class='underline'>Sign in</Link> to save your history." }
+                              {user ? "Your conversation is saved automatically." : "This conversation is not saved. <Link href='/login' class='underline'>Sign in</Link> to save your history." }
                             </p>
                             <div className="flex gap-4">
                                 <Button variant="outline" size="lg" onClick={handleEndAndRestart}>

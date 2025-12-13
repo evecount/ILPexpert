@@ -1,5 +1,9 @@
-
 import type { Timestamp } from 'firebase/firestore';
+
+export interface ConversationTurn {
+  role: 'user' | 'model';
+  content: string;
+}
 
 /**
  * Represents a single, saved reflection event for a user, based on the ReflectionSubmission schema.
@@ -10,7 +14,6 @@ export interface ReflectionSubmission {
   userId: string; // The ID of the user who created it
   passageTitle: string; // e.g., "Psalm 23"
   passageText: string; // The full text of the scripture
-  userReflection: string; // The user's initial written reflection
-  aiAcknowledgment: string; // The AI's initial acknowledgment
+  conversationHistory: ConversationTurn[]; // The full conversation history
   createdAt: Timestamp; // The server timestamp of when it was created
 }

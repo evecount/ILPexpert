@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -10,6 +9,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { BookOpenText, LoaderCircle, AlertTriangle } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
+import GeminiIcon from '../ui/gemini-icon';
 
 interface ReflectionHistoryProps {
     userId: string;
@@ -99,20 +100,23 @@ export default function ReflectionHistory({ userId }: ReflectionHistoryProps) {
                                       </span>
                                     </div>
                                 </AccordionTrigger>
-                                <AccordionContent className="prose dark:prose-invert max-w-none text-lg space-y-4 p-4">
+                                <AccordionContent className="space-y-4 p-4">
                                     <div>
-                                      <h4 className="font-bold text-primary">Scripture</h4>
-                                      <blockquote className="border-l-4 border-primary pl-4 italic">
-                                          {reflection.passageText}
-                                      </blockquote>
+                                        <h4 className="font-bold text-primary text-lg">Scripture</h4>
+                                        <blockquote className="border-l-4 border-primary pl-4 italic text-base">
+                                            {reflection.passageText}
+                                        </blockquote>
                                     </div>
-                                    <div>
-                                      <h4 className="font-bold text-primary">Your Reflection</h4>
-                                      <p>{reflection.userReflection}</p>
-                                    </div>
-                                    <div>
-                                      <h4 className="font-bold text-primary">AI Acknowledgment</h4>
-                                      <p>{reflection.aiAcknowledgment}</p>
+                                    <div className="space-y-4">
+                                      <h4 className="font-bold text-primary text-lg">Your Conversation</h4>
+                                      {reflection.conversationHistory.map((turn, index) => (
+                                          <div key={index} className={cn("flex items-start gap-3", turn.role === 'user' ? 'justify-end' : 'justify-start')}>
+                                              {turn.role === 'model' && <GeminiIcon className="h-6 w-6 text-primary shrink-0 mt-1" />}
+                                              <div className={cn("max-w-xl rounded-2xl p-3 text-base", turn.role === 'user' ? 'bg-primary/90 text-primary-foreground rounded-br-none' : 'bg-muted rounded-bl-none')}>
+                                                  {turn.content}
+                                              </div>
+                                          </div>
+                                      ))}
                                     </div>
                                 </AccordionContent>
                             </AccordionItem>
