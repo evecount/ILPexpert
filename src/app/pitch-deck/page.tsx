@@ -36,9 +36,7 @@ export default function PitchDeckPage() {
             
             <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
                 <CardHeader>
-                    <div className="flex items-center gap-3">
-                        <CardTitle className="font-headline text-4xl">The Modern Ministry Challenge</CardTitle>
-                    </div>
+                    <CardTitle className="font-headline text-4xl">The Modern Ministry Challenge</CardTitle>
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
                     <p>In a world of digital noise, how does a church maintain a deep, personal connection with its congregation throughout the week? How do we move beyond a Sunday sermon and foster a daily habit of faith and reflection?</p>
@@ -69,7 +67,7 @@ export default function PitchDeckPage() {
                         Users invest their personal thoughts and reflections, co-creating their journey. This investment makes them value the experience more, increasing engagement and receptiveness to the church's mission.
                     </FeatureCard>
                     <FeatureCard icon={BrainCircuit} title="Rewarding Spiritual Habits">
-                        After every reflection, the AI provides immediate, compassionate feedback. This creates a tight, satisfying loop that encourages a daily return to scripture and a deeper connection with the church.
+                        After every reflection, machine learning provides immediate, compassionate feedback. This creates a tight, satisfying loop that encourages a daily return to scripture and a deeper connection with the church.
                     </FeatureCard>
                      <FeatureCard icon={Users} title="From Data to Discipleship">
                         The journey provides invaluable (and private) insight into what is on the congregation's heart. This allows for more empathetic and effective ministry, both online and offline.
