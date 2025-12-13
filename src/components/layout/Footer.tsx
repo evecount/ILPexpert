@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -21,22 +22,26 @@ export default function Footer() {
           </p>
         ) : (
           <div className="bg-card/40 p-6 rounded-2xl max-w-2xl w-full">
-            <div className="space-y-2">
-                <p className="font-calligraphy text-4xl text-accent">
-                    Lovingly Dedicated
-                </p>
-                <div className="text-lg">
-                     <p className="font-calligraphy text-3xl mt-2">To the Su Sisters,</p>
+            <div className="space-y-4">
+                <div className="space-y-1">
+                    <p className="font-calligraphy text-4xl text-accent">
+                        Lovingly Dedicated To the Su Sisters,
+                    </p>
                     <p className="text-xl">Patricia, Lily, Daisy, Gracie, and Susan.</p>
-                    <p className="mt-4">
-                        With gratitude to our Godparents, James &amp; Maggie Kiong,
-                    </p>
-                     <p className="text-xl">
-                        Family, and Friends.
-                    </p>
                 </div>
-                <div className="mt-4">
-                  <p className="font-calligraphy text-2xl text-accent">
+
+                <div className="space-y-1">
+                  <p className="font-calligraphy text-3xl text-accent pt-2">
+                    With Gratitude
+                  </p>
+                  <div className="text-xl">
+                    <p>Godparents, James &amp; Maggie Kiong,</p>
+                    <p>Family, and Friends.</p>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <p className="font-calligraphy text-3xl text-accent pt-2">
                     Special Thanks
                   </p>
                   <p className="text-xl">
