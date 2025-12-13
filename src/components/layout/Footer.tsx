@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -32,7 +31,7 @@ export default function Footer() {
                     </p>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-4">
                   <p className="text-xl">Patricia, Lily, Daisy, Gracie, and Susan</p>
                   <div>
                     <p className="font-calligraphy text-3xl text-accent">Godparents</p>
