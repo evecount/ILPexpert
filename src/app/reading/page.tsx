@@ -23,9 +23,9 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
-import { useFirebase, useUser } from '@/firebase';
-import { collection, serverTimestamp, doc } from 'firebase/firestore';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { useFirebase, useUser, useMemoFirebase } from '@/firebase';
+import { collection, serverTimestamp, doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore';
+import { addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import LiveDateTime from '@/components/home/LiveDateTime';
@@ -49,6 +49,7 @@ const readingFormSchema = z.object({
 });
 
 const submissionFormSchema = z.object({
+  name: z.string().optional(),
   email: z.string().email("Please enter a valid email address."),
   phoneNumber: z.string().optional(),
   consentToCall: z.boolean().optional(),
@@ -56,6 +57,8 @@ const submissionFormSchema = z.object({
     message: "You must agree to the terms to save your report.",
   }),
 });
+
+type ReadingFormData = z.infer<typeof readingFormSchema>;
 
 const parseMarkdown = (markdown: string) => {
     if (!markdown) return '';
@@ -84,10 +87,14 @@ export default function ReadingPage() {
   const { firestore, auth } = useFirebase();
   const { user, isUserLoading } = useUser();
 
-  const form = useForm<z.infer<typeof readingFormSchema>>({
+  const wipDocRef = useMemoFirebase(() => {
+    if (!firestore || !user?.uid) return null;
+    return doc(firestore, 'users', user.uid, 'readings', 'wip');
+  }, [firestore, user?.uid]);
+
+  const form = useForm<ReadingFormData>({
     resolver: zodResolver(readingFormSchema),
     defaultValues: {
-      hand: undefined,
       astrologicalSign: "",
       birthYearSign: "",
       gender: "",
@@ -103,6 +110,13 @@ export default function ReadingPage() {
       consentToPolicy: false,
     },
   });
+
+  const saveProgress = useCallback((data: ReadingFormData) => {
+    localStorage.setItem('palmReadingFormData', JSON.stringify(data));
+    if (wipDocRef) {
+      setDocumentNonBlocking(wipDocRef, data, { merge: true });
+    }
+  }, [wipDocRef]);
   
   const advanceStep = () => {
     if (currentStepIndex < steps.length - 1) {
@@ -128,23 +142,6 @@ export default function ReadingPage() {
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
         setView('report');
-
-        // After generating the report, save it to Firestore for the logged-in user
-        if (user && firestore) {
-          const readingData = {
-            ...values,
-            userId: user.uid,
-            submittedAt: serverTimestamp(),
-            report: reportResult.report,
-          };
-          const readingsCollection = collection(firestore, 'users', user.uid, 'readings');
-          addDocumentNonBlocking(readingsCollection, readingData);
-          toast({
-            title: "Reading Saved!",
-            description: "This reading has been saved to your dashboard.",
-          });
-        }
-
     } catch (err) {
         console.error("AI Report Generation Failed:", err);
         let errorMessage = 'An unknown error occurred.';
@@ -215,62 +212,75 @@ export default function ReadingPage() {
   }, [palmImageUri, form, advanceStep]);
 
   useEffect(() => {
-    // If user is not logged in, we initiate an anonymous session to get a UID for non-blocking writes.
     if (auth && !user && !isUserLoading) {
       initiateAnonymousSignIn(auth);
     }
   }, [auth, user, isUserLoading]);
 
   useEffect(() => {
-    const storedImage = localStorage.getItem('palmImageUri');
-    const storedFormData = localStorage.getItem('palmReadingFormData');
-
-    if (!storedImage || !storedFormData) {
+    const loadProgress = async () => {
+      const storedImage = localStorage.getItem('palmImageUri');
+      if (!storedImage) {
         router.push('/');
         return;
-    }
-    
-    setPalmImageUri(storedImage);
-    let initialFormData;
-    try {
-        initialFormData = JSON.parse(storedFormData);
-    } catch (e) {
+      }
+      setPalmImageUri(storedImage);
+
+      let formData: ReadingFormData | null = null;
+      
+      if (wipDocRef) {
+        try {
+          const docSnap = await getDoc(wipDocRef);
+          if (docSnap.exists()) {
+            formData = docSnap.data() as ReadingFormData;
+          }
+        } catch (error) {
+          console.error("Error fetching WIP doc:", error);
+        }
+      }
+
+      if (!formData) {
+        const localData = localStorage.getItem('palmReadingFormData');
+        if (localData) {
+          try {
+            formData = JSON.parse(localData);
+          } catch {
+            // malformed data, ignore
+          }
+        }
+      }
+      
+      if (!formData || !formData.hand) {
         router.push('/');
         return;
+      }
+
+      const activeSteps = formData.hand === 'Left' ? leftHandSteps : rightHandSteps;
+      setSteps(activeSteps);
+      form.reset(formData);
+
+      const firstUnansweredIndex = activeSteps.findIndex(step => !formData[stepConfig[step].field]);
+      setCurrentStepIndex(firstUnansweredIndex >= 0 ? firstUnansweredIndex : 0);
+    };
+
+    if (user) { // Only load once we have a user (anonymous or otherwise)
+        loadProgress();
     }
-    
-    const hand = initialFormData.hand;
-    if (!hand) {
-        router.push('/');
-        return;
-    }
-    
-    const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
-    setSteps(activeSteps);
-    form.reset(initialFormData);
-
-    const firstUnansweredIndex = activeSteps.findIndex(step => !initialFormData[stepConfig[step].field]);
-    setCurrentStepIndex(firstUnansweredIndex >= 0 ? firstUnansweredIndex : 0);
-
-  }, [form, router]);
+  }, [user, wipDocRef, router, form]);
 
 
-  const handleValueChange = (field: keyof z.infer<typeof readingFormSchema>, value: string | boolean) => {
+  const handleValueChange = (field: keyof ReadingFormData, value: string | boolean) => {
     if (value === '' || value === undefined) return;
     
     form.setValue(field, value, { shouldValidate: true });
-    const currentData = JSON.parse(localStorage.getItem('palmReadingFormData') || '{}');
-    const updatedData = { ...currentData, [field]: value };
-    localStorage.setItem('palmReadingFormData', JSON.stringify(updatedData));
+    const updatedData = { ...form.getValues(), [field]: value };
+    saveProgress(updatedData);
     
     generateSnippet(field, value);
   };
   
-  // This function is kept for the anonymous user flow, if they provide details for a sponsor.
   async function onFinalSubmit(submissionValues: z.infer<typeof submissionFormSchema>) {
-    const finalUserId = auth?.currentUser?.uid;
-    
-    if (!finalUserId || !firestore || !fullReport) {
+    if (!user?.uid || !firestore || !fullReport) {
       toast({
         variant: "destructive",
         title: "Incomplete Information",
@@ -285,15 +295,19 @@ export default function ReadingPage() {
     const submissionData = {
       ...readingValues,
       ...submissionValues,
-      userId: finalUserId,
+      userId: user.uid,
       submittedAt: serverTimestamp(),
       report: fullReport,
     };
     
-    // We save sponsor lead submissions to a separate top-level collection for easier access.
     const leadsCollection = collection(firestore, 'leads');
     addDocumentNonBlocking(leadsCollection, submissionData);
-    
+
+    if (wipDocRef) {
+        deleteDoc(wipDocRef).catch(e => console.error("Could not clean up WIP doc", e));
+    }
+    localStorage.removeItem('palmReadingFormData');
+
     setIsSubmitting(false);
     toast({
       title: "Information Sent!",
@@ -319,6 +333,9 @@ export default function ReadingPage() {
   const handleStartNewReading = () => {
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('palmReadingFormData');
+    if (wipDocRef) {
+      deleteDoc(wipDocRef).catch(e => console.error("Could not clean up WIP doc on new reading", e));
+    }
     router.push('/');
   }
   
@@ -394,6 +411,15 @@ export default function ReadingPage() {
         <Form {...subForm}>
         <form onSubmit={subForm.handleSubmit(onFinalSubmit)} className="space-y-6">
             <>
+              <FormField control={subForm.control} name="name" render={({ field }) => (
+                  <FormItem>
+                      <FormLabel className="text-lg">Name (Optional)</FormLabel>
+                      <FormControl>
+                          <Input {...field} placeholder="Jane Doe" className="text-lg py-7" />
+                      </FormControl>
+                      <FormMessage />
+                  </FormItem>
+              )} />
               <FormField control={subForm.control} name="email" render={({ field }) => (
                   <FormItem>
                       <FormLabel className="text-lg">Email Address</FormLabel>
@@ -528,7 +554,7 @@ export default function ReadingPage() {
             </Card>
             
             <AnimatePresence>
-              {!user && !subForm.formState.isSubmitSuccessful && (
+              {!subForm.formState.isSubmitSuccessful && (
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }}>
                   {renderSponsorForm()}
                 </motion.div>
@@ -537,7 +563,7 @@ export default function ReadingPage() {
           </motion.div>
         );
       case 'form':
-        if (steps.length === 0 || isUserLoading) {
+        if (steps.length === 0 || isUserLoading || !user) {
             return (
                  <div className="flex flex-col items-center gap-6 p-12 text-center">
                     <LoaderCircle className="w-16 h-16 animate-spin text-primary" />

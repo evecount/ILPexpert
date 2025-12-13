@@ -1,33 +1,11 @@
 
 "use client";
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useUser } from '@/firebase';
 import Header from '@/components/layout/Header';
-import { LoaderCircle } from 'lucide-react';
 import LiveDateTime from '@/components/home/LiveDateTime';
 import PsalmSelector from '@/components/home/PsalmSelector';
 
 export default function Home() {
-  const { user, isUserLoading } = useUser();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!isUserLoading && user) {
-      router.push('/dashboard');
-    }
-  }, [user, isUserLoading, router]);
-
-  if (isUserLoading || user) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen">
-        <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
-        <p className="mt-4 text-muted-foreground">Loading Your Space...</p>
-      </div>
-    );
-  }
-
   return (
     <>
       <Header />
