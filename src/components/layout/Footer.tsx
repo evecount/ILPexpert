@@ -23,7 +23,10 @@ export default function Footer() {
         ) : (
           <div className="space-y-2">
             <p className="font-calligraphy text-3xl text-accent">
-              Lovingly dedicated to the Su Sisters, Patricia, Lily, Daisy, Gracie, and Susan.
+              Lovingly Dedicated to the Su Sisters,
+            </p>
+             <p className="font-calligraphy text-3xl text-accent">
+              Patricia, Lily, Daisy, Gracie, and Susan.
             </p>
              <p className="font-calligraphy text-3xl text-accent">
               With love and gratitude to our Godparents, friends and family.
