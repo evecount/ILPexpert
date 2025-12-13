@@ -27,6 +27,7 @@ const upcomingAppointments = [
 ]
 
 const otherProfessions = [
+    { name: "Financial Planners", icon: Gem },
     { name: "Lawyers", icon: Scale },
     { name: "Consultants", icon: Briefcase },
     { name: "Accountants", icon: Calculator },
@@ -230,3 +231,5 @@ export default function DashboardPage() {
     </>
   );
 }
+
+    
