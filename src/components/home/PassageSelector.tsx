@@ -531,13 +531,6 @@ const passages = [
         fullText: 'Many waters cannot quench love; rivers cannot sweep it away. If one were to give all the wealth of one’s house for love, it would be utterly scorned.',
     },
     {
-        id: 'daniel-2-22',
-        title: 'Daniel 2:22',
-        book: 'Daniel',
-        verse: 'He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.',
-        fullText: 'He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.',
-    },
-    {
         id: 'hosea-14-9',
         title: 'Hosea 14:9',
         book: 'Hosea',
@@ -663,6 +656,7 @@ const passages = [
         verse: '‘He will wipe every tear from their eyes. There will be no more death’ or mourning or crying or pain...',
         fullText: '‘He will wipe every tear from their eyes. There will be no more death’ or mourning or crying or pain, for the old order of things has passed away.',
     },
+    
     // Family Names
     {
         id: 'isaac-genesis-21-6',
@@ -705,6 +699,13 @@ const passages = [
         book: 'Galatians',
         verse: 'Carry each other’s burdens, and in this way you will fulfill the law of Christ.',
         fullText: 'Carry each other’s burdens, and in this way you will fulfill the law of Christ.',
+    },
+    {
+        id: 'daniel-2-22',
+        title: 'For Daniel (God is my Judge)',
+        book: 'Daniel',
+        verse: 'He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.',
+        fullText: 'He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.',
     },
     // Thematic Names
     {
@@ -888,5 +889,3 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
-
-    
