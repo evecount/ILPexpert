@@ -659,6 +659,20 @@ const passages = [
     
     // Family Names
     {
+        id: 'esther-4-14-family',
+        title: 'For Esther',
+        book: 'Esther',
+        verse: 'And who knows but that you have come to your royal position for such a time as this?',
+        fullText: 'For if you remain silent at this time, relief and deliverance for the Jews will arise from another place, but you and your father’s family will perish. And who knows but that you have come to your royal position for such a time as this?',
+    },
+    {
+        id: 'jeremiah-29-11-family',
+        title: 'For Jeremy',
+        book: 'Jeremiah',
+        verse: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you..."',
+        fullText: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."',
+    },
+    {
         id: 'isaac-genesis-21-6',
         title: 'For Isaac (Laughter)',
         book: 'Genesis',
@@ -742,6 +756,42 @@ const passages = [
         book: 'Psalms',
         verse: 'He lifted me out of the slimy pit, out of the mud and mire; He set my feet on a rock and gave me a firm place to stand.',
         fullText: 'He lifted me out of the slimy pit, out of the mud and mire; He set my feet on a rock and gave me a firm place to stand. He put a new song in my mouth, a hymn of praise to our God.',
+    },
+    // Uncles
+    {
+        id: 'peter-matthew-16-18',
+        title: 'For Peter (Rock)',
+        book: 'Matthew',
+        verse: 'And I tell you that you are Peter, and on this rock I will build my church, and the gates of Hades will not overcome it.',
+        fullText: 'And I tell you that you are Peter, and on this rock I will build my church, and the gates of Hades will not overcome it.',
+    },
+    {
+        id: 'horace-ecclesiastes-3-1',
+        title: 'For Horace (Timekeeper)',
+        book: 'Ecclesiastes',
+        verse: 'There is a time for everything, and a season for every activity under the heavens.',
+        fullText: 'There is a time for everything, and a season for every activity under the heavens: a time to be born and a time to die, a time to plant and a time to uproot, a time to kill and a time to heal, a time to tear down and a time to build.',
+    },
+    {
+        id: 'noel-luke-2-10',
+        title: 'For Noel (Christmas/Birth)',
+        book: 'Luke',
+        verse: 'But the angel said to them, "Do not be afraid. I bring you good news that will cause great joy for all the people."',
+        fullText: 'But the angel said to them, "Do not be afraid. I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; He is the Messiah, the Lord."',
+    },
+    {
+        id: 'andy-joshua-1-9',
+        title: 'For Andy (Brave)',
+        book: 'Joshua',
+        verse: 'Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.',
+        fullText: 'Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.',
+    },
+    {
+        id: 'lawrence-2-timothy-4-7',
+        title: 'For Lawrence (Laurel/Victory)',
+        book: '2 Timothy',
+        verse: 'I have fought the good fight, I have finished the race, I have kept the faith.',
+        fullText: 'I have fought the good fight, I have finished the race, I have kept the faith. Now there is in store for me the crown of righteousness, which the Lord, the righteous Judge, will award to me on that day—and not only to me, but also to all who have longed for His appearing.',
     }
 ];
 
@@ -889,3 +939,5 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
+
+    

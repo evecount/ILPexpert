@@ -22,7 +22,7 @@ export default function Footer() {
           </p>
         ) : (
           <div className="bg-card/40 p-4 rounded-2xl max-w-2xl w-full">
-            <div className="space-y-4">
+            <div className="space-y-2">
               <div>
                 <p className="text-xl">
                   Lovingly Dedicated
@@ -34,14 +34,14 @@ export default function Footer() {
                   <p className="text-lg">Patricia, Lily, Daisy, Gracie &amp; Susan</p>
               </div>
 
-              <div className="space-y-1">
+              <div className="space-y-1 pt-2">
                   <p className="font-calligraphy text-3xl text-accent">Godparents</p>
                   <p className="text-lg">James &amp; Maggie Kiong</p>
               </div>
               
-              <div className="space-y-1">
+              <div className="space-y-1 pt-2">
                   <p className="font-calligraphy text-2xl text-accent">
-                    Special Thanks to Family &amp; Friends
+                    Special Thanks to <Link href="/dashboard" className="hover:underline">Family</Link> &amp; Friends
                   </p>
                   <p className="text-lg">St Hilda's Church &amp; St Peter's Church</p>
               </div>
@@ -73,3 +73,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+    
