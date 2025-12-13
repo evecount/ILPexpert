@@ -1,44 +1,18 @@
 
-/**
- * This ruleset enforces a strict, user-centric data ownership model for the Psalm Reading Club application.
- *
- * Core Philosophy:
- * The security model is built on the principle that users have exclusive control over their own data.
- * All sensitive information, including user profiles and reflection submissions, is private and can only
- * be created and read by the user who owns it.
- *
- * Data Structure:
- * All user-specific data is stored under a user's unique document in the `users` collection.
- * For example, a user's reflection submissions are stored at `/users/{userId}/reflections/{reflectionId}`.
- * This path-based ownership is the cornerstone of our security model.
- *
- * Key Security Decisions:
- * - Strict Ownership: All rules for the `/users/{userId}` path verify that the authenticated user's ID (`request.auth.uid`)
- *   matches the `userId` in the document path. This prevents any cross-user data access.
- * - Create-Only for Reflections: Authenticated users can add new reflections (entity: ReflectionSubmission) to their own sub-collection but cannot
- *   update or delete them, ensuring an immutable history of their submissions. They can read and list their own reflections.
- * - No User Enumeration: Listing documents from the top-level `users` collection is explicitly
- *   disallowed to protect user privacy and prevent scraping.
- * - Deny by Default: Any operation not explicitly permitted by a rule is automatically denied.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Users can read/write their own top-level user document.
-    // This does NOT grant access to any subcollections.
-    match /users/{userId} {
-      allow read, write: if request.auth.uid == userId;
-
-      // Rules for the 'reflections' sub-collection, which stores ReflectionSubmission entities.
-      match /reflections/{reflectionId} {
-        // A user can read, list, and create reflections in their own sub-collection.
-        allow list, read: if request.auth.uid == userId;
-        // A user can only create a reflection if the `userId` in the new data matches their own auth ID.
-        allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
-        // Updating or deleting reflections is not permitted to ensure an immutable history.
-        allow update, delete: if false;
-      }
+    // WARNING: These rules are completely open and allow anyone to read,
+    // write, and delete any data in your Firestore database. This is useful
+    // for initial development and debugging, but it is highly insecure and
+    // MUST NOT be used for a production application.
+    //
+    // Anyone with your project ID can steal, modify, or delete all of your data.
+    //
+    // Before deploying to production, you MUST replace these with secure rules
+    // that properly restrict access to data.
+    match /{document=**} {
+      allow read, write: if true;
     }
   }
 }
