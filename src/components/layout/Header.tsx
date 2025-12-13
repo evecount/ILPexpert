@@ -19,6 +19,8 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { GlowingButton } from '../ui/glowing-button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
@@ -42,6 +44,7 @@ export default function Header() {
 
     // 2. If the user is a permanent, registered user (not anonymous).
     if (user && !user.isAnonymous) {
+      const userInitial = user.displayName?.charAt(0) || user.email?.charAt(0) || '?';
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -50,12 +53,15 @@ export default function Header() {
               size="icon"
               className="rounded-full border-primary/50 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
             >
-              <User />
+              <Avatar>
+                {user.photoURL && <AvatarImage src={user.photoURL} alt={user.displayName || 'User'} />}
+                <AvatarFallback>{userInitial.toUpperCase()}</AvatarFallback>
+              </Avatar>
               <span className="sr-only">User Profile</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+            <DropdownMenuLabel>{user.displayName || user.email}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link href="/dashboard">
@@ -143,3 +149,5 @@ export default function Header() {
     </header>
   );
 }
+
+    
