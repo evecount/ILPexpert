@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -26,17 +25,17 @@ export default function Footer() {
                 <p className="font-calligraphy text-3xl text-accent">
                     Lovingly Dedicated
                 </p>
-                <div className="text-xl">
+                <div className="text-lg">
                     <p>To the Su Sisters: Patricia, Lily, Daisy, Gracie, and Susan.</p>
                     <p>
                         With Gratitude to our Godparents,
                     </p>
                      <p>
-                        Friends, and Family.
+                        Family, and Friends.
                     </p>
                 </div>
                 <p className="text-sm mt-4">
-                  With special thanks to the communities of<br/>St Hilda's Church and St Peter's Church.
+                  with special thanks to<br/>St Hilda's Church and St Peter's Church.
                 </p>
             </div>
           </div>
