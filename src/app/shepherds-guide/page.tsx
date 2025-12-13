@@ -25,10 +25,10 @@ export default function ShepherdsGuidePage() {
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
                     <p>In today's digital landscape, churches face two fundamental challenges:</p>
-                    <ol>
-                        <li><strong>Mid-Week Engagement:</strong> How do you keep the congregation connected to the church's mission and to their own faith journey beyond the Sunday service? Social media posts and email newsletters are fleeting and struggle to create deep, personal engagement.</li>
-                        <li><strong>The Stewardship Conversation:</strong> How do you talk about tithing and financial stewardship in a way that feels spiritually fulfilling and not like a corporate fundraising campaign? Traditional appeals can feel disconnected from an individual's personal faith walk.</li>
-                    </ol>
+                    <div>
+                        <p><strong>Mid-Week Engagement:</strong> How do you keep the congregation connected to the church's mission and to their own faith journey beyond the Sunday service? Social media posts and email newsletters are fleeting and struggle to create deep, personal engagement.</p>
+                        <p><strong>The Stewardship Conversation:</strong> How do you talk about tithing and financial stewardship in a way that feels spiritually fulfilling and not like a corporate fundraising campaign? Traditional appeals can feel disconnected from an individual's personal faith walk.</p>
+                    </div>
                 </CardContent>
             </Card>
 
