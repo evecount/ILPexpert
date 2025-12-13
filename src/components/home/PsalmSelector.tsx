@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
-import { CheckCircle } from 'lucide-react';
+import { BookHeart } from 'lucide-react';
 
 const psalms = [
     {
@@ -84,7 +84,7 @@ export default function PsalmSelector() {
                         <CardHeader>
                             <div className="space-y-1">
                                 <CardTitle className="font-headline text-2xl flex items-center gap-3">
-                                    <CheckCircle className="w-7 h-7 text-green-500 shrink-0" />
+                                    <BookHeart className="w-7 h-7 text-primary shrink-0" />
                                     {selectedPsalm.title}
                                 </CardTitle>
                                 <p className="text-md italic text-foreground/80 pl-10">
