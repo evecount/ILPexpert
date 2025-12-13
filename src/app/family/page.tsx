@@ -41,7 +41,7 @@ const familyPassages = [
     { name: "Lily", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "For a pure heart & steadfast spirit" },
     { name: "Daisy", verse: "Genesis 1:12", text: "The land produced vegetation: plants bearing seed according to their kinds and trees bearing fruit with seed in it according to their kinds. And God saw that it was good.", meaning: "From 'Day's Eye/Flower'" },
     { name: "Grace", verse: "2 Corinthians 9:8", text: "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.", meaning: "From 'Grace'" },
-    { name: "Susan", verse: "1 Peter 3:8", text: "Finally, all of you, be like-minded, be sympathetic, love one another, be compassionate and humble.", meaning: "For a compassionate & humble spirit" },
+    { name: "Susan", verse: "Psalm 91:4", text: "He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart.", meaning: "For a shield in the night & a faithful refuge" },
 ];
 
 export default function FamilyPage() {
@@ -75,5 +75,3 @@ export default function FamilyPage() {
     </>
   );
 }
-
-    
