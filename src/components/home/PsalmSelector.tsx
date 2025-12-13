@@ -74,16 +74,6 @@ export default function PsalmSelector() {
                 exit={{ opacity: 0, y: -20 }}
                 className="space-y-6 w-full"
             >
-                 <Card className="bg-transparent border-0 shadow-none max-w-3xl mx-auto">
-                    <CardHeader>
-                        <div className="space-y-1">
-                            <CardTitle className="font-headline text-2xl flex items-center gap-3">
-                                <BookHeart className="w-7 h-7 text-primary shrink-0" />
-                                {selectedPsalm.title}
-                            </CardTitle>
-                        </div>
-                    </CardHeader>
-                </Card>
                 <ReflectionInput selectedPsalm={selectedPsalm} />
             </motion.div>
         )
