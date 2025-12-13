@@ -2,7 +2,7 @@
 import { MetadataRoute } from 'next'
  
 export default function sitemap(): MetadataRoute.Sitemap {
-  const AppURL = process.env.NEXT_PUBLIC_APP_URL || "https://www.palmreadingclub.com";
+  const AppURL = "https://www.psalmreading.club";
 
   return [
     {
@@ -12,10 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${AppURL}/pitch-deck`,
+      url: `${AppURL}/about`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.9,
+      priority: 0.8,
     },
     {
       url: `${AppURL}/privacy`,
