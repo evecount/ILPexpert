@@ -18,7 +18,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { GlowingButton } from '../ui/glowing-button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 
@@ -149,5 +148,3 @@ export default function Header() {
     </header>
   );
 }
-
-    
