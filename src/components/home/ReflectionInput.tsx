@@ -67,7 +67,7 @@ const WaveyText = ({ text }: { text: string }) => {
             variants={childVariants}
             className="block" // Each sentence on its own "line" for the animation
           >
-            {`"${sentence}"`}
+            {sentence}
           </motion.span>
         ))}
       </motion.div>
