@@ -36,30 +36,24 @@ export default function PsalmSelector() {
     const [selectedPsalm, setSelectedPsalm] = useState<Psalm | null>(null);
     const [tumblingIndex, setTumblingIndex] = useState(0);
     const [isTumbling, setIsTumbling] = useState(false);
-    const [psalmFound, setPsalmFound] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
 
     const startTumble = () => {
         setIsTumbling(true);
-        setPsalmFound(false);
         spinInterval.current = setInterval(() => {
             setTumblingIndex(prevIndex => (prevIndex + 1) % psalms.length);
         }, 100); // Change number every 100ms
     };
 
     const stopTumble = () => {
+        if (!isTumbling) return;
         setIsTumbling(false);
         if (spinInterval.current) {
             clearInterval(spinInterval.current);
             spinInterval.current = null;
         }
-        setPsalmFound(true);
-    };
-
-    const handleSelectPsalm = () => {
-        if (psalmFound) {
-            setSelectedPsalm(psalms[tumblingIndex]);
-        }
+        // Automatically select the psalm and proceed
+        setSelectedPsalm(psalms[tumblingIndex]);
     };
 
     // Cleanup interval on unmount
@@ -97,9 +91,7 @@ export default function PsalmSelector() {
 
     const buttonContent = isTumbling 
         ? psalms[tumblingIndex].title 
-        : psalmFound 
-        ? psalms[tumblingIndex].title
-        : "Hold to Find";
+        : "Hold to Find Psalm";
 
     return (
         <AnimatePresence mode="wait">
@@ -112,7 +104,7 @@ export default function PsalmSelector() {
             >
                 <Card className="bg-transparent border-0 shadow-none text-center max-w-md w-full">
                     <CardHeader className="p-0">
-                        <CardTitle className="font-headline text-3xl">Choose a Psalm for Today</CardTitle>
+                        <CardTitle className="font-headline text-3xl">Find Your Psalm for Today</CardTitle>
                     </CardHeader>
                 </Card>
                 
@@ -123,14 +115,11 @@ export default function PsalmSelector() {
                         onMouseLeave={stopTumble}
                         onTouchStart={(e) => { e.preventDefault(); startTumble(); }}
                         onTouchEnd={(e) => { e.preventDefault(); stopTumble(); }}
-                        onClick={handleSelectPsalm}
                         className={cn(
                             "rounded-full h-48 w-48 text-3xl font-headline shadow-lg flex-col transition-all duration-300",
-                            psalmFound 
-                            ? "bg-primary/10 border-4 border-primary text-primary" 
-                            : "bg-primary/80 hover:bg-primary text-primary-foreground"
+                            "bg-primary/80 hover:bg-primary text-primary-foreground"
                         )}
-                        whileTap={{ scale: isTumbling ? 1.05 : 1 }}
+                        whileTap={{ scale: 1.05 }}
                     >
                         <AnimatePresence mode="wait">
                             <motion.div
