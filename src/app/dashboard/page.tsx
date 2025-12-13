@@ -1,0 +1,127 @@
+
+"use client";
+
+import Header from '@/components/layout/Header';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
+import { Users, BookOpenText, TrendingUp, AlertTriangle } from 'lucide-react';
+
+const trendingPassagesData = [
+  { name: 'Psalm 91', reflections: 45, fill: 'hsl(var(--primary))' },
+  { name: 'Psalm 23', reflections: 38, fill: 'hsl(var(--primary))' },
+  { name: 'Matthew 11', reflections: 31, fill: 'hsl(var(--primary))' },
+  { name: 'Isaiah 41', reflections: 25, fill: 'hsl(var(--primary))' },
+  { name: 'Philippians 4', reflections: 19, fill: 'hsl(var(--primary))' },
+];
+
+const trendingThemes = ["Gratitude", "Anxiety about the future", "Seeking guidance", "Family", "Healing", "Strength", "Work stress"];
+
+export default function DashboardPage() {
+  return (
+    <>
+      <Header />
+      <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
+        <div className="max-w-6xl mx-auto space-y-8">
+            <section className="text-center">
+                <h1 className="font-headline text-5xl md:text-6xl text-primary">Pastor's Dashboard</h1>
+                <p className="mt-4 text-2xl text-foreground/80 font-serif">
+                    Anonymous Insights into the Heart of the Flock
+                </p>
+            </section>
+
+            <Card className="bg-destructive/10 border-destructive border-dashed">
+                <CardHeader className="flex-row items-center gap-4">
+                    <AlertTriangle className="w-12 h-12 text-destructive" />
+                    <div>
+                        <CardTitle className="font-headline text-2xl text-destructive-foreground">Demonstration Only</CardTitle>
+                        <CardDescription className="text-lg text-destructive-foreground/80">
+                            This dashboard is a conceptual mock-up. All data shown is for illustrative purposes and is not real.
+                        </CardDescription>
+                    </div>
+                </CardHeader>
+            </Card>
+
+            <div className="grid gap-6 md:grid-cols-3">
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">Active Members This Week</CardTitle>
+                        <Users className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">152</div>
+                        <p className="text-xs text-muted-foreground">+12% from last week</p>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">Total Reflections This Week</CardTitle>
+                        <BookOpenText className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">489</div>
+                        <p className="text-xs text-muted-foreground">+23% from last week</p>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">Mid-Week Engagement</CardTitle>
+                        <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">78%</div>
+                        <p className="text-xs text-muted-foreground">Mainly between 7-9am</p>
+                    </CardContent>
+                </Card>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-3xl">Trending Scripture</CardTitle>
+                        <CardDescription>Most frequently selected passages this week.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <ResponsiveContainer width="100%" height={300}>
+                            <BarChart data={trendingPassagesData} layout="vertical" margin={{ left: 10, right: 30 }}>
+                                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                                <XAxis type="number" hide />
+                                <YAxis dataKey="name" type="category" width={100} tickLine={false} axisLine={false} />
+                                <Tooltip
+                                    cursor={{ fill: 'hsl(var(--card))' }}
+                                    contentStyle={{ 
+                                        background: 'hsl(var(--popover))', 
+                                        color: 'hsl(var(--popover-foreground))',
+                                        borderRadius: 'var(--radius)',
+                                        border: '1px solid hsl(var(--border))'
+                                    }}
+                                />
+                                <Bar dataKey="reflections" radius={[0, 4, 4, 0]}>
+                                     <LabelList dataKey="reflections" position="right" offset={10} className="fill-foreground" fontSize={12} />
+                                </Bar>
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-3xl">Trending Congregation Themes</CardTitle>
+                        <CardDescription>Common topics identified from anonymous reflections.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex flex-wrap gap-3">
+                            {trendingThemes.map((theme) => (
+                                <Badge key={theme} variant="secondary" className="text-lg py-1 px-3">
+                                    {theme}
+                                </Badge>
+                            ))}
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+
+        </div>
+      </main>
+    </>
+  );
+}
