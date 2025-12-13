@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import ConstellationBackground from '@/components/ConstellationBackground';
 import Footer from '@/components/layout/Footer';
 import { cn } from '@/lib/utils';
 
@@ -92,7 +91,6 @@ export default function RootLayout({
             priority
           />
         )}
-        <ConstellationBackground className="animate-fade-in-constellations" />
         <FirebaseClientProvider>
           <div className="h-full w-full overflow-y-auto">
             <div className="flex flex-col min-h-full">
