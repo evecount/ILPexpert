@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState }from 'react';
@@ -83,7 +84,11 @@ export default function Header() {
         </div>
 
         <div className="w-24 flex justify-end">
-          {/* The sign out button is no longer needed as the icon click handles it */}
+          {user && (
+             <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out">
+                <LogOut className="h-6 w-6" />
+            </Button>
+          )}
         </div>
       </div>
     </header>
