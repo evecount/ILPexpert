@@ -30,27 +30,8 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewState, setViewState] = useState<ViewState>('reading');
-  const [showPopupButton, setShowPopupButton] = useState(false);
   const [aiAcknowledgment, setAiAcknowledgment] = useState('');
   const { toast } = useToast();
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const handleScroll = () => {
-    if (scrollRef.current) {
-      const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
-      if (scrollHeight <= clientHeight) {
-        setShowPopupButton(false);
-        return;
-      }
-      const scrollPercent = scrollTop / (scrollHeight - clientHeight);
-      
-      if (scrollPercent > 0.4 && scrollPercent < 0.7) {
-        if (!showPopupButton) setShowPopupButton(true);
-      } else {
-        if (showPopupButton) setShowPopupButton(false);
-      }
-    }
-  };
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setReflectionText(e.target.value);
@@ -111,31 +92,9 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                     </CardHeader>
                     <CardContent>
                         <div 
-                            ref={scrollRef}
-                            onScroll={handleScroll}
-                            className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto", "hide-scrollbar")}
+                            className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary")}
                         >
                             <p>{selectedPassage.fullText}</p>
-                            
-                             <AnimatePresence>
-                                {showPopupButton && (
-                                    <motion.div
-                                        initial={{ opacity: 0, scale: 0.9 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        exit={{ opacity: 0, scale: 0.9 }}
-                                        className="fixed inset-0 flex items-center justify-center pointer-events-none z-20"
-                                    >
-                                        <Button
-                                            size="lg"
-                                            onClick={() => setViewState('writing')}
-                                            className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg pointer-events-auto"
-                                        >
-                                            <Feather className="mr-2 h-5 w-5" />
-                                            Share your reflection
-                                        </Button>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
                         </div>
                     </CardContent>
                     <CardFooter className="flex justify-center mt-4">
