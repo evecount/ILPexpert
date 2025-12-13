@@ -73,7 +73,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
         >
-          <Card className="bg-card/60 border-primary/20">
+          <Card className="bg-card/90 border-primary/20">
             <CardHeader>
               <CardTitle className="font-headline text-3xl">What is on your heart today?</CardTitle>
               <CardDescription className="text-lg">With {selectedPsalm.title} in mind, share your thoughts, your worries, your joys. This is a safe and private space.</CardDescription>
