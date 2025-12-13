@@ -23,7 +23,7 @@ export default function Footer() {
         ) : (
           <div className="space-y-2">
             <p className="font-calligraphy text-3xl text-accent">
-              Lovingly dedicated to the Su Sisters, Patricia, Lily, Daisy, Gracie, Susan and our godparents, friends and family.
+              Lovingly dedicated to the Su Sisters, Patricia, Lily, Daisy, Gracie, Susan and our Godparents, friends and family.
             </p>
             <p className="text-sm">
               With special thanks to the communities of St Hilda's Church and St Peter's Church.
