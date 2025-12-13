@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { FlowerPetalExplosion } from './FlowerPetalExplosion';
 
 const passages = [
     // Existing Passages
@@ -692,6 +693,9 @@ export default function PassageSelector() {
     const [shuffledPassages, setShuffledPassages] = useState<Passage[]>([]);
     const [currentPassageIndex, setCurrentPassageIndex] = useState(0);
 
+    // State for petal animation
+    const [showPetals, setShowPetals] = useState(false);
+
 
     useEffect(() => {
         // Shuffle passages on initial client-side render only
@@ -713,6 +717,11 @@ export default function PassageSelector() {
             spinInterval.current = null;
         }
         
+        setShowPetals(true);
+    };
+
+    const handleAnimationComplete = () => {
+        setShowPetals(false);
         // Pick the next passage from the shuffled list
         setSelectedPassage(shuffledPassages[currentPassageIndex]);
 
@@ -775,7 +784,8 @@ export default function PassageSelector() {
                     </CardHeader>
                 </Card>
                 
-                <div className="h-52 w-52 flex items-center justify-center">
+                <div className="h-52 w-52 flex items-center justify-center relative">
+                     {showPetals && <FlowerPetalExplosion onComplete={handleAnimationComplete} />}
                     <motion.button
                         onMouseDown={startTumble}
                         onMouseUp={stopTumble}
@@ -783,10 +793,12 @@ export default function PassageSelector() {
                         onTouchStart={(e) => { e.preventDefault(); startTumble(); }}
                         onTouchEnd={(e) => { e.preventDefault(); stopTumble(); }}
                         className={cn(
-                            "rounded-full h-52 w-52 text-3xl font-headline shadow-lg flex flex-col items-center justify-center transition-all duration-300",
-                            "bg-primary/80 hover:bg-primary text-primary-foreground"
+                            "rounded-full h-52 w-52 text-3xl font-headline shadow-lg flex flex-col items-center justify-center transition-all duration-300 z-10",
+                            "bg-primary/80 hover:bg-primary text-primary-foreground",
+                             showPetals ? "opacity-0" : "opacity-100"
                         )}
                         whileTap={{ scale: 1.05 }}
+                        disabled={showPetals}
                     >
                         <AnimatePresence mode="wait">
                             <motion.div
