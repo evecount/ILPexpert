@@ -10,8 +10,7 @@ const LiveDateTime = () => {
   useEffect(() => {
     // Set the initial date on the client after hydration
     setNow(new Date());
-    const timer = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(timer);
+    // We only need to set it once, no need for an interval if we don't show time
   }, []); // Empty dependency array ensures this runs only on the client
 
   if (!now) {
@@ -30,17 +29,10 @@ const LiveDateTime = () => {
     day: 'numeric',
   });
 
-  const timeString = now.toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: true,
-  });
-
   return (
     <div className={cn("font-serif text-center mb-4 text-foreground/80")}>
       <div className="text-lg">
-        {dateString} <span className="ml-2 opacity-80">{timeString}</span>
+        {dateString}
       </div>
     </div>
   );
