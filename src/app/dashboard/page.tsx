@@ -5,7 +5,7 @@ import Header from '@/components/layout/Header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
-import { Users, BookOpenText, TrendingUp, AlertTriangle, DollarSign, Gem, UserPlus, CalendarCheck } from 'lucide-react';
+import { Users, BookOpenText, TrendingUp, AlertTriangle, DollarSign, Gem, UserPlus, CalendarCheck, Scale, Briefcase, Calculator, Stethoscope, BrainCircuit } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 
@@ -24,6 +24,14 @@ const upcomingAppointments = [
     { name: "Sarah L.", time: "Dec 18, 11:00 AM", initial: "SL" },
     { name: "David C.", time: "Dec 19, 4:30 PM", initial: "DC" },
     { name: "Jessica P.", time: "Dec 21, 9:00 PM", initial: "JP" },
+]
+
+const otherProfessions = [
+    { name: "Lawyers", icon: Scale },
+    { name: "Consultants", icon: Briefcase },
+    { name: "Accountants", icon: Calculator },
+    { name: "Doctors", icon: Stethoscope },
+    { name: "Therapists", icon: BrainCircuit },
 ]
 
 export default function DashboardPage() {
@@ -197,6 +205,23 @@ export default function DashboardPage() {
                                 <Button variant="ghost" size="sm">View Details</Button>
                             </div>
                         ))}
+                    </CardContent>
+                </Card>
+
+                <Card className="shadow-none border bg-background">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-3xl">Platform Adaptability: Beyond Ministry</CardTitle>
+                        <CardDescription>The core "insight engine" of this platform can be adapted for any professional service that requires deep client understanding before the first conversation.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex flex-wrap gap-4">
+                            {otherProfessions.map((prof) => (
+                                <Badge key={prof.name} variant="outline" className="text-lg py-2 px-4 bg-background">
+                                    <prof.icon className="w-5 h-5 mr-2 text-primary" />
+                                    {prof.name}
+                                </Badge>
+                            ))}
+                        </div>
                     </CardContent>
                 </Card>
             </div>
