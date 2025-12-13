@@ -129,8 +129,8 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                                             onClick={() => setViewState('writing')}
                                             className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg pointer-events-auto"
                                         >
-                                            <BookHeart className="mr-2 h-5 w-5" />
-                                            Write a note to God
+                                            <Feather className="mr-2 h-5 w-5" />
+                                            Share your reflection
                                         </Button>
                                     </motion.div>
                                 )}
@@ -143,8 +143,8 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                             onClick={() => setViewState('writing')}
                             className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg"
                         >
-                            <BookHeart className="mr-2 h-5 w-5" />
-                            Write a note to God
+                            <Feather className="mr-2 h-5 w-5" />
+                            Share your reflection
                         </Button>
                     </CardFooter>
                 </Card>
