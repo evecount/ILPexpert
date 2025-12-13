@@ -3,7 +3,7 @@
 
 import Header from '@/components/layout/Header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { DollarSign, Network, Rocket } from 'lucide-react';
+import { Scroll, Network, Rocket } from 'lucide-react';
 
 export default function ShepherdsGuidePage() {
   return (
@@ -58,7 +58,7 @@ export default function ShepherdsGuidePage() {
                 <h2 className="text-center font-headline text-4xl text-primary">The Business Model: A Partnership in Ministry</h2>
                 <div className="grid md:grid-cols-3 gap-6 text-center">
                     <Card className="bg-card/50 p-6">
-                        <DollarSign className="w-10 h-10 mx-auto text-primary mb-2" />
+                        <Scroll className="w-10 h-10 mx-auto text-primary mb-2" />
                         <h3 className="font-headline text-2xl">Licensing Fee</h3>
                         <p className="text-lg text-foreground/80">Churches pay a monthly or annual fee based on congregation size, which includes white-labeling and customization.</p>
                     </Card>
