@@ -81,13 +81,17 @@ export default function PitchDeckPage() {
                  <CardHeader>
                     <div className="flex items-center gap-3">
                         <MessageSquare className="w-8 h-8 text-primary" />
-                        <CardTitle className="font-headline text-4xl">The Go-To-Market Strategy</CardTitle>
+                        <CardTitle className="font-headline text-4xl">Our Go-To-Market Strategy</CardTitle>
                     </div>
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
-                    <p>Our strategy is detailed in our internal document, <strong className="text-accent">"A Modern Shepherd's Guide to Digital Ministry."</strong> This guide explains how churches can partner with us to deploy a customized version of this application for their own congregations.</p>
-                    <p>By sponsoring the platform, a church gains a powerful tool to nurture its digital flock, foster spiritual growth, and seamlessly integrate stewardship into the daily lives of its members. It transforms the collection of tithes from a weekly administrative task into an ongoing act of joyful, spiritually-motivated worship.</p>
-                    <p className="text-base_italic">For more details, please see our formal <Link href="/docs/go-to-market-strategy.md" className="text-primary underline" target="_blank">Go-To-Market Strategy document</Link>.</p>
+                    <p>Our strategy is to partner with churches to deploy a customized version of this application for their own congregations, helping them nurture their digital flock, foster spiritual growth, and seamlessly integrate stewardship into the daily lives of their members.</p>
+                    <p>It transforms the collection of tithes from a weekly administrative task into an ongoing act of joyful, spiritually-motivated worship.</p>
+                    <p>
+                        <Link href="/shepherds-guide" className="text-primary underline">
+                            Read our full strategy in "A Modern Shepherd's Guide to Digital Ministry"
+                        </Link>
+                    </p>
                 </CardContent>
             </Card>
 
