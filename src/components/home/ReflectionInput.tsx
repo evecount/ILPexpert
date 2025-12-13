@@ -12,6 +12,8 @@ import { cn } from '@/lib/utils';
 import { generateInitialReflection } from '@/ai/flows/generate-initial-reflection';
 import GeminiIcon from '../ui/gemini-icon';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
+import Link from 'next/link';
+import { RefreshCcw } from 'lucide-react';
 
 interface ReflectionInputProps {
     selectedPassage: {
@@ -179,12 +181,20 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                 key="sent-confirmation"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center space-y-6 py-8"
+                className="text-center space-y-8 py-8"
             >
                 <p className="text-2xl text-foreground/90 max-w-2xl mx-auto italic">"{aiAcknowledgment}"</p>
                 <div className="flex items-center justify-center gap-2 text-xl text-muted-foreground pt-4">
                   <span>May you find peace and comfort today.</span>
                   <GeminiIcon className="h-5 w-5 opacity-70" />
+                </div>
+                <div className="pt-4">
+                    <Button asChild variant="outline" size="lg">
+                        <Link href="/">
+                            <RefreshCcw className="mr-2 h-4 w-4" />
+                            Reflect on another passage
+                        </Link>
+                    </Button>
                 </div>
             </motion.div>
         )}
