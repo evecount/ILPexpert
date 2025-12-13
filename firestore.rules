@@ -28,22 +28,23 @@ service cloud.firestore {
     // Rules for the 'users' collection
     match /users/{userId} {
       // Users can only read and write to their own user document.
+      // This rule does NOT grant access to subcollections.
       allow read, write: if request.auth.uid == userId;
 
-      // Rules for the 'reflections' sub-collection within each user document.
+      // Rules for the 'reflections' sub-collection.
+      // This block governs access to the entire 'reflections' collection for a given user.
       match /reflections/{reflectionId} {
-        // A user can read individual reflections they own.
-        allow read: if request.auth.uid == userId;
         
+        // A user can list and read their own reflections.
+        // These permissions must be on the collection path.
+        allow list, read: if request.auth.uid == userId;
+
         // A user can create a new reflection if the `userId` in the new data matches their own auth ID.
-        // They cannot update or delete reflections to maintain an immutable history.
         allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
         
+        // Explicitly deny updates and deletes to maintain an immutable history.
         allow update, delete: if false;
       }
-      
-      // A user can list all reflections they own. This rule must be on the collection path.
-      allow list: if request.auth.uid == userId;
     }
   }
 }
