@@ -53,7 +53,8 @@ export default function SponsorshipPage() {
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
                     <p>The Psalm Reading Club is more than a simple app; it is a sophisticated <strong className="text-accent">client acquisition and qualification engine</strong> wrapped in a delightful, personal, and contemplative experience.</p>
-                    <p>We lead with genuine entertainment and insight. By wrapping "Know Your Customer" (KYC) principles in a journey of self-discovery, we transform a boring form-fill into an act of personal reflection. The "ask" for a consultation is secondary and contextual, emerging naturally after we have provided real value.</p>
+                    <p>We lead with genuine entertainment and insight. By wrapping "Know Your Customer" (KYC) principles in a journey of self-discovery, we transform a boring form-fill into an act of personal reflection. It is purpose-built for <strong className="text-accent">relationship-driven fields where understanding a client's lifestyle and aspirations is key.</strong></p>
+                    <p>The "ask" for a consultation is secondary and contextual, emerging naturally after we have provided real value.</p>
                 </CardContent>
             </Card>
 
