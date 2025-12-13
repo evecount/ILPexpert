@@ -4,16 +4,16 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart, Sparkles } from 'lucide-react';
+import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart, Sparkles, MessageSquare, RefreshCcw } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { generateInitialReflection } from '@/ai/flows/generate-initial-reflection';
+import { continueConversation, type ContinueConversationInput } from '@/ai/flows/continue-conversation';
 import GeminiIcon from '../ui/gemini-icon';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 import Link from 'next/link';
-import { RefreshCcw } from 'lucide-react';
 
 interface ReflectionInputProps {
     selectedPassage: {
@@ -25,22 +25,24 @@ interface ReflectionInputProps {
     };
 }
 
-type ViewState = 'reading' | 'writing' | 'sending' | 'sent' | 'reflecting';
+type ViewState = 'reading' | 'writing' | 'sending' | 'reflecting' | 'conversing';
+type ConversationTurn = { role: 'user' | 'model'; content: string };
 
 export default function ReflectionInput({ selectedPassage }: ReflectionInputProps) {
   const [reflectionText, setReflectionText] = useState('');
+  const [conversationHistory, setConversationHistory] = useState<ConversationTurn[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewState, setViewState] = useState<ViewState>('reading');
-  const [aiAcknowledgment, setAiAcknowledgment] = useState('');
   const { toast } = useToast();
+  const conversationEndRef = useRef<HTMLDivElement>(null);
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setReflectionText(e.target.value);
     if (error) setError(null);
   };
 
-  const handleSubmit = async () => {
+  const handleInitialSubmit = async () => {
     if (reflectionText.trim().length < 10) {
       setError("Please share a little more from your heart.");
       return;
@@ -56,7 +58,11 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
         reflectionText: reflectionText,
       });
 
-      setAiAcknowledgment(result.acknowledgment);
+      setConversationHistory([
+          { role: 'user', content: reflectionText },
+          { role: 'model', content: result.acknowledgment }
+      ]);
+      setReflectionText('');
       setViewState('reflecting');
 
     } catch (err) {
@@ -75,6 +81,40 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
       setIsLoading(false);
     }
   };
+
+  const handleFollowUpSubmit = async () => {
+    if (reflectionText.trim().length < 5) {
+        setError("Please write a bit more.");
+        return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    
+    const newHistory: ConversationTurn[] = [...conversationHistory, { role: 'user', content: reflectionText }];
+    setConversationHistory(newHistory);
+    setReflectionText('');
+
+    try {
+        const input: ContinueConversationInput = {
+            passage: selectedPassage.fullText,
+            history: newHistory
+        };
+        const result = await continueConversation(input);
+        setConversationHistory(prev => [...prev, { role: 'model', content: result.response }]);
+    } catch (err) {
+        setError('There was an error continuing the conversation. Please try again.');
+        toast({ variant: 'destructive', title: 'Error', description: 'Could not get a response.' });
+    } finally {
+        setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (viewState === 'conversing') {
+      conversationEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [conversationHistory, viewState]);
 
   return (
     <div className="w-full max-w-3xl mx-auto flex flex-col items-center space-y-8">
@@ -148,7 +188,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                         )}
                     </CardContent>
                     <CardFooter className="flex justify-end">
-                        <Button size="lg" onClick={handleSubmit} disabled={isLoading} className="text-lg bg-primary text-primary-foreground hover:bg-primary/90">
+                        <Button size="lg" onClick={handleInitialSubmit} disabled={isLoading} className="text-lg bg-primary text-primary-foreground hover:bg-primary/90">
                                 <Send className="mr-2" />
                                 Send Reflection
                         </Button>
@@ -181,26 +221,87 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                 key="sent-confirmation"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center space-y-8 py-8"
+                className="text-center space-y-8 py-8 w-full"
             >
-                <p className="text-2xl text-foreground/90 max-w-2xl mx-auto italic">"{aiAcknowledgment}"</p>
+                {conversationHistory.length > 0 && (
+                    <p className="text-2xl text-foreground/90 max-w-2xl mx-auto italic">
+                        "{conversationHistory.find(turn => turn.role === 'model')?.content}"
+                    </p>
+                )}
                 <div className="flex items-center justify-center gap-2 text-xl text-muted-foreground pt-4">
                   <span>May you find peace and comfort today.</span>
                   <GeminiIcon className="h-5 w-5 opacity-70" />
                 </div>
-                <div className="pt-4">
+                <div className="pt-4 flex justify-center gap-4">
                     <Button asChild variant="outline" size="lg">
                         <Link href="/">
                             <RefreshCcw className="mr-2 h-4 w-4" />
                             Reflect on another passage
                         </Link>
                     </Button>
+                    <Button onClick={() => setViewState('conversing')} size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                        <MessageSquare className="mr-2 h-4 w-4" />
+                        Continue Conversation
+                    </Button>
                 </div>
             </motion.div>
+        )}
+
+        {viewState === 'conversing' && (
+             <motion.div
+                key="conversation-view"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="w-full space-y-6"
+             >
+                <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-3xl text-center">Your Conversation</CardTitle>
+                         <div className="text-muted-foreground text-xl text-center">
+                            Continuing your reflection on <strong className="text-accent">{selectedPassage.title}</strong>
+                        </div>
+                    </CardHeader>
+                    <CardContent className="space-y-6 max-h-[50vh] overflow-y-auto p-4">
+                        {conversationHistory.map((turn, index) => (
+                            <div key={index} className={cn("flex items-start gap-4", turn.role === 'user' ? 'justify-end' : 'justify-start')}>
+                                {turn.role === 'model' && <GeminiIcon className="h-6 w-6 text-primary shrink-0 mt-1" />}
+                                <div className={cn("max-w-xl rounded-2xl p-4 text-lg", turn.role === 'user' ? 'bg-primary/90 text-primary-foreground rounded-br-none' : 'bg-muted rounded-bl-none')}>
+                                    {turn.content}
+                                </div>
+                            </div>
+                        ))}
+                        <div ref={conversationEndRef} />
+                    </CardContent>
+                    <CardFooter className="pt-6 border-t flex-col items-stretch gap-4">
+                         <Textarea
+                            value={reflectionText}
+                            onChange={handleTextChange}
+                            placeholder="Continue your thoughts here..."
+                            className="w-full min-h-[100px] text-lg bg-background/50"
+                            rows={3}
+                            disabled={isLoading}
+                        />
+                         {error && (
+                            <p className="text-destructive mt-2 flex items-center gap-2">
+                            <AlertTriangle className="h-4 w-4" /> {error}
+                            </p>
+                        )}
+                        <div className="flex justify-end gap-4">
+                            <Button asChild variant="outline" size="lg">
+                                <Link href="/">
+                                    End & Start New
+                                </Link>
+                            </Button>
+                            <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading} className="bg-primary text-primary-foreground hover:bg-primary/90">
+                                {isLoading ? <LoaderCircle className="animate-spin" /> : <><Send className="mr-2" /> Send</>}
+                            </Button>
+                        </div>
+                    </CardFooter>
+                </Card>
+             </motion.div>
         )}
       </AnimatePresence>
 
     </div>
   );
 }
-    
