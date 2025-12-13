@@ -26,14 +26,14 @@ export default function Footer() {
                 <p className="font-calligraphy text-3xl text-accent">
                 Lovingly Dedicated to the Su Sisters,
                 </p>
-                <p className="font-calligraphy text-3xl text-accent">
+                <p className="font-calligraphy text-2xl text-accent">
                 Patricia, Lily, Daisy, Gracie, and Susan.
                 </p>
-                <p className="font-calligraphy text-3xl text-accent">
+                <p className="font-calligraphy text-2xl text-accent">
                 With Love and Gratitude to our Godparents, Friends and Family.
                 </p>
                 <p className="text-sm mt-4">
-                With special thanks to the communities of<br/>St Hilda's Church and St Peter's Church.
+                  With special thanks to the communities of<br/>St Hilda's Church and St Peter's Church.
                 </p>
             </div>
           </div>
