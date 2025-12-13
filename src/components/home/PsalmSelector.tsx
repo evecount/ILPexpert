@@ -1,15 +1,14 @@
 
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
-import { BookHeart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const psalms = [
+const passages = [
     {
         id: 'psalm-23',
         title: 'Psalm 23',
@@ -26,14 +25,26 @@ const psalms = [
         id: 'psalm-46',
         title: 'Psalm 46',
         verse: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear...',
-        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and ahe mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging. There is a river whose streams make glad the city of God, the holy place where the Most High dwells. God is within her, she will not fall; God will help her at break of day. Nations are in uproar, kingdoms fall; he lifts his voice, the earth melts. The Lord Almighty is with us; the God ofJacob is our fortress. Come and see what the Lord has done, the desolations he has brought on the earth. He makes wars cease to the aends of the earth. He breaks the bow and shatters the spear; he burns the shields with fire. He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.” The Lord Almighty is with us; the God of Jacob is our fortress.',
+        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging. There is a river whose streams make glad the city of God, the holy place where the Most High dwells. God is within her, she will not fall; God will help her at break of day. Nations are in uproar, kingdoms fall; he lifts his voice, the earth melts. The Lord Almighty is with us; the God of Jacob is our fortress. Come and see what the Lord has done, the desolations he has brought on the earth. He makes wars cease to the ends of the earth. He breaks the bow and shatters the spear; he burns the shields with fire. He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.” The Lord Almighty is with us; the God of Jacob is our fortress.',
     },
+    {
+        id: 'isaiah-41-10',
+        title: 'Isaiah 41:10',
+        verse: 'So do not fear, for I am with you; do not be dismayed, for I am your God.',
+        fullText: 'So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.',
+    },
+    {
+        id: 'matthew-11-28',
+        title: 'Matthew 11:28-30',
+        verse: 'Come to me, all you who are weary and burdened, and I will give you rest.',
+        fullText: 'Come to me, all you who are weary and burdened, and I will give you rest. Take my yoke upon you and learn from me, for I am gentle and humble in heart, and you will find rest for your souls. For my yoke is easy and my burden is light.',
+    }
 ];
 
-type Psalm = typeof psalms[0];
+type Passage = typeof passages[0];
 
-export default function PsalmSelector() {
-    const [selectedPsalm, setSelectedPsalm] = useState<Psalm | null>(null);
+export default function PassageSelector() {
+    const [selectedPassage, setSelectedPassage] = useState<Passage | null>(null);
     const [tumblingIndex, setTumblingIndex] = useState(0);
     const [isTumbling, setIsTumbling] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
@@ -41,7 +52,7 @@ export default function PsalmSelector() {
     const startTumble = () => {
         setIsTumbling(true);
         spinInterval.current = setInterval(() => {
-            setTumblingIndex(prevIndex => (prevIndex + 1) % psalms.length);
+            setTumblingIndex(prevIndex => (prevIndex + 1) % passages.length);
         }, 100); // Change number every 100ms
     };
 
@@ -52,8 +63,8 @@ export default function PsalmSelector() {
             clearInterval(spinInterval.current);
             spinInterval.current = null;
         }
-        // Automatically select the psalm and proceed
-        setSelectedPsalm(psalms[tumblingIndex]);
+        // Automatically select the passage and proceed
+        setSelectedPassage(passages[tumblingIndex]);
     };
 
     // Cleanup interval on unmount
@@ -65,7 +76,7 @@ export default function PsalmSelector() {
         };
     }, []);
 
-    if (selectedPsalm) {
+    if (selectedPassage) {
          return (
             <motion.div
                 key="reflection-input"
@@ -74,19 +85,19 @@ export default function PsalmSelector() {
                 exit={{ opacity: 0, y: -20 }}
                 className="space-y-6 w-full"
             >
-                <ReflectionInput selectedPsalm={selectedPsalm} />
+                <ReflectionInput selectedPsalm={selectedPassage} />
             </motion.div>
         )
     }
 
     const buttonContent = isTumbling 
-        ? psalms[tumblingIndex].title 
-        : "Hold to Find Psalm";
+        ? passages[tumblingIndex].title 
+        : "Hold to Find Passage";
 
     return (
         <AnimatePresence mode="wait">
             <motion.div
-                key="psalm-selection"
+                key="passage-selection"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
@@ -94,7 +105,7 @@ export default function PsalmSelector() {
             >
                 <Card className="bg-transparent border-0 shadow-none text-center max-w-md w-full">
                     <CardHeader className="p-0">
-                        <CardTitle className="font-headline text-3xl">Find Your Psalm for Today</CardTitle>
+                        <CardTitle className="font-headline text-3xl">Find Your Passage for Today</CardTitle>
                     </CardHeader>
                 </Card>
                 

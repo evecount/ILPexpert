@@ -3,7 +3,7 @@
 
 import Header from '@/components/layout/Header';
 import LiveDateTime from '@/components/home/LiveDateTime';
-import PsalmSelector from '@/components/home/PsalmSelector';
+import PassageSelector from '@/components/home/PassageSelector';
 
 export default function Home() {
   return (
@@ -15,7 +15,7 @@ export default function Home() {
             <h2 className="font-calligraphy text-6xl md:text-7xl text-primary">
               Daily Reflection
             </h2>
-            <PsalmSelector />
+            <PassageSelector />
         </div>
       </main>
     </>
