@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
@@ -129,9 +130,9 @@ export default function LoginPage() {
             <main className="container mx-auto px-4 flex items-center justify-center flex-grow py-16">
                 <Card className="w-full max-w-md mx-auto bg-card/70 p-4 md:p-8 rounded-2xl shadow-xl border">
                     <CardHeader className="text-center">
-                        <CardTitle className="font-headline text-4xl">Admin Access</CardTitle>
+                        <CardTitle className="font-headline text-4xl">Parish Access</CardTitle>
                         <CardDescription className="text-lg">
-                            Sign in to manage your application.
+                            Sign in to save your reflections.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
