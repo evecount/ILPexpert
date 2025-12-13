@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
@@ -38,32 +38,44 @@ export default function PsalmSelector() {
     const [current, setCurrent] = useState(0);
     const [isTumbling, setIsTumbling] = useState(false);
     const [psalmFound, setPsalmFound] = useState(false);
+    const spinInterval = useRef<number | null>(null);
+    const animationFrame = useRef<number | null>(null);
+    const lastTimestamp = useRef<number>(0);
 
     useEffect(() => {
         if (!api) return;
         api.on("select", () => setCurrent(api.selectedScrollSnap()));
     }, [api]);
 
-    const handleTumble = () => {
+    const startTumble = () => {
         if (!api) return;
         setIsTumbling(true);
         setPsalmFound(false);
-        const totalSpins = 20;
-        let spinCount = 0;
-
-        const interval = setInterval(() => {
-            const nextIndex = (api.selectedScrollSnap() + 1) % psalms.length;
-            api.scrollTo(nextIndex);
-            spinCount++;
-            if (spinCount > totalSpins) {
-                clearInterval(interval);
-                const finalIndex = Math.floor(Math.random() * psalms.length);
-                api.scrollTo(finalIndex);
-                setCurrent(finalIndex);
-                setIsTumbling(false);
-                setPsalmFound(true);
+    
+        const spin = (timestamp: number) => {
+            if (!lastTimestamp.current) {
+                lastTimestamp.current = timestamp;
             }
-        }, 100);
+            const elapsed = timestamp - lastTimestamp.current;
+    
+            if (elapsed > 80) { // Adjust speed here (lower is faster)
+                api.scrollNext();
+                lastTimestamp.current = timestamp;
+            }
+            animationFrame.current = requestAnimationFrame(spin);
+        };
+    
+        animationFrame.current = requestAnimationFrame(spin);
+    };
+
+    const stopTumble = () => {
+        if (animationFrame.current) {
+            cancelAnimationFrame(animationFrame.current);
+            animationFrame.current = null;
+        }
+        lastTimestamp.current = 0;
+        setIsTumbling(false);
+        setPsalmFound(true);
     };
 
     const handleSelectPsalm = () => {
@@ -113,7 +125,7 @@ export default function PsalmSelector() {
                     <CardContent className="p-0 mt-8">
                         <Carousel setApi={setApi} className="w-full" opts={{
                             loop: true,
-                            watchDrag: !isTumbling,
+                            watchDrag: false, // Disable manual drag
                         }}>
                             <CarouselContent>
                                 {psalms.map((psalm, index) => (
@@ -122,7 +134,7 @@ export default function PsalmSelector() {
                                             animate={{ scale: !isTumbling && psalmFound && current === index ? 1.05 : 1 }}
                                             transition={{ type: "spring", stiffness: 300, damping: 20 }}
                                         >
-                                            <Card className="bg-primary/10 border-2 border-primary/60 hover:border-primary min-h-[180px] flex flex-col justify-center transition-colors">
+                                            <Card className="bg-primary/10 border-2 border-primary/60 min-h-[180px] flex flex-col justify-center">
                                                 <CardHeader>
                                                     <CardTitle className="font-headline text-4xl text-foreground">{psalm.title}</CardTitle>
                                                 </CardHeader>
@@ -137,12 +149,19 @@ export default function PsalmSelector() {
                         </Carousel>
                     </CardContent>
                 </Card>
-                <div className="mt-8 h-20 flex flex-col items-center justify-center">
+                <div className="mt-8 h-32 flex flex-col items-center justify-center">
                     <AnimatePresence mode="wait">
                         {!psalmFound ? (
                              <motion.div key="find-button" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                                <Button onClick={handleTumble} size="lg" className="text-lg" disabled={isTumbling}>
-                                    {isTumbling ? 'Finding...' : "Find My Psalm for Today"}
+                                <Button
+                                  onMouseDown={startTumble}
+                                  onMouseUp={stopTumble}
+                                  onMouseLeave={stopTumble} // Stop if mouse leaves button area
+                                  onTouchStart={(e) => { e.preventDefault(); startTumble(); }}
+                                  onTouchEnd={(e) => { e.preventDefault(); stopTumble(); }}
+                                  className="rounded-full h-24 w-24 text-lg bg-primary/80 hover:bg-primary shadow-lg"
+                                >
+                                    {isTumbling ? 'Spinning...' : "Hold to Spin"}
                                 </Button>
                             </motion.div>
                         ) : (
