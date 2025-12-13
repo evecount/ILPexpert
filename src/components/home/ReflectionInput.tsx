@@ -287,7 +287,21 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl text-center">Your Conversation</CardTitle>
                          <div className="text-muted-foreground text-xl text-center">
-                            Continuing your reflection on <strong className="text-accent">{selectedPassage.title}</strong>
+                            Continuing your reflection on <Dialog>
+                                <DialogTrigger asChild>
+                                    <strong className="text-accent cursor-pointer underline decoration-dotted">
+                                        {selectedPassage.title}
+                                    </strong>
+                                </DialogTrigger>
+                                <DialogContent className="max-w-xl">
+                                    <DialogHeader>
+                                        <DialogTitle className="font-headline text-3xl text-primary">{selectedPassage.title}</DialogTitle>
+                                    </DialogHeader>
+                                    <div className="text-lg max-h-[60vh] overflow-y-auto pr-4">
+                                      {selectedPassage.fullText}
+                                    </div>
+                                </DialogContent>
+                            </Dialog>
                         </div>
                     </CardHeader>
                     <CardContent className="space-y-6 p-4">
@@ -334,9 +348,9 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                             <AlertTriangle className="h-4 w-4" /> {error}
                             </p>
                         )}
-                        <div className="flex justify-between items-center gap-4">
-                            <p className="text-xs text-muted-foreground italic">
-                              {user ? "Your conversation is saved automatically." : "This conversation is not saved. <Link href='/login' class='underline'>Sign in</Link> to save your history." }
+                        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <p className="text-xs text-muted-foreground italic text-center sm:text-left">
+                              {user ? "Your conversation is saved automatically." : <span>This conversation is not saved. <Link href='/login' className='underline'>Sign in</Link> to save your history.</span> }
                             </p>
                             <div className="flex gap-4">
                                 <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
@@ -356,5 +370,3 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
-
-    
