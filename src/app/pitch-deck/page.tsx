@@ -37,7 +37,6 @@ export default function PitchDeckPage() {
             <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
                 <CardHeader>
                     <div className="flex items-center gap-3">
-                        <Target className="w-8 h-8 text-destructive" />
                         <CardTitle className="font-headline text-4xl">The Modern Ministry Challenge</CardTitle>
                     </div>
                 </CardHeader>
