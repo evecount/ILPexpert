@@ -19,10 +19,6 @@ export default function PrivacyPolicyPage() {
                 <strong>Last updated: December 14, 2024</strong>
               </p>
               
-              <p className="p-4 border-l-4 border-destructive bg-destructive/10 text-destructive-foreground/90">
-                <strong>Disclaimer:</strong> This is a draft privacy policy generated to reflect the current functionality of the application. It is not legal advice and is for informational purposes only.
-              </p>
-              
               <h3>1. Introduction</h3>
               <p>
                 Welcome to Psalm Reading Club. This application is a private, personal project. This privacy policy explains what little data we collect and why.
