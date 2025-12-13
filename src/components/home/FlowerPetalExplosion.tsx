@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 // Single Petal Component
-const Petal = ({ angle, distance, rotation, duration, delay }: { angle: number, distance: number, rotation: number, duration: number, delay: number }) => {
+const Petal = ({ initialX, duration, delay, sway }: { initialX: number, duration: number, delay: number, sway: number }) => {
   const colors = [
     'rgba(255, 183, 197, 0.9)', // Light Pink
     'rgba(255, 223, 186, 0.9)', // Light Peach
@@ -14,27 +14,27 @@ const Petal = ({ angle, distance, rotation, duration, delay }: { angle: number, 
     'rgba(173, 216, 230, 0.9)', // Light Blue
   ];
   const color = colors[Math.floor(Math.random() * colors.length)];
+  const rotation = Math.random() * 360;
 
   return (
     <motion.div
       initial={{
-        opacity: 1,
-        x: 0,
-        y: 0,
-        rotate: 0,
-        scale: 1,
+        opacity: 0,
+        x: initialX,
+        y: '-10vh', // Start above the screen
+        rotate: Math.random() * 180,
       }}
       animate={{
-        opacity: 0,
-        x: Math.cos(angle) * distance,
-        y: Math.sin(angle) * distance,
+        opacity: [0, 1, 1, 0],
+        y: '100vh', // Fall to the bottom
+        x: [initialX, initialX + sway / 2, initialX - sway / 2, initialX + sway], // Gentle sway
         rotate: rotation,
-        scale: 0.5,
       }}
       transition={{
         duration: duration,
         delay: delay,
-        ease: 'easeOut',
+        ease: 'linear',
+        opacity: { times: [0, 0.1, 0.9, 1], duration: duration }
       }}
       style={{
         position: 'absolute',
@@ -43,36 +43,36 @@ const Petal = ({ angle, distance, rotation, duration, delay }: { angle: number, 
         backgroundColor: color,
         borderRadius: '50% 0 50% 0',
         transformOrigin: 'center',
+        willChange: 'transform, opacity',
       }}
     />
   );
 };
 
-// Explosion Container Component
+// Container for the falling petals
 export const FlowerPetalExplosion = ({ onComplete }: { onComplete: () => void }) => {
   const [petals, setPetals] = useState<React.ReactNode[]>([]);
-  const numPetals = 50; // Increased for a fuller bouquet
+  const numPetals = 40;
+  const animationDuration = 5; // seconds for the entire effect
 
   useEffect(() => {
+    const screenWidth = window.innerWidth;
     const generatedPetals = Array.from({ length: numPetals }).map((_, i) => {
-      const angle = (i / numPetals) * 2 * Math.PI;
-      const distance = 150 + Math.random() * 200; // Increased distance for wider spread
-      const rotation = Math.random() * 720; // More rotation
-      const duration = 2.5 + Math.random() * 1.5; // Slower, more varied duration
-      const delay = Math.random() * 0.3;
-      return <Petal key={i} angle={angle} distance={distance} rotation={rotation} duration={duration} delay={delay} />;
+      const initialX = Math.random() * screenWidth;
+      const duration = 4 + Math.random() * 3; // 4 to 7 seconds
+      const delay = Math.random() * animationDuration * 0.8; // Staggered start
+      const sway = (Math.random() - 0.5) * 200; // Sway distance
+      return <Petal key={i} initialX={initialX} duration={duration} delay={delay} sway={sway}/>;
     });
     setPetals(generatedPetals);
 
-    // Notify parent component that the animation is finished
-    const longestDuration = 4.0 + 0.3; // Match the new max duration + delay
-    const timeoutId = setTimeout(onComplete, longestDuration * 1000);
+    const timeoutId = setTimeout(onComplete, animationDuration * 1000);
     
     return () => clearTimeout(timeoutId);
   }, [onComplete]);
 
   return (
-    <div className="absolute z-50 flex items-center justify-center">
+    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
       {petals}
     </div>
   );
