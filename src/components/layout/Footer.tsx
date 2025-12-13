@@ -21,9 +21,14 @@ export default function Footer() {
               Property of Eve Count Pte Ltd - gwen@evecount.com
           </p>
         ) : (
-          <p className="font-calligraphy text-3xl text-accent">
-            Lovingly dedicated to the Su Sisters, Patricia, Lily, Daisy, Gracie, Susan and our godparents, friends and family.
-          </p>
+          <div className="space-y-2">
+            <p className="font-calligraphy text-3xl text-accent">
+              Lovingly dedicated to the Su Sisters, Patricia, Lily, Daisy, Gracie, Susan and our godparents, friends and family.
+            </p>
+            <p className="text-sm">
+              With special thanks to the communities of St Hilda's Church and St Peter's Church.
+            </p>
+          </div>
         )}
 
         <div className="w-48 h-px bg-primary/20 my-2"></div>
