@@ -38,6 +38,14 @@ We offer a simple SaaS (Software-as-a-Service) model for our church partners.
 *   **Stewardship Integration:** We provide the tools to customize the stewardship messages and integrate the "Give Now" button directly with the church's existing online giving platform (e.g., Pushpay, Tithe.ly, Subsplash Giving).
 *   **Analytics (Aggregated & Anonymous):** We provide church leadership with high-level, completely anonymous analytics to understand congregation engagement. For example, they can see which passages are being reflected on most or what general themes are on the hearts of the congregation, without ever seeing an individual's private reflections. This provides invaluable insight for sermon planning and ministry focus.
 
+## Future Enhancements: A Deeper Partnership
+
+This platform is designed to evolve. We envision a future where the partnership deepens through powerful integrations:
+
+*   **Sermon & Content Integration:** Pastors will be able to upload their weekly sermon transcripts, notes, or Bible study materials. The AI can then be prompted to reference these specific teachings in its reflections, creating a seamless spiritual journey from Sunday service to daily life. For example, a user reflecting on a passage related to forgiveness might receive a gentle reminder of a key point the pastor made on that very topic.
+*   **Community Connection Hub:** The app can become a gentle touchpoint for the church community. It can send reminders for upcoming services or special events. For members who are unable to attend in person due to travel, health, or other reasons, the app can provide a direct link to the livestream or a recording, ensuring they always feel connected and part of the flock.
+*   **Custom Reflection Tracks:** Church leaders will be able to create custom reflection tracks for specific seasons (like Advent or Lent) or for small groups, guiding their congregation through a shared spiritual experience.
+
 ## Conclusion
 
-By partnering with us, churches are not just buying an app. They are investing in a modern, effective, and deeply respectful system for digital discipleship. We help them grow their digital flock, foster a culture of daily spiritual engagement, and build a foundation for joyful, sustainable stewardship.
+By partnering with us, churches are not just buying an app. They are investing in a modern, effective, and deeply respectful system for digital discipleship. We help them grow their digital flock, foster a culture of daily spiritual engagement, and build a foundation for joyful, sustainable stewardship, with a roadmap for even deeper integration in the future.
