@@ -17,7 +17,7 @@
     --secondary-foreground: 210 70% 65%;
     --muted: 260 50% 92%;
     --muted-foreground: 260 15% 50%;
-    --accent: 300 70% 70%;
+    --accent: 267 51% 47%;
     --accent-foreground: 300 90% 20%;
     --destructive: 0 70% 60%;
     --destructive-foreground: 0 0% 98%;
@@ -40,7 +40,7 @@
     --secondary-foreground: 210 70% 75%;
     --muted: 260 25% 20%;
     --muted-foreground: 260 10% 60%;
-    --accent: 300 70% 75%; /* Lighter, vibrant magenta for accent */
+    --accent: 267 51% 47%; /* Lighter, vibrant magenta for accent */
     --accent-foreground: 300 50% 10%;
     --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 98%;
