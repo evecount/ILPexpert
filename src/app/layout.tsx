@@ -6,6 +6,25 @@ import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 import Footer from '@/components/layout/Footer';
 import { cn } from '@/lib/utils';
+import { Belleza, Great_Vibes, Literata } from 'next/font/google';
+
+const belleza = Belleza({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-belleza',
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-great-vibes',
+});
+
+const literata = Literata({
+  subsets: ['latin'],
+  variable: '--font-literata',
+});
+
 
 const AppName = "Psalm Reading Club";
 const AppDescription = "A private, personal space for spiritual reflection and contemplative prayer, powered by compassionate AI.";
@@ -72,17 +91,18 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Great+Vibes&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet" />
-      </head>
-      <body className={cn("font-serif antialiased")}>
+      <body className={cn(
+        "font-serif antialiased",
+        belleza.variable,
+        greatVibes.variable,
+        literata.variable
+      )}>
           <div className="fixed inset-0 z-[-1] w-screen h-screen opacity-30">
             <Image
               src="/images/clouds.jpg"
               alt="Beautiful pastel clouds at sunset."
               fill
+              sizes="100vw"
               className={cn("object-cover")}
               data-ai-hint="sunset clouds"
               priority

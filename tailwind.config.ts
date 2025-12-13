@@ -11,9 +11,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['Literata', 'Georgia', 'serif'],
-        headline: ['Belleza', 'sans-serif'],
-        calligraphy: ['Great Vibes', 'cursive'],
+        serif: ['var(--font-literata)', 'Georgia', 'serif'],
+        headline: ['var(--font-belleza)', 'sans-serif'],
+        calligraphy: ['var(--font-great-vibes)', 'cursive'],
       },
       colors: {
         background: 'hsl(var(--background))',
