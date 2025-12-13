@@ -6,43 +6,53 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 const familyPassages = [
     // Grandparents
-    { name: "Mama", verse: "Proverbs 31:15", text: "She gets up while it is still night; she provides food for her family...", meaning: "For a matriarch's loving legacy" },
-    { name: "Kong Kong", verse: "Proverbs 15:23", text: "A person finds joy in giving an apt reply—and how good is a timely word!", meaning: "For a patriarch's timeless wit" },
-    // Cousins
-    { name: "Esther", verse: "Esther 4:14", text: "And who knows but that you have come to your royal position for such a time as this?", meaning: "For a natural leader" },
-    { name: "Jeremy", verse: "Jeremiah 29:11", text: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you..."', meaning: "For a hopeful future" },
-    { name: "Isaac", verse: "Genesis 21:6", text: "God has brought me laughter, and everyone who hears about this will laugh with me.", meaning: "From 'Laughter'" },
-    { name: "David", verse: "Psalm 18:2", text: "The Lord is my rock, my fortress and my deliverer; my God is my rock, in whom I take refuge.", meaning: "From 'Beloved'" },
-    { name: "John", verse: "John 1:5", text: "The light shines in the darkness, and the darkness has not overcome it.", meaning: "From 'Graced by God'" },
-    { name: "Sarah", verse: "Genesis 17:16", text: "I will bless her so that she will be the mother of nations; kings of peoples will come from her.", meaning: "From 'Princess'" },
-    { name: "Benjamin", verse: "Deuteronomy 33:12", text: "Let the beloved of the Lord rest secure in Him, for He shields him all day long...", meaning: "From 'Son of My Right Hand'" },
-    { name: "Christopher", verse: "Galatians 6:2", text: "Carry each other’s burdens, and in this way you will fulfill the law of Christ.", meaning: "From 'Christ-bearer'" },
-    { name: "Daniel", verse: "Daniel 2:22", text: "He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.", meaning: "From 'God is my Judge'" },
-    { name: "Amanda", verse: "1 John 3:1", text: "See what great love the Father has lavished on us, that we should be called children of God!", meaning: "From 'Worthy of Love'" },
-    { name: "Kristel", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "From 'Crystal/Pure'" },
-    { name: "Brandon", verse: "Ephesians 6:10", text: "Finally, be strong in the Lord and in His mighty power.", meaning: "From 'Prince/Chieftain'" },
-    { name: "Gwendalynn", verse: "Ephesians 1:3", text: "Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.", meaning: "From 'Blessed'" },
-    { name: "Chelsea", verse: "Song of Songs 2:12", text: "Flowers appear on the earth; the season of singing has come...", meaning: "For a vibrant, musical soul" },
-    { name: "Jonathan", verse: "1 Samuel 18:1", text: "The soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.", meaning: "For a loyal friend" },
-    { name: "John-David", verse: "Psalm 84:11", text: "For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.", meaning: "For one who is Beloved & Graced by God" },
-    // Uncles
-    { name: "Peter", verse: "Matthew 16:18", text: "And I tell you that you are Peter, and on this rock I will build my church...", meaning: "From 'Rock'" },
-    { name: "Horace", verse: "Ecclesiastes 3:1", text: "There is a time for everything, and a season for every activity under the heavens.", meaning: "From 'Timekeeper'" },
-    { name: "Noel", verse: "Luke 2:10", text: 'I bring you good news that will cause great joy for all the people.', meaning: "From 'Christmas/Birth'" },
-    { name: "Andy", verse: "Joshua 1:9", text: "Be strong and courageous. Do not be afraid... for the Lord your God will be with you wherever you go.", meaning: "From 'Brave'" },
-    { name: "Lawrence", verse: "2 Timothy 4:7", text: "I have fought the good fight, I have finished the race, I have kept the faith.", meaning: "From 'Laurel/Victory'" },
-    // Friend
-    { name: "Neil", verse: "Jude 1:20", text: "But you, dear friends, by building yourselves up in your most holy faith and praying in the Holy Spirit...", meaning: "From 'Champion'" },
-    // Godparents
-    { name: "Maggie", verse: "Matthew 13:45", text: "...the kingdom of heaven is like a merchant looking for fine pearls. When he found one of great value, he went away and sold everything he had and bought it.", meaning: "From 'Pearl'" },
-    { name: "James", verse: "James 1:5", text: "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault...", meaning: "A classic verse on wisdom" },
-    // Su Sisters
-    { name: "Patricia", verse: "Romans 12:10", text: "Be devoted to one another in love. Honor one another above yourselves.", meaning: "From 'Noble'" },
-    { name: "Lily", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "For a pure heart & steadfast spirit" },
-    { name: "Daisy", verse: "Genesis 1:12", text: "The land produced vegetation: plants bearing seed according to their kinds and trees bearing fruit with seed in it according to their kinds. And God saw that it was good.", meaning: "From 'Day's Eye/Flower'" },
-    { name: "Grace", verse: "2 Corinthians 9:8", text: "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.", meaning: "From 'Grace'" },
-    { name: "Susan", verse: "Psalm 91:4", text: "He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart.", meaning: "For a shield in the night & a faithful refuge" },
+    { group: 'Grandparents', name: "Mama", verse: "Proverbs 31:15", text: "She gets up while it is still night; she provides food for her family...", meaning: "For a matriarch's loving legacy" },
+    { group: 'Grandparents', name: "Kong Kong", verse: "Proverbs 15:23", text: "A person finds joy in giving an apt reply—and how good is a timely word!", meaning: "For a patriarch's timeless wit" },
+    
+    // Family & Friends (Alphabetical)
+    { group: 'Family & Friends', name: "Amanda", verse: "1 John 3:1", text: "See what great love the Father has lavished on us, that we should be called children of God!", meaning: "From 'Worthy of Love'" },
+    { group: 'Family & Friends', name: "Andy", verse: "Joshua 1:9", text: "Be strong and courageous. Do not be afraid... for the Lord your God will be with you wherever you go.", meaning: "From 'Brave'" },
+    { group: 'Family & Friends', name: "Anthony", verse: "1 Peter 2:9", text: "But you are a chosen people, a royal priesthood, a holy nation, God’s special possession...", meaning: "For one who is precious" },
+    { group: 'Family & Friends', name: "Benjamin", verse: "Deuteronomy 33:12", text: "Let the beloved of the Lord rest secure in Him, for He shields him all day long...", meaning: "From 'Son of My Right Hand'" },
+    { group: 'Family & Friends', name: "Brandon", verse: "Ephesians 6:10", text: "Finally, be strong in the Lord and in His mighty power.", meaning: "From 'Prince/Chieftain'" },
+    { group: 'Family & Friends', name: "Chelsea", verse: "Song of Songs 2:12", text: "Flowers appear on the earth; the season of singing has come...", meaning: "For a vibrant, musical soul" },
+    { group: 'Family & Friends', name: "Christopher", verse: "Galatians 6:2", text: "Carry each other’s burdens, and in this way you will fulfill the law of Christ.", meaning: "From 'Christ-bearer'" },
+    { group: 'Family & Friends', name: "Daisy", verse: "Genesis 1:12", text: "The land produced vegetation: plants bearing seed according to their kinds and trees bearing fruit with seed in it according to their kinds. And God saw that it was good.", meaning: "From 'Day's Eye/Flower'" },
+    { group: 'Family & Friends', name: "Daniel", verse: "Daniel 2:22", text: "He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.", meaning: "From 'God is my Judge'" },
+    { group: 'Family & Friends', name: "David", verse: "Psalm 18:2", text: "The Lord is my rock, my fortress and my deliverer; my God is my rock, in whom I take refuge.", meaning: "From 'Beloved'" },
+    { group: 'Family & Friends', name: "Esther", verse: "Esther 4:14", text: "And who knows but that you have come to your royal position for such a time as this?", meaning: "For a natural leader" },
+    { group: 'Family & Friends', name: "Grace", verse: "2 Corinthians 9:8", text: "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.", meaning: "From 'Grace'" },
+    { group: 'Family & Friends', name: "Gwendalynn", verse: "Ephesians 1:3", text: "Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.", meaning: "From 'Blessed'" },
+    { group: 'Family & Friends', name: "Horace", verse: "Ecclesiastes 3:1", text: "There is a time for everything, and a season for every activity under the heavens.", meaning: "From 'Timekeeper'" },
+    { group: 'Family & Friends', name: "Isaac", verse: "Genesis 21:6", text: "God has brought me laughter, and everyone who hears about this will laugh with me.", meaning: "From 'Laughter'" },
+    { group: 'Family & Friends', name: "James", verse: "James 1:5", text: "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault...", meaning: "A classic verse on wisdom" },
+    { group: 'Family & Friends', name: "Jeremy", verse: "Jeremiah 29:11", text: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you..."', meaning: "For a hopeful future" },
+    { group: 'Family & Friends', name: "John", verse: "John 1:5", text: "The light shines in the darkness, and the darkness has not overcome it.", meaning: "From 'Graced by God'" },
+    { group: 'Family & Friends', name: "John-David", verse: "Psalm 84:11", text: "For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.", meaning: "For one who is Beloved & Graced by God" },
+    { group: 'Family & Friends', name: "Jonathan", verse: "1 Samuel 18:1", text: "The soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.", meaning: "For a loyal friend" },
+    { group: 'Family & Friends', name: "Kristel", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "From 'Crystal/Pure'" },
+    { group: 'Family & Friends', name: "Lawrence", verse: "2 Timothy 4:7", text: "I have fought the good fight, I have finished the race, I have kept the faith.", meaning: "From 'Laurel/Victory'" },
+    { group: 'Family & Friends', name: "Lily", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "For a pure heart & steadfast spirit" },
+    { group: 'Family & Friends', name: "Maggie", verse: "Matthew 13:45", text: "...the kingdom of heaven is like a merchant looking for fine pearls. When he found one of great value, he went away and sold everything he had and bought it.", meaning: "From 'Pearl'" },
+    { group: 'Family & Friends', name: "Neil", verse: "Jude 1:20", text: "But you, dear friends, by building yourselves up in your most holy faith and praying in the Holy Spirit...", meaning: "From 'Champion'" },
+    { group: 'Family & Friends', name: "Noel", verse: "Luke 2:10", text: 'I bring you good news that will cause great joy for all the people.', meaning: "From 'Christmas/Birth'" },
+    { group: 'Family & Friends', name: "Oliver", verse: "Psalm 34:14", text: "Turn from evil and do good; seek peace and pursue it.", meaning: "For a peaceful heart" },
+    { group: 'Family & Friends', name: "Patricia", verse: "Romans 12:10", text: "Be devoted to one another in love. Honor one another above yourselves.", meaning: "From 'Noble'" },
+    { group: 'Family & Friends', name: "Peter", verse: "Matthew 16:18", text: "And I tell you that you are Peter, and on this rock I will build my church...", meaning: "From 'Rock'" },
+    { group: 'Family & Friends', name: "Sarah", verse: "Genesis 17:16", text: "I will bless her so that she will be the mother of nations; kings of peoples will come from her.", meaning: "From 'Princess'" },
+    { group: 'Family & Friends', name: "Susan", verse: "Psalm 91:4", text: "He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart.", meaning: "For a shield in the night & a faithful refuge" },
 ];
+
+// Helper to group passages by their group property
+const groupedPassages = familyPassages.reduce((acc, passage) => {
+  const group = passage.group || 'Family & Friends';
+  if (!acc[group]) {
+    acc[group] = [];
+  }
+  acc[group].push(passage);
+  return acc;
+}, {} as Record<string, typeof familyPassages>);
+
 
 export default function FamilyPage() {
   return (
@@ -57,15 +67,22 @@ export default function FamilyPage() {
                 Special passages chosen for the people who inspired this project. May you find your name, and with it, a little piece of joy.
               </CardDescription>
             </CardHeader>
-            <CardContent className="mt-8 space-y-8">
-              {familyPassages.map((passage) => (
-                <div key={passage.name} className="p-6 rounded-xl bg-primary/5 border-primary/20 border">
-                    <h3 className="font-headline text-3xl text-primary">{passage.name}</h3>
-                    <p className="font-serif text-lg text-accent italic mb-2">{passage.meaning}</p>
-                    <blockquote className="font-serif text-2xl text-foreground/80 border-l-4 border-accent pl-4">
-                        {passage.text}
-                        <footer className="text-lg mt-2 not-italic">— {passage.verse}</footer>
-                    </blockquote>
+            <CardContent className="mt-8 space-y-12">
+              {Object.entries(groupedPassages).map(([groupName, passages]) => (
+                <div key={groupName}>
+                  <h2 className="font-headline text-4xl text-center text-accent mb-8">{groupName}</h2>
+                  <div className="space-y-8">
+                    {passages.map((passage) => (
+                      <div key={passage.name} className="p-6 rounded-xl bg-primary/5 border-primary/20 border">
+                          <h3 className="font-headline text-3xl text-primary">{passage.name}</h3>
+                          <p className="font-serif text-lg text-accent italic mb-2">{passage.meaning}</p>
+                          <blockquote className="font-serif text-2xl text-foreground/80 border-l-4 border-accent pl-4">
+                              {passage.text}
+                              <footer className="text-lg mt-2 not-italic">— {passage.verse}</footer>
+                          </blockquote>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </CardContent>
@@ -75,3 +92,5 @@ export default function FamilyPage() {
     </>
   );
 }
+
+    
