@@ -7,7 +7,7 @@ import { collection, query, orderBy, Timestamp } from 'firebase/firestore';
 import type { ReflectionSubmission } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BookOpenText, LoaderCircle } from 'lucide-react';
+import { BookOpenText, LoaderCircle, AlertTriangle } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { format } from 'date-fns';
 
@@ -44,7 +44,19 @@ export default function ReflectionHistory({ userId }: ReflectionHistoryProps) {
 
     if (error) {
         console.error("Error fetching reflections:", error);
-        return null; 
+         return (
+             <div className="w-full max-w-3xl mx-auto">
+                <Card className="bg-destructive/10 border-destructive border-dashed">
+                    <CardHeader className="items-center text-center">
+                        <AlertTriangle className="w-12 h-12 text-destructive" />
+                        <CardTitle className="font-headline text-2xl text-destructive-foreground">Could Not Load History</CardTitle>
+                        <CardDescription className="text-lg text-destructive-foreground/80">
+                            There was a permission error fetching your reflections. This usually means the Firestore security rules have not been deployed correctly.
+                        </CardDescription>
+                    </CardHeader>
+                </Card>
+            </div>
+        );
     }
 
     if (!reflections || reflections.length === 0) {
