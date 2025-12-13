@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import { generateInitialReflection } from '@/ai/flows/generate-initial-reflection';
 import { continueConversation, type ContinueConversationInput } from '@/ai/flows/continue-conversation';
 import GeminiIcon from '../ui/gemini-icon';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '../ui/dialog';
 import Link from 'next/link';
 import { useFirebase, useUser, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
 import { collection, serverTimestamp, doc } from 'firebase/firestore';
@@ -215,11 +215,21 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                     <CardHeader className="text-center">
                         <CardTitle className="font-headline text-3xl">What is on your heart today?</CardTitle>
                         <div className="text-muted-foreground text-xl">
-                            With <TooltipProvider><Tooltip><TooltipTrigger>
-                                <strong className="text-accent cursor-pointer underline decoration-dotted">
-                                    {selectedPassage.title}
-                                </strong>
-                            </TooltipTrigger><TooltipContent className="max-w-xs text-base">{selectedPassage.fullText}</TooltipContent></Tooltip></TooltipProvider> in mind, share your thoughts. This is a private space.
+                            With <Dialog>
+                                <DialogTrigger asChild>
+                                    <strong className="text-accent cursor-pointer underline decoration-dotted">
+                                        {selectedPassage.title}
+                                    </strong>
+                                </DialogTrigger>
+                                <DialogContent className="max-w-xl">
+                                    <DialogHeader>
+                                        <DialogTitle className="font-headline text-3xl text-primary">{selectedPassage.title}</DialogTitle>
+                                    </DialogHeader>
+                                    <div className="text-lg max-h-[60vh] overflow-y-auto pr-4">
+                                      {selectedPassage.fullText}
+                                    </div>
+                                </DialogContent>
+                            </Dialog> in mind, share your thoughts. This is a private space.
                         </div>
                     </CardHeader>
                     <CardContent>
@@ -346,3 +356,5 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
+
+    
