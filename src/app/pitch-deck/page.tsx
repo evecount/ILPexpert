@@ -10,7 +10,7 @@ export default function PitchDeckPage() {
     <>
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
-        <div className="max-w-4xl mx-auto glass-pane p-4 md:p-8">
+        <div className="max-w-4xl mx-auto bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
           <Card className="shadow-none border-0 bg-transparent">
             <CardHeader className="text-center">
               <h1 className="font-headline text-5xl text-primary">From Insight to Conversation</h1>

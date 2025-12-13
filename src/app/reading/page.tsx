@@ -402,7 +402,7 @@ export default function ReadingPage() {
   };
 
   const renderSponsorForm = () => (
-    <Card className="max-w-2xl mx-auto bg-card/70 backdrop-blur-sm celestial-gradient">
+    <Card className="max-w-2xl mx-auto bg-card/70 celestial-gradient rounded-2xl shadow-xl border">
         <CardHeader>
             <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
             <CardDescription className="text-lg">Enter your email to receive a copy of this reading and get in touch with our sponsor.</CardDescription>
@@ -508,7 +508,7 @@ export default function ReadingPage() {
     switch (view) {
       case 'loading':
         return (
-          <div className="w-full max-w-lg mx-auto glass-pane p-8 md:p-12">
+          <div className="w-full max-w-lg mx-auto bg-card p-8 md:p-12 rounded-2xl shadow-xl border">
             <Card className="bg-transparent border-0 shadow-none">
               <CardContent className="flex flex-col items-center gap-6 p-12 text-center">
                 <ForesightIcon className="w-24 h-24" />
@@ -522,7 +522,7 @@ export default function ReadingPage() {
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto space-y-8">
-            <div className="glass-pane p-8">
+            <div className="bg-card p-8 rounded-2xl shadow-xl border">
                 <div className="text-center pb-4">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-foreground">Your Daily Reading</h1>
@@ -541,7 +541,7 @@ export default function ReadingPage() {
                 </div>
             </div>
 
-            <div className="max-w-3xl mx-auto glass-pane p-8">
+            <div className="max-w-3xl mx-auto bg-card p-8 rounded-2xl shadow-xl border">
               <Card className="bg-transparent border-0 shadow-none">
                 <CardContent className="space-y-4">
                   <div className="flex items-center gap-4 justify-center">
@@ -569,7 +569,7 @@ export default function ReadingPage() {
       case 'form':
         if (steps.length === 0 || isUserLoading || !user) {
             return (
-                 <div className="flex flex-col items-center gap-6 p-12 text-center glass-pane">
+                 <div className="flex flex-col items-center gap-6 p-12 text-center bg-card rounded-2xl shadow-xl border">
                     <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
                     <h2 className="font-headline text-3xl">Preparing your journey...</h2>
                  </div>
@@ -634,7 +634,7 @@ export default function ReadingPage() {
                 </div>
             </div>
 
-            <div className="relative md:min-h-[450px] flex items-center glass-pane p-4">
+            <div className="relative md:min-h-[450px] flex items-center bg-card p-4 rounded-2xl shadow-xl border">
                  <AnimatePresence>
                     {error && (
                         <motion.div
