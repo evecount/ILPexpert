@@ -23,6 +23,8 @@ const familyPassages = [
     { name: "Brandon", verse: "Ephesians 6:10", text: "Finally, be strong in the Lord and in His mighty power.", meaning: "From 'Prince/Chieftain'" },
     { name: "Gwendalynn", verse: "Ephesians 1:3", text: "Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.", meaning: "From 'Blessed'" },
     { name: "Chelsea", verse: "Song of Songs 2:12", text: "Flowers appear on the earth; the season of singing has come...", meaning: "For a vibrant, musical soul" },
+    { name: "Jonathan", verse: "1 Samuel 18:1", text: "The soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.", meaning: "For a loyal friend" },
+    { name: "John-David", verse: "Psalm 84:11", text: "For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.", meaning: "For one who is Beloved & Graced by God" },
     // Uncles
     { name: "Peter", verse: "Matthew 16:18", text: "And I tell you that you are Peter, and on this rock I will build my church...", meaning: "From 'Rock'" },
     { name: "Horace", verse: "Ecclesiastes 3:1", text: "There is a time for everything, and a season for every activity under the heavens.", meaning: "From 'Timekeeper'" },
@@ -37,7 +39,7 @@ const familyPassages = [
     // Su Sisters
     { name: "Patricia", verse: "Romans 12:10", text: "Be devoted to one another in love. Honor one another above yourselves.", meaning: "From 'Noble'" },
     { name: "Lily", verse: "Matthew 6:28", text: "See how the flowers of the field grow. They do not labor or spin, yet not even Solomon in all his splendor was dressed like one of these.", meaning: "From 'Purity/Beauty'" },
-    { name: "Daisy", verse: "Song of Songs 2:12", text: "Flowers appear on the earth; the season of singing has come...", meaning: "From 'Day's Eye/Flower'" },
+    { name: "Daisy", verse: "Genesis 1:12", text: "The land produced vegetation: plants bearing seed according to their kinds and trees bearing fruit with seed in it according to their kinds. And God saw that it was good.", meaning: "From 'Day's Eye/Flower'" },
     { name: "Grace", verse: "2 Corinthians 9:8", text: "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.", meaning: "From 'Grace'" },
     { name: "Susan", verse: "Luke 8:3", text: "...Susanna; and many others. These women were helping to support them out of their own means.", meaning: "From 'Lily/Rose', a supporter" },
 ];
