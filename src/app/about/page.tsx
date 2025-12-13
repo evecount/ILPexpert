@@ -4,6 +4,7 @@
 import Header from '@/components/layout/Header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
+import { Smartphone, Share, PlusSquare } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -41,10 +42,19 @@ export default function AboutPage() {
                 </p>
               </div>
 
+               <div>
+                <h3 className="font-bold flex items-center gap-2"><Smartphone className="w-6 h-6 text-primary"/> Add to Your Home Screen</h3>
+                <p>For a more app-like experience, you can add Psalm Reading Club to your phone's home screen. This allows you to open it just like any other app.</p>
+                <ul className="list-disc pl-5">
+                    <li><strong>On iPhone (Safari):</strong> Tap the 'Share' button <Share className="inline-block h-4 w-4 mx-1" />, then scroll down and tap 'Add to Home Screen' <PlusSquare className="inline-block h-4 w-4 mx-1" />.</li>
+                    <li><strong>On Android (Chrome):</strong> Tap the three-dot menu icon, then select 'Add to Home screen'.</li>
+                </ul>
+              </div>
+
               <div>
                 <h3 className="font-bold">A Sacred, Private Space</h3>
                 <p>
-                  This public-facing version of the application is built with the absolute highest commitment to privacy. All data is handled temporarily and is not stored on our servers. There is no commercial aspect or lead generation. Its sole purpose is to serve the user in their moment of reflection. For more details, please see our <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>.
+                  This public-facing version of the application is built with the absolute highest commitment to privacy. All data is handled temporarily and is not stored on our servers. There is no commercial aspect or lead generation. For more details, please see our <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>.
                 </p>
                 <p className="font-bold">
                   Thank you for visiting. May you find peace and comfort here.
