@@ -21,7 +21,7 @@ export default function Footer() {
               Property of Eve Count Pte Ltd - gwen@evecount.com
           </p>
         ) : (
-          <div className="bg-card/20 p-6 rounded-2xl max-w-2xl w-full">
+          <div className="bg-card/40 p-6 rounded-2xl max-w-2xl w-full">
             <div className="space-y-2">
                 <p className="font-calligraphy text-3xl text-accent">
                 Lovingly Dedicated to the Su Sisters,
