@@ -1,10 +1,14 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState }from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { BookHeart } from 'lucide-react';
+import { BookHeart, LogOut } from 'lucide-react';
+import { useUser, useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 const CLICK_THRESHOLD = 7; // Number of clicks to trigger navigation
 const TIME_LIMIT_MS = 2000; // Time limit between clicks in milliseconds
@@ -13,8 +17,14 @@ export default function Header() {
   const [clickCount, setClickCount] = useState(0);
   const [lastClickTime, setLastClickTime] = useState(0);
   const router = useRouter();
+  const { user } = useUser();
+  const auth = useAuth();
+  const { toast } = useToast();
 
   const handleIconClick = () => {
+    // If user is logged in, do nothing on icon click.
+    if (user) return;
+
     const now = Date.now();
     
     if (now - lastClickTime > TIME_LIMIT_MS) {
@@ -35,19 +45,47 @@ export default function Header() {
     setLastClickTime(now);
   };
 
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      toast({
+        title: "Signed Out",
+        description: "You have been successfully signed out.",
+      });
+      router.push('/');
+    } catch (error) {
+      console.error("Sign out error", error);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to sign out. Please try again.",
+      });
+    }
+  };
+
   return (
     <header className="py-4 px-4 md:px-6 sticky top-0 z-50 bg-background/30 backdrop-blur-md border-b border-white/10">
-      <div className="container mx-auto flex items-center justify-center">
+      <div className="container mx-auto flex items-center justify-between">
+        <div /> 
         <div className="flex items-center gap-3">
           <Link href="/" className="font-headline text-2xl font-bold tracking-wide">
             Psalm
           </Link>
-          <div onClick={handleIconClick} className="cursor-pointer">
+          <div onClick={handleIconClick} className={user ? "cursor-default" : "cursor-pointer"}>
             <BookHeart className="h-10 w-10 text-primary" />
           </div>
           <Link href="/" className="font-headline text-2xl font-bold tracking-wide">
             Club
           </Link>
+        </div>
+
+        <div className="w-24 flex justify-end">
+          {user && (
+            <Button variant="ghost" onClick={handleSignOut} className="gap-2">
+              <LogOut className="h-5 w-5" />
+              Sign Out
+            </Button>
+          )}
         </div>
       </div>
     </header>
