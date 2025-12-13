@@ -55,7 +55,7 @@ export default function PsalmSelector() {
                                 <BookHeart className="w-7 h-7 text-primary shrink-0" />
                                 {selectedPsalm.title}
                             </CardTitle>
-                            <p className="text-lg italic text-foreground/80 pl-10">
+                            <p className="text-xl italic text-foreground/80 pl-10">
                                 "{selectedPsalm.verse}"
                             </p>
                         </div>
@@ -88,14 +88,11 @@ export default function PsalmSelector() {
                             >
                                 <Card
                                     onClick={() => handleSelectPsalm(psalm)}
-                                    className="h-full flex flex-col justify-between cursor-pointer hover:shadow-primary/20 hover:shadow-lg transition-all bg-primary/20 border border-primary/60 hover:border-primary"
+                                    className="h-full flex flex-col justify-center cursor-pointer hover:shadow-primary/20 hover:shadow-lg transition-all bg-primary/20 border-2 border-primary/60 hover:border-primary min-h-[120px]"
                                 >
                                     <CardHeader>
-                                        <CardTitle className="font-headline text-2xl text-foreground">{psalm.title}</CardTitle>
+                                        <CardTitle className="font-headline text-3xl text-foreground">{psalm.title}</CardTitle>
                                     </CardHeader>
-                                    <CardContent>
-                                        <p className="text-lg text-foreground/80">{psalm.verse}</p>
-                                    </CardContent>
                                 </Card>
                             </motion.div>
                         ))}
