@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart } from 'lucide-react';
@@ -26,7 +26,20 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewState, setViewState] = useState<ViewState>('reading');
+  const [showPopupButton, setShowPopupButton] = useState(false);
   const { toast } = useToast();
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
+      const scrollPercent = scrollTop / (scrollHeight - clientHeight);
+      if (scrollPercent > 0.4 && !showPopupButton) {
+        setShowPopupButton(true);
+      }
+    }
+  };
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setReflectionText(e.target.value);
@@ -87,16 +100,39 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                     </CardHeader>
                     <CardContent>
                         <div 
+                            ref={scrollRef}
+                            onScroll={handleScroll}
                             className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto hide-scrollbar")}
                         >
                             <p>{selectedPsalm.fullText}</p>
+                            
+                             <AnimatePresence>
+                                {showPopupButton && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0 }}
+                                        className="sticky bottom-4 w-full flex justify-center"
+                                    >
+                                        <Button
+                                            size="lg"
+                                            onClick={() => setViewState('writing')}
+                                            className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg"
+                                        >
+                                            <BookHeart className="mr-2 h-5 w-5" />
+                                            Write a note to God
+                                        </Button>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+
                         </div>
                     </CardContent>
                     <CardFooter className="flex justify-center mt-4">
                         <Button 
                             size="lg"
                             onClick={() => setViewState('writing')}
-                            className="shadow-xl"
+                            className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg"
                         >
                             <BookHeart className="mr-2 h-5 w-5" />
                             Write a note to God
