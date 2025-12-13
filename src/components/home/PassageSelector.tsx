@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -7,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { FlowerPetalExplosion } from './FlowerPetalExplosion';
+import { Snowfall } from './Snowfall';
 
 const passages = [
     // Existing Passages
@@ -695,7 +694,7 @@ export default function PassageSelector() {
     const [currentPassageIndex, setCurrentPassageIndex] = useState(0);
 
     // State for petal animation
-    const [showPetals, setShowPetals] = useState(false);
+    const [showSnow, setShowSnow] = useState(false);
 
 
     useEffect(() => {
@@ -723,11 +722,11 @@ export default function PassageSelector() {
         setFinalPassageName(finalPassage.title);
 
         // Trigger the explosion
-        setShowPetals(true);
+        setShowSnow(true);
     };
 
     const handleAnimationComplete = () => {
-        setShowPetals(false);
+        setShowSnow(false);
         // The final passage is already determined, now we officially select it to move to the next view
         setSelectedPassage(shuffledPassages[currentPassageIndex]);
 
@@ -792,7 +791,7 @@ export default function PassageSelector() {
                 </Card>
                 
                 <div className="h-52 w-52 flex items-center justify-center relative">
-                     {showPetals && <FlowerPetalExplosion onComplete={handleAnimationComplete} />}
+                     {showSnow && <Snowfall onComplete={handleAnimationComplete} />}
                     <motion.button
                         onMouseDown={startTumble}
                         onMouseUp={stopTumble}
@@ -804,7 +803,7 @@ export default function PassageSelector() {
                             "bg-primary/80 hover:bg-primary text-primary-foreground"
                         )}
                         whileTap={{ scale: 1.05 }}
-                        disabled={showPetals}
+                        disabled={showSnow}
                     >
                         <AnimatePresence mode="wait">
                             <motion.div
