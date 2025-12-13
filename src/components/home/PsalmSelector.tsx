@@ -98,9 +98,6 @@ export default function PsalmSelector() {
                                 <BookHeart className="w-7 h-7 text-primary shrink-0" />
                                 {selectedPsalm.title}
                             </CardTitle>
-                            <p className="text-xl italic text-foreground/80 pl-10">
-                                "{selectedPsalm.verse}"
-                            </p>
                         </div>
                     </CardHeader>
                 </Card>
@@ -138,9 +135,6 @@ export default function PsalmSelector() {
                                                 <CardHeader>
                                                     <CardTitle className="font-headline text-4xl text-foreground">{psalm.title}</CardTitle>
                                                 </CardHeader>
-                                                <CardContent>
-                                                    <p className="text-lg italic text-foreground/80">"{psalm.verse}"</p>
-                                                </CardContent>
                                             </Card>
                                         </motion.div>
                                     </CarouselItem>
