@@ -531,6 +531,13 @@ const passages = [
         fullText: 'Many waters cannot quench love; rivers cannot sweep it away. If one were to give all the wealth of one’s house for love, it would be utterly scorned.',
     },
     {
+        id: 'daniel-2-22',
+        title: 'Daniel 2:22',
+        book: 'Daniel',
+        verse: 'He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.',
+        fullText: 'He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.',
+    },
+    {
         id: 'hosea-14-9',
         title: 'Hosea 14:9',
         book: 'Hosea',
@@ -657,7 +664,8 @@ const passages = [
         fullText: '‘He will wipe every tear from their eyes. There will be no more death’ or mourning or crying or pain, for the old order of things has passed away.',
     },
     
-    // Family Names
+    // --- Family Names ---
+    // Cousins
     {
         id: 'esther-4-14-family',
         title: 'For Esther',
@@ -666,7 +674,7 @@ const passages = [
         fullText: 'For if you remain silent at this time, relief and deliverance for the Jews will arise from another place, but you and your father’s family will perish. And who knows but that you have come to your royal position for such a time as this?',
     },
     {
-        id: 'jeremiah-29-11-family',
+        id: 'jeremy-jeremiah-29-11',
         title: 'For Jeremy',
         book: 'Jeremiah',
         verse: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you..."',
@@ -704,7 +712,7 @@ const passages = [
         id: 'benjamin-deuteronomy-33-12',
         title: 'For Benjamin (Son of My Right Hand)',
         book: 'Deuteronomy',
-        verse: 'Let the beloved of the Lord rest secure in Him, for He shields him all day long, and the one the Lord loves rests between His shoulders.',
+        verse: 'Let the beloved of the Lord rest secure in Him, for He shields him all day long...',
         fullText: 'About Benjamin he said: "Let the beloved of the Lord rest secure in Him, for He shields him all day long, and the one the Lord loves rests between His shoulders."',
     },
     {
@@ -715,7 +723,7 @@ const passages = [
         fullText: 'Carry each other’s burdens, and in this way you will fulfill the law of Christ.',
     },
     {
-        id: 'daniel-2-22',
+        id: 'daniel-family-2-22',
         title: 'For Daniel (God is my Judge)',
         book: 'Daniel',
         verse: 'He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.',
@@ -780,7 +788,7 @@ const passages = [
         fullText: 'But the angel said to them, "Do not be afraid. I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; He is the Messiah, the Lord."',
     },
     {
-        id: 'andy-joshua-1-9',
+        id: 'andy-joshua-1-9-family',
         title: 'For Andy (Brave)',
         book: 'Joshua',
         verse: 'Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.',
@@ -792,6 +800,65 @@ const passages = [
         book: '2 Timothy',
         verse: 'I have fought the good fight, I have finished the race, I have kept the faith.',
         fullText: 'I have fought the good fight, I have finished the race, I have kept the faith. Now there is in store for me the crown of righteousness, which the Lord, the righteous Judge, will award to me on that day—and not only to me, but also to all who have longed for His appearing.',
+    },
+    // Friend
+    {
+        id: 'neil-jude-1-20',
+        title: 'For Neil (Champion)',
+        book: 'Jude',
+        verse: 'But you, dear friends, by building yourselves up in your most holy faith and praying in the Holy Spirit...',
+        fullText: 'But you, dear friends, by building yourselves up in your most holy faith and praying in the Holy Spirit, keep yourselves in God’s love as you wait for the mercy of our Lord Jesus Christ to bring you to eternal life.',
+    },
+    // Godparents
+    {
+        id: 'maggie-matthew-13-45',
+        title: 'For Maggie (Pearl)',
+        book: 'Matthew',
+        verse: 'Again, the kingdom of heaven is like a merchant looking for fine pearls. When he found one of great value, he went away and sold everything he had and bought it.',
+        fullText: 'Again, the kingdom of heaven is like a merchant looking for fine pearls. When he found one of great value, he went away and sold everything he had and bought it.',
+    },
+    {
+        id: 'james-family-1-5',
+        title: 'For James',
+        book: 'James',
+        verse: 'If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.',
+        fullText: 'If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.',
+    },
+    // Su Sisters
+    {
+        id: 'patricia-romans-12-10',
+        title: 'For Patricia (Noble)',
+        book: 'Romans',
+        verse: 'Be devoted to one another in love. Honor one another above yourselves.',
+        fullText: 'Be devoted to one another in love. Honor one another above yourselves. Never be lacking in zeal, but keep your spiritual fervor, serving the Lord.',
+    },
+    {
+        id: 'lily-matthew-6-28',
+        title: 'For Lily (Purity/Beauty)',
+        book: 'Matthew',
+        verse: 'And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin.',
+        fullText: 'And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these.',
+    },
+    {
+        id: 'daisy-song-of-songs-2-12',
+        title: 'For Daisy (Day\'s Eye/Flower)',
+        book: 'Song of Songs',
+        verse: 'Flowers appear on the earth; the season of singing has come, the cooing of doves is heard in our land.',
+        fullText: 'Flowers appear on the earth; the season of singing has come, the cooing of doves is heard in our land. The fig tree forms its early fruit; the blossoming vines spread their fragrance.',
+    },
+    {
+        id: 'gracie-2-corinthians-9-8',
+        title: 'For Gracie (Grace)',
+        book: '2 Corinthians',
+        verse: 'And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.',
+        fullText: 'And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.',
+    },
+    {
+        id: 'susan-luke-8-3',
+        title: 'For Susan (Lily/Rose)',
+        book: 'Luke',
+        verse: 'Joanna the wife of Chuza... and Susanna; and many others. These women were helping to support them out of their own means.',
+        fullText: 'Joanna the wife of Chuza, the manager of Herod’s household; Susanna; and many others. These women were helping to support them out of their own means.',
     }
 ];
 
