@@ -90,6 +90,13 @@ export default function PrivacyPolicyPage() {
                   We may update this privacy policy from time to time. The "Last updated" date at the top of this policy will indicate when the latest revisions were made.
                 </p>
               </div>
+
+              <div>
+                <h3>9. Contact Us</h3>
+                <p>
+                  If you have any questions about this Privacy Policy or our data practices, please contact our Data Protection Officer, Gwendalynn Lim Wan Ting, at <a href="mailto:gwen@evecount.com" className="text-primary underline">gwen@evecount.com</a>.
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>
