@@ -51,21 +51,21 @@ const Petal = ({ angle, distance, rotation, duration, delay }: { angle: number, 
 // Explosion Container Component
 export const FlowerPetalExplosion = ({ onComplete }: { onComplete: () => void }) => {
   const [petals, setPetals] = useState<React.ReactNode[]>([]);
-  const numPetals = 40;
+  const numPetals = 50; // Increased for a fuller bouquet
 
   useEffect(() => {
     const generatedPetals = Array.from({ length: numPetals }).map((_, i) => {
       const angle = (i / numPetals) * 2 * Math.PI;
-      const distance = 100 + Math.random() * 150;
-      const rotation = Math.random() * 360;
-      const duration = 1.5 + Math.random() * 1;
-      const delay = Math.random() * 0.2;
+      const distance = 150 + Math.random() * 200; // Increased distance for wider spread
+      const rotation = Math.random() * 720; // More rotation
+      const duration = 2.5 + Math.random() * 1.5; // Slower, more varied duration
+      const delay = Math.random() * 0.3;
       return <Petal key={i} angle={angle} distance={distance} rotation={rotation} duration={duration} delay={delay} />;
     });
     setPetals(generatedPetals);
 
     // Notify parent component that the animation is finished
-    const longestDuration = 2.5 + 0.2;
+    const longestDuration = 4.0 + 0.3; // Match the new max duration + delay
     const timeoutId = setTimeout(onComplete, longestDuration * 1000);
     
     return () => clearTimeout(timeoutId);

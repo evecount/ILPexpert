@@ -688,6 +688,7 @@ export default function PassageSelector() {
     const [tumblingIndex, setTumblingIndex] = useState(0);
     const [isTumbling, setIsTumbling] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
+    const [finalPassageName, setFinalPassageName] = useState('Hold to Find Passage');
 
     // State for shuffled passages
     const [shuffledPassages, setShuffledPassages] = useState<Passage[]>([]);
@@ -717,15 +718,20 @@ export default function PassageSelector() {
             spinInterval.current = null;
         }
         
+        // Immediately determine the final passage and show its name
+        const finalPassage = shuffledPassages[currentPassageIndex];
+        setFinalPassageName(finalPassage.title);
+
+        // Trigger the explosion
         setShowPetals(true);
     };
 
     const handleAnimationComplete = () => {
         setShowPetals(false);
-        // Pick the next passage from the shuffled list
+        // The final passage is already determined, now we officially select it to move to the next view
         setSelectedPassage(shuffledPassages[currentPassageIndex]);
 
-        // Move to the next index, and reshuffle if we've gone through the whole list
+        // Move to the next index for the next spin, and reshuffle if we've gone through the whole list
         const nextIndex = currentPassageIndex + 1;
         if (nextIndex >= shuffledPassages.length) {
             setCurrentPassageIndex(0);
@@ -745,6 +751,7 @@ export default function PassageSelector() {
 
     const handleReset = () => {
         setSelectedPassage(null);
+        setFinalPassageName('Hold to Find Passage');
     };
 
 
@@ -767,7 +774,7 @@ export default function PassageSelector() {
 
     const buttonContent = isTumbling 
         ? bookNames[tumblingIndex] 
-        : "Hold to Find Passage";
+        : finalPassageName;
 
     return (
         <AnimatePresence mode="wait">
@@ -794,8 +801,7 @@ export default function PassageSelector() {
                         onTouchEnd={(e) => { e.preventDefault(); stopTumble(); }}
                         className={cn(
                             "rounded-full h-52 w-52 text-3xl font-headline shadow-lg flex flex-col items-center justify-center transition-all duration-300 z-10",
-                            "bg-primary/80 hover:bg-primary text-primary-foreground",
-                             showPetals ? "opacity-0" : "opacity-100"
+                            "bg-primary/80 hover:bg-primary text-primary-foreground"
                         )}
                         whileTap={{ scale: 1.05 }}
                         disabled={showPetals}
@@ -807,7 +813,7 @@ export default function PassageSelector() {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: 10 }}
                                 transition={{ duration: 0.1 }}
-                                className="w-full text-center"
+                                className="w-full text-center px-4"
                             >
                                 {buttonContent}
                             </motion.div>
