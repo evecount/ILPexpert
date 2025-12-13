@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -109,7 +110,7 @@ export default function ReflectionHistory({ userId }: ReflectionHistoryProps) {
                                     </div>
                                     <div className="space-y-4">
                                       <h4 className="font-bold text-primary text-lg">Your Conversation</h4>
-                                      {reflection.conversationHistory.map((turn, index) => (
+                                      {reflection.conversationHistory && reflection.conversationHistory.map((turn, index) => (
                                           <div key={index} className={cn("flex items-start gap-3", turn.role === 'user' ? 'justify-end' : 'justify-start')}>
                                               {turn.role === 'model' && <GeminiIcon className="h-6 w-6 text-primary shrink-0 mt-1" />}
                                               <div className={cn("max-w-xl rounded-2xl p-3 text-base", turn.role === 'user' ? 'bg-primary/90 text-primary-foreground rounded-br-none' : 'bg-muted rounded-bl-none')}>
