@@ -311,17 +311,20 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                   <span>May you find peace and comfort today.</span>
                   <GeminiIcon className="h-5 w-5 opacity-70" />
                 </div>
-                <div className="pt-4 flex justify-center gap-4">
-                    <Button asChild variant="outline" size="lg">
-                        <Link href="/">
-                            <RefreshCcw className="mr-2 h-4 w-4" />
-                            Reflect on another passage
-                        </Link>
-                    </Button>
-                    <Button onClick={() => setViewState('conversing')} size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                        <MessageSquare className="mr-2 h-4 w-4" />
-                        Continue Conversation
-                    </Button>
+                <div className="pt-4 flex flex-col items-center justify-center gap-4">
+                    <div className="flex justify-center gap-4">
+                        <Button asChild variant="outline" size="lg">
+                            <Link href="/">
+                                <RefreshCcw className="mr-2 h-4 w-4" />
+                                Reflect on another passage
+                            </Link>
+                        </Button>
+                        <Button onClick={() => setViewState('conversing')} size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                            <MessageSquare className="mr-2 h-4 w-4" />
+                            Continue Conversation
+                        </Button>
+                    </div>
+                    <p className="text-sm text-muted-foreground italic">This ongoing conversation is private and will not be saved.</p>
                 </div>
             </motion.div>
         )}
@@ -389,5 +392,3 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
-
-    
