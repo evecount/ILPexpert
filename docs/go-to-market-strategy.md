@@ -31,11 +31,14 @@ Our model is built on a "Value-First" principle. We help the church nurture the 
 
 ## The Business Model: A Partnership in Ministry
 
-We offer a simple SaaS (Software-as-a-Service) model for our church partners.
+We offer two primary partnership models, designed to be flexible for the church's needs.
 
-*   **Licensing Fee:** Churches pay a monthly or annual licensing fee based on the size of their congregation.
-*   **Customization:** This fee includes white-labeling the app with the church's logo, colors, and specific messaging.
-*   **Stewardship Integration:** We provide the tools to customize the stewardship messages and integrate the "Give Now" button directly with the church's existing online giving platform (e.g., Pushpay, Tithe.ly, Subsplash Giving).
+*   **SaaS Licensing Model:** Churches can pay a simple monthly or annual licensing fee based on the size of their congregation. This is a straightforward way to provide the app as a free gift to all members.
+*   **Stewardship as a Service Model (The "Tithe App"):** This is a more innovative model. The church can offer the app to its congregation for a small, optional monthly subscription fee (e.g., $5/month). This fee is positioned not as a software charge, but as a **modern, recurring form of tithing**. It allows members to directly support the digital ministry that is feeding them spiritually. This provides the church with a new, sustainable stream for stewardship that is directly tied to the value it provides.
+
+Both models include:
+*   **Customization:** White-labeling the app with the church's logo, colors, and specific messaging.
+*   **Stewardship Integration:** A "Give Now" button can be integrated directly with the church's existing online giving platform (e.g., Pushpay, Tithe.ly, Subsplash Giving) for one-off donations.
 *   **Analytics (Aggregated & Anonymous):** We provide church leadership with high-level, completely anonymous analytics to understand congregation engagement. For example, they can see which passages are being reflected on most or what general themes are on the hearts of the congregation, without ever seeing an individual's private reflections. This provides invaluable insight for sermon planning and ministry focus.
 
 ## Future Enhancements: A Deeper Partnership
