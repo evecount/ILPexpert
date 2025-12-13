@@ -20,7 +20,7 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-bold">A Personal Gift, A Powerful Framework</h3>
                 <p>
-                  At its heart, this application was created as a private, personal gift from a loving child to their mother. It is designed to be a quiet, contemplative, and deeply personal space for spiritual reflection—a modern-day journal where one can articulate thoughts and receive a compassionate, AI-generated reflection in return.
+                  At its heart, this application was created as a private, personal gift from a loving child to their mother. It is designed to be a quiet, contemplative, and deeply personal space for spiritual reflection—a modern-day journal where one can articulate thoughts and receive a carefully curated response using machine learning sourced from scripture.
                   <br />
                   <br />
                   However, the underlying technology uses machine learning to create a thoughtful dialogue, carefully referencing the provided scripture to offer a reflection that is both relevant and gentle. This project is also an exploration of that powerful framework. You can learn more about the strategic thinking behind the original concept in our <Link href="/pitch-deck" className="text-primary underline">Vision for the Digital Flock</Link>.
