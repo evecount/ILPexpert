@@ -41,7 +41,7 @@ export default function Footer() {
               
               <div className="space-y-1 pt-2">
                   <p className="font-calligraphy text-2xl text-accent">
-                    Special Thanks to <Link href="/dashboard" className="hover:underline">Family</Link> &amp; Friends
+                    Special Thanks to <Link href="/family" className="hover:underline">Family</Link> &amp; Friends
                   </p>
                   <p className="text-lg">St Hilda's Church &amp; St Peter's Church</p>
               </div>
@@ -73,5 +73,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-    
