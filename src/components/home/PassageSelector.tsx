@@ -665,6 +665,21 @@ const passages = [
     },
     
     // --- Family Names ---
+    // Grandparents
+    {
+        id: 'mama-proverbs-31-28',
+        title: 'For Mama',
+        book: 'Proverbs',
+        verse: 'Her children arise and call her blessed; her husband also, and he praises her.',
+        fullText: 'Her children arise and call her blessed; her husband also, and he praises her: "Many women do noble things, but you surpass them all."',
+    },
+    {
+        id: 'kong-kong-proverbs-20-7',
+        title: 'For Kong Kong',
+        book: 'Proverbs',
+        verse: 'The righteous lead blameless lives; blessed are their children after them.',
+        fullText: 'The righteous lead blameless lives; blessed are their children after them.',
+    },
     // Cousins
     {
         id: 'esther-4-14-family',
@@ -752,8 +767,8 @@ const passages = [
         fullText: 'Finally, be strong in the Lord and in His mighty power. Put on the full armor of God, so that you can take your stand against the devil’s schemes.',
     },
     {
-        id: 'gwen-ephesians-1-3',
-        title: 'For Gwen (Blessed)',
+        id: 'gwendalynn-ephesians-1-3',
+        title: 'For Gwendalynn (Blessed)',
         book: 'Ephesians',
         verse: 'Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.',
         fullText: 'Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.',
@@ -847,8 +862,8 @@ const passages = [
         fullText: 'Flowers appear on the earth; the season of singing has come, the cooing of doves is heard in our land. The fig tree forms its early fruit; the blossoming vines spread their fragrance.',
     },
     {
-        id: 'gracie-2-corinthians-9-8',
-        title: 'For Gracie (Grace)',
+        id: 'grace-2-corinthians-9-8',
+        title: 'For Grace',
         book: '2 Corinthians',
         verse: 'And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.',
         fullText: 'And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.',

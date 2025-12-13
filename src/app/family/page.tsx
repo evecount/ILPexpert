@@ -5,6 +5,9 @@ import Header from '@/components/layout/Header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 const familyPassages = [
+    // Grandparents
+    { name: "Mama", verse: "Proverbs 31:28", text: "Her children arise and call her blessed; her husband also, and he praises her.", meaning: "For a matriarch's loving legacy" },
+    { name: "Kong Kong", verse: "Proverbs 20:7", text: "The righteous lead blameless lives; blessed are their children after them.", meaning: "For a patriarch's guiding strength" },
     // Cousins
     { name: "Esther", verse: "Esther 4:14", text: "And who knows but that you have come to your royal position for such a time as this?", meaning: "For a natural leader" },
     { name: "Jeremy", verse: "Jeremiah 29:11", text: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you..."', meaning: "For a hopeful future" },
@@ -18,7 +21,7 @@ const familyPassages = [
     { name: "Amanda", verse: "1 John 3:1", text: "See what great love the Father has lavished on us, that we should be called children of God!", meaning: "From 'Worthy of Love'" },
     { name: "Kristel", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "From 'Crystal/Pure'" },
     { name: "Brandon", verse: "Ephesians 6:10", text: "Finally, be strong in the Lord and in His mighty power.", meaning: "From 'Prince/Chieftain'" },
-    { name: "Gwen", verse: "Ephesians 1:3", text: "Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.", meaning: "From 'Blessed'" },
+    { name: "Gwendalynn", verse: "Ephesians 1:3", text: "Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.", meaning: "From 'Blessed'" },
     { name: "Chelsea", verse: "Song of Songs 2:12", text: "Flowers appear on the earth; the season of singing has come...", meaning: "For a vibrant, musical soul" },
     // Uncles
     { name: "Peter", verse: "Matthew 16:18", text: "And I tell you that you are Peter, and on this rock I will build my church...", meaning: "From 'Rock'" },
@@ -35,7 +38,7 @@ const familyPassages = [
     { name: "Patricia", verse: "Romans 12:10", text: "Be devoted to one another in love. Honor one another above yourselves.", meaning: "From 'Noble'" },
     { name: "Lily", verse: "Matthew 6:28", text: "See how the flowers of the field grow. They do not labor or spin, yet not even Solomon in all his splendor was dressed like one of these.", meaning: "From 'Purity/Beauty'" },
     { name: "Daisy", verse: "Song of Songs 2:12", text: "Flowers appear on the earth; the season of singing has come...", meaning: "From 'Day's Eye/Flower'" },
-    { name: "Gracie", verse: "2 Corinthians 9:8", text: "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.", meaning: "From 'Grace'" },
+    { name: "Grace", verse: "2 Corinthians 9:8", text: "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.", meaning: "From 'Grace'" },
     { name: "Susan", verse: "Luke 8:3", text: "...Susanna; and many others. These women were helping to support them out of their own means.", meaning: "From 'Lily/Rose', a supporter" },
 ];
 
