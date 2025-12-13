@@ -109,8 +109,8 @@ export default function RootLayout({
             />
           </div>
         <FirebaseClientProvider>
-          <div className="min-h-screen flex flex-col">
-            <div className="flex-grow">
+          <div className="flex flex-col min-h-[100svh]">
+            <div className="flex-grow flex flex-col">
               {children}
             </div>
             <Footer />
