@@ -2,8 +2,8 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A beautiful image of puffy pink and blue cumulus clouds during a sunset, with sunlight piercing through.",
-      "imageUrl": "https://images.unsplash.com/photo-1532767153582-b1a0e5145009?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdW5zZXQlMjBjbG91ZHMlMjBwaW5rJTIwYmx1ZXxlbnwwfHx8fDE3MTk0MjMzOTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Beautiful pastel clouds at sunset.",
+      "imageUrl": "/images/clouds.jpg",
       "imageHint": "sunset clouds"
     }
   ]
