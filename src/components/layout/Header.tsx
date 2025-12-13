@@ -14,7 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { LoaderCircle, LayoutDashboard, LogOut } from 'lucide-react';
+import { LoaderCircle, LayoutDashboard, LogOut, User } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 
@@ -74,8 +74,14 @@ export default function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button asChild>
-              <Link href="/login">Login</Link>
+            <Button asChild variant="ghost" className="relative h-10 w-10 rounded-full">
+              <Link href="/login" aria-label="Login">
+                <Avatar className="h-10 w-10 bg-muted">
+                    <AvatarFallback className="bg-transparent">
+                        <User className="h-6 w-6 text-muted-foreground" />
+                    </AvatarFallback>
+                </Avatar>
+              </Link>
             </Button>
           )}
         </div>
