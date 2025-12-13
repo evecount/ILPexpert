@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useAuth, initiateEmailSignUp, initiateEmailSignIn, initiateGoogleSignIn } from '@/firebase';
-import { Separator } from '@/components/ui/separator';
+import { fetchSignInMethodsForEmail } from 'firebase/auth';
 
 import Header from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
@@ -63,12 +63,14 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       await initiateEmailSignUp(auth, values.email, values.password);
-      toast({ title: 'Account Created!', description: "We've created your account. You are now signed in." });
+      toast({ title: 'Account Created!', description: "You are now signed in and your progress has been saved." });
       router.push('/dashboard');
     } catch (error: any) {
-      let description = error.message;
+      let description = "An unexpected error occurred. Please try again.";
       if (error.code === 'auth/email-already-in-use') {
-        description = "This email is already registered. Please try signing in instead.";
+        description = "This email is already registered. Please sign in instead.";
+        setActiveTab('signin');
+        signInForm.setValue('email', values.email); // Pre-fill the sign-in form
       }
       toast({ variant: 'destructive', title: 'Sign Up Failed', description });
     } finally {
@@ -84,9 +86,24 @@ export default function LoginPage() {
       toast({ title: 'Signed In', description: 'Welcome back!' });
       router.push('/dashboard');
     } catch (error: any) {
-      let description = error.message;
-      if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found') {
-        description = "Account not found or password incorrect. If you're new, please create an account first.";
+      let description = "An unexpected error occurred. Please try again.";
+      if (error.code === 'auth/invalid-credential') {
+        try {
+          // Check if an account exists with this email
+          const signInMethods = await fetchSignInMethodsForEmail(auth, values.email);
+          if (signInMethods.length > 0) {
+            // Account exists, so the password must be wrong
+            description = "Incorrect password. Please try again or reset your password.";
+          } else {
+            // No account exists with this email
+            description = "No account found with this email. Would you like to create one?";
+            setActiveTab('signup');
+            signUpForm.setValue('email', values.email); // Pre-fill the sign-up form
+          }
+        } catch (checkError) {
+            // Fallback if the check fails for some reason
+            description = "The email or password you entered is incorrect.";
+        }
       }
       toast({ variant: 'destructive', title: 'Sign In Failed', description });
     } finally {
@@ -102,7 +119,13 @@ export default function LoginPage() {
       toast({ title: 'Signed In', description: 'Welcome to the club!' });
       router.push('/dashboard');
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Google Sign In Failed', description: error.message });
+      let description = "An unexpected error occurred. Please ensure pop-ups are enabled and try again.";
+      if (error.code === 'auth/account-exists-with-different-credential') {
+        description = "An account already exists with this email address. Please sign in using the method you originally used.";
+      } else if (error.code === 'auth/popup-closed-by-user') {
+        description = "The sign-in window was closed before completing. Please try again.";
+      }
+      toast({ variant: 'destructive', title: 'Google Sign In Failed', description });
     } finally {
       setIsLoading(false);
     }
@@ -114,7 +137,7 @@ export default function LoginPage() {
       <div className="container mx-auto px-4 py-8 md:py-16 flex items-center justify-center flex-grow">
         <GlowingCard>
           <Card className="w-full max-w-md">
-            <Tabs defaultValue="signin" className="w-full" onValueChange={setActiveTab}>
+            <Tabs value={activeTab} className="w-full" onValueChange={setActiveTab}>
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="signin">Sign In</TabsTrigger>
                 <TabsTrigger value="signup">Create Account</TabsTrigger>
@@ -237,3 +260,5 @@ export default function LoginPage() {
     </>
   );
 }
+
+    

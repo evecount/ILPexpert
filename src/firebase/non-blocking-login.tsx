@@ -49,40 +49,50 @@ export async function initiateGoogleSignIn(authInstance: Auth): Promise<void> {
  * use, it throws a specific error to prompt the user to sign in.
  */
 export async function linkAnonymousUserWithEmail(auth: Auth, email: string, name?: string): Promise<void> {
-  if (!auth.currentUser) {
+  const currentUser = auth.currentUser;
+  if (!currentUser) {
     throw new Error("No user is currently signed in to link.");
   }
-  if (!auth.currentUser.isAnonymous) {
-    // If the user already has a permanent account, we don't need to do anything.
+  
+  // If the user is already permanent, just update their profile if a name is provided.
+  if (!currentUser.isAnonymous) {
+    if (name && name !== currentUser.displayName) {
+      await updateProfile(currentUser, { displayName: name });
+    }
     return;
   }
 
   try {
     const signInMethods = await fetchSignInMethodsForEmail(auth, email);
     if (signInMethods.length > 0) {
-      // This email is already in use. We need to stop here and prompt the user to sign in.
+      // This email is already in use. Throw a specific error to prompt the user to sign in.
       const identifiableError = new Error("This email is already in use by an existing account.");
       identifiableError.name = "ExistingUserError";
       throw identifiableError;
     }
     
-    // If the email is not in use, we can proceed to try to create a new user and link it.
-    // The previous logic of creating a credential with a random password was incorrect and is an admin-restricted operation.
-    // The correct client-side flow is to guide the user to sign up or sign in.
-    // Since our UI already handles the 'ExistingUserError' by showing a sign-in prompt,
-    // the main responsibility of this function is to check for an existing user.
-    // If we wanted to create a new account here, we'd need a password.
-    // For this app's flow, we'll let the UI handle the next step.
-    // If no user exists, we can create one. Let's assume the user will be prompted to create an account, which involves a password.
-    // For now, the most robust action is to simply handle the existing user case correctly.
-    // This part of the logic is currently not hit because the UI flow directs to login for existing users.
-    // A more complete implementation would require password input at this stage to create a new linked account.
-
+    // The email is not in use. Since we don't have a password from the user at this stage,
+    // we cannot directly link. The UI flow now directs the user to the signup form.
+    // The most robust action is to throw an error that signals the UI to ask for a password.
+    // However, our current UI flow handles this by navigating to the signup page.
+    // For this specific 'save report' flow, if the user provides a *new* email,
+    // we should create a password for them. But since we don't collect a password on the report page,
+    // we rely on the `ExistingUserError` to force a manual sign-in/sign-up action.
+    // This function's main job is therefore the "check" and the error throw.
+    
+    // If a password *were* collected, you could create the credential and link it:
+    // const credential = EmailAuthProvider.credential(email, password);
+    // const userCredential = await linkWithCredential(currentUser, credential);
+    // if (name) {
+    //   await updateProfile(userCredential.user, { displayName: name });
+    // }
 
   } catch (error: any) {
     // Re-throw the original error to be handled by the caller.
     throw error;
   }
 }
+
+    
 
     
