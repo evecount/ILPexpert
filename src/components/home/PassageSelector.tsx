@@ -168,7 +168,7 @@ const passages = [
         id: 'philippians-1-6',
         title: 'Philippians 1:6',
         book: 'Philippians',
-        verse: '...being confident of this, that he who began a good work in you will carry it on to completion until the day of Christ Jesus.',
+        verse: '...Being confident of this, that he who began a good work in you will carry it on to completion until the day of Christ Jesus.',
         fullText: '...being confident of this, that he who began a good work in you will carry it on to completion until the day of Christ Jesus.',
     },
     {
@@ -450,7 +450,7 @@ const passages = [
         id: 'leviticus-19-18',
         title: 'Leviticus 19:18',
         book: 'Leviticus',
-        verse: '...love your neighbor as yourself. I am the Lord.',
+        verse: '...Love your neighbor as yourself. I am the Lord.',
         fullText: 'Do not seek revenge or bear a grudge against anyone among your people, but love your neighbor as yourself. I am the Lord.',
     },
     {
@@ -471,7 +471,7 @@ const passages = [
         id: '2-samuel-22-3',
         title: '2 Samuel 22:3',
         book: '2 Samuel',
-        verse: 'my God is my rock, in whom I take refuge, my shield and the horn of my salvation...',
+        verse: 'My God is my rock, in whom I take refuge, my shield and the horn of my salvation...',
         fullText: 'my God is my rock, in whom I take refuge, my shield and the horn of my salvation. He is my stronghold, my refuge and my savior— from violent people you save me.',
     },
     {
@@ -492,7 +492,7 @@ const passages = [
         id: '2-chronicles-7-14',
         title: '2 Chronicles 7:14',
         book: '2 Chronicles',
-        verse: 'if my people, who are called by my name, will humble themselves and pray and seek my face...',
+        verse: 'If my people, who are called by my name, will humble themselves and pray and seek my face...',
         fullText: 'if my people, who are called by my name, will humble themselves and pray and seek my face and turn from their wicked ways, then I will hear from heaven, and I will forgive their sin and will heal their land.',
     },
     {
@@ -618,8 +618,8 @@ const passages = [
         id: 'titus-3-5',
         title: 'Titus 3:5',
         book: 'Titus',
-        verse: 'he saved us, not because of righteous things we had done, but because of his mercy.',
-        fullText: 'he saved us, not because of righteous things we had done, but because of his mercy. He saved us through the washing of rebirth and renewal by the Holy Spirit.',
+        verse: 'He saved us, not because of righteous things we had done, but because of his mercy.',
+        fullText: 'He saved us, not because of righteous things we had done, but because of his mercy. He saved us through the washing of rebirth and renewal by the Holy Spirit.',
     },
     {
         id: 'philemon-1-7',
@@ -670,11 +670,33 @@ const bookNames = [...new Set(passages.map(p => p.book))];
 
 type Passage = typeof passages[0];
 
+// Fisher-Yates shuffle algorithm
+const shuffleArray = (array: any[]) => {
+  let currentIndex = array.length, randomIndex;
+  while (currentIndex !== 0) {
+    randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+    [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+  }
+  return array;
+};
+
+
 export default function PassageSelector() {
     const [selectedPassage, setSelectedPassage] = useState<Passage | null>(null);
     const [tumblingIndex, setTumblingIndex] = useState(0);
     const [isTumbling, setIsTumbling] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
+
+    // State for shuffled passages
+    const [shuffledPassages, setShuffledPassages] = useState<Passage[]>([]);
+    const [currentPassageIndex, setCurrentPassageIndex] = useState(0);
+
+
+    useEffect(() => {
+        // Shuffle passages on initial client-side render only
+        setShuffledPassages(shuffleArray([...passages]));
+    }, []);
 
     const startTumble = () => {
         setIsTumbling(true);
@@ -691,8 +713,17 @@ export default function PassageSelector() {
             spinInterval.current = null;
         }
         
-        const finalPassageIndex = Math.floor(Math.random() * passages.length);
-        setSelectedPassage(passages[finalPassageIndex]);
+        // Pick the next passage from the shuffled list
+        setSelectedPassage(shuffledPassages[currentPassageIndex]);
+
+        // Move to the next index, and reshuffle if we've gone through the whole list
+        const nextIndex = currentPassageIndex + 1;
+        if (nextIndex >= shuffledPassages.length) {
+            setCurrentPassageIndex(0);
+            setShuffledPassages(shuffleArray([...passages])); // Reshuffle for the next cycle
+        } else {
+            setCurrentPassageIndex(nextIndex);
+        }
     };
 
     useEffect(() => {
@@ -767,6 +798,8 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
+
+    
 
     
 
