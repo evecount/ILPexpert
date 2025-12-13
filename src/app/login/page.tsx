@@ -4,12 +4,12 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@/firebase';
-import { initiateGoogleSignIn } from '@/firebase/non-blocking-login';
+import { initiateGoogleSignIn, handleGoogleRedirectResult } from '@/firebase/non-blocking-login';
 import { useAuth } from '@/firebase/provider';
 import Header from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoaderCircle, Chrome } from 'lucide-react';
+import { LoaderCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -39,6 +39,7 @@ export default function LoginPage() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const [error, setError] = useState<string | null>(null);
+  const [isProcessingRedirect, setIsProcessingRedirect] = useState(true);
 
   useEffect(() => {
     // If user is loaded and logged in, redirect to dashboard
@@ -47,27 +48,44 @@ export default function LoginPage() {
     }
   }, [user, isUserLoading, router]);
 
+  // Handle the redirect result from Google
+  useEffect(() => {
+    if (auth && !user) {
+      handleGoogleRedirectResult(auth)
+        .then((result) => {
+          // If result is not null, onAuthStateChanged will handle the user and redirect.
+          // If result is null, it means the page loaded without a sign-in attempt.
+          setIsProcessingRedirect(false);
+        })
+        .catch((e: any) => {
+          if (e.code !== 'auth/unauthorized-domain') {
+             setError("An unexpected error occurred during sign-in. Please try again.");
+          }
+          console.error("Google Sign-In Redirect Error:", e);
+          setIsProcessingRedirect(false);
+        });
+    } else {
+        setIsProcessingRedirect(false);
+    }
+  }, [auth, user]);
+
   const handleGoogleSignIn = async () => {
     setError(null);
     if (!auth) return;
     try {
       await initiateGoogleSignIn(auth);
-      // onAuthStateChanged will handle the redirect
+      // The page will redirect, no further action needed here.
     } catch (e: any) {
-      if (e.code === 'auth/popup-closed-by-user') {
-        setError("Sign-in was cancelled. Please try again.");
-      } else {
-        setError("An unexpected error occurred during sign-in. Please check the console for details.");
-      }
+      setError("An unexpected error occurred initiating sign-in. Please check the console for details.");
       console.error("Google Sign-In Error:", e);
     }
   };
 
-  if (isUserLoading || user) {
+  if (isUserLoading || user || isProcessingRedirect) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen">
         <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
-        <p className="mt-4 text-muted-foreground">{user ? 'Redirecting to your dashboard...' : 'Loading...'}</p>
+        <p className="mt-4 text-muted-foreground">{user ? 'Redirecting to your dashboard...' : 'Checking authentication...'}</p>
       </div>
     );
   }
@@ -78,7 +96,7 @@ export default function LoginPage() {
       <main className="flex-grow flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <CardTitle className="font-headline text-4xl">Welcome Back</CardTitle>
+            <CardTitle className="font-headline text-4xl">Welcome</CardTitle>
             <CardDescription className="text-lg">Sign in to access your dashboard and reading history.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -92,9 +110,9 @@ export default function LoginPage() {
               variant="outline"
               className="w-full text-lg py-7 border-2"
               onClick={handleGoogleSignIn}
-              disabled={isUserLoading}
+              disabled={isUserLoading || isProcessingRedirect}
             >
-              {isUserLoading ? (
+              {(isUserLoading || isProcessingRedirect) ? (
                 <LoaderCircle className="animate-spin" />
               ) : (
                 <>
