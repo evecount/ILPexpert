@@ -1,10 +1,10 @@
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyC2d2qR5KjVdF9g9R7w3Yx0d1v3Q4U2u_k",
-  authDomain: "palmreaderai2-97720101-dae96.firebaseapp.com",
-  projectId: "palmreaderai2-97720101-dae96",
-  storageBucket: "palmreaderai2-97720101-dae96.appspot.com",
-  messagingSenderId: "1071965565310",
-  appId: "1:1071965565310:web:118e6e3c03b1406e9c23cd",
-  measurementId: "G-F7E9XW3XQ1"
+  apiKey: "AIzaSyB8EcAhcCeVbUju_Bdf6eosy5Jf-XiSgKc",
+  authDomain: "psalmreader1-76682763-44a86.firebaseapp.com",
+  projectId: "psalmreader1-76682763-44a86",
+  storageBucket: "psalmreader1-76682763-44a86.appspot.com",
+  messagingSenderId: "294456359866",
+  appId: "1:294456359866:web:6a3c8f7a2ad276a4cbbb83"
 };
+

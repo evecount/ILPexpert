@@ -2,7 +2,7 @@
 # https://firebase.google.com/docs/app-hosting/configure
 
 # The Firebase project ID that this backend is associated with.
-projectId: palmreaderai2-97720101-dae96
+projectId: psalmreader1-76682763-44a86
 
 runConfig:
   # Increase this value if you'd like to automatically spin up
@@ -11,4 +11,4 @@ runConfig:
 
 # This section is added to ensure the build process is aware of the database dependency.
 database:
-  instance: palmreaderai2-97720101-dae96
+  instance: psalmreader1-76682763-44a86

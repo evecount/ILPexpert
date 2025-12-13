@@ -2,7 +2,7 @@
 {
   "hosting": {
     "database": {
-      "instance": "palmreaderai2-97720101-dae96",
+      "instance": "psalmreader1-76682763-44a86",
       "type": "firebase_rules"
     }
   }
