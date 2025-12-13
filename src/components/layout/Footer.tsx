@@ -9,6 +9,10 @@ export default function Footer() {
           A family project, lovingly dedicated to the Su Sisters.
         </p>
         <p className="text-sm">
+           <Link href="/about" className="hover:text-primary transition-colors underline">
+            About
+          </Link>
+          <span className="mx-2">|</span>
           <Link href="/privacy" className="hover:text-primary transition-colors underline">
             Privacy Policy
           </Link>
