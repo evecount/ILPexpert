@@ -81,14 +81,16 @@ export default function RootLayout({
       </head>
       <body className={cn("font-serif antialiased h-screen w-screen overflow-hidden", "animate-fade-in-content")}>
         {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className={cn("object-cover z-[-2]", "animate-fade-in-nebula")}
-            data-ai-hint={heroImage.imageHint}
-            priority
-          />
+          <div className="fixed inset-0 z-[-1] w-screen h-screen">
+            <Image
+              src={heroImage.imageUrl}
+              alt={heroImage.description}
+              fill
+              className={cn("object-cover", "animate-fade-in-nebula")}
+              data-ai-hint={heroImage.imageHint}
+              priority
+            />
+          </div>
         )}
         <FirebaseClientProvider>
           <div className="h-full w-full overflow-y-auto">
