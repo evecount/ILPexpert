@@ -26,20 +26,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewState, setViewState] = useState<ViewState>('reading');
-  const [showWritePrompt, setShowWritePrompt] = useState(false);
   const { toast } = useToast();
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-
-  const handleScroll = () => {
-    if (scrollRef.current) {
-      const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
-      const isHalfway = scrollTop / (scrollHeight - clientHeight) > 0.4;
-      if (isHalfway && !showWritePrompt) {
-        setShowWritePrompt(true);
-      }
-    }
-  };
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setReflectionText(e.target.value);
@@ -100,31 +87,9 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                     </CardHeader>
                     <CardContent>
                         <div 
-                            ref={scrollRef}
-                            onScroll={handleScroll}
                             className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto hide-scrollbar")}
                         >
                             <p>{selectedPsalm.fullText}</p>
-                            
-                             <AnimatePresence>
-                                {showWritePrompt && (
-                                    <motion.div
-                                      initial={{ opacity: 0, scale: 0.9 }}
-                                      animate={{ opacity: 1, scale: 1 }}
-                                      exit={{ opacity: 0, scale: 0.9 }}
-                                      className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none"
-                                    >
-                                        <Button
-                                            size="lg"
-                                            onClick={() => setViewState('writing')}
-                                            className="shadow-xl pointer-events-auto"
-                                        >
-                                            <BookHeart className="mr-2 h-5 w-5" />
-                                            Write a note to God
-                                        </Button>
-                                    </motion.div>
-                                )}
-                             </AnimatePresence>
                         </div>
                     </CardContent>
                     <CardFooter className="flex justify-center mt-4">
@@ -132,7 +97,6 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                             size="lg"
                             onClick={() => setViewState('writing')}
                             className="shadow-xl"
-                            variant="ghost"
                         >
                             <BookHeart className="mr-2 h-5 w-5" />
                             Write a note to God
