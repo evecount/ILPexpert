@@ -357,7 +357,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                                     End &amp; Start New
                                 </Button>
                                 <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading || reflectionText.trim().length === 0} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                                    {isLoading ? <LoaderCircle className="animate-spin" /> : <><Send className="mr-2" /> Send</>}
+                                    {isLoading ? <LoaderCircle className="animate-spin" /> : <><Send className="mr-2" />Send</>}
                                 </Button>
                             </div>
                         </div>
@@ -370,5 +370,3 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
-
-    
