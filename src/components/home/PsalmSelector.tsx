@@ -35,67 +35,73 @@ export default function PsalmSelector() {
         setSelectedPsalm(psalm);
     };
 
+    const handleBack = () => {
+        setSelectedPsalm(null);
+    }
+
+    if (selectedPsalm) {
+         return (
+            <motion.div
+                key="reflection-input"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="space-y-6 w-full"
+            >
+                 <Card className="bg-transparent border-0 shadow-none max-w-3xl mx-auto">
+                    <CardHeader>
+                        <div className="space-y-1">
+                            <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                                <BookHeart className="w-7 h-7 text-primary shrink-0" />
+                                {selectedPsalm.title}
+                            </CardTitle>
+                            <p className="text-lg italic text-foreground/80 pl-10">
+                                "{selectedPsalm.verse}"
+                            </p>
+                        </div>
+                    </CardHeader>
+                </Card>
+                <ReflectionInput selectedPsalm={selectedPsalm} onBack={handleBack} />
+            </motion.div>
+        )
+    }
+
     return (
         <AnimatePresence mode="wait">
-            {!selectedPsalm ? (
-                <motion.div
-                    key="psalm-selection"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    className="w-full"
-                >
-                    <Card className="bg-transparent border-0 shadow-none text-center">
-                        <CardHeader className="p-0">
-                            <CardTitle className="font-headline text-3xl">Choose a Psalm for Today's Reflection</CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0 mt-8 grid md:grid-cols-3 gap-6">
-                            {psalms.map((psalm) => (
-                                <motion.div
-                                    key={psalm.id}
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
+            <motion.div
+                key="psalm-selection"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="w-full"
+            >
+                <Card className="bg-transparent border-0 shadow-none text-center">
+                    <CardHeader className="p-0">
+                        <CardTitle className="font-headline text-3xl">Choose a Psalm for Today's Reflection</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-0 mt-8 grid md:grid-cols-3 gap-6">
+                        {psalms.map((psalm) => (
+                            <motion.div
+                                key={psalm.id}
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                            >
+                                <Card
+                                    onClick={() => handleSelectPsalm(psalm)}
+                                    className="h-full flex flex-col justify-between cursor-pointer hover:shadow-primary/20 hover:shadow-lg transition-all bg-primary/20 border border-primary/30 hover:border-primary/60"
                                 >
-                                    <Card
-                                        onClick={() => handleSelectPsalm(psalm)}
-                                        className="h-full flex flex-col justify-between cursor-pointer hover:shadow-primary/20 hover:shadow-lg transition-all bg-primary/20 border border-primary/30 hover:border-primary/60"
-                                    >
-                                        <CardHeader>
-                                            <CardTitle className="font-headline text-2xl text-foreground">{psalm.title}</CardTitle>
-                                        </CardHeader>
-                                        <CardContent>
-                                            <p className="text-md text-foreground/80">{psalm.verse}</p>
-                                        </CardContent>
-                                    </Card>
-                                </motion.div>
-                            ))}
-                        </CardContent>
-                    </Card>
-                </motion.div>
-            ) : (
-                <motion.div
-                    key="reflection-input"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    className="space-y-6 w-full"
-                >
-                     <Card className="bg-transparent border-0 shadow-none max-w-3xl mx-auto">
-                        <CardHeader>
-                            <div className="space-y-1">
-                                <CardTitle className="font-headline text-2xl flex items-center gap-3">
-                                    <BookHeart className="w-7 h-7 text-primary shrink-0" />
-                                    {selectedPsalm.title}
-                                </CardTitle>
-                                <p className="text-md italic text-foreground/80 pl-10">
-                                    "{selectedPsalm.verse}"
-                                </p>
-                            </div>
-                        </CardHeader>
-                    </Card>
-                    <ReflectionInput selectedPsalm={selectedPsalm} />
-                </motion.div>
-            )}
+                                    <CardHeader>
+                                        <CardTitle className="font-headline text-2xl text-foreground">{psalm.title}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-lg text-foreground/80">{psalm.verse}</p>
+                                    </CardContent>
+                                </Card>
+                            </motion.div>
+                        ))}
+                    </CardContent>
+                </Card>
+            </motion.div>
         </AnimatePresence>
     );
 }
