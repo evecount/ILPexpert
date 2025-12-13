@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -31,6 +32,7 @@ const signInSchema = z.object({
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState('signin');
   const auth = useAuth();
   const router = useRouter();
   const { toast } = useToast();
@@ -53,7 +55,11 @@ export default function LoginPage() {
       toast({ title: 'Account Created!', description: "We've created your account. You are now signed in." });
       router.push('/dashboard');
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Sign Up Failed', description: error.message });
+      let description = error.message;
+      if (error.code === 'auth/email-already-in-use') {
+        description = "This email is already registered. Please try signing in instead.";
+      }
+      toast({ variant: 'destructive', title: 'Sign Up Failed', description });
     } finally {
       setIsLoading(false);
     }
@@ -67,7 +73,11 @@ export default function LoginPage() {
       toast({ title: 'Signed In', description: 'Welcome back!' });
       router.push('/dashboard');
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Sign In Failed', description: error.message });
+      let description = error.message;
+      if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found') {
+        description = "Account not found or password incorrect. If you're new, please create an account first.";
+      }
+      toast({ variant: 'destructive', title: 'Sign In Failed', description });
     } finally {
       setIsLoading(false);
     }
@@ -79,7 +89,7 @@ export default function LoginPage() {
       <div className="container mx-auto px-4 py-8 md:py-16 flex items-center justify-center flex-grow">
         <GlowingCard>
           <Card className="w-full max-w-md">
-            <Tabs defaultValue="signin" className="w-full">
+            <Tabs defaultValue="signin" className="w-full" onValueChange={setActiveTab}>
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="signin">Sign In</TabsTrigger>
                 <TabsTrigger value="signup">Create Account</TabsTrigger>
