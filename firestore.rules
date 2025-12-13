@@ -13,9 +13,10 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
-    // Allow all access to reflections subcollections
-    match /users/{userId}/reflections/{reflectionId} {
-      allow read, write: if true;
+    // Allow list access on the entire 'reflections' collection
+    // and all other access on individual documents within it.
+    match /users/{userId}/reflections/{document=**} {
+       allow read, write: if true;
     }
   }
 }
