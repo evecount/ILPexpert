@@ -20,7 +20,8 @@ export default function Footer() {
           <Link href="/privacy" className="hover:text-primary transition-colors underline">
             Privacy Policy
           </Link>
-          <span className="mx-2">|</span>
+        </p>
+        <p className="text-sm">
           The reflections are generated to inspire and comfort, and are not a substitute for personal faith or guidance.
         </p>
       </div>
