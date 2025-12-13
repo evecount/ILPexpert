@@ -32,7 +32,7 @@ export default function Footer() {
               With Love and Gratitude to our Godparents, Friends and Family.
             </p>
             <p className="text-sm">
-              With special thanks to the communities of St Hilda's Church and St Peter's Church.
+              With special thanks to the communities of<br/>St Hilda's Church and St Peter's Church.
             </p>
           </div>
         )}
