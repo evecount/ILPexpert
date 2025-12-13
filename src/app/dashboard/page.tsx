@@ -5,7 +5,7 @@ import Header from '@/components/layout/Header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
-import { Users, BookOpenText, TrendingUp, AlertTriangle, DollarSign, Gem, UserPlus, CalendarCheck, Scale, Briefcase, Calculator, Stethoscope, BrainCircuit, Dumbbell, Home } from 'lucide-react';
+import { Users, BookOpenText, TrendingUp, AlertTriangle, DollarSign, Gem, UserPlus, CalendarCheck, Scale, Briefcase, Calculator, Stethoscope, BrainCircuit, Dumbbell, Home, HeartHandshake } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 
@@ -104,27 +104,27 @@ export default function DashboardPage() {
                      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                         <Card className="shadow-none border bg-background">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Monthly Recurring Tithe</CardTitle>
+                                <CardTitle className="text-sm font-medium">Recurring Stewardship Support</CardTitle>
+                                <HeartHandshake className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">965 Members</div>
+                                <p className="text-xs text-muted-foreground">+31 this month</p>
+                            </CardContent>
+                        </Card>
+                        <Card className="shadow-none border bg-background">
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">One-Time Gifts This Month</CardTitle>
                                 <DollarSign className="h-4 w-4 text-muted-foreground" />
                             </CardHeader>
                             <CardContent>
-                                <div className="text-2xl font-bold">$4,825</div>
-                                <p className="text-xs text-muted-foreground">+5.2% from last month</p>
+                                <div className="text-2xl font-bold">$1,280</div>
+                                <p className="text-xs text-muted-foreground">via integrated giving</p>
                             </CardContent>
                         </Card>
                         <Card className="shadow-none border bg-background">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Subscribing Members</CardTitle>
-                                <UserPlus className="h-4 w-4 text-muted-foreground" />
-                            </CardHeader>
-                            <CardContent>
-                                <div className="text-2xl font-bold">965</div>
-                                <p className="text-xs text-muted-foreground">+31 new this month</p>
-                            </CardContent>
-                        </Card>
-                        <Card className="shadow-none border bg-background">
-                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Sessions Booked This Week</CardTitle>
+                                <CardTitle className="text-sm font-medium">Pastoral Sessions Booked</CardTitle>
                                 <CalendarCheck className="h-4 w-4 text-muted-foreground" />
                             </CardHeader>
                             <CardContent>
@@ -134,7 +134,7 @@ export default function DashboardPage() {
                         </Card>
                          <Card className="shadow-none border bg-background">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Projected Lifetime Value</CardTitle>
+                                <CardTitle className="text-sm font-medium">Potential Lifetime Value</CardTitle>
                                 <Gem className="h-4 w-4 text-muted-foreground" />
                             </CardHeader>
                             <CardContent>
@@ -233,6 +233,3 @@ export default function DashboardPage() {
     </>
   );
 }
-
-    
-    

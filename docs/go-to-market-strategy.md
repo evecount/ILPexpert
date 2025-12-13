@@ -1,3 +1,4 @@
+
 # A Modern Shepherd's Guide to Digital Ministry
 
 This document outlines the go-to-market strategy for partnering with churches and faith-based organizations to deploy a customized version of the Psalm Reading Club application.
@@ -34,7 +35,7 @@ Our model is built on a "Value-First" principle. We help the church nurture the 
 We offer two primary partnership models, designed to be flexible for the church's needs.
 
 *   **SaaS Licensing Model:** Churches can pay a simple monthly or annual licensing fee based on the size of their congregation. This is a straightforward way to provide the app as a free gift to all members.
-*   **Stewardship as a Service Model (The "Tithe App"):** This is a more innovative model. The church can offer the app to its congregation for a small, optional monthly subscription fee (e.g., $5/month). This fee is positioned not as a software charge, but as a **modern, recurring form of tithing**. It allows members to directly support the digital ministry that is feeding them spiritually. This provides the church with a new, sustainable stream for stewardship that is directly tied to the value it provides.
+*   **Stewardship Support Model:** This is a more innovative model. The church can offer the app to its congregation for a small, optional recurring contribution. This contribution is positioned not as a software charge, but as a **modern, recurring form of tithing**. It allows members to directly support the digital ministry that is feeding them spiritually. This provides the church with a new, sustainable stream for stewardship that is directly tied to the value it provides.
 
 Both models include:
 *   **Customization:** White-labeling the app with the church's logo, colors, and specific messaging.

@@ -73,8 +73,8 @@ export default function ShepherdsGuidePage() {
                             <p className="text-lg text-foreground/80 mt-2">A simple monthly or annual licensing fee based on congregation size. This is a straightforward way to provide the app as a free gift to all members.</p>
                         </div>
                         <div className="p-6 rounded-lg bg-background border">
-                             <h3 className="font-headline text-2xl flex items-center gap-2"><DollarSign className="w-6 h-6 text-primary"/>Stewardship as a Service</h3>
-                             <p className="text-lg text-foreground/80 mt-2">The church offers the app for a small, optional monthly subscription (e.g., $5/month), positioned as a modern form of recurring tithing. This creates a sustainable, passive income stream for the church's digital ministry.</p>
+                             <h3 className="font-headline text-2xl flex items-center gap-2"><HeartHandshake className="w-6 h-6 text-primary"/>Stewardship Support</h3>
+                             <p className="text-lg text-foreground/80 mt-2">The church offers the app for a small, optional recurring contribution, positioned as a modern form of supporting the digital ministry.</p>
                         </div>
                     </div>
                      <div className="text-center p-4 rounded-lg bg-background border">
