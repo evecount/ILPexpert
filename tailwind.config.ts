@@ -14,6 +14,7 @@ export default {
         body: ['Lato', 'sans-serif'],
         headline: ['Belleza', 'sans-serif'],
         serif: ['Literata', 'Georgia', 'serif'],
+        calligraphy: ['Great Vibes', 'cursive'],
       },
       colors: {
         background: 'hsl(var(--background))',
