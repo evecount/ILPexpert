@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 const familyPassages = [
     // Grandparents
     { name: "Mama", verse: "Proverbs 31:28", text: "Her children arise and call her blessed; her husband also, and he praises her.", meaning: "For a matriarch's loving legacy" },
-    { name: "Kong Kong", verse: "Proverbs 20:7", text: "The righteous lead blameless lives; blessed are their children after them.", meaning: "For a patriarch's guiding strength" },
+    { name: "Kong Kong", verse: "Ecclesiastes 3:1", text: "There is a time for everything, and a season for every activity under the heavens.", meaning: "For a patriarch's timeless wisdom" },
     // Cousins
     { name: "Esther", verse: "Esther 4:14", text: "And who knows but that you have come to your royal position for such a time as this?", meaning: "For a natural leader" },
     { name: "Jeremy", verse: "Jeremiah 29:11", text: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you..."', meaning: "For a hopeful future" },
@@ -38,7 +38,7 @@ const familyPassages = [
     { name: "James", verse: "James 1:5", text: "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault...", meaning: "A classic verse on wisdom" },
     // Su Sisters
     { name: "Patricia", verse: "Romans 12:10", text: "Be devoted to one another in love. Honor one another above yourselves.", meaning: "From 'Noble'" },
-    { name: "Lily", verse: "Matthew 6:28", text: "See how the flowers of the field grow. They do not labor or spin, yet not even Solomon in all his splendor was dressed like one of these.", meaning: "From 'Purity/Beauty'" },
+    { name: "Lily", verse: "Matthew 6:28-29", text: "And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these.", meaning: "For a sharp mind & fiery spirit" },
     { name: "Daisy", verse: "Genesis 1:12", text: "The land produced vegetation: plants bearing seed according to their kinds and trees bearing fruit with seed in it according to their kinds. And God saw that it was good.", meaning: "From 'Day's Eye/Flower'" },
     { name: "Grace", verse: "2 Corinthians 9:8", text: "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.", meaning: "From 'Grace'" },
     { name: "Susan", verse: "Luke 8:3", text: "...Susanna; and many others. These women were helping to support them out of their own means.", meaning: "From 'Lily/Rose', a supporter" },

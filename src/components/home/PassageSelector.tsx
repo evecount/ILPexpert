@@ -441,11 +441,11 @@ const passages = [
         fullText: 'Her children arise and call her blessed; her husband also, and he praises her: "Many women do noble things, but you surpass them all."',
     },
     {
-        id: 'kong-kong-proverbs-20-7',
+        id: 'kong-kong-ecclesiastes-3-1',
         title: 'For Kong Kong',
-        book: 'Proverbs',
-        verse: 'The righteous lead blameless lives; blessed are their children after them.',
-        fullText: 'The righteous lead blameless lives; blessed are their children after them.',
+        book: 'Ecclesiastes',
+        verse: 'There is a time for everything, and a season for every activity under the heavens.',
+        fullText: 'There is a time for everything, and a season for every activity under the heavens: a time to be born and a time to die, a time to plant and a time to uproot, a time to kill and a time to heal, a time to tear down and a time to build.',
     },
     // Cousins
     {
@@ -522,7 +522,7 @@ const passages = [
         id: 'john-david-psalm-84-11',
         title: 'For John-David (Beloved & Graced by God)',
         book: 'Psalms',
-        verse: 'For the Lord God is a sun and shield; the Lord bestows favor and honor.',
+        verse: 'For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.',
         fullText: 'For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.'
     },
     // Thematic Names
@@ -630,9 +630,9 @@ const passages = [
     },
     {
         id: 'lily-matthew-6-28',
-        title: 'For Lily (Purity/Beauty)',
+        title: 'For Lily (Comfort)',
         book: 'Matthew',
-        verse: 'And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin.',
+        verse: 'And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these.',
         fullText: 'And why do you worry about clothes? See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these.',
     },
     {
@@ -802,5 +802,3 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
-
-    
