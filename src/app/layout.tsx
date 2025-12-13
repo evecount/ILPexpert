@@ -91,7 +91,7 @@ export default function RootLayout({
           </div>
         <FirebaseClientProvider>
           <div className="h-full w-full overflow-y-auto">
-            <div className="flex flex-col min-h-full animate-fade-in-content">
+            <div className="flex flex-col min-h-full animate-fade-in-content bg-background/80 backdrop-blur-sm">
                 {children}
               <Footer />
             </div>
