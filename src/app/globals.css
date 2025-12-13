@@ -44,8 +44,8 @@
     --accent-foreground: 300 50% 10%;
     --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 260 20% 25%;
-    --input: 260 20% 25%;
+    --border: 260 20% 18%;
+    --input: 260 20% 18%;
     --ring: 300 70% 75%;
   }
 }
