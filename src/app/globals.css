@@ -5,48 +5,48 @@
 
 @layer base {
   :root {
-    --background: 210 50% 98%; /* Very Light Sky Blue */
-    --foreground: 220 15% 25%;
-    --card: 210 30% 96%; /* Light Blue-Gray */
-    --card-foreground: 220 15% 25%;
-    --popover: 210 30% 96%;
-    --popover-foreground: 220 15% 25%;
-    --primary: 205 60% 55%; /* Serene Sky Blue */
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 30% 92%;
-    --secondary-foreground: 205 60% 55%;
-    --muted: 210 30% 92%;
-    --muted-foreground: 220 10% 45%;
-    --accent: 45 100% 70%; /* Soft Luminous Gold */
-    --accent-foreground: 45 90% 20%;
+    --background: 20 50% 98%; /* Soft Peachy White */
+    --foreground: 20 15% 25%;
+    --card: 15 40% 96%; /* Lighter Peachy White */
+    --card-foreground: 20 15% 25%;
+    --popover: 15 40% 96%;
+    --popover-foreground: 20 15% 25%;
+    --primary: 220 60% 65%; /* Soft Sunset Blue */
+    --primary-foreground: 220 40% 98%;
+    --secondary: 15 30% 92%;
+    --secondary-foreground: 220 60% 65%;
+    --muted: 15 30% 92%;
+    --muted-foreground: 20 10% 45%;
+    --accent: 340 80% 75%; /* Warm Sunset Pink */
+    --accent-foreground: 340 90% 20%;
     --destructive: 0 70% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 30% 88%;
-    --input: 210 30% 88%;
-    --ring: 205 60% 55%;
+    --border: 15 30% 88%;
+    --input: 15 30% 88%;
+    --ring: 340 80% 75%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 220 30% 12%; /* Deep Night Sky */
-    --foreground: 210 20% 90%;
-    --card: 220 25% 16%;
-    --card-foreground: 210 20% 90%;
-    --popover: 220 25% 14%;
-    --popover-foreground: 210 20% 90%;
-    --primary: 205 70% 70%; /* Brighter Sky Blue */
-    --primary-foreground: 210 30% 10%;
-    --secondary: 220 15% 22%;
-    --secondary-foreground: 210 20% 90%;
-    --muted: 220 15% 22%;
-    --muted-foreground: 210 15% 60%;
-    --accent: 50 100% 75%; /* Luminous Gold */
-    --accent-foreground: 50 50% 10%;
+    --background: 240 10% 10%; /* Deep Twilight Blue */
+    --foreground: 340 10% 85%;
+    --card: 240 10% 14%;
+    --card-foreground: 340 10% 85%;
+    --popover: 240 10% 12%;
+    --popover-foreground: 340 10% 85%;
+    --primary: 220 70% 75%; /* Brighter Sky Blue */
+    --primary-foreground: 220 20% 10%;
+    --secondary: 240 10% 20%;
+    --secondary-foreground: 220 70% 75%;
+    --muted: 240 10% 20%;
+    --muted-foreground: 340 10% 60%;
+    --accent: 340 90% 70%; /* Vibrant Sunset Pink */
+    --accent-foreground: 340 50% 10%;
     --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 15% 28%;
-    --input: 220 15% 28%;
-    --ring: 205 70% 70%;
+    --border: 240 10% 25%;
+    --input: 240 10% 25%;
+    --ring: 340 90% 70%;
   }
 }
 
