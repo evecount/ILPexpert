@@ -31,14 +31,14 @@ export default function DashboardPage() {
     <>
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
-        <section className="max-w-6xl mx-auto mb-8 text-left">
-            <h1 className="font-sans font-semibold text-5xl md:text-6xl text-foreground">Pastor's Dashboard</h1>
-            <p className="mt-2 font-sans text-2xl text-muted-foreground">
-                Anonymous Insights into the Heart of the Flock
-            </p>
-        </section>
-        
         <Card className="max-w-6xl mx-auto p-4 sm:p-6 md:p-8 bg-card">
+            <div className="mb-8 text-left">
+                <h1 className="font-sans font-semibold text-5xl md:text-6xl text-foreground">Pastor's Dashboard</h1>
+                <p className="mt-2 font-sans text-2xl text-muted-foreground">
+                    Anonymous Insights into the Heart of the Flock
+                </p>
+            </div>
+            
             <div className="space-y-8">
                 <Card className="bg-destructive/20 border-destructive">
                     <CardHeader className="flex-row items-center gap-4">
@@ -205,5 +205,3 @@ export default function DashboardPage() {
     </>
   );
 }
-
-    
