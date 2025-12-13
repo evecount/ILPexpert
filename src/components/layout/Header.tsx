@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState }from 'react';
@@ -39,7 +38,7 @@ export default function Header() {
     }
   };
 
-  const handleIconClick = () => {
+  const handleSecretClick = () => {
     const now = Date.now();
     let currentClickCount = clickCount;
     
@@ -72,15 +71,15 @@ export default function Header() {
       <div className="container mx-auto flex items-center justify-between">
         <div className="w-24" /> 
         <div className="flex items-center gap-3">
-          <Link href="/" className="font-headline text-2xl font-bold tracking-wide">
+          <div onClick={handleSecretClick} className="cursor-pointer font-headline text-2xl font-bold tracking-wide">
             Psalm
-          </Link>
-          <div onClick={handleIconClick} className="cursor-pointer">
-            <BookHeart className="h-10 w-10 text-primary" />
           </div>
-          <Link href="/" className="font-headline text-2xl font-bold tracking-wide">
-            Club
+          <Link href="/">
+            <BookHeart className="h-10 w-10 text-primary" />
           </Link>
+          <div onClick={handleSecretClick} className="cursor-pointer font-headline text-2xl font-bold tracking-wide">
+            Club
+          </div>
         </div>
 
         <div className="w-24 flex justify-end">
