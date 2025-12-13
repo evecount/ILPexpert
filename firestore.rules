@@ -32,11 +32,16 @@ service cloud.firestore {
 
       // Rules for the 'reflections' sub-collection within each user document.
       match /reflections/{reflectionId} {
-        // A user can read their own reflections.
+        // A user can read individual reflections they own.
         allow read: if request.auth.uid == userId;
+
+        // A user can list all reflections they own.
+        allow list: if request.auth.uid == userId;
+        
         // A user can create a new reflection if the `userId` in the new data matches their own auth ID.
         // They cannot update or delete reflections to maintain an immutable history.
         allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
+        
         allow update, delete: if false;
       }
     }
