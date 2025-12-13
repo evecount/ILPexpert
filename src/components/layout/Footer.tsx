@@ -25,7 +25,7 @@ export default function Footer() {
           </Link>
         </p>
         <p className="text-sm">
-          The reflections are generated to inspire and comfort, and are not a substitute for personal faith or guidance.
+          The reflections are generated to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.
         </p>
       </div>
     </footer>
