@@ -433,11 +433,11 @@ const passages = [
 
     // --- Family Names ---
     {
-        id: 'mama-proverbs-31-28',
+        id: 'mama-proverbs-31-15',
         title: 'For Mama',
         book: 'Proverbs',
-        verse: 'Her children arise and call her blessed; her husband also, and he praises her.',
-        fullText: 'Her children arise and call her blessed; her husband also, and he praises her: "Many women do noble things, but you surpass them all."',
+        verse: 'She gets up while it is still night; she provides food for her family...',
+        fullText: 'She gets up while it is still night; she provides food for her family and portions for her female servants.',
     },
     {
         id: 'kong-kong-proverbs-15-23',

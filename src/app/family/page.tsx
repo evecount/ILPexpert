@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 const familyPassages = [
     // Grandparents
-    { name: "Mama", verse: "Proverbs 31:28", text: "Her children arise and call her blessed; her husband also, and he praises her.", meaning: "For a matriarch's loving legacy" },
+    { name: "Mama", verse: "Proverbs 31:15", text: "She gets up while it is still night; she provides food for her family...", meaning: "For a matriarch's loving legacy" },
     { name: "Kong Kong", verse: "Proverbs 15:23", text: "A person finds joy in giving an apt reply—and how good is a timely word!", meaning: "For a patriarch's timeless wit" },
     // Cousins
     { name: "Esther", verse: "Esther 4:14", text: "And who knows but that you have come to your royal position for such a time as this?", meaning: "For a natural leader" },
