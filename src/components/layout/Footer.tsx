@@ -22,19 +22,19 @@ export default function Footer() {
           </p>
         ) : (
           <div className="bg-card/40 p-6 rounded-2xl max-w-2xl w-full">
-            <div className="space-y-4">
+            <div className="space-y-2">
                 <div className="space-y-1">
                     <p className="text-3xl">
                         Lovingly Dedicated
                     </p>
                     <p className="font-calligraphy text-2xl text-accent">
-                        to the Su Sisters,
+                        to the Su Sisters
                     </p>
-                    <p className="text-xl">Patricia, Lily, Daisy, Gracie, and Susan.</p>
+                    <p className="text-xl">Patricia, Lily, Daisy, Gracie, and Susan</p>
                 </div>
 
                 <div className="text-xl">
-                  <p><span className="font-calligraphy text-3xl text-accent">Godparents,</span> James &amp; Maggie Kiong,</p>
+                  <p><span className="font-calligraphy text-3xl text-accent">Godparents</span> James &amp; Maggie Kiong</p>
                 </div>
 
                 <div className="space-y-1">
