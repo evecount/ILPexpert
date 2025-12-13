@@ -18,29 +18,26 @@ export default function AboutPage() {
             <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-6 text-lg">
               
               <div>
-                <h3>A Personal Gift</h3>
+                <h3>A Personal Gift, A Powerful Framework</h3>
                 <p>
-                  This application, Psalm Reading Club, was created as a private, personal gift from a loving child to their mother. It is designed to be a quiet, contemplative, and deeply personal space for spiritual reflection.
+                  At its heart, this application was created as a private, personal gift from a loving child to their mother. It is designed to be a quiet, contemplative, and deeply personal space for spiritual reflection—a modern-day journal where one can articulate thoughts and receive a compassionate, AI-generated reflection in return.
                 </p>
                 <p>
-                  The goal is to transform a simple digital interaction into a sacred moment—a modern-day journal where one can articulate thoughts, feelings, and prayers, and in return, receive a compassionate, AI-generated reflection to comfort and inspire.
+                  However, the underlying technology—an AI-driven journey that fosters trust and encourages self-reflection—was originally conceived for a different purpose. This project is also an exploration of that powerful framework. You can learn more about the strategic thinking behind the original concept in our <Link href="/pitch-deck" className="text-primary underline">Vision for the Digital Flock</Link>.
                 </p>
               </div>
 
               <div>
                 <h3>From Mysticism to Contemplation</h3>
                 <p>
-                  This project is a creative adaptation of a different concept that was a more mystical, entertainment-focused application. The core technology was repurposed and its heart was changed. 
-                </p>
-                <p>
-                  Instead of analyzing an image, the journey here begins with a simple question: "What is on your heart today?" The AI's role has been transformed from a witty fortune-teller into a compassionate, wise listener. Its purpose is not to predict, but to reflect, comfort, and offer words of gentle encouragement, framed in a spiritual and prayerful context.
+                  The core mechanics were adapted and its heart was changed for this personal version. Instead of analyzing an image, the journey here begins with scripture and a simple question: "What is on your heart today?" The AI's role was transformed from a witty analyst into a compassionate, wise listener. Its purpose is not to predict, but to reflect, comfort, and offer words of gentle encouragement.
                 </p>
               </div>
 
               <div>
                 <h3>A Sacred, Private Space</h3>
                 <p>
-                  This application is built with the absolute highest commitment to privacy. All data is handled temporarily and is not stored on our servers. There is no commercial aspect, no "sponsoring partner," and no lead generation. Its sole purpose is to serve the user in their moment of reflection. For more details, please see our <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>.
+                  This public-facing version of the application is built with the absolute highest commitment to privacy. All data is handled temporarily and is not stored on our servers. There is no commercial aspect or lead generation. Its sole purpose is to serve the user in their moment of reflection. For more details, please see our <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>.
                 </p>
                 <p>
                   Thank you for visiting. May you find peace and comfort here.
