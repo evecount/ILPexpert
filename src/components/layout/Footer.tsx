@@ -29,7 +29,7 @@ export default function Footer() {
               Patricia, Lily, Daisy, Gracie, and Susan.
             </p>
              <p className="font-calligraphy text-3xl text-accent">
-              With love and gratitude to our Godparents, friends and family.
+              With Love and Gratitude to our Godparents, Friends and Family.
             </p>
             <p className="text-sm">
               With special thanks to the communities of St Hilda's Church and St Peter's Church.
