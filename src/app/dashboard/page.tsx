@@ -32,9 +32,9 @@ export default function DashboardPage() {
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
         <div className="max-w-6xl mx-auto space-y-8">
-            <section className="text-center">
-                <h1 className="font-headline text-5xl md:text-6xl text-primary">Pastor's Dashboard</h1>
-                <p className="mt-4 text-2xl text-foreground/80 font-serif">
+            <section className="text-left">
+                <h1 className="font-bold text-5xl md:text-6xl text-foreground">Pastor's Dashboard</h1>
+                <p className="mt-2 text-2xl text-muted-foreground">
                     Anonymous Insights into the Heart of the Flock
                 </p>
             </section>
@@ -43,7 +43,7 @@ export default function DashboardPage() {
                 <CardHeader className="flex-row items-center gap-4">
                     <AlertTriangle className="w-12 h-12 text-destructive" />
                     <div>
-                        <CardTitle className="font-headline text-2xl text-destructive">Demonstration Only</CardTitle>
+                        <CardTitle className="text-2xl text-destructive">Demonstration Only</CardTitle>
                         <CardDescription className="text-lg text-destructive/80">
                             This dashboard is a conceptual mock-up. All data shown is for illustrative purposes and is not real.
                         </CardDescription>
@@ -52,7 +52,7 @@ export default function DashboardPage() {
             </Card>
 
             <div className="space-y-4">
-                <h2 className="font-headline text-3xl text-center text-primary">Congregation Engagement</h2>
+                <h2 className="text-3xl font-semibold text-foreground">Congregation Engagement</h2>
                 <div className="grid gap-6 md:grid-cols-3">
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -88,7 +88,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="space-y-4">
-                <h2 className="font-headline text-3xl text-center text-primary">Digital Ministry Metrics</h2>
+                <h2 className="text-3xl font-semibold text-foreground">Digital Ministry Metrics</h2>
                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -136,7 +136,7 @@ export default function DashboardPage() {
             <div className="grid gap-6 lg:grid-cols-3">
                  <Card className="lg:col-span-2">
                     <CardHeader>
-                        <CardTitle className="font-headline text-3xl">Trending Scripture</CardTitle>
+                        <CardTitle className="text-3xl font-semibold">Trending Scripture</CardTitle>
                         <CardDescription>Most frequently selected passages this week.</CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -163,7 +163,7 @@ export default function DashboardPage() {
                 </Card>
                 <Card>
                     <CardHeader>
-                        <CardTitle className="font-headline text-3xl">Trending Congregation Themes</CardTitle>
+                        <CardTitle className="text-3xl font-semibold">Trending Congregation Themes</CardTitle>
                         <CardDescription>Common topics from anonymous reflections.</CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -180,7 +180,7 @@ export default function DashboardPage() {
             
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-3xl">Upcoming Pastoral Connections</CardTitle>
+                    <CardTitle className="text-3xl font-semibold">Upcoming Pastoral Connections</CardTitle>
                     <CardDescription>A look at the personal connections made this week.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
