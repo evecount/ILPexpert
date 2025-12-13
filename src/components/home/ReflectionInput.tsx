@@ -8,6 +8,7 @@ import { LoaderCircle, Send, AlertTriangle, Feather, Edit } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 interface ReflectionInputProps {
     selectedPsalm: {
@@ -101,7 +102,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                         <div 
                             ref={scrollRef}
                             onScroll={handleScroll}
-                            className="relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto"
+                            className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto hide-scrollbar")}
                         >
                             <p>{selectedPsalm.fullText}</p>
 
