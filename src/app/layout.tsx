@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Toaster } from "@/components/ui/toaster"
@@ -73,7 +72,7 @@ export default function RootLayout({
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
