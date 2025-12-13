@@ -23,7 +23,7 @@ export default function DashboardPage() {
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
         <div className="max-w-6xl mx-auto space-y-8">
-            <section className="text-center">
+            <section className="text-center bg-card/80 backdrop-blur-sm p-8 rounded-2xl">
                 <h1 className="font-headline text-5xl md:text-6xl text-primary">Pastor's Dashboard</h1>
                 <p className="mt-4 text-2xl text-foreground/80 font-serif">
                     Anonymous Insights into the Heart of the Flock
