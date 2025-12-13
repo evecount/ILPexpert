@@ -24,7 +24,7 @@ const psalms = [
         id: 'psalm-46',
         title: 'Psalm 46',
         verse: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear...',
-        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and ahe mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging. There is a river whose streams make glad the city of God, the holy place where the Most High dwells. God is within her, she will not fall; God will help her at break of day. Nations are in uproar, kingdoms fall; he lifts his voice, the earth melts. The Lord Almighty is with us; the God of Jacob is our fortress. Come and see what the Lord has done, the desolations he has brought on the earth. He makes wars cease to the ends of the earth. He breaks the bow and shatters the spear; he burns the shields with fire. He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.” The Lord Almighty is with us; the God of Jacob is our fortress.',
+        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and ahe mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging. There is a river whose streams make glad the city of God, the holy place where the Most High dwells. God is within her, she will not fall; God will help her at break of day. Nations are in uproar, kingdoms fall; he lifts his voice, the earth melts. The Lord Almighty is with us; the God ofJacob is our fortress. Come and see what the Lord has done, the desolations he has brought on the earth. He makes wars cease to the ends of the earth. He breaks the bow and shatters the spear; he burns the shields with fire. He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.” The Lord Almighty is with us; the God of Jacob is our fortress.',
     },
 ];
 
@@ -47,7 +47,7 @@ export default function PsalmSelector() {
                 >
                     <Card className="bg-transparent border-0 shadow-none text-center">
                         <CardHeader className="p-0">
-                            <CardTitle className="font-headline text-3xl">Choose a Psalm for your reflection.</CardTitle>
+                            <CardTitle className="font-headline text-3xl">Choose a Psalm for Today's Reflection</CardTitle>
                         </CardHeader>
                         <CardContent className="p-0 mt-8 grid md:grid-cols-3 gap-6">
                             {psalms.map((psalm) => (
@@ -61,10 +61,10 @@ export default function PsalmSelector() {
                                         className="h-full flex flex-col justify-between cursor-pointer hover:shadow-primary/20 hover:shadow-lg transition-all bg-primary/20 border border-primary/30 hover:border-primary/60"
                                     >
                                         <CardHeader>
-                                            <CardTitle className="font-headline text-2xl text-primary">{psalm.title}</CardTitle>
+                                            <CardTitle className="font-headline text-2xl text-foreground">{psalm.title}</CardTitle>
                                         </CardHeader>
                                         <CardContent>
-                                            <p className="text-md text-muted-foreground">{psalm.verse}</p>
+                                            <p className="text-md text-foreground/80">{psalm.verse}</p>
                                         </CardContent>
                                     </Card>
                                 </motion.div>
@@ -78,7 +78,7 @@ export default function PsalmSelector() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
-                    className="space-y-6"
+                    className="space-y-6 w-full"
                 >
                      <Card className="bg-transparent border-0 shadow-none max-w-3xl mx-auto">
                         <CardHeader>
