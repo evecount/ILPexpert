@@ -5,7 +5,7 @@ import Header from '@/components/layout/Header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
-import { Users, BookOpenText, TrendingUp, AlertTriangle, DollarSign, Gem, UserPlus, CalendarCheck, Scale, Briefcase, Calculator, Stethoscope, BrainCircuit } from 'lucide-react';
+import { Users, BookOpenText, TrendingUp, AlertTriangle, DollarSign, Gem, UserPlus, CalendarCheck, Scale, Briefcase, Calculator, Stethoscope, BrainCircuit, Dumbbell, Home } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 
@@ -33,6 +33,8 @@ const otherProfessions = [
     { name: "Accountants", icon: Calculator },
     { name: "Doctors", icon: Stethoscope },
     { name: "Therapists", icon: BrainCircuit },
+    { name: "Gym Instructors", icon: Dumbbell },
+    { name: "Real Estate Agents", icon: Home },
 ]
 
 export default function DashboardPage() {
@@ -232,4 +234,5 @@ export default function DashboardPage() {
   );
 }
 
+    
     
