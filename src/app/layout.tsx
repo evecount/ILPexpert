@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Toaster } from "@/components/ui/toaster"
@@ -76,10 +77,10 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Orbitron:wght@400..900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet" />
       </head>
-      <body className={cn("font-serif antialiased h-screen w-screen overflow-hidden", "animate-fade-in-content")}>
+      <body className={cn("font-serif antialiased h-screen w-screen overflow-hidden")}>
         {heroImage && (
           <div className="fixed inset-0 z-[-1] w-screen h-screen">
             <Image
@@ -93,8 +94,8 @@ export default function RootLayout({
           </div>
         )}
         <FirebaseClientProvider>
-          <div className="h-full w-full overflow-y-auto">
-            <div className="flex flex-col min-h-full">
+          <div className="h-full w-full overflow-y-auto bg-background/70 backdrop-blur-sm">
+            <div className="flex flex-col min-h-full animate-fade-in-content">
                 {children}
               <Footer />
             </div>

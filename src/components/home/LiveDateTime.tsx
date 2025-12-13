@@ -6,28 +6,18 @@ import { cn } from '@/lib/utils';
 
 const LiveDateTime = () => {
   const [now, setNow] = useState<Date | null>(null);
-  const colors = ['text-primary', 'text-accent'];
-  const [colorIndex, setColorIndex] = useState(0);
 
   useEffect(() => {
     // Set the initial date on the client after hydration
     setNow(new Date());
-
     const timer = setInterval(() => setNow(new Date()), 1000);
-    const colorTimer = setInterval(() => {
-      setColorIndex(prevIndex => (prevIndex + 1) % colors.length);
-    }, 5000); // Change color every 5 seconds
-
-    return () => {
-      clearInterval(timer);
-      clearInterval(colorTimer);
-    };
+    return () => clearInterval(timer);
   }, []); // Empty dependency array ensures this runs only on the client
 
   if (!now) {
     // Render a placeholder or nothing on the server and during initial client render
     return (
-        <div className="font-display text-center mb-4 text-xl h-[28px]">
+        <div className="font-headline text-center mb-4 text-xl h-[28px] text-primary/80">
             &nbsp;
         </div>
     );
@@ -48,7 +38,7 @@ const LiveDateTime = () => {
   });
 
   return (
-    <div className={cn("font-display text-center mb-4 transition-colors duration-1000", colors[colorIndex])}>
+    <div className={cn("font-headline text-center mb-4 text-primary/80")}>
       <div className="text-xl">
         {dateString} <span className="ml-2 opacity-80 text-lg">{timeString}</span>
       </div>

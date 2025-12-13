@@ -62,10 +62,9 @@ export default function PsalmSelector() {
                                     >
                                         <CardHeader>
                                             <CardTitle className="font-headline text-2xl text-primary">{psalm.title}</CardTitle>
-                                            <CardDescription className="text-md">{psalm.verse}</CardDescription>
                                         </CardHeader>
                                         <CardContent>
-                                            <p className="text-sm text-muted-foreground">Click to select</p>
+                                            <p className="text-md text-muted-foreground">{psalm.verse}</p>
                                         </CardContent>
                                     </Card>
                                 </motion.div>
