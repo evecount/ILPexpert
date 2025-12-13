@@ -40,14 +40,22 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
     setError(null);
 
     try {
-      const journeyData = {
-        selectedPsalm: selectedPsalm.title,
-        psalmText: selectedPsalm.fullText,
-        initialReflection: reflectionText
-      };
-      localStorage.setItem('psalmReadingFormData', JSON.stringify(journeyData));
+      // This is a placeholder for where you might handle the reflection submission
+      // For now, we'll just log it and proceed.
+      console.log('Psalm:', selectedPsalm.title);
+      console.log('Reflection:', reflectionText);
 
-      router.push('/reading');
+      // Simulate a network request
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      toast({
+        title: "Reflection Captured",
+        description: "Your thoughts have been noted.",
+      });
+
+      // Here you would navigate to the next step or show a result
+      // For demonstration, we'll just clear the input.
+      // setReflectionText(''); 
 
     } catch (err) {
       let errorMessage = 'An unexpected error occurred.';
@@ -58,8 +66,9 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: 'Could not begin the reflection process. Please try again.',
+        description: 'Could not process your reflection. Please try again.',
       });
+    } finally {
       setIsLoading(false);
     }
   };
@@ -93,8 +102,8 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                 </p>
               )}
             </CardContent>
-            <CardFooter>
-              <Button size="lg" onClick={handleSubmit} disabled={isLoading} className="w-full text-lg">
+            <CardFooter className="flex justify-between">
+               <Button size="lg" onClick={handleSubmit} disabled={isLoading} className="text-lg">
                 {isLoading ? (
                   <>
                     <LoaderCircle className="animate-spin mr-2" />

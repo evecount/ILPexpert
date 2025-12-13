@@ -1,11 +1,14 @@
 
 "use client";
 
-import { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
 import { BookHeart } from 'lucide-react';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 const psalms = [
     {
@@ -28,16 +31,29 @@ const psalms = [
     },
 ];
 
+type Psalm = typeof psalms[0];
+
 export default function PsalmSelector() {
-    const [selectedPsalm, setSelectedPsalm] = useState<typeof psalms[0] | null>(null);
+    const [selectedPsalm, setSelectedPsalm] = useState<Psalm | null>(null);
+    const [api, setApi] = useState<CarouselApi>()
+    const [current, setCurrent] = useState(0)
+ 
+    useEffect(() => {
+        if (!api) {
+            return
+        }
+    
+        setCurrent(api.selectedScrollSnap())
+    
+        api.on("select", () => {
+            setCurrent(api.selectedScrollSnap())
+        })
+    }, [api])
 
-    const handleSelectPsalm = (psalm: typeof psalms[0]) => {
-        setSelectedPsalm(psalm);
+
+    const handleSelectPsalm = () => {
+        setSelectedPsalm(psalms[current]);
     };
-
-    const handleBack = () => {
-        setSelectedPsalm(null);
-    }
 
     if (selectedPsalm) {
          return (
@@ -61,7 +77,7 @@ export default function PsalmSelector() {
                         </div>
                     </CardHeader>
                 </Card>
-                <ReflectionInput selectedPsalm={selectedPsalm} onBack={handleBack} />
+                <ReflectionInput selectedPsalm={selectedPsalm} />
             </motion.div>
         )
     }
@@ -73,32 +89,40 @@ export default function PsalmSelector() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                className="w-full"
+                className="w-full flex flex-col items-center"
             >
-                <Card className="bg-transparent border-0 shadow-none text-center">
+                <Card className="bg-transparent border-0 shadow-none text-center max-w-md w-full">
                     <CardHeader className="p-0">
                         <CardTitle className="font-headline text-3xl">Choose a Psalm for Today's Reflection</CardTitle>
                     </CardHeader>
-                    <CardContent className="p-0 mt-8 grid md:grid-cols-3 gap-6">
-                        {psalms.map((psalm) => (
-                            <motion.div
-                                key={psalm.id}
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                            >
-                                <Card
-                                    onClick={() => handleSelectPsalm(psalm)}
-                                    className="h-full flex flex-col justify-center cursor-pointer hover:shadow-primary/20 hover:shadow-lg transition-all bg-primary/20 border-2 border-primary/60 hover:border-primary min-h-[120px]"
-                                >
-                                    <CardHeader>
-                                        <CardTitle className="font-headline text-3xl text-foreground">{psalm.title}</CardTitle>
-                                    </CardHeader>
-                                </Card>
-                            </motion.div>
-                        ))}
+                    <CardContent className="p-0 mt-8">
+                        <Carousel setApi={setApi} className="w-full">
+                            <CarouselContent>
+                                {psalms.map((psalm, index) => (
+                                    <CarouselItem key={index}>
+                                        <Card className="bg-primary/10 border-2 border-primary/60 min-h-[180px] flex flex-col justify-center">
+                                            <CardHeader>
+                                                <CardTitle className="font-headline text-4xl text-foreground">{psalm.title}</CardTitle>
+                                            </CardHeader>
+                                            <CardContent>
+                                                <p className="text-lg italic text-foreground/80">"{psalm.verse}"</p>
+                                            </CardContent>
+                                        </Card>
+                                    </CarouselItem>
+                                ))}
+                            </CarouselContent>
+                            <CarouselPrevious />
+                            <CarouselNext />
+                        </Carousel>
                     </CardContent>
                 </Card>
+                <div className="mt-8">
+                    <Button onClick={handleSelectPsalm} size="lg" className="text-lg">
+                        Select this Psalm
+                    </Button>
+                </div>
             </motion.div>
         </AnimatePresence>
     );
 }
+
