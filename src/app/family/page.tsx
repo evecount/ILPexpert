@@ -19,7 +19,7 @@ const familyPassages = [
     { name: "Kristel", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "From 'Crystal/Pure'" },
     { name: "Brandon", verse: "Ephesians 6:10", text: "Finally, be strong in the Lord and in His mighty power.", meaning: "From 'Prince/Chieftain'" },
     { name: "Gwen", verse: "Ephesians 1:3", text: "Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.", meaning: "From 'Blessed'" },
-    { name: "Chelsea", verse: "Psalm 40:2", text: "He lifted me out of the slimy pit... He set my feet on a rock and gave me a firm place to stand.", meaning: "From 'Safe Harbor'" },
+    { name: "Chelsea", verse: "Song of Songs 2:12", text: "Flowers appear on the earth; the season of singing has come...", meaning: "For a vibrant, musical soul" },
     // Uncles
     { name: "Peter", verse: "Matthew 16:18", text: "And I tell you that you are Peter, and on this rock I will build my church...", meaning: "From 'Rock'" },
     { name: "Horace", verse: "Ecclesiastes 3:1", text: "There is a time for everything, and a season for every activity under the heavens.", meaning: "From 'Timekeeper'" },

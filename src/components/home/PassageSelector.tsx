@@ -759,11 +759,11 @@ const passages = [
         fullText: 'Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.',
     },
     {
-        id: 'chelsea-psalm-40-2',
-        title: 'For Chelsea (Safe Harbor)',
-        book: 'Psalms',
-        verse: 'He lifted me out of the slimy pit, out of the mud and mire; He set my feet on a rock and gave me a firm place to stand.',
-        fullText: 'He lifted me out of the slimy pit, out of the mud and mire; He set my feet on a rock and gave me a firm place to stand. He put a new song in my mouth, a hymn of praise to our God.',
+        id: 'chelsea-song-of-songs-2-12-family',
+        title: 'For Chelsea (Vibrant Soul)',
+        book: 'Song of Songs',
+        verse: 'Flowers appear on the earth; the season of singing has come...',
+        fullText: 'Flowers appear on the earth; the season of singing has come, the cooing of doves is heard in our land. The fig tree forms its early fruit; the blossoming vines spread their fragrance.',
     },
     // Uncles
     {
