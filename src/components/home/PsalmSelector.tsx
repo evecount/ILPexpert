@@ -142,7 +142,7 @@ export default function PsalmSelector() {
                                 className="flex flex-col items-center gap-4"
                             >
                                 <motion.div 
-                                    className="font-headline text-5xl text-accent"
+                                    className="font-headline text-5xl text-primary"
                                     initial={{ scale: 1}}
                                     animate={{ scale: [1, 1.1, 1]}}
                                     transition={{ duration: 0.5, ease: "easeInOut" }}
