@@ -362,7 +362,7 @@ export default function ReadingPage() {
     }
   
     return (
-      <Card className="w-full max-w-lg mx-auto bg-card/70">
+      <Card className="w-full max-w-lg mx-auto bg-card/70 celestial-gradient">
         <CardHeader>
           <div className="flex items-center gap-3">
             <config.icon className="w-6 h-6 text-primary" />
@@ -402,7 +402,7 @@ export default function ReadingPage() {
   };
 
   const renderSponsorForm = () => (
-    <Card className="max-w-2xl mx-auto bg-card/70">
+    <Card className="max-w-2xl mx-auto bg-card/70 celestial-gradient">
         <CardHeader>
             <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
             <CardDescription className="text-lg">Enter your email to receive a copy of this reading and get in touch with our sponsor.</CardDescription>
@@ -520,7 +520,7 @@ export default function ReadingPage() {
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto space-y-8">
-            <Card className="bg-card/70 backdrop-blur-sm">
+            <Card className="bg-card/70 backdrop-blur-sm celestial-gradient">
                 <div className="text-center p-8 pb-4">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-foreground">Your Daily Reading</h1>
@@ -539,7 +539,7 @@ export default function ReadingPage() {
                 </div>
             </Card>
 
-            <Card className="max-w-3xl mx-auto bg-card/70 backdrop-blur-sm">
+            <Card className="max-w-3xl mx-auto bg-card/70 backdrop-blur-sm celestial-gradient">
               <CardContent className="p-8 space-y-4">
                 <div className="flex items-center gap-4 justify-center">
                     <ForesightIcon className="h-16 w-16" />
