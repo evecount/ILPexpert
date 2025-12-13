@@ -81,11 +81,15 @@ export default function PsalmSelector() {
                     className="space-y-6"
                 >
                      <Card className="bg-card/60 border-primary/20 max-w-3xl mx-auto">
-                        <CardHeader className="flex-row items-center gap-4">
-                           <CheckCircle className="w-8 h-8 text-green-500" />
-                            <div>
-                                <CardTitle className="font-headline text-2xl">You've selected {selectedPsalm.title}</CardTitle>
-                                <CardDescription className="text-md">Now, let's reflect on it.</CardDescription>
+                        <CardHeader>
+                            <div className="space-y-1">
+                                <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                                    <CheckCircle className="w-7 h-7 text-green-500 shrink-0" />
+                                    {selectedPsalm.title}
+                                </CardTitle>
+                                <CardDescription className="text-md italic text-foreground/80 pl-10">
+                                    "{selectedPsalm.verse}"
+                                </CardDescription>
                             </div>
                         </CardHeader>
                     </Card>
