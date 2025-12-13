@@ -767,7 +767,7 @@ export default function PassageSelector() {
                     </CardHeader>
                 </Card>
                 
-                <div className="h-48 w-48 flex items-center justify-center">
+                <div className="h-52 w-52 flex items-center justify-center">
                     <motion.button
                         onMouseDown={startTumble}
                         onMouseUp={stopTumble}
@@ -775,7 +775,7 @@ export default function PassageSelector() {
                         onTouchStart={(e) => { e.preventDefault(); startTumble(); }}
                         onTouchEnd={(e) => { e.preventDefault(); stopTumble(); }}
                         className={cn(
-                            "rounded-full h-48 w-48 text-3xl font-headline shadow-lg flex flex-col items-center justify-center transition-all duration-300",
+                            "rounded-full h-52 w-52 text-3xl font-headline shadow-lg flex flex-col items-center justify-center transition-all duration-300",
                             "bg-primary/80 hover:bg-primary text-primary-foreground"
                         )}
                         whileTap={{ scale: 1.05 }}
