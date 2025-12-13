@@ -362,7 +362,7 @@ export default function ReadingPage() {
     }
   
     return (
-      <Card className="w-full max-w-lg mx-auto bg-card/70 celestial-gradient">
+      <Card className="w-full max-w-lg mx-auto bg-card/70 backdrop-blur-sm celestial-gradient">
         <CardHeader>
           <div className="flex items-center gap-3">
             <config.icon className="w-6 h-6 text-primary" />
@@ -402,7 +402,7 @@ export default function ReadingPage() {
   };
 
   const renderSponsorForm = () => (
-    <Card className="max-w-2xl mx-auto bg-card/70 celestial-gradient">
+    <Card className="max-w-2xl mx-auto bg-card/70 backdrop-blur-sm celestial-gradient">
         <CardHeader>
             <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
             <CardDescription className="text-lg">Enter your email to receive a copy of this reading and get in touch with our sponsor.</CardDescription>
@@ -508,7 +508,7 @@ export default function ReadingPage() {
     switch (view) {
       case 'loading':
         return (
-          <Card className="max-w-lg mx-auto bg-card/80">
+          <Card className="max-w-lg mx-auto bg-card/80 backdrop-blur-sm">
             <CardContent className="flex flex-col items-center gap-6 p-12 text-center">
               <ForesightIcon className="w-24 h-24" />
               <h2 className="font-headline text-3xl mt-4">Weaving Your Reading...</h2>

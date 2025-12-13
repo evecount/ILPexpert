@@ -10,7 +10,7 @@ export default function PitchDeckPage() {
     <>
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
-        <Card className="max-w-4xl mx-auto shadow-lg bg-card/70">
+        <Card className="max-w-4xl mx-auto shadow-lg bg-card/70 backdrop-blur-sm">
           <CardHeader className="text-center">
             <h1 className="font-headline text-5xl text-primary">From Insight to Conversation</h1>
             <p className="text-xl text-muted-foreground mt-2">The Palm Reading Club Philosophy</p>

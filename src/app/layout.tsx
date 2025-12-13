@@ -84,14 +84,14 @@ export default function RootLayout({
               src="/images/clouds.jpg"
               alt="Beautiful pastel clouds at sunset."
               fill
-              className={cn("object-cover", "animate-fade-in-nebula")}
+              className={cn("object-cover")}
               data-ai-hint="sunset clouds"
               priority
             />
           </div>
         <FirebaseClientProvider>
           <div className="h-full w-full overflow-y-auto">
-            <div className="flex flex-col min-h-full bg-background/30 backdrop-blur-sm">
+            <div className="flex flex-col min-h-full">
                 <div className="flex-grow">
                     {children}
                 </div>

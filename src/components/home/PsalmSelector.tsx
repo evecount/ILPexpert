@@ -44,7 +44,7 @@ export default function PsalmSelector() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
                 >
-                    <Card className="bg-transparent border-0 shadow-none text-center">
+                    <Card className="bg-card/70 backdrop-blur-sm border-0 shadow-none text-center">
                         <CardHeader>
                             <CardTitle className="font-headline text-3xl">Choose a Psalm for Today's Reflection</CardTitle>
                             <CardDescription className="text-lg">Select one of the passages below to center your thoughts.</CardDescription>
@@ -80,7 +80,7 @@ export default function PsalmSelector() {
                     exit={{ opacity: 0, y: -20 }}
                     className="space-y-6"
                 >
-                     <Card className="bg-card/90 border-primary/20 max-w-3xl mx-auto">
+                     <Card className="bg-card/70 backdrop-blur-sm border-primary/20 max-w-3xl mx-auto">
                         <CardHeader>
                             <div className="space-y-1">
                                 <CardTitle className="font-headline text-2xl flex items-center gap-3">
