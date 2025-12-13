@@ -191,6 +191,11 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     }
   };
 
+  const handleEndAndRestart = () => {
+    // A full page navigation is the cleanest way to reset all state.
+    window.location.assign('/');
+  };
+
   useEffect(() => {
     if (viewState === 'conversing') {
       conversationEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -374,10 +379,8 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                             </p>
                         )}
                         <div className="flex justify-end gap-4">
-                            <Button asChild variant="outline" size="lg">
-                                <Link href="/">
-                                    End & Start New
-                                </Link>
+                            <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
+                                End &amp; Start New
                             </Button>
                             <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading} className="bg-primary text-primary-foreground hover:bg-primary/90">
                                 {isLoading ? <LoaderCircle className="animate-spin" /> : <><Send className="mr-2" /> Send</>}
