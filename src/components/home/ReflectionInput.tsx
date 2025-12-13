@@ -4,37 +4,39 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart } from 'lucide-react';
+import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart, Sparkles } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { generateInitialReflection } from '@/ai/flows/generate-initial-reflection';
 
 interface ReflectionInputProps {
-    selectedPsalm: {
+    selectedPassage: {
         id: string;
         title: string;
+        book: string;
         verse: string;
         fullText: string;
     };
 }
 
-type ViewState = 'reading' | 'writing' | 'sending' | 'sent';
+type ViewState = 'reading' | 'writing' | 'sending' | 'sent' | 'reflecting';
 
-export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps) {
+export default function ReflectionInput({ selectedPassage }: ReflectionInputProps) {
   const [reflectionText, setReflectionText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewState, setViewState] = useState<ViewState>('reading');
   const [showPopupButton, setShowPopupButton] = useState(false);
+  const [aiAcknowledgment, setAiAcknowledgment] = useState('');
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
-
 
   const handleScroll = () => {
     if (scrollRef.current) {
       const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
-      if (scrollHeight <= clientHeight) { // No scrollbar
+      if (scrollHeight <= clientHeight) {
         setShowPopupButton(false);
         return;
       }
@@ -64,16 +66,16 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
     setViewState('sending');
 
     try {
-      // Simulate a network request to "send" the prayer
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      const result = await generateInitialReflection({
+        passage: selectedPassage.fullText,
+        reflectionText: reflectionText,
+      });
 
-      console.log('Psalm:', selectedPsalm.title);
-      console.log('Reflection:', reflectionText);
-      
-      setViewState('sent');
+      setAiAcknowledgment(result.acknowledgment);
+      setViewState('reflecting');
 
     } catch (err) {
-      let errorMessage = 'An unexpected error occurred.';
+      let errorMessage = 'An unexpected error occurred while seeking a reflection.';
       if (err instanceof Error) {
         errorMessage = err.message;
       }
@@ -83,7 +85,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
         title: 'Error',
         description: 'Could not process your reflection. Please try again.',
       });
-      setViewState('writing'); // Return to writing view on error
+      setViewState('writing');
     } finally {
       setIsLoading(false);
     }
@@ -103,7 +105,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
             >
                 <Card className="bg-transparent border-0 shadow-none">
                     <CardHeader className="text-center">
-                        <CardTitle className="font-headline text-4xl text-primary">{selectedPsalm.title}</CardTitle>
+                        <CardTitle className="font-headline text-4xl text-primary">{selectedPassage.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div 
@@ -111,7 +113,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                             onScroll={handleScroll}
                             className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto", "hide-scrollbar")}
                         >
-                            <p>{selectedPsalm.fullText}</p>
+                            <p>{selectedPassage.fullText}</p>
                             
                              <AnimatePresence>
                                 {showPopupButton && (
@@ -154,12 +156,12 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                 className="w-full"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20, transition: { duration: 1, ease: 'easeOut' } }} // Fades out when sending
+                exit={{ opacity: 0, y: -20 }}
             >
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
                     <CardHeader className="text-center">
                         <CardTitle className="font-headline text-3xl">What is on your heart today?</CardTitle>
-                        <CardDescription className="text-xl">With this psalm in mind, share your thoughts, your worries, your joys. This is a safe and private space.</CardDescription>
+                        <CardDescription className="text-xl">With <strong className="text-accent">{selectedPassage.title}</strong> in mind, share your thoughts. This is a private space.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Textarea
@@ -196,7 +198,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
              >
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl w-full max-w-md mx-auto">
                      <CardHeader className="text-center items-center">
-                        <CardTitle className="font-headline text-3xl">Sending your prayer...</CardTitle>
+                        <CardTitle className="font-headline text-3xl">Seeking a Reflection...</CardTitle>
                     </CardHeader>
                     <CardContent className="flex justify-center items-center py-8">
                         <LoaderCircle className="animate-spin h-12 w-12 text-primary" />
@@ -205,16 +207,17 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
              </motion.div>
         )}
 
-       {viewState === 'sent' && (
+       {viewState === 'reflecting' && (
             <motion.div
                 key="sent-confirmation"
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0, transition: { duration: 1 } }}
-                className="text-center space-y-4 py-8"
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center space-y-6 py-8"
             >
-                <Feather className="h-16 w-16 text-primary mx-auto" />
-                <h2 className="font-headline text-4xl text-primary">Your prayer has been received.</h2>
-                <p className="text-xl text-muted-foreground">May you find peace and comfort today.</p>
+                <Sparkles className="h-16 w-16 text-accent mx-auto" />
+                <h2 className="font-headline text-4xl text-primary">A Moment of Reflection</h2>
+                <p className="text-2xl text-foreground/90 max-w-2xl mx-auto italic">"{aiAcknowledgment}"</p>
+                <p className="text-xl text-muted-foreground pt-4">May you find peace and comfort today.</p>
             </motion.div>
         )}
       </AnimatePresence>
