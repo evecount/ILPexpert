@@ -13,6 +13,10 @@ export default function Footer() {
             About
           </Link>
           <span className="mx-2">|</span>
+          <Link href="/sponsorship" className="hover:text-primary transition-colors underline">
+            Sponsorship
+          </Link>
+          <span className="mx-2">|</span>
           <Link href="/privacy" className="hover:text-primary transition-colors underline">
             Privacy Policy
           </Link>
