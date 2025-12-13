@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { generateInitialReflection } from '@/ai/flows/generate-initial-reflection';
 import GeminiIcon from '../ui/gemini-icon';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 
 interface ReflectionInputProps {
     selectedPassage: {
@@ -162,7 +163,13 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
                     <CardHeader className="text-center">
                         <CardTitle className="font-headline text-3xl">What is on your heart today?</CardTitle>
-                        <CardDescription className="text-xl">With <strong className="text-accent">{selectedPassage.title}</strong> in mind, share your thoughts. This is a private space.</CardDescription>
+                        <CardDescription className="text-xl">
+                            With <TooltipProvider><Tooltip><TooltipTrigger>
+                                <strong className="text-accent cursor-pointer underline decoration-dotted">
+                                    {selectedPassage.title}
+                                </strong>
+                            </TooltipTrigger><TooltipContent className="max-w-xs text-base"><p>{selectedPassage.fullText}</p></TooltipContent></Tooltip></TooltipProvider> in mind, share your thoughts. This is a private space.
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Textarea
@@ -227,3 +234,5 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
+
+    
