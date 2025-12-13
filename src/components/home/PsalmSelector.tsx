@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ReflectionInput from './ReflectionInput';
 import { BookHeart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 const psalms = [
     {
@@ -56,7 +57,9 @@ export default function PsalmSelector() {
     };
 
     const handleSelectPsalm = () => {
-        setSelectedPsalm(psalms[tumblingIndex]);
+        if (psalmFound) {
+            setSelectedPsalm(psalms[tumblingIndex]);
+        }
     };
 
     // Cleanup interval on unmount
@@ -92,6 +95,12 @@ export default function PsalmSelector() {
         )
     }
 
+    const buttonContent = isTumbling 
+        ? psalms[tumblingIndex].title 
+        : psalmFound 
+        ? psalms[tumblingIndex].title
+        : "Hold to Find";
+
     return (
         <AnimatePresence mode="wait">
             <motion.div
@@ -108,53 +117,34 @@ export default function PsalmSelector() {
                 </Card>
                 
                 <div className="h-48 w-48 flex items-center justify-center">
-                    <AnimatePresence mode="wait">
-                        {!psalmFound ? (
-                             <motion.div key="find-button" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                                <Button
-                                  onMouseDown={startTumble}
-                                  onMouseUp={stopTumble}
-                                  onMouseLeave={stopTumble} // Stop if mouse leaves button area
-                                  onTouchStart={(e) => { e.preventDefault(); startTumble(); }}
-                                  onTouchEnd={(e) => { e.preventDefault(); stopTumble(); }}
-                                  className="rounded-full h-48 w-48 text-3xl font-headline bg-primary/80 hover:bg-primary shadow-lg flex-col"
-                                >
-                                    <AnimatePresence mode="wait">
-                                        <motion.div
-                                            key={tumblingIndex}
-                                            initial={{ opacity: 0, y: -10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0, y: 10 }}
-                                            transition={{ duration: 0.05 }}
-                                            className="w-full text-center"
-                                        >
-                                            {isTumbling ? psalms[tumblingIndex].title : "Hold to Find"}
-                                        </motion.div>
-                                    </AnimatePresence>
-                                </Button>
-                            </motion.div>
-                        ) : (
-                            <motion.div 
-                                key="select-button" 
-                                initial={{ opacity: 0, scale: 0.8 }} 
-                                animate={{ opacity: 1, scale: 1 }} 
-                                exit={{ opacity: 0, scale: 0.8 }}
-                                className="flex flex-col items-center gap-4"
-                            >
-                                <motion.div 
-                                    className="font-headline text-5xl text-primary"
-                                    initial={{ scale: 1}}
-                                    animate={{ scale: [1, 1.1, 1]}}
-                                    transition={{ duration: 0.5, ease: "easeInOut" }}
-                                >
-                                    {psalms[tumblingIndex].title}
-                                </motion.div>
-                                <Button onClick={handleSelectPsalm} size="lg" className="text-lg">
-                                    Select this Psalm
-                                </Button>
-                            </motion.div>
+                    <motion.button
+                        onMouseDown={startTumble}
+                        onMouseUp={stopTumble}
+                        onMouseLeave={stopTumble}
+                        onTouchStart={(e) => { e.preventDefault(); startTumble(); }}
+                        onTouchEnd={(e) => { e.preventDefault(); stopTumble(); }}
+                        onClick={handleSelectPsalm}
+                        className={cn(
+                            "rounded-full h-48 w-48 text-3xl font-headline shadow-lg flex-col transition-all duration-300",
+                            psalmFound 
+                            ? "bg-primary/10 border-4 border-primary text-primary" 
+                            : "bg-primary/80 hover:bg-primary text-primary-foreground"
                         )}
-                    </AnimatePresence>
+                        whileTap={{ scale: isTumbling ? 1.05 : 1 }}
+                    >
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={buttonContent}
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: 10 }}
+                                transition={{ duration: 0.1 }}
+                                className="w-full text-center"
+                            >
+                                {buttonContent}
+                            </motion.div>
+                        </AnimatePresence>
+                    </motion.button>
                 </div>
             </motion.div>
         </AnimatePresence>
