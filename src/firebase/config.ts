@@ -1,3 +1,4 @@
+
 export const firebaseConfig = {
   apiKey: "AIzaSyC2d2qR5KjVdF9g9R7w3Yx0d1v3Q4U2u_k",
   authDomain: "palmreaderai2-97720101-dae96.firebaseapp.com",
