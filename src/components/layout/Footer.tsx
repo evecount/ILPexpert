@@ -13,7 +13,7 @@ export default function Footer() {
           </Link>
           <span className="text-border hidden sm:inline">|</span>
           <p className="max-w-2xl">
-            This is a personal project, created with love. The reflections are generated to inspire and comfort, and are not a substitute for personal faith or guidance.
+            The reflections are generated to inspire and comfort, and are not a substitute for personal faith or guidance.
           </p>
         </div>
       </div>
