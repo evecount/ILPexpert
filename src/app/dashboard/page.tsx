@@ -23,7 +23,7 @@ const upcomingAppointments = [
     { name: "Michael B.", time: "Tomorrow at 3:00 PM", initial: "MB" },
     { name: "Sarah L.", time: "Dec 18, 11:00 AM", initial: "SL" },
     { name: "David C.", time: "Dec 19, 4:30 PM", initial: "DC" },
-    { name: "Jessica P.", time: "Dec 21, 9:00 AM", initial: "JP" },
+    { name: "Jessica P.", time: "Dec 21, 9:00 PM", initial: "JP" },
 ]
 
 export default function DashboardPage() {
@@ -31,176 +31,177 @@ export default function DashboardPage() {
     <>
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
-        <div className="max-w-6xl mx-auto space-y-8">
-            <section className="text-left">
-                <h1 className="font-bold text-5xl md:text-6xl text-foreground">Pastor's Dashboard</h1>
-                <p className="mt-2 text-2xl text-muted-foreground">
-                    Anonymous Insights into the Heart of the Flock
-                </p>
-            </section>
+        <section className="max-w-6xl mx-auto mb-8 text-left">
+            <h1 className="font-semibold text-5xl md:text-6xl text-foreground">Pastor's Dashboard</h1>
+            <p className="mt-2 text-2xl text-muted-foreground">
+                Anonymous Insights into the Heart of the Flock
+            </p>
+        </section>
+        
+        <Card className="max-w-6xl mx-auto p-4 sm:p-6 md:p-8">
+            <div className="space-y-8">
+                <Card className="bg-destructive/20 border-destructive">
+                    <CardHeader className="flex-row items-center gap-4">
+                        <AlertTriangle className="w-12 h-12 text-destructive" />
+                        <div>
+                            <CardTitle className="text-2xl text-destructive">Demonstration Only</CardTitle>
+                            <CardDescription className="text-lg text-destructive/80">
+                                This dashboard is a conceptual mock-up. All data shown is for illustrative purposes and is not real.
+                            </CardDescription>
+                        </div>
+                    </CardHeader>
+                </Card>
 
-            <Card className="bg-destructive/20 border-destructive">
-                <CardHeader className="flex-row items-center gap-4">
-                    <AlertTriangle className="w-12 h-12 text-destructive" />
-                    <div>
-                        <CardTitle className="text-2xl text-destructive">Demonstration Only</CardTitle>
-                        <CardDescription className="text-lg text-destructive/80">
-                            This dashboard is a conceptual mock-up. All data shown is for illustrative purposes and is not real.
-                        </CardDescription>
+                <div className="space-y-4">
+                    <h2 className="text-3xl font-semibold text-foreground">Congregation Engagement</h2>
+                    <div className="grid gap-6 md:grid-cols-3">
+                        <Card className="shadow-none border bg-background">
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">Active Members This Week</CardTitle>
+                                <Users className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">152</div>
+                                <p className="text-xs text-muted-foreground">+12% from last week</p>
+                            </CardContent>
+                        </Card>
+                        <Card className="shadow-none border bg-background">
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">Total Reflections This Week</CardTitle>
+                                <BookOpenText className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">489</div>
+                                <p className="text-xs text-muted-foreground">+23% from last week</p>
+                            </CardContent>
+                        </Card>
+                         <Card className="shadow-none border bg-background">
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">Mid-Week Engagement</CardTitle>
+                                <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">78%</div>
+                                <p className="text-xs text-muted-foreground">Mainly between 7-9am</p>
+                            </CardContent>
+                        </Card>
                     </div>
-                </CardHeader>
-            </Card>
-
-            <div className="space-y-4">
-                <h2 className="text-3xl font-semibold text-foreground">Congregation Engagement</h2>
-                <div className="grid gap-6 md:grid-cols-3">
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Active Members This Week</CardTitle>
-                            <Users className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">152</div>
-                            <p className="text-xs text-muted-foreground">+12% from last week</p>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Total Reflections This Week</CardTitle>
-                            <BookOpenText className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">489</div>
-                            <p className="text-xs text-muted-foreground">+23% from last week</p>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Mid-Week Engagement</CardTitle>
-                            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">78%</div>
-                            <p className="text-xs text-muted-foreground">Mainly between 7-9am</p>
-                        </CardContent>
-                    </Card>
                 </div>
-            </div>
 
-            <div className="space-y-4">
-                <h2 className="text-3xl font-semibold text-foreground">Digital Ministry Metrics</h2>
-                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Monthly Recurring Tithe</CardTitle>
-                            <DollarSign className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">$4,825</div>
-                            <p className="text-xs text-muted-foreground">+5.2% from last month</p>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Subscribing Members</CardTitle>
-                            <UserPlus className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">965</div>
-                            <p className="text-xs text-muted-foreground">+31 new this month</p>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Sessions Booked This Week</CardTitle>
-                            <CalendarCheck className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">14</div>
-                            <p className="text-xs text-muted-foreground">+3 from last week</p>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Projected Lifetime Value</CardTitle>
-                            <Gem className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">$250</div>
-                            <p className="text-xs text-muted-foreground">per subscribing member</p>
-                        </CardContent>
-                    </Card>
+                <div className="space-y-4">
+                    <h2 className="text-3xl font-semibold text-foreground">Digital Ministry Metrics</h2>
+                     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                        <Card className="shadow-none border bg-background">
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">Monthly Recurring Tithe</CardTitle>
+                                <DollarSign className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">$4,825</div>
+                                <p className="text-xs text-muted-foreground">+5.2% from last month</p>
+                            </CardContent>
+                        </Card>
+                        <Card className="shadow-none border bg-background">
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">Subscribing Members</CardTitle>
+                                <UserPlus className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">965</div>
+                                <p className="text-xs text-muted-foreground">+31 new this month</p>
+                            </CardContent>
+                        </Card>
+                        <Card className="shadow-none border bg-background">
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">Sessions Booked This Week</CardTitle>
+                                <CalendarCheck className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">14</div>
+                                <p className="text-xs text-muted-foreground">+3 from last week</p>
+                            </CardContent>
+                        </Card>
+                         <Card className="shadow-none border bg-background">
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">Projected Lifetime Value</CardTitle>
+                                <Gem className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">$250</div>
+                                <p className="text-xs text-muted-foreground">per subscribing member</p>
+                            </CardContent>
+                        </Card>
+                    </div>
                 </div>
-            </div>
 
-            <div className="grid gap-6 lg:grid-cols-3">
-                 <Card className="lg:col-span-2">
-                    <CardHeader>
-                        <CardTitle className="text-3xl font-semibold">Trending Scripture</CardTitle>
-                        <CardDescription>Most frequently selected passages this week.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <ResponsiveContainer width="100%" height={300}>
-                            <BarChart data={trendingPassagesData} layout="vertical" margin={{ left: 10, right: 30 }}>
-                                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                                <XAxis type="number" hide />
-                                <YAxis dataKey="name" type="category" width={100} tickLine={false} axisLine={false} />
-                                <Tooltip
-                                    cursor={{ fill: 'hsl(var(--card))' }}
-                                    contentStyle={{ 
-                                        background: 'hsl(var(--popover))', 
-                                        color: 'hsl(var(--popover-foreground))',
-                                        borderRadius: 'var(--radius)',
-                                        border: '1px solid hsl(var(--border))'
-                                    }}
-                                />
-                                <Bar dataKey="reflections" radius={[0, 4, 4, 0]}>
-                                     <LabelList dataKey="reflections" position="right" offset={10} className="fill-foreground" fontSize={12} />
-                                </Bar>
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-3xl font-semibold">Trending Congregation Themes</CardTitle>
-                        <CardDescription>Common topics from anonymous reflections.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex flex-wrap gap-3">
-                            {trendingThemes.map((theme) => (
-                                <Badge key={theme} variant="secondary" className="text-lg py-1 px-3">
-                                    {theme}
-                                </Badge>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
-            </div>
-            
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-3xl font-semibold">Upcoming Pastoral Connections</CardTitle>
-                    <CardDescription>A look at the personal connections made this week.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    {upcomingAppointments.map((appt) => (
-                        <div key={appt.name} className="flex items-center gap-4 p-2 rounded-lg hover:bg-muted/50">
-                            <Avatar>
-                                <AvatarFallback>{appt.initial}</AvatarFallback>
-                            </Avatar>
-                            <div className="flex-grow">
-                                <p className="font-semibold">{appt.name}</p>
-                                <p className="text-sm text-muted-foreground">{appt.time}</p>
+                <div className="grid gap-6 lg:grid-cols-3">
+                     <Card className="lg:col-span-2 shadow-none border bg-background">
+                        <CardHeader>
+                            <CardTitle className="text-3xl font-semibold">Trending Scripture</CardTitle>
+                            <CardDescription>Most frequently selected passages this week.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ResponsiveContainer width="100%" height={300}>
+                                <BarChart data={trendingPassagesData} layout="vertical" margin={{ left: 10, right: 30 }}>
+                                    <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                                    <XAxis type="number" hide />
+                                    <YAxis dataKey="name" type="category" width={100} tickLine={false} axisLine={false} />
+                                    <Tooltip
+                                        cursor={{ fill: 'hsl(var(--muted))' }}
+                                        contentStyle={{ 
+                                            background: 'hsl(var(--popover))', 
+                                            color: 'hsl(var(--popover-foreground))',
+                                            borderRadius: 'var(--radius)',
+                                            border: '1px solid hsl(var(--border))'
+                                        }}
+                                    />
+                                    <Bar dataKey="reflections" radius={[0, 4, 4, 0]}>
+                                         <LabelList dataKey="reflections" position="right" offset={10} className="fill-foreground" fontSize={12} />
+                                    </Bar>
+                                </BarChart>
+                            </ResponsiveContainer>
+                        </CardContent>
+                    </Card>
+                    <Card className="shadow-none border bg-background">
+                        <CardHeader>
+                            <CardTitle className="text-3xl font-semibold">Congregation Themes</CardTitle>
+                            <CardDescription>Common topics from anonymous reflections.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="flex flex-wrap gap-3">
+                                {trendingThemes.map((theme) => (
+                                    <Badge key={theme} variant="secondary" className="text-lg py-1 px-3">
+                                        {theme}
+                                    </Badge>
+                                ))}
                             </div>
-                            <Button variant="ghost" size="sm">View Details</Button>
-                        </div>
-                    ))}
-                </CardContent>
-            </Card>
-
-        </div>
+                        </CardContent>
+                    </Card>
+                </div>
+                
+                <Card className="shadow-none border bg-background">
+                    <CardHeader>
+                        <CardTitle className="text-3xl font-semibold">Upcoming Pastoral Connections</CardTitle>
+                        <CardDescription>A look at the personal connections made this week.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        {upcomingAppointments.map((appt) => (
+                            <div key={appt.name} className="flex items-center gap-4 p-2 rounded-lg hover:bg-muted/50">
+                                <Avatar>
+                                    <AvatarFallback>{appt.initial}</AvatarFallback>
+                                </Avatar>
+                                <div className="flex-grow">
+                                    <p className="font-semibold">{appt.name}</p>
+                                    <p className="text-sm text-muted-foreground">{appt.time}</p>
+                                </div>
+                                <Button variant="ghost" size="sm">View Details</Button>
+                            </div>
+                        ))}
+                    </CardContent>
+                </Card>
+            </div>
+        </Card>
       </main>
     </>
   );
-}
+    
