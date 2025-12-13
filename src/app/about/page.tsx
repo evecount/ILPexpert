@@ -39,7 +39,7 @@ export default function AboutPage() {
                 <p>
                   This public-facing version of the application is built with the absolute highest commitment to privacy. All data is handled temporarily and is not stored on our servers. There is no commercial aspect or lead generation. Its sole purpose is to serve the user in their moment of reflection. For more details, please see our <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>.
                 </p>
-                <p>
+                <p className="font-bold">
                   Thank you for visiting. May you find peace and comfort here.
                 </p>
               </div>
