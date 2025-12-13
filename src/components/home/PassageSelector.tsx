@@ -432,7 +432,6 @@ const passages = [
     },
 
     // --- Family Names ---
-    // Grandparents
     {
         id: 'mama-proverbs-31-28',
         title: 'For Mama',
@@ -441,13 +440,12 @@ const passages = [
         fullText: 'Her children arise and call her blessed; her husband also, and he praises her: "Many women do noble things, but you surpass them all."',
     },
     {
-        id: 'kong-kong-proverbs-17-22',
+        id: 'kong-kong-proverbs-15-23',
         title: 'For Kong Kong',
         book: 'Proverbs',
-        verse: 'A cheerful heart is good medicine, but a crushed spirit dries up the bones.',
-        fullText: 'A cheerful heart is good medicine, but a crushed spirit dries up the bones.',
+        verse: 'A person finds joy in giving an apt reply—and how good is a timely word!',
+        fullText: 'A person finds joy in giving an apt reply—and how good is a timely word!',
     },
-    // Cousins
     {
         id: 'esther-4-14-family',
         title: 'For Esther',
@@ -650,12 +648,12 @@ const passages = [
         fullText: 'And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.',
     },
     {
-        id: 'susan-luke-8-3',
-        title: 'For Susan (Lily/Rose)',
-        book: 'Luke',
-        verse: 'Joanna the wife of Chuza... and Susanna; and many others. These women were helping to support them out of their own means.',
-        fullText: 'Joanna the wife of Chuza, the manager of Herod’s household; Susanna; and many others. These women were helping to support them out of their own means.',
-    }
+        id: 'susan-1-peter-3-8',
+        title: 'For Susan (Compassionate Spirit)',
+        book: '1 Peter',
+        verse: 'Finally, all of you, be like-minded, be sympathetic, love one another, be compassionate and humble.',
+        fullText: 'Finally, all of you, be like-minded, be sympathetic, love one another, be compassionate and humble.',
+    },
 ];
 
 

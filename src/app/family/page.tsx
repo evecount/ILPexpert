@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 const familyPassages = [
     // Grandparents
     { name: "Mama", verse: "Proverbs 31:28", text: "Her children arise and call her blessed; her husband also, and he praises her.", meaning: "For a matriarch's loving legacy" },
-    { name: "Kong Kong", verse: "Proverbs 17:22", text: "A cheerful heart is good medicine, but a crushed spirit dries up the bones.", meaning: "For a patriarch's timeless wit" },
+    { name: "Kong Kong", verse: "Proverbs 15:23", text: "A person finds joy in giving an apt reply—and how good is a timely word!", meaning: "For a patriarch's timeless wit" },
     // Cousins
     { name: "Esther", verse: "Esther 4:14", text: "And who knows but that you have come to your royal position for such a time as this?", meaning: "For a natural leader" },
     { name: "Jeremy", verse: "Jeremiah 29:11", text: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you..."', meaning: "For a hopeful future" },
@@ -41,7 +41,7 @@ const familyPassages = [
     { name: "Lily", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "For a pure heart & steadfast spirit" },
     { name: "Daisy", verse: "Genesis 1:12", text: "The land produced vegetation: plants bearing seed according to their kinds and trees bearing fruit with seed in it according to their kinds. And God saw that it was good.", meaning: "From 'Day's Eye/Flower'" },
     { name: "Grace", verse: "2 Corinthians 9:8", text: "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.", meaning: "From 'Grace'" },
-    { name: "Susan", verse: "Luke 8:3", text: "...Susanna; and many others. These women were helping to support them out of their own means.", meaning: "From 'Lily/Rose', a supporter" },
+    { name: "Susan", verse: "1 Peter 3:8", text: "Finally, all of you, be like-minded, be sympathetic, love one another, be compassionate and humble.", meaning: "For a compassionate & humble spirit" },
 ];
 
 export default function FamilyPage() {
