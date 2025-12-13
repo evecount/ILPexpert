@@ -197,6 +197,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                             onClick={onReset}
                             className="shadow-xl text-lg"
                         >
+                            <RefreshCcw className="mr-2 h-5 w-5" />
                             Find Another Passage
                         </Button>
                         <Button 
@@ -380,3 +381,5 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     </div>
   );
 }
+
+    
