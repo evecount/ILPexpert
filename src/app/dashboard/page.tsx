@@ -53,7 +53,7 @@ export default function DashboardPage() {
                 </Card>
 
                 <div className="space-y-4">
-                    <h2 className="font-headline text-3xl text-foreground">Congregation Engagement</h2>
+                    <h2 className="font-headline text-3xl text-foreground font-bold">Congregation Engagement</h2>
                     <div className="grid gap-6 md:grid-cols-3">
                         <Card className="shadow-none border bg-background">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -89,7 +89,7 @@ export default function DashboardPage() {
                 </div>
 
                 <div className="space-y-4">
-                    <h2 className="font-headline text-3xl text-foreground">Digital Ministry Metrics</h2>
+                    <h2 className="font-headline text-3xl text-foreground font-bold">Digital Ministry Metrics</h2>
                      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                         <Card className="shadow-none border bg-background">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
