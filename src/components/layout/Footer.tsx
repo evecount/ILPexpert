@@ -22,7 +22,7 @@ export default function Footer() {
           </p>
         ) : (
           <p className="font-calligraphy text-3xl text-accent">
-            Lovingly dedicated to the Su Sisters, friends and family.
+            Lovingly dedicated to the Su Sisters, Patricia, Lily, Daisy, Gracie, Susan and our godparents, friends and family.
           </p>
         )}
 
