@@ -87,13 +87,13 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
               <CardTitle className="font-headline text-4xl text-primary">{selectedPsalm.title}</CardTitle>
             </CardHeader>
             <CardContent>
-                <blockquote className="text-center text-xl md:text-2xl text-foreground leading-relaxed italic border-l-4 border-primary/50 pl-6 pr-6 py-4 bg-primary/5 rounded-lg max-w-2xl mx-auto">
+                <blockquote className="text-center text-2xl md:text-3xl text-foreground leading-relaxed italic p-6 bg-primary/5 rounded-lg max-w-2xl mx-auto border-2 border-primary">
                     {selectedPsalm.fullText}
                 </blockquote>
             </CardContent>
             <CardHeader>
               <CardTitle className="font-headline text-3xl">What is on your heart today?</CardTitle>
-              <CardDescription className="text-xl">With this psalm in mind, share your thoughts, your worries, your joys. This is a safe and private space.</CardDescription>
+              <CardDescription className="text-2xl">With this psalm in mind, share your thoughts, your worries, your joys. This is a safe and private space.</CardDescription>
             </CardHeader>
             <CardContent>
               <Textarea
