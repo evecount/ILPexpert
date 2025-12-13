@@ -106,7 +106,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                         <div 
                             ref={scrollRef}
                             onScroll={handleScroll}
-                            className="relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto"
+                            className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto", "hide-scrollbar")}
                         >
                             <p>{selectedPsalm.fullText}</p>
                             
