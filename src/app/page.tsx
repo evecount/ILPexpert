@@ -4,28 +4,25 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@/firebase';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/layout/Header';
 import ImageUploader from '@/components/home/ImageUploader';
 import { GlowingCard } from '@/components/ui/glowing-card';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Hand, Map, Route, LoaderCircle } from 'lucide-react';
+import { Card, CardHeader } from '@/components/ui/card';
+import { LoaderCircle } from 'lucide-react';
 import LiveDateTime from '@/components/home/LiveDateTime';
 
 export default function Home() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
 
-  // THIS LOGIC WAS FAULTY AND HAS BEEN REMOVED.
-  // The home page should be accessible to all users to start a reading.
-  // useEffect(() => {
-  //   if (!isUserLoading && user && !user.isAnonymous) {
-  //     router.push('/dashboard');
-  //   }
-  // }, [user, isUserLoading, router]);
+  // If a logged-in user lands on the homepage, send them to their dashboard.
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
 
-  if (isUserLoading) {
+  if (isUserLoading || user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen">
         <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
@@ -56,7 +53,6 @@ export default function Home() {
             </CardHeader>
           </Card>
         </GlowingCard>
-
       </div>
     </>
   );

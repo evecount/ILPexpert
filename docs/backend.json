@@ -192,7 +192,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "ReadingSubmission",
       "type": "object",
-      "description": "Represents a completed user submission for a palm reading, including all their answers and the final generated report. This is the complete record of a single reading event.",
+      "description": "Represents a completed user submission for a palm reading, including all their answers and the final generated report. This is the complete record of a single reading event, saved to an authenticated user's profile.",
       "properties": {
         "userId": {
           "type": "string",
@@ -238,6 +238,37 @@
           "type": "string",
           "description": "The specific life area the user chose for their reading (e.g., 'My Career & Ambition')."
         },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The server timestamp when the submission was saved."
+        },
+        "report": {
+          "type": "string",
+          "description": "The full, AI-generated report text for this reading."
+        }
+      },
+      "required": [
+        "userId",
+        "hand",
+        "astrologicalSign",
+        "birthYearSign",
+        "gender",
+        "readingFocus",
+        "submittedAt",
+        "report"
+      ]
+    },
+    "LeadSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LeadSubmission",
+      "type": "object",
+      "description": "Represents a lead capture from the sponsor form, submitted by an anonymous or authenticated user.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user (anonymous or authenticated) who made the submission."
+        },
         "email": {
           "type": "string",
           "format": "email",
@@ -259,26 +290,17 @@
         "report": {
           "type": "string",
           "description": "The full, AI-generated report text for this reading."
-        }
+        },
+        "hand": {"type": "string"}, "astrologicalSign": {"type": "string"}, "birthYearSign": {"type": "string"}, "gender": {"type": "string"}, "dependents": {"type": "string"}, "lifeStage": {"type": "string"}, "financialPath": {"type": "string"}, "financialStyle": {"type": "string"}, "religion": {"type": "string"}, "readingFocus": {"type": "string"}
       },
-      "required": [
-        "userId",
-        "hand",
-        "astrologicalSign",
-        "birthYearSign",
-        "gender",
-        "readingFocus",
-        "email",
-        "submittedAt",
-        "report"
-      ]
+      "required": [ "userId", "email", "submittedAt", "report" ]
     }
   },
   "auth": {
     "providers": [
       "password",
       "anonymous",
-      "email"
+      "google.com"
     ]
   },
   "firestore": {
@@ -318,6 +340,14 @@
             }
           ]
         }
+      },
+      {
+          "path": "/leads/{leadId}",
+          "definition": {
+              "entityName": "LeadSubmission",
+              "schema": { "$ref": "#/entities/LeadSubmission"},
+              "description": "Stores lead capture information submitted from the sponsor form at the end of a reading. This collection is write-only for clients."
+          }
       }
     ]
   }

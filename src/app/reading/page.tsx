@@ -23,9 +23,9 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
-import { useFirebase, useUser, useDoc, useMemoFirebase } from '@/firebase';
+import { useFirebase, useUser } from '@/firebase';
 import { collection, serverTimestamp, doc } from 'firebase/firestore';
-import { addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import LiveDateTime from '@/components/home/LiveDateTime';
@@ -49,7 +49,6 @@ const readingFormSchema = z.object({
 });
 
 const submissionFormSchema = z.object({
-  name: z.string().optional(),
   email: z.string().email("Please enter a valid email address."),
   phoneNumber: z.string().optional(),
   consentToCall: z.boolean().optional(),
@@ -68,13 +67,6 @@ const parseMarkdown = (markdown: string) => {
         .replace(/\n/g, '<br />');
 };
 
-type UserProfile = z.infer<typeof readingFormSchema> & {
-    displayName: string;
-    lifePhilosophy?: string;
-    stressRelievers?: string;
-    motivationSource?: string;
-}
-
 export default function ReadingPage() {
   const [steps, setSteps] = useState<ReadingStep[]>([]);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
@@ -92,11 +84,6 @@ export default function ReadingPage() {
   const { firestore, auth } = useFirebase();
   const { user, isUserLoading } = useUser();
 
-  // User profiles are no longer a concept, so we remove the logic for fetching them.
-  const userProfile: UserProfile | null = null;
-  const isProfileLoading = false;
-
-
   const form = useForm<z.infer<typeof readingFormSchema>>({
     resolver: zodResolver(readingFormSchema),
     defaultValues: {
@@ -111,7 +98,6 @@ export default function ReadingPage() {
   const subForm = useForm<z.infer<typeof submissionFormSchema>>({
     resolver: zodResolver(submissionFormSchema),
     defaultValues: {
-      name: "",
       email: "",
       consentToCall: false,
       consentToPolicy: false,
@@ -122,7 +108,6 @@ export default function ReadingPage() {
     if (currentStepIndex < steps.length - 1) {
       setCurrentStepIndex(prev => prev + 1);
     } else {
-      // This is the final question, show the modal.
       setShowForesightModal(true);
     }
   };
@@ -139,18 +124,26 @@ export default function ReadingPage() {
     setError(null);
 
     try {
-        const reportInput = {
-            ...values,
-            palmImageUri: palmImageUri,
-            // Pass the inner world data if it exists from a logged-in user
-            lifePhilosophy: userProfile?.lifePhilosophy,
-            stressRelievers: userProfile?.stressRelievers,
-            motivationSource: userProfile?.motivationSource,
-        };
-        
+        const reportInput = { ...values, palmImageUri: palmImageUri };
         const reportResult = await generatePalmReadingReport(reportInput);
         setFullReport(reportResult.report);
         setView('report');
+
+        // After generating the report, save it to Firestore for the logged-in user
+        if (user && firestore) {
+          const readingData = {
+            ...values,
+            userId: user.uid,
+            submittedAt: serverTimestamp(),
+            report: reportResult.report,
+          };
+          const readingsCollection = collection(firestore, 'users', user.uid, 'readings');
+          addDocumentNonBlocking(readingsCollection, readingData);
+          toast({
+            title: "Reading Saved!",
+            description: "This reading has been saved to your dashboard.",
+          });
+        }
 
     } catch (err) {
         console.error("AI Report Generation Failed:", err);
@@ -163,12 +156,11 @@ export default function ReadingPage() {
             }
         }
         setError(errorMessage);
-        setView('form'); // Go back to form view on error
+        setView('form');
     } finally {
         setIsGenerating(false);
     }
   };
-
 
   const generateSnippet = useCallback(async (field: keyof z.infer<typeof readingFormSchema>, value: string | boolean) => {
     if (!palmImageUri || value === '' || value === undefined) {
@@ -223,105 +215,50 @@ export default function ReadingPage() {
   }, [palmImageUri, form, advanceStep]);
 
   useEffect(() => {
+    // If user is not logged in, we initiate an anonymous session to get a UID for non-blocking writes.
     if (auth && !user && !isUserLoading) {
       initiateAnonymousSignIn(auth);
     }
   }, [auth, user, isUserLoading]);
 
-
   useEffect(() => {
-    if (isProfileLoading) return;
-
     const storedImage = localStorage.getItem('palmImageUri');
-    const storedReport = localStorage.getItem('fullReport');
     const storedFormData = localStorage.getItem('palmReadingFormData');
 
-    // If a full report exists in storage, we're resuming a completed session.
-    if (storedReport && storedFormData) {
-        try {
-            setFullReport(storedReport);
-            const data = JSON.parse(storedFormData);
-            form.reset(data);
-            if (userProfile?.displayName) {
-                subForm.setValue('name', userProfile.displayName);
-            }
-            if(user?.email) {
-                subForm.setValue('email', user.email);
-            }
-            setView('report');
-        } catch (e) {
-            localStorage.clear();
-            router.push('/');
-        }
+    if (!storedImage || !storedFormData) {
+        router.push('/');
         return;
     }
-
-    // If no report, but an image exists, we're in the middle of the questionnaire.
-    if (!storedImage) {
-      router.push('/');
-      return;
-    } 
+    
     setPalmImageUri(storedImage);
-
-    // Get the form data saved from the dashboard or previous steps.
     let initialFormData;
-    if (storedFormData) {
-        try {
-            initialFormData = JSON.parse(storedFormData);
-        } catch (e) {
-            console.error("Failed to parse saved form data", e);
-            localStorage.removeItem('palmReadingFormData');
-            router.push('/');
-            return;
-        }
-    } else {
-        // No form data means the user landed here incorrectly.
+    try {
+        initialFormData = JSON.parse(storedFormData);
+    } catch (e) {
         router.push('/');
         return;
     }
     
     const hand = initialFormData.hand;
     if (!hand) {
-        // If hand isn't chosen yet (which it should be), send back.
         router.push('/');
         return;
     }
     
     const activeSteps = hand === 'Left' ? leftHandSteps : rightHandSteps;
     setSteps(activeSteps);
+    form.reset(initialFormData);
 
-    // If the user is logged in and has a profile, merge the profile data.
-    // The dashboard has already pre-populated `initialFormData` with profile data,
-    // so this acts as a final merge and sets the form state.
-    const mergedData = { ...initialFormData, ...(userProfile || {}) };
-    form.reset(mergedData);
-    
-    if (mergedData.readingFocus) {
-        // If readingFocus is already set (from the dashboard), skip to the end.
-        setCurrentStepIndex(activeSteps.length);
-    } else {
-        // Otherwise, find the first unanswered step.
-        let firstUnansweredIndex = activeSteps.findIndex(step => {
-            const field = stepConfig[step].field;
-            return !mergedData[field];
-        });
-        setCurrentStepIndex(firstUnansweredIndex >= 0 ? firstUnansweredIndex : 0);
-    }
+    const firstUnansweredIndex = activeSteps.findIndex(step => !initialFormData[stepConfig[step].field]);
+    setCurrentStepIndex(firstUnansweredIndex >= 0 ? firstUnansweredIndex : 0);
 
-  }, [form, router, user, userProfile, isProfileLoading, subForm]);
-
-  useEffect(() => {
-    if (fullReport) {
-      localStorage.setItem('fullReport', fullReport);
-    }
-  }, [fullReport]);
+  }, [form, router]);
 
 
   const handleValueChange = (field: keyof z.infer<typeof readingFormSchema>, value: string | boolean) => {
     if (value === '' || value === undefined) return;
     
     form.setValue(field, value, { shouldValidate: true });
-    // Persist progress to local storage
     const currentData = JSON.parse(localStorage.getItem('palmReadingFormData') || '{}');
     const updatedData = { ...currentData, [field]: value };
     localStorage.setItem('palmReadingFormData', JSON.stringify(updatedData));
@@ -329,6 +266,7 @@ export default function ReadingPage() {
     generateSnippet(field, value);
   };
   
+  // This function is kept for the anonymous user flow, if they provide details for a sponsor.
   async function onFinalSubmit(submissionValues: z.infer<typeof submissionFormSchema>) {
     const finalUserId = auth?.currentUser?.uid;
     
@@ -336,7 +274,7 @@ export default function ReadingPage() {
       toast({
         variant: "destructive",
         title: "Incomplete Information",
-        description: "Could not save reading. Your session may have expired.",
+        description: "Could not save your details. Your session may have expired.",
       });
       return;
     }
@@ -352,8 +290,9 @@ export default function ReadingPage() {
       report: fullReport,
     };
     
-    const readingsCollection = collection(firestore, 'readings');
-    addDocumentNonBlocking(readingsCollection, submissionData);
+    // We save sponsor lead submissions to a separate top-level collection for easier access.
+    const leadsCollection = collection(firestore, 'leads');
+    addDocumentNonBlocking(leadsCollection, submissionData);
     
     setIsSubmitting(false);
     toast({
@@ -361,7 +300,6 @@ export default function ReadingPage() {
       description: "A copy of your reading and your details have been recorded.",
     });
     
-    // Mark the form as successfully submitted to prevent re-submission.
     subForm.reset(submissionValues, { keepValues: true, keepIsSubmitSuccessful: true });
   }
 
@@ -381,7 +319,6 @@ export default function ReadingPage() {
   const handleStartNewReading = () => {
     localStorage.removeItem('palmImageUri');
     localStorage.removeItem('palmReadingFormData');
-    localStorage.removeItem('fullReport');
     router.push('/');
   }
   
@@ -446,7 +383,100 @@ export default function ReadingPage() {
       </Card>
     );
   };
-  
+
+  const renderSponsorForm = () => (
+    <Card className="max-w-2xl mx-auto bg-card/70">
+        <CardHeader>
+            <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
+            <CardDescription className="text-lg">Enter your email to receive a copy of this reading and get in touch with our sponsor.</CardDescription>
+        </CardHeader>
+        <CardContent>
+        <Form {...subForm}>
+        <form onSubmit={subForm.handleSubmit(onFinalSubmit)} className="space-y-6">
+            <>
+              <FormField control={subForm.control} name="email" render={({ field }) => (
+                  <FormItem>
+                      <FormLabel className="text-lg">Email Address</FormLabel>
+                      <FormControl>
+                          <Input {...field} placeholder="your.email@example.com" className="text-lg py-7" />
+                      </FormControl>
+                      <FormMessage />
+                  </FormItem>
+              )} />
+
+              <FormField control={subForm.control} name="consentToPolicy" render={({ field }) => (
+              <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                  <FormControl>
+                      <Checkbox checked={field.value} onCheckedChange={field.onChange}/>
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                      <FormLabel className="text-lg">
+                          I agree to the <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>.
+                      </FormLabel>
+                      <FormMessage />
+                  </div>
+              </FormItem>
+              )} />
+
+              <FormField control={subForm.control} name="consentToCall" render={({ field }) => (
+              <FormItem>
+                  <FormControl>
+                  <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                      id="consentToCall"
+                      className="sr-only"
+                  />
+                  </FormControl>
+                  <FormLabel
+                  htmlFor="consentToCall"
+                  className={cn(
+                      "flex p-4 rounded-lg border-2 cursor-pointer transition-all items-start gap-4",
+                      field.value
+                      ? "border-primary bg-primary/10"
+                      : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
+                  )}
+                  >
+                  <div className={cn(
+                      "flex items-center justify-center h-6 w-6 rounded-md border mt-1 shrink-0",
+                      field.value ? "bg-primary border-primary" : "bg-card border-border"
+                  )}>
+                  {field.value && <Check className="h-4 w-4 text-primary-foreground"/>}
+                  </div>
+                  <div className="space-y-1 leading-none">
+                      <span className="font-semibold text-xl text-foreground">I would like a complimentary financial consultation.</span>
+                      <FormDescription className="text-lg">
+                          By checking this, you agree to be contacted via phone to schedule a meeting. You'll also qualify for special events related to wellness and financial literacy.
+                      </FormDescription>
+                  </div>
+                  </FormLabel>
+              </FormItem>
+              )} />
+              
+              {subForm.watch('consentToCall') && (
+                  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg space-y-4">
+                      <FormField control={subForm.control} name="phoneNumber" render={({ field }) => (
+                          <FormItem>
+                              <FormLabel className="text-lg">Phone Number</FormLabel>
+                              <FormControl>
+                              <Input {...field} placeholder="+65 1234 5678" className="text-lg py-7" />
+                              </FormControl>
+                              <FormMessage />
+                          </FormItem>
+                      )} />
+                  </motion.div>
+              )}
+              <div className="flex justify-end">
+                <Button type="submit" size="lg" disabled={isSubmitting || subForm.formState.isSubmitSuccessful}>
+                    {isSubmitting ? <LoaderCircle className="animate-spin" /> : subForm.formState.isSubmitSuccessful ? <><CheckCircle className="mr-2"/> Submitted</> : <>Save and Send <Send className="ml-2 h-4 w-4" /></>}
+                </Button>
+              </div>
+            </>
+        </form>
+        </Form>
+        </CardContent>
+    </Card>
+  );
 
   const renderContent = () => {
     switch (view) {
@@ -498,115 +528,16 @@ export default function ReadingPage() {
             </Card>
             
             <AnimatePresence>
-            {!subForm.formState.isSubmitSuccessful && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }}>
-                <Card className="max-w-2xl mx-auto bg-card/70">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
-                        <CardDescription className="text-lg">Enter your email to receive a copy of this reading and get in touch with our sponsor.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                    <Form {...subForm}>
-                    <form onSubmit={subForm.handleSubmit(onFinalSubmit)} className="space-y-6">
-                        <>
-                          <FormField control={subForm.control} name="email" render={({ field }) => (
-                              <FormItem>
-                                  <FormLabel className="text-lg">Email Address</FormLabel>
-                                  <FormControl>
-                                      <Input {...field} placeholder="your.email@example.com" className="text-lg py-7" />
-                                  </FormControl>
-                                  <FormMessage />
-                              </FormItem>
-                          )} />
-
-                          <FormField control={subForm.control} name="consentToPolicy" render={({ field }) => (
-                          <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                              <FormControl>
-                                  <Checkbox checked={field.value} onCheckedChange={field.onChange}/>
-                              </FormControl>
-                              <div className="space-y-1 leading-none">
-                                  <FormLabel className="text-lg">
-                                      I agree to the <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>.
-                                  </FormLabel>
-                                  <FormMessage />
-                              </div>
-                          </FormItem>
-                          )} />
-
-                          <FormField control={subForm.control} name="consentToCall" render={({ field }) => (
-                          <FormItem>
-                              <FormControl>
-                              <Checkbox
-                                  checked={field.value}
-                                  onCheckedChange={field.onChange}
-                                  id="consentToCall"
-                                  className="sr-only"
-                              />
-                              </FormControl>
-                              <FormLabel
-                              htmlFor="consentToCall"
-                              className={cn(
-                                  "flex p-4 rounded-lg border-2 cursor-pointer transition-all items-start gap-4",
-                                  field.value
-                                  ? "border-primary bg-primary/10"
-                                  : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
-                              )}
-                              >
-                              <div className={cn(
-                                  "flex items-center justify-center h-6 w-6 rounded-md border mt-1 shrink-0",
-                                  field.value ? "bg-primary border-primary" : "bg-card border-border"
-                              )}>
-                              {field.value && <Check className="h-4 w-4 text-primary-foreground"/>}
-                              </div>
-                              <div className="space-y-1 leading-none">
-                                  <span className="font-semibold text-xl text-foreground">I would like a complimentary financial consultation.</span>
-                                  <FormDescription className="text-lg">
-                                      By checking this, you agree to be contacted via phone to schedule a meeting. You'll also qualify for special events related to wellness and financial literacy.
-                                  </FormDescription>
-                              </div>
-                              </FormLabel>
-                          </FormItem>
-                          )} />
-                          
-                          {subForm.watch('consentToCall') && (
-                              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg space-y-4">
-                                  <FormField control={subForm.control} name="name" render={({ field }) => (
-                                      <FormItem>
-                                          <FormLabel className="text-lg">Your Name</FormLabel>
-                                          <FormControl>
-                                          <Input {...field} placeholder="Jane Doe" className="text-lg py-7" />
-                                          </FormControl>
-                                          <FormMessage />
-                                      </FormItem>
-                                  )} />
-                                  <FormField control={subForm.control} name="phoneNumber" render={({ field }) => (
-                                      <FormItem>
-                                          <FormLabel className="text-lg">Phone Number</FormLabel>
-                                          <FormControl>
-                                          <Input {...field} placeholder="+65 1234 5678" className="text-lg py-7" />
-                                          </FormControl>
-                                          <FormMessage />
-                                      </FormItem>
-                                  )} />
-                              </motion.div>
-                          )}
-                          <div className="flex justify-end">
-                            <Button type="submit" size="lg" disabled={isSubmitting || subForm.formState.isSubmitSuccessful}>
-                                {isSubmitting ? <LoaderCircle className="animate-spin" /> : subForm.formState.isSubmitSuccessful ? <><CheckCircle className="mr-2"/> Submitted</> : <>Save and Send <Send className="ml-2 h-4 w-4" /></>}
-                            </Button>
-                          </div>
-                        </>
-                    </form>
-                    </Form>
-                    </CardContent>
-                </Card>
-            </motion.div>
-            )}
+              {!user && !subForm.formState.isSubmitSuccessful && (
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ delay: 0.5 }}>
+                  {renderSponsorForm()}
+                </motion.div>
+              )}
             </AnimatePresence>
           </motion.div>
         );
       case 'form':
-        if (steps.length === 0 || (user && !user.isAnonymous && isProfileLoading)) {
+        if (steps.length === 0 || isUserLoading) {
             return (
                  <div className="flex flex-col items-center gap-6 p-12 text-center">
                     <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
@@ -631,7 +562,7 @@ export default function ReadingPage() {
                   <Button size="lg" onClick={form.handleSubmit(proceedToReport)} disabled={isGenerating}>
                     {isGenerating ? <LoaderCircle className="animate-spin" /> : "Claim Your Full Reading"}
                   </Button>
-                  <p className="text-xs text-muted-foreground mt-2">[Free. No email or credit card required.]</p>
+                  <p className="text-xs text-muted-foreground mt-2">[Free. No credit card required.]</p>
                 </div>
             </DialogContent>
           </Dialog>

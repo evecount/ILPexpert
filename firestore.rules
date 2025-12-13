@@ -1,10 +1,11 @@
+
 /**
  * This ruleset enforces a strict, user-centric data ownership model for the Palm Reading Club application.
  *
  * Core Philosophy:
  * The security model is built on the principle that users have exclusive control over their own data.
  * All sensitive information, including user profiles and reading submissions, is private and can only
- * be created and read by the user who owns it.
+ * be created and read by the user who owns it. Anonymous users can write lead-gen data, but cannot read or update anything.
  *
  * Data Structure:
  * All user-specific data is stored under a user's unique document in the `users` collection.
@@ -12,18 +13,15 @@
  * This path-based ownership is the cornerstone of our security model.
  *
  * Key Security Decisions:
- * - Strict Ownership: All rules verify that the authenticated user's ID (`request.auth.uid`)
+ * - Strict Ownership: All rules for the `/users/{userId}` path verify that the authenticated user's ID (`request.auth.uid`)
  *   matches the `userId` in the document path. This prevents any cross-user data access.
- * - Create-Only for Readings: Users can add new readings to their own sub-collection but cannot
- *   update or delete them, ensuring an immutable history of their submissions. They can read
- *   their own readings.
- * - No User Enumeration: Listing documents from the top-level `users` collection is explicitly
- *   disallowed to protect user privacy and prevent scraping of user profiles.
+ * - Create-Only for Readings: Authenticated users can add new readings to their own sub-collection but cannot
+ *   update or delete them, ensuring an immutable history of their submissions. They can read their own readings.
+ * - Anonymous Lead Capture: The top-level `leads` collection is write-only for any user (authenticated or anonymous),
+ *   allowing for lead capture without requiring a full sign-in. No one can read or modify these leads via the client SDK.
+ * - No User Enumeration: Listing documents from the top-level `users` and `leads` collections is explicitly
+ *   disallowed to protect user privacy and prevent scraping.
  * - Deny by Default: Any operation not explicitly permitted by a rule is automatically denied.
- * - Relational Integrity on Create: The rules ensure that the `userId` field within a new `reading`
- *   document matches the `userId` in the path, creating a secure and consistent link to the owner.
- *
- * This structure simplifies security logic and makes the rules fast, secure, and easy to understand.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -31,9 +29,10 @@ service cloud.firestore {
 
     // The top-level 'users' collection can't be listed by anyone.
     match /users/{userId} {
-      // A user can create, read, update, and delete their own user profile document.
-      allow read, update, delete: if request.auth.uid == userId;
+      // An authenticated user can create, read, and update their own user profile document.
+      allow read, update: if request.auth.uid == userId;
       allow create: if request.auth.uid == userId && request.resource.data.userId == userId;
+      allow delete: if false; // Disallow deleting profiles for now.
 
       // Rules for the 'readings' sub-collection
       match /readings/{readingId} {
@@ -47,6 +46,15 @@ service cloud.firestore {
         // Users are not allowed to update or delete their past readings to maintain history.
         allow update, delete: if false;
       }
+    }
+
+    // Top-level 'leads' collection for sponsor form submissions from anonymous or authenticated users.
+    match /leads/{leadId} {
+        // Anyone can create a lead. This allows anonymous users to submit the final form.
+        allow create: if true;
+
+        // No one can read, update, or delete leads from the client-side. This protects user privacy.
+        allow read, update, delete: if false;
     }
   }
 }
