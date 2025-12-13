@@ -4,7 +4,7 @@
 import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { LoaderCircle, Send, AlertTriangle, Feather, Edit } from 'lucide-react';
+import { LoaderCircle, Send, AlertTriangle, Feather, BookHeart } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -105,21 +105,21 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                             className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto hide-scrollbar")}
                         >
                             <p>{selectedPsalm.fullText}</p>
-
+                            
                              <AnimatePresence>
                                 {showWritePrompt && (
-                                    <motion.div 
-                                        className="sticky bottom-4 right-4 flex justify-end"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0 }}
+                                    <motion.div
+                                      initial={{ opacity: 0, scale: 0.9 }}
+                                      animate={{ opacity: 1, scale: 1 }}
+                                      exit={{ opacity: 0, scale: 0.9 }}
+                                      className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none"
                                     >
-                                        <Button 
+                                        <Button
                                             size="lg"
                                             onClick={() => setViewState('writing')}
-                                            className="shadow-xl"
+                                            className="shadow-xl pointer-events-auto"
                                         >
-                                            <Edit className="mr-2 h-5 w-5" />
+                                            <BookHeart className="mr-2 h-5 w-5" />
                                             Write a note to God
                                         </Button>
                                     </motion.div>
@@ -127,6 +127,17 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                              </AnimatePresence>
                         </div>
                     </CardContent>
+                    <CardFooter className="flex justify-center mt-4">
+                        <Button 
+                            size="lg"
+                            onClick={() => setViewState('writing')}
+                            className="shadow-xl"
+                            variant="ghost"
+                        >
+                            <BookHeart className="mr-2 h-5 w-5" />
+                            Write a note to God
+                        </Button>
+                    </CardFooter>
                 </Card>
             </motion.div>
         )}
