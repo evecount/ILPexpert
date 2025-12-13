@@ -350,7 +350,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                         )}
                         <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
                             <p className="text-xs text-muted-foreground italic text-center sm:text-left">
-                              {user ? "Your conversation is saved automatically." : <span>This conversation is not saved. <Link href='/login' className='underline'>Sign in</Link> to save your history.</span> }
+                              {user ? "Your conversation is saved automatically." : <span>This conversation is not saved. <Link href='/login' className='text-primary underline'>Sign in</Link> to save your history.</span> }
                             </p>
                             <div className="flex gap-4">
                                 <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
@@ -370,3 +370,5 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
     </div>
   );
 }
+
+    
