@@ -37,7 +37,7 @@ export default function Footer() {
                   <p><span className="font-calligraphy text-3xl text-accent">Godparents,</span> James &amp; Maggie Kiong,</p>
                 </div>
 
-                <div className="space-y-1 pt-2">
+                <div className="space-y-1">
                   <div className="text-xl">
                       <p>
                           <span className="font-calligraphy text-3xl text-accent">Special Thanks</span> to Family &amp; Friends
