@@ -102,7 +102,7 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                         <div 
                             ref={scrollRef}
                             onScroll={handleScroll}
-                            className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto hide-scrollbar")}
+                            className="relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary h-96 overflow-y-auto hide-scrollbar"
                         >
                             <p>{selectedPsalm.fullText}</p>
                             
@@ -112,12 +112,12 @@ export default function ReflectionInput({ selectedPsalm }: ReflectionInputProps)
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0 }}
-                                        className="sticky bottom-4 w-full flex justify-center"
+                                        className="fixed inset-0 flex items-center justify-center pointer-events-none"
                                     >
                                         <Button
                                             size="lg"
                                             onClick={() => setViewState('writing')}
-                                            className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg"
+                                            className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg pointer-events-auto"
                                         >
                                             <BookHeart className="mr-2 h-5 w-5" />
                                             Write a note to God
