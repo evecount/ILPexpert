@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, useRouter, notFound } from 'next/navigation';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, Timestamp } from 'firebase/firestore';
 import Header from '@/components/layout/Header';
@@ -74,23 +74,8 @@ export default function SavedReadingPage() {
         );
     }
     
-    if (!reading) {
-        return (
-             <div className="flex flex-col min-h-screen">
-                <Header />
-                <main className="container mx-auto px-4 py-8 md:py-12 flex-grow flex items-center justify-center">
-                    <Card className="text-center p-8">
-                        <CardTitle className="font-headline text-3xl">Reading Not Found</CardTitle>
-                        <CardDescription className="mt-2 text-lg">This chapter of your story seems to be missing.</CardDescription>
-                        <Button asChild className="mt-6">
-                            <Link href="/dashboard">
-                                <ArrowLeft className="mr-2 h-4 w-4" /> Go Back to Dashboard
-                            </Link>
-                        </Button>
-                    </Card>
-                </main>
-            </div>
-        );
+    if (!isReadingLoading && !reading) {
+        notFound();
     }
 
     const handlePrint = () => window.print();
