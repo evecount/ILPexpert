@@ -2,6 +2,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     // WARNING: These rules are completely open and allow anyone to read,
     // write, and delete any data in your Firestore database. This is useful
     // for initial development and debugging, but it is highly insecure and
@@ -11,7 +12,14 @@ service cloud.firestore {
     //
     // Before deploying to production, you MUST replace these with secure rules
     // that properly restrict access to data.
-    match /{document=**} {
+
+    // Allow all access to user profiles
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Allow all access to reflections subcollections
+    match /users/{userId}/reflections/{reflectionId} {
       allow read, write: if true;
     }
   }
