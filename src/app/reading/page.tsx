@@ -16,18 +16,18 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { GlowingCard } from "@/components/ui/glowing-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle, Sparkles, AlertCircle, Printer, Copy, CheckCircle, Phone, RefreshCcw, Check, Send, LogIn } from "lucide-react";
+import { LoaderCircle, Sparkles, AlertCircle, Printer, Copy, CheckCircle, RefreshCcw, Check, Send } from "lucide-react";
 import Header from '@/components/layout/Header';
 import Image from 'next/image';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from '@/lib/utils';
-import { useAuth, useFirebase, useUser, useDoc, useMemoFirebase } from '@/firebase';
+import { useFirebase, useUser, useDoc, useMemoFirebase } from '@/firebase';
 import { collection, serverTimestamp, doc } from 'firebase/firestore';
 import { addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import ForesightIcon from '@/components/ui/foresight-icon';
-import { initiateAnonymousSignIn, linkAnonymousUserWithEmail } from '@/firebase/non-blocking-login';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import LiveDateTime from '@/components/home/LiveDateTime';
 import { stepConfig, readingFocusOptions, astrologicalSigns, birthYearSignOptions, genders, dependentsOptions, lifeStageOptions, financialPathOptions, financialStyleOptions, religions, type ReadingStep } from '@/lib/options';
 
@@ -85,7 +85,6 @@ export default function ReadingPage() {
   const [isSnippetLoading, setIsSnippetLoading] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showExistingUserPrompt, setShowExistingUserPrompt] = useState(false);
   const [view, setView] = useState<'form' | 'loading' | 'report'>('form');
   const [showForesightModal, setShowForesightModal] = useState(false);
   const router = useRouter();
@@ -93,12 +92,10 @@ export default function ReadingPage() {
   const { firestore, auth } = useFirebase();
   const { user, isUserLoading } = useUser();
 
-  const userProfileRef = useMemoFirebase(() => {
-    if (!firestore || !user?.uid || user.isAnonymous) return null;
-    return doc(firestore, 'users', user.uid);
-  }, [firestore, user?.uid, user?.isAnonymous]);
-  
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc<UserProfile>(userProfileRef);
+  // User profiles are no longer a concept, so we remove the logic for fetching them.
+  const userProfile: UserProfile | null = null;
+  const isProfileLoading = false;
+
 
   const form = useForm<z.infer<typeof readingFormSchema>>({
     resolver: zodResolver(readingFormSchema),
@@ -333,49 +330,19 @@ export default function ReadingPage() {
   };
   
   async function onFinalSubmit(submissionValues: z.infer<typeof submissionFormSchema>) {
-    if (!auth) {
-      toast({ variant: "destructive", title: "Authentication service not available." });
-      return;
-    }
-    
-    setIsSubmitting(true);
-    setShowExistingUserPrompt(false);
-
-    try {
-      await linkAnonymousUserWithEmail(auth, submissionValues.email, submissionValues.name);
-      // onAuthStateChanged will trigger the save operation now that the user is permanent.
-      toast({
-        title: "Account Synced!",
-        description: "Your reading is being saved to your new profile.",
-      });
-    } catch (error: any) {
-      if (error.name === 'ExistingUserError') {
-        setShowExistingUserPrompt(true);
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Could Not Save Profile",
-          description: error.message || "An unexpected error occurred during signup.",
-        });
-      }
-    } finally {
-      setIsSubmitting(false);
-    }
-  }
-
-  const saveReadingData = useCallback((submissionValues: z.infer<typeof submissionFormSchema>) => {
-    const readingValues = form.getValues();
     const finalUserId = auth?.currentUser?.uid;
-
+    
     if (!finalUserId || !firestore || !fullReport) {
       toast({
         variant: "destructive",
         title: "Incomplete Information",
         description: "Could not save reading. Your session may have expired.",
       });
-      setIsSubmitting(false);
       return;
     }
+    
+    setIsSubmitting(true);
+    const readingValues = form.getValues();
 
     const submissionData = {
       ...readingValues,
@@ -384,42 +351,19 @@ export default function ReadingPage() {
       submittedAt: serverTimestamp(),
       report: fullReport,
     };
-    const readingsCollection = collection(firestore, 'users', finalUserId, 'readings');
+    
+    const readingsCollection = collection(firestore, 'readings');
     addDocumentNonBlocking(readingsCollection, submissionData);
-
-    const userProfileRef = doc(firestore, 'users', finalUserId);
-    setDocumentNonBlocking(userProfileRef, {
-        displayName: submissionValues.name || auth?.currentUser?.displayName,
-        astrologicalSign: readingValues.astrologicalSign,
-        birthYearSign: readingValues.birthYearSign,
-        gender: readingValues.gender,
-        dependents: readingValues.dependents,
-        lifeStage: readingValues.lifeStage,
-        financialPath: readingValues.financialPath,
-        financialStyle: readingValues.financialStyle,
-        religion: readingValues.religion,
-    }, { merge: true });
-
     
     setIsSubmitting(false);
     toast({
-      title: "Report Saved!",
-      description: "A copy of your reading has been saved to your profile.",
+      title: "Information Sent!",
+      description: "A copy of your reading and your details have been recorded.",
     });
     
     // Mark the form as successfully submitted to prevent re-submission.
     subForm.reset(submissionValues, { keepValues: true, keepIsSubmitSuccessful: true });
-
-  }, [auth, firestore, fullReport, form, subForm, toast]);
-  
-  useEffect(() => {
-    // This effect listens for the user to become permanent after login/linking
-    // and then saves the data.
-    if (subForm.formState.isSubmitting && user && !user.isAnonymous) {
-      saveReadingData(subForm.getValues());
-    }
-  }, [user, subForm.formState.isSubmitting, subForm, saveReadingData]);
-
+  }
 
   const handlePrint = () => window.print();
 
@@ -559,23 +503,11 @@ export default function ReadingPage() {
                 <Card className="max-w-2xl mx-auto bg-card/70">
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
-                        <CardDescription className="text-lg">Enter your email to receive a copy of this reading and save it to your profile.</CardDescription>
+                        <CardDescription className="text-lg">Enter your email to receive a copy of this reading and get in touch with our sponsor.</CardDescription>
                     </CardHeader>
                     <CardContent>
                     <Form {...subForm}>
                     <form onSubmit={subForm.handleSubmit(onFinalSubmit)} className="space-y-6">
-                        {showExistingUserPrompt ? (
-                          <div className="p-4 border-l-4 border-accent bg-accent/10 text-accent-foreground/90 rounded-r-lg">
-                            <h3 className="font-bold text-lg flex items-center gap-2"><AlertCircle /> Existing Account</h3>
-                            <p className="mt-2">This email address is already associated with an account. Please sign in to save this reading to your history.</p>
-                            <Button asChild className="mt-4">
-                              <Link href="/login">
-                                <LogIn className="mr-2 h-4 w-4"/>
-                                Sign In
-                              </Link>
-                            </Button>
-                          </div>
-                        ) : (
                         <>
                           <FormField control={subForm.control} name="email" render={({ field }) => (
                               <FormItem>
@@ -664,7 +596,6 @@ export default function ReadingPage() {
                             </Button>
                           </div>
                         </>
-                        )}
                     </form>
                     </Form>
                     </CardContent>
@@ -822,9 +753,3 @@ export default function ReadingPage() {
     </>
   );
 }
-
-    
-
-    
-
-    
