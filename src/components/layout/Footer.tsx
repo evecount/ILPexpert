@@ -40,8 +40,8 @@ export default function Footer() {
               </div>
               
               <div className="space-y-1">
-                  <p className="text-lg">
-                    <span className="font-calligraphy text-2xl text-accent">Special Thanks</span> to Family &amp; Friends
+                  <p className="font-calligraphy text-2xl text-accent">
+                    Special Thanks to Family &amp; Friends
                   </p>
                   <p className="text-lg">St Hilda's Church &amp; St Peter's Church</p>
               </div>
