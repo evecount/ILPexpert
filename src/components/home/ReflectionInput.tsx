@@ -27,11 +27,12 @@ interface ReflectionInputProps {
         verse: string;
         fullText: string;
     };
+    onReset: () => void;
 }
 
 type ViewState = 'reading' | 'writing' | 'sending' | 'conversing';
 
-export default function ReflectionInput({ selectedPassage }: ReflectionInputProps) {
+export default function ReflectionInput({ selectedPassage, onReset }: ReflectionInputProps) {
   const [reflectionText, setReflectionText] = useState('');
   const [conversationHistory, setConversationHistory] = useState<ConversationTurn[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -189,7 +190,15 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                             <p>{selectedPassage.fullText}</p>
                         </div>
                     </CardContent>
-                    <CardFooter className="flex justify-center mt-4">
+                    <CardFooter className="flex flex-col sm:flex-row gap-4 justify-center mt-4">
+                        <Button 
+                            variant="outline"
+                            size="lg"
+                            onClick={onReset}
+                            className="shadow-xl text-lg"
+                        >
+                            Find Another Passage
+                        </Button>
                         <Button 
                             size="lg"
                             onClick={() => setViewState('writing')}
@@ -357,7 +366,7 @@ export default function ReflectionInput({ selectedPassage }: ReflectionInputProp
                                     End &amp; Start New
                                 </Button>
                                 <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading || reflectionText.trim().length === 0} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                                    {isLoading ? <LoaderCircle className="animate-spin" /> : <><Send className="mr-2" />Send</>}
+                                    {isLoading ? <LoaderCircle className="animate-spin" /> : <><Send className="mr-2 h-4 w-4" />Send</>}
                                 </Button>
                             </div>
                         </div>

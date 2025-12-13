@@ -734,6 +734,11 @@ export default function PassageSelector() {
         };
     }, []);
 
+    const handleReset = () => {
+        setSelectedPassage(null);
+    };
+
+
     if (selectedPassage) {
          return (
             <motion.div
@@ -743,7 +748,10 @@ export default function PassageSelector() {
                 exit={{ opacity: 0, y: -20 }}
                 className="space-y-6 w-full"
             >
-                <ReflectionInput selectedPassage={selectedPassage} />
+                <ReflectionInput 
+                    selectedPassage={selectedPassage} 
+                    onReset={handleReset} 
+                />
             </motion.div>
         )
     }
@@ -798,13 +806,3 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
-
-    
-
-    
-
-    
-
-    
-
-    
