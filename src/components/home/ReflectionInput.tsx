@@ -358,7 +358,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                             </p>
                         )}
                         <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-                            <p className="text-xs text-muted-foreground italic text-center sm:text-left">
+                            <p className="text-base text-muted-foreground text-center sm:text-left">
                               {user ? "Your conversation is saved automatically." : <span>This conversation is not saved. <Link href='/login' className='text-primary underline'>Sign in</Link> to save your history.</span> }
                             </p>
                             <div className="flex gap-4">
