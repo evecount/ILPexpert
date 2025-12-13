@@ -30,12 +30,15 @@ export default function Footer() {
                     <p className="text-xl">Patricia, Lily, Daisy, Gracie, and Susan.</p>
                 </div>
 
+                <div className="text-xl">
+                  <p>Godparents, James &amp; Maggie Kiong,</p>
+                </div>
+
                 <div className="space-y-1">
                   <p className="font-calligraphy text-3xl text-accent pt-2">
                     Special Thanks
                   </p>
                   <div className="text-xl">
-                    <p>Godparents, James &amp; Maggie Kiong,</p>
                     <p>Family, and Friends.</p>
                     <p>St Hilda's Church & St Peter's Church</p>
                   </div>
