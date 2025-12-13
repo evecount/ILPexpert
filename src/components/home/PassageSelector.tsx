@@ -510,21 +510,6 @@ const passages = [
         fullText: 'He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.',
     },
     {
-        id: 'jonathan-1-samuel-18-1',
-        title: 'For Jonathan (Gift of God)',
-        book: '1 Samuel',
-        verse: 'The soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.',
-        fullText: 'As soon as he had finished speaking to Saul, the soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.'
-    },
-    {
-        id: 'john-david-psalm-84-11',
-        title: 'For John-David (Beloved & Graced by God)',
-        book: 'Psalms',
-        verse: 'For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.',
-        fullText: 'For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.'
-    },
-    // Thematic Names
-    {
         id: 'amanda-1-john-3-1',
         title: 'For Amanda (Worthy of Love)',
         book: '1 John',
@@ -558,6 +543,20 @@ const passages = [
         book: 'Song of Songs',
         verse: 'Flowers appear on the earth; the season of singing has come...',
         fullText: 'Flowers appear on the earth; the season of singing has come, the cooing of doves is heard in our land. The fig tree forms its early fruit; the blossoming vines spread their fragrance.',
+    },
+    {
+        id: 'jonathan-1-samuel-18-1',
+        title: 'For Jonathan (Loyal Friend)',
+        book: '1 Samuel',
+        verse: 'The soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.',
+        fullText: 'As soon as he had finished speaking to Saul, the soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.'
+    },
+    {
+        id: 'john-david-psalm-84-11',
+        title: 'For John-David (Beloved & Graced)',
+        book: 'Psalms',
+        verse: 'For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.',
+        fullText: 'For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.'
     },
     // Uncles
     {
