@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { LoaderCircle, BookHeart, ArrowLeft } from 'lucide-react';
+import { LoaderCircle, BookHeart, ArrowLeft, ShieldAlert } from 'lucide-react';
 import { generateVerseForName } from '@/ai/flows/generate-verse-for-name';
 import { useToast } from '@/hooks/use-toast';
 import Logo from '@/components/Logo';
@@ -28,9 +28,12 @@ interface VerseResult {
   reference: string;
 }
 
+const MAX_ATTEMPTS = 3;
+
 export default function GiftPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<VerseResult | null>(null);
+  const [failedAttempts, setFailedAttempts] = useState(0);
   const { toast } = useToast();
 
   const form = useForm<FormData>({
@@ -40,18 +43,24 @@ export default function GiftPage() {
     },
   });
 
+  const isLocked = failedAttempts >= MAX_ATTEMPTS;
+
   const onSubmit: SubmitHandler<FormData> = async (data) => {
+    if (isLocked) return;
+
     setIsLoading(true);
     setResult(null);
     try {
       const response = await generateVerseForName({ name: data.name });
       setResult(response);
+      setFailedAttempts(0); // Reset on success
     } catch (error) {
       console.error('Error generating verse:', error);
+      setFailedAttempts(prev => prev + 1);
       toast({
         variant: 'destructive',
         title: 'An Error Occurred',
-        description: 'Could not generate a verse at this time. Please try again.',
+        description: 'Could not generate a verse for that name. Please try a different one.',
       });
     } finally {
       setIsLoading(false);
@@ -60,6 +69,7 @@ export default function GiftPage() {
 
   const handleReset = () => {
     setResult(null);
+    setFailedAttempts(0); // Reset attempts when starting over
     form.reset();
   };
 
@@ -85,34 +95,45 @@ export default function GiftPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                      <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-lg">Recipient's Name</FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="E.g., Michael, Sarah, David..."
-                                {...field}
-                                className="text-lg py-7 text-center"
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <Button type="submit" size="lg" className="w-full text-lg" disabled={isLoading}>
-                        {isLoading ? (
-                          <LoaderCircle className="animate-spin" />
-                        ) : (
-                          'Find a Verse'
-                        )}
-                      </Button>
-                    </form>
-                  </Form>
+                  {isLocked ? (
+                     <div className="text-center p-4 bg-destructive/10 border border-destructive rounded-lg">
+                        <ShieldAlert className="w-10 h-10 text-destructive mx-auto mb-2" />
+                        <h3 className="font-bold text-destructive-foreground">Too Many Invalid Attempts</h3>
+                        <p className="text-destructive-foreground/80">
+                          For security, this form has been temporarily locked. Please try again later.
+                        </p>
+                    </div>
+                  ) : (
+                    <Form {...form}>
+                      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                        <FormField
+                          control={form.control}
+                          name="name"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-lg">Recipient's Name</FormLabel>
+                              <FormControl>
+                                <Input
+                                  placeholder="E.g., Michael, Sarah, David..."
+                                  {...field}
+                                  className="text-lg py-7 text-center"
+                                  disabled={isLocked}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <Button type="submit" size="lg" className="w-full text-lg" disabled={isLoading || isLocked}>
+                          {isLoading ? (
+                            <LoaderCircle className="animate-spin" />
+                          ) : (
+                            'Find a Verse'
+                          )}
+                        </Button>
+                      </form>
+                    </Form>
+                  )}
                 </CardContent>
               </Card>
             </motion.div>
