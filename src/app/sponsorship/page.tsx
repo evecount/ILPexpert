@@ -3,8 +3,8 @@
 
 import Header from '@/components/layout/Header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Target, MessageSquare, BrainCircuit, Handshake } from 'lucide-react';
-import Link from 'next/link';
+import { Users, Wifi, HeartHandshake, MessageCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const FeatureCard = ({ icon: Icon, title, children }: { icon: React.ElementType, title: string, children: React.ReactNode }) => (
     <Card className="bg-card/50">
@@ -28,61 +28,66 @@ export default function SponsorshipPage() {
         <div className="max-w-4xl mx-auto space-y-12">
 
             <section className="text-center">
-                <h1 className="font-headline text-5xl md:text-6xl text-primary">A New Philosophy for Connection</h1>
+                <h1 className="font-headline text-5xl md:text-6xl text-primary">Sponsor a Congregation</h1>
                 <p className="mt-4 text-2xl text-foreground/80 font-serif">
-                    From Cold Leads to Warm Conversations
+                    A New Way to Bless Your Community
                 </p>
             </section>
             
             <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
                 <CardHeader>
-                    <CardTitle className="font-headline text-4xl">The Problem with "Leads"</CardTitle>
+                    <CardTitle className="font-headline text-4xl">The Challenge of Sharing</CardTitle>
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
-                    <p>For too long, the process of connecting professionals with potential clients has been cold and transactional. We ask for a name, an email, a phone number. We reduce complex human beings with unique dreams and ambitions into a row on a spreadsheet.</p>
-                    <p>This approach is broken. It yields low-quality engagement and forces professionals into the role of salespeople, not trusted advisors.</p>
+                    <p>In our increasingly digital and often isolated world, the simple act of sharing a word of comfort can feel difficult. How do we offer a moment of peace to a friend who is far away? How do we connect with our communities in a way that feels genuine and heartfelt?</p>
+                    <p>At the same time, communities of faith are finding new life online. Digital congregations and small groups are forming, creating vital spaces for connection and spiritual growth that transcend physical distance.</p>
                 </CardContent>
             </Card>
 
             <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
                  <CardHeader>
                     <div className="flex items-center gap-3">
-                        <MessageSquare className="w-8 h-8 text-primary" />
-                        <CardTitle className="font-headline text-4xl">Our Solution: The Value-First Funnel</CardTitle>
+                        <HeartHandshake className="w-8 h-8 text-primary" />
+                        <CardTitle className="font-headline text-4xl">Our Vision: Bless a Flock</CardTitle>
                     </div>
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
-                    <p>The Psalm Reading Club is more than a simple app; it is a sophisticated <strong className="text-accent">client acquisition and qualification engine</strong> wrapped in a delightful, personal, and contemplative experience.</p>
-                    <p>We lead with genuine entertainment and insight. By wrapping "Know Your Customer" (KYC) principles in a journey of self-discovery, we transform a boring form-fill into an act of personal reflection. It is purpose-built for <strong className="text-accent">relationship-driven fields where understanding a client's lifestyle and aspirations is key.</strong></p>
-                    <p>The "ask" for a consultation is secondary and contextual, emerging naturally after we have provided real value.</p>
+                    <p>We believe local businesses are the pillars of our communities. The Psalm Reading Club offers a unique opportunity for businesses to give back in a meaningful way by "sponsoring a congregation."</p>
+                    <p>Instead of a typical advertisement, this is an act of blessing. Your sponsorship provides a beautiful, private, and ad-free space for a local church or faith community to find daily reflection and peace. It's a way to show your support for the spiritual well-being of your neighbors, associating your business with a message of hope and comfort.</p>
                 </CardContent>
             </Card>
 
             <div className="space-y-8">
-                <h2 className="text-center font-headline text-4xl text-primary">Why It Works</h2>
+                <h2 className="text-center font-headline text-4xl text-primary">How It Works</h2>
                 <div className="grid md:grid-cols-2 gap-6">
-                    <FeatureCard icon={BrainCircuit} title="Rewarding Journey">
-                        Instead of a tedious form, the user is guided through a rewarding, interactive journey. Machine learning provides immediate, insightful feedback that encourages completion.
+                    <FeatureCard icon={Users} title="Choose a Community">
+                        You can nominate a specific local church or faith-based organization that you wish to support.
                     </FeatureCard>
-                    <FeatureCard icon={Target} title="Pre-Qualified Insight">
-                        The journey gathers rich, contextual data about the user's mindset, life stage, and financial personality, providing sponsors with an unprecedented level of insight before the first call.
+                    <FeatureCard icon={Wifi} title="Provide a Digital Sanctuary">
+                        Your sponsorship provides the community with a customized, ad-free version of the Psalm Reading Club for their members.
+                    </FeatureCard>
+                     <FeatureCard icon={MessageCircle} title="A Gentle Acknowledgment">
+                        Your business is acknowledged with a simple, elegant message, such as "Today's moment of peace is a gift from [Your Business Name]."
+                    </FeatureCard>
+                    <FeatureCard icon={HeartHandshake} title="Build Authentic Connection">
+                        Connect with your community on a deeper level, building goodwill and demonstrating a commitment to shared values.
                     </FeatureCard>
                 </div>
             </div>
 
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border text-center">
                  <CardHeader>
-                    <div className="flex items-center gap-3">
-                        <Handshake className="w-8 h-8 text-primary" />
-                        <CardTitle className="font-headline text-4xl">Become a Partner</CardTitle>
-                    </div>
+                    <CardTitle className="font-headline text-4xl">Get in Touch</CardTitle>
+                    <CardDescription className="text-xl font-serif">
+                        If you are a local business owner who believes in the power of community and would like to learn more about sponsoring a congregation, we would love to hear from you.
+                    </CardDescription>
                 </CardHeader>
-                <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
-                    <p>This platform can be adapted for both <strong className="text-accent">Financial Services Professionals</strong> and <strong className="text-accent">Faith-Based Organizations</strong>. We offer partnership opportunities to integrate your brand and connect you with a pre-engaged audience.</p>
-                    <p>If you believe in building relationships based on insight and understanding, we would love to talk to you.</p>
-                     <p>
-                        Learn more about our vision for <Link href="/pitch-deck" className="text-primary underline">church partnerships</Link> or contact us to discuss opportunities in the financial sector.
-                    </p>
+                <CardContent>
+                    <Button asChild size="lg" className="text-lg">
+                        <a href="mailto:gwen@evecount.com">
+                            Contact Gwendalynn Lim Wan Ting
+                        </a>
+                    </Button>
                 </CardContent>
             </Card>
 
