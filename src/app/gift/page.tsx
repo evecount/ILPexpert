@@ -1,0 +1,152 @@
+
+"use client";
+
+import { useState } from 'react';
+import { useForm, SubmitHandler } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { motion, AnimatePresence } from 'framer-motion';
+
+import Header from '@/components/layout/Header';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { LoaderCircle, Gift, ArrowLeft } from 'lucide-react';
+import { generateVerseForName } from '@/ai/flows/generate-verse-for-name';
+import { useToast } from '@/hooks/use-toast';
+
+const FormSchema = z.object({
+  name: z.string().min(2, 'Please enter a name.').max(50, 'Name is too long.'),
+});
+
+type FormData = z.infer<typeof FormSchema>;
+
+interface VerseResult {
+  verse: string;
+  reference: string;
+}
+
+export default function GiftPage() {
+  const [isLoading, setIsLoading] = useState(false);
+  const [result, setResult] = useState<VerseResult | null>(null);
+  const { toast } = useToast();
+
+  const form = useForm<FormData>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: {
+      name: '',
+    },
+  });
+
+  const onSubmit: SubmitHandler<FormData> = async (data) => {
+    setIsLoading(true);
+    setResult(null);
+    try {
+      const response = await generateVerseForName({ name: data.name });
+      setResult(response);
+    } catch (error) {
+      console.error('Error generating verse:', error);
+      toast({
+        variant: 'destructive',
+        title: 'An Error Occurred',
+        description: 'Could not generate a verse at this time. Please try again.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleReset = () => {
+    setResult(null);
+    form.reset();
+  };
+
+  return (
+    <>
+      <Header />
+      <main className="container mx-auto px-4 flex flex-col items-center justify-center flex-grow py-8 md:py-16">
+        <AnimatePresence mode="wait">
+          {!result ? (
+            <motion.div
+              key="form"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="w-full max-w-lg"
+            >
+              <Card className="bg-card/70 p-4 md:p-8 rounded-2xl shadow-xl border">
+                <CardHeader className="text-center items-center">
+                  <Gift className="w-12 h-12 text-primary" />
+                  <CardTitle className="font-headline text-4xl">Gift a Verse</CardTitle>
+                  <CardDescription className="text-xl font-serif">
+                    Enter a name to receive a personalized scripture, perfect for sharing with someone you care about.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-lg">Recipient's Name</FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="E.g., Michael, Sarah, David..."
+                                {...field}
+                                className="text-lg py-7 text-center"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button type="submit" size="lg" className="w-full text-lg" disabled={isLoading}>
+                        {isLoading ? (
+                          <LoaderCircle className="animate-spin" />
+                        ) : (
+                          'Find a Verse'
+                        )}
+                      </Button>
+                    </form>
+                  </Form>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="result"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="w-full max-w-lg"
+            >
+              <Card className="bg-card/70 p-4 md:p-8 rounded-2xl shadow-xl border celestial-gradient">
+                <CardHeader className="text-center items-center pb-2">
+                  <p className="font-serif text-2xl text-muted-foreground">A verse for</p>
+                  <CardTitle className="font-calligraphy text-7xl text-primary">{form.getValues('name')}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <blockquote className="font-serif text-3xl text-foreground/90 leading-snug my-6">
+                    “{result.verse}”
+                  </blockquote>
+                  <p className="font-headline text-2xl text-accent/80">— {result.reference}</p>
+                </CardContent>
+                <div className="flex justify-center p-6">
+                  <Button onClick={handleReset} variant="outline" size="lg" className="text-lg">
+                    <ArrowLeft className="mr-2 h-5 w-5" />
+                    Find Another
+                  </Button>
+                </div>
+                 <CardDescription className="text-center text-sm pt-4">
+                    Screenshot this card to share it!
+                  </CardDescription>
+              </Card>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+    </>
+  );
+}

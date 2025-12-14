@@ -7,3 +7,4 @@ import '@/ai/flows/generate-palm-reading-report.ts';
 import '@/ai/flows/generate-reading-snippet.ts';
 import '@/ai/flows/generate-initial-reflection.ts';
 import '@/ai/flows/continue-conversation.ts';
+import '@/ai/flows/generate-verse-for-name.ts';
