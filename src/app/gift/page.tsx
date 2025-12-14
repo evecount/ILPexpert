@@ -15,6 +15,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { LoaderCircle, BookHeart, ArrowLeft } from 'lucide-react';
 import { generateVerseForName } from '@/ai/flows/generate-verse-for-name';
 import { useToast } from '@/hooks/use-toast';
+import Logo from '@/components/Logo';
 
 const FormSchema = z.object({
   name: z.string().min(2, 'Please enter a name.').max(50, 'Name is too long.'),
@@ -139,9 +140,15 @@ export default function GiftPage() {
                     Find Another
                   </Button>
                 </div>
-                 <CardDescription className="text-center text-sm pt-4">
-                    Screenshot this card to share it!
-                  </CardDescription>
+                 <div className="flex flex-col items-center justify-center gap-2 pt-4 border-t border-primary/20">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                        <Logo className="h-6 w-6" />
+                        <span className="font-sans font-bold">PsalmReading.Club</span>
+                    </div>
+                    <CardDescription className="text-center text-sm">
+                        Screenshot this card to share it!
+                    </CardDescription>
+                </div>
               </Card>
             </motion.div>
           )}
