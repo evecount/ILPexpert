@@ -38,11 +38,11 @@ export default function SponsorshipPage() {
             
             <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
                 <CardHeader>
-                    <CardTitle className="font-headline text-4xl">The Challenge of Mid-Week Engagement</CardTitle>
+                    <CardTitle className="font-headline text-4xl">The Challenge of Sharing</CardTitle>
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
-                    <p>In our increasingly digital and often isolated world, keeping a congregation connected to their faith throughout the week is a significant challenge. How do we offer a moment of peace to a member who is far away? How do we connect with our communities in a way that feels genuine and heartfelt?</p>
-                    <p>At the same time, communities of faith are finding new life online. Digital congregations and small groups are forming, creating vital spaces for connection and spiritual growth that transcend physical distance.</p>
+                    <p>In our increasingly digital world, we are more connected yet often more isolated. We are busy, far apart, and the very meaning of "sharing" has been reshaped by social media into something that often lacks true connection.</p>
+                    <p>When a friend is in need or a family member is distant, how do we give them a true gift of comfort? This platform was created to bridge that gap. It offers a way to share a moment of peace and scripture, returning the act of sharing to its original roots: an act of genuine giving, from one heart to another.</p>
                 </CardContent>
             </Card>
 
