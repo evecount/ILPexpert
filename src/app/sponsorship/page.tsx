@@ -21,6 +21,8 @@ const FeatureCard = ({ icon: Icon, title, children }: { icon: React.ElementType,
 );
 
 export default function SponsorshipPage() {
+  const mailtoHref = "mailto:gwen@evecount.com?subject=Inquiry about Psalm Reading Club&body=Hello,%0D%0A%0D%0AI would like to inquire about:%0D%0A%0D%0A- Sponsoring a congregation%0D%0A- Volunteering opportunities%0D%0A- Other ways to support your mission%0D%0A%0D%0AThank you.";
+
   return (
     <>
       <Header />
@@ -52,8 +54,8 @@ export default function SponsorshipPage() {
                     </div>
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
-                    <p>We believe local businesses are the pillars of our communities. The Psalm Reading Club offers a unique opportunity for businesses to give back in a meaningful way by "sponsoring a congregation."</p>
-                    <p>Instead of a typical advertisement, this is an act of blessing. Your sponsorship provides a beautiful, private, and ad-free space for a local church or faith community to find daily reflection and peace. It's a way to show your support for the spiritual well-being of your neighbors, associating your business with a message of hope and comfort.</p>
+                    <p>We believe local patrons are the pillars of our communities. The Psalm Reading Club offers a unique opportunity for supporters to give back in a meaningful way by "sponsoring a congregation."</p>
+                    <p>Instead of a typical promotion, this is an act of blessing. Your sponsorship provides a beautiful, private, and ad-free space for a local church or faith community to find daily reflection and peace. It's a way to show your support for the spiritual well-being of your neighbors, associating your name with a message of hope and comfort.</p>
                 </CardContent>
             </Card>
 
@@ -67,7 +69,7 @@ export default function SponsorshipPage() {
                         Your sponsorship provides the community with a customized, ad-free version of the Psalm Reading Club for their members.
                     </FeatureCard>
                      <FeatureCard icon={MessageCircle} title="A Gentle Acknowledgment">
-                        Your business is acknowledged with a simple, elegant message, such as "Today's moment of peace is a gift from [Your Business Name]."
+                        Your support is acknowledged with a simple, elegant message, such as "Today's moment of peace is a gift from [Your Name/Organization]."
                     </FeatureCard>
                     <FeatureCard icon={HeartHandshake} title="Build Authentic Connection">
                         Connect with your community on a deeper level, building goodwill and demonstrating a commitment to shared values.
@@ -79,13 +81,13 @@ export default function SponsorshipPage() {
                  <CardHeader>
                     <CardTitle className="font-headline text-4xl">Get in Touch</CardTitle>
                     <CardDescription className="text-xl font-serif">
-                        If you are a local business owner who believes in the power of community and would like to learn more about sponsoring a congregation, we would love to hear from you.
+                        If you believe in the power of community and would like to learn more about sponsoring a congregation, we would love to hear from you.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Button asChild size="lg" className="text-lg">
-                        <a href="mailto:gwen@evecount.com">
-                            Contact Gwendalynn Lim Wan Ting
+                        <a href={mailtoHref}>
+                            Contact Us
                         </a>
                     </Button>
                 </CardContent>
