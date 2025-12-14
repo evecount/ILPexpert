@@ -9,7 +9,8 @@ export const passages = [
         fullText: 'What is a Money Market fund, and how does it work? How are my premiums split between insurance and investment?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-money-market-q2',
@@ -19,7 +20,8 @@ export const passages = [
         fullText: 'Are the returns guaranteed in a Money Market fund? What are the risks involved, even if they are low?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'fund-money-market-q3',
@@ -29,7 +31,8 @@ export const passages = [
         fullText: 'How quickly can I access my money in a Money Market fund? Are there any penalties for withdrawal?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'fund-money-market-q4',
@@ -39,7 +42,8 @@ export const passages = [
         fullText: 'How does a Money Market fund compare to a regular savings account in terms of returns, risk, and liquidity?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
 
     // --- Fixed Income/Bond Funds ---
@@ -51,7 +55,8 @@ export const passages = [
         fullText: 'What kind of governments issue these bonds, and what does that mean for the safety of my investment?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'fund-bond-gov-q2',
@@ -61,7 +66,8 @@ export const passages = [
         fullText: 'How do Government Bond Funds compare to Singapore Savings Bonds (SSBs) in terms of returns, risk, and how they are purchased?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
      {
         id: 'fund-bond-gov-q3',
@@ -71,7 +77,8 @@ export const passages = [
         fullText: 'What happens to the value of my investment in a Government Bond Fund if interest rates in the market go up or down?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'fund-bond-gov-q4',
@@ -81,7 +88,8 @@ export const passages = [
         fullText: 'Are Government Bond Funds protected under the Singapore Deposit Insurance Corporation (SDIC) scheme like a bank deposit?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
     {
         id: 'fund-bond-corp-q1',
@@ -91,7 +99,8 @@ export const passages = [
         fullText: 'How is investing in a Corporate Bond Fund different from owning shares in the same company?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-bond-corp-q2',
@@ -101,7 +110,8 @@ export const passages = [
         fullText: 'What happens if a company in the Corporate Bond Fund goes bankrupt? How much of my investment could I lose?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'fund-bond-corp-q3',
@@ -111,7 +121,8 @@ export const passages = [
         fullText: 'How can I assess the financial stability (credit risk) of the companies included in a Corporate Bond Fund?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-bond-emerging-q1',
@@ -121,7 +132,8 @@ export const passages = [
         fullText: 'Why do Emerging Market Bond Funds typically offer higher returns, and what are the trade-offs?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'fund-bond-emerging-q2',
@@ -131,7 +143,8 @@ export const passages = [
         fullText: 'What are the specific risks tied to developing countries, such as political instability or currency fluctuations?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'fund-bond-emerging-q3',
@@ -141,7 +154,8 @@ export const passages = [
         fullText: 'Given the higher risk, how much of my total investment portfolio should I consider allocating to Emerging Market Bond Funds?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
 
     // --- Equity Funds ---
@@ -153,7 +167,8 @@ export const passages = [
         fullText: 'How does investing in a Singapore Equity Fund compare to just buying individual stocks on the SGX myself?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
     {
         id: 'fund-equity-sg-q2',
@@ -163,7 +178,8 @@ export const passages = [
         fullText: 'What are the tax implications for dividends I receive from a Singapore Equity Fund?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
     {
         id: 'fund-equity-sg-q3',
@@ -173,7 +189,8 @@ export const passages = [
         fullText: 'Can I use my CPF or SRS funds to invest in Singapore Equity Funds, and what are the rules?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
     {
         id: 'fund-equity-us-q1',
@@ -183,7 +200,8 @@ export const passages = [
         fullText: 'When I invest in a US Equity Fund, how am I exposed to currency risk between the US dollar and the Singapore dollar?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: ["SG"]
     },
     {
         id: 'fund-equity-us-q2',
@@ -193,7 +211,8 @@ export const passages = [
         fullText: 'As a Singaporean investor, what are the specific tax rules I need to know for capital gains and dividends from US stocks?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
     {
         id: 'fund-equity-china-q1',
@@ -203,7 +222,8 @@ export const passages = [
         fullText: 'What are the specific investment risks related to the Chinese government\'s regulatory changes and interventions?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-equity-china-q2',
@@ -213,7 +233,8 @@ export const passages = [
         fullText: 'What is the difference between funds focused on A-shares, H-shares, or US-listed Chinese companies (ADRs), and how do I choose?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-equity-tech-q1',
@@ -223,7 +244,8 @@ export const passages = [
         fullText: 'Technology stocks are known for being volatile. How should I approach the risk when investing in a Global Technology Fund?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-equity-tech-q2',
@@ -233,7 +255,8 @@ export const passages = [
         fullText: 'How diversified is a typical Global Technology Fund, or is my investment just concentrated in a few big tech names like Apple and Google?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-equity-healthcare-q1',
@@ -243,7 +266,8 @@ export const passages = [
         fullText: 'What are the long-term demographic and economic trends that support investing in the global healthcare sector?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-equity-healthcare-q2',
@@ -253,7 +277,8 @@ export const passages = [
         fullText: 'How is the performance of Global Healthcare Funds affected by industry-specific events like patent expirations and new drug approvals?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
 
 
@@ -266,7 +291,8 @@ export const passages = [
         fullText: 'In a Multi-Asset or Balanced Fund, how is the allocation between stocks and bonds determined, and can it change over time?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'fund-multi-asset-q2',
@@ -276,7 +302,8 @@ export const passages = [
         fullText: 'With a Multi-Asset fund, do I have to monitor and rebalance the mix of investments myself, or is it done for me?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'fund-multi-asset-q3',
@@ -286,7 +313,8 @@ export const passages = [
         fullText: 'Are Multi-Asset or Balanced Funds a good option for a beginner investor who wants a diversified portfolio without much hassle?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
 
     // --- ILP Specific ---
@@ -298,7 +326,8 @@ export const passages = [
         fullText: 'Can you explain simply what an Investment-Linked Policy (ILP) is, and how my premium is split between insurance and investment?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'ilp-q2',
@@ -308,7 +337,8 @@ export const passages = [
         fullText: 'How can I determine if an ILP is suitable for my personal financial goals, my age, and my risk tolerance?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
      {
         id: 'ilp-q3',
@@ -318,7 +348,8 @@ export const passages = [
         fullText: 'What are the pros and cons of an ILP versus the "buy term and invest the difference" (BTID) strategy?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'ilp-q4',
@@ -328,7 +359,8 @@ export const passages = [
         fullText: 'What is a "premium holiday" in an ILP, and what are the consequences if I need to pause my premium payments?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'ilp-q5',
@@ -338,7 +370,8 @@ export const passages = [
         fullText: 'How can I access the cash value in my ILP? Are there penalties or charges for making partial withdrawals?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'ilp-q6',
@@ -348,7 +381,8 @@ export const passages = [
         fullText: 'What are the financial penalties if I decide to cancel or surrender my ILP in the first few years? Will I lose my premiums?',
         name: '',
         meaning: '',
-        tags: []
+        tags: [],
+        countries: []
     },
     {
         id: 'ilp-sg-q1',
@@ -358,7 +392,8 @@ export const passages = [
         fullText: 'Can I use my CPF or SRS funds to pay for an ILP, and what are the specific rules for doing so?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
     {
         id: 'ilp-sg-q2',
@@ -368,7 +403,8 @@ export const passages = [
         fullText: 'Are ILPs protected under the Singapore Deposit Insurance Corporation (SDIC) scheme? What parts of it are or are not covered?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
      {
         id: 'ilp-sg-q3',
@@ -378,7 +414,8 @@ export const passages = [
         fullText: 'What are the MAS (Monetary Authority of Singapore) regulations for selling ILPs, especially regarding vulnerable customers?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     },
     {
         id: 'ilp-sg-q4',
@@ -388,6 +425,7 @@ export const passages = [
         fullText: 'Are my ILP premiums tax-deductible in Singapore? Are the payouts I receive from my ILP taxable?',
         name: '',
         meaning: '',
-        tags: ['Singapore-specific']
+        tags: [],
+        countries: ["SG"]
     }
 ];
