@@ -198,7 +198,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                             className="shadow-xl text-lg"
                         >
                             <RefreshCcw className="mr-2 h-5 w-5" />
-                            Find Another Passage
+                            Explore Another Fund
                         </Button>
                         <Button 
                             size="lg"
@@ -206,7 +206,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                             className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg"
                         >
                             <Feather className="mr-2 h-5 w-5" />
-                            What's in your heart today?
+                            Reflect on This Fund
                         </Button>
                     </CardFooter>
                 </Card>
@@ -223,7 +223,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
             >
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
                     <CardHeader className="text-center">
-                        <CardTitle className="font-headline text-3xl">What is on your heart today?</CardTitle>
+                        <CardTitle className="font-headline text-3xl">What are your thoughts?</CardTitle>
                         <div className="text-muted-foreground text-xl">
                             With <Dialog>
                                 <DialogTrigger asChild>
@@ -381,6 +381,8 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     </div>
   );
 }
+
+    
 
     
 
