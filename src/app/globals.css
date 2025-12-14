@@ -17,36 +17,36 @@
     --secondary-foreground: 210 70% 65%;
     --muted: 260 50% 92%;
     --muted-foreground: 260 15% 50%;
-    --accent: 267 51% 47%;
-    --accent-foreground: 300 90% 20%;
+    --accent: 245 45% 50%;
+    --accent-foreground: 245 40% 98%;
     --destructive: 0 70% 60%;
     --destructive-foreground: 0 0% 98%;
     --border: 260 40% 88%;
     --input: 260 40% 88%;
-    --ring: 300 70% 70%;
+    --ring: 210 70% 70%;
     --radius: 0.8rem;
   }
 
   .dark {
-    --background: 260 30% 10%; /* Deep Purple */
-    --foreground: 260 10% 85%;
-    --card: 260 25% 14%; /* Slightly lighter purple for cards */
-    --card-foreground: 260 10% 85%;
-    --popover: 260 30% 12%;
-    --popover-foreground: 260 10% 85%;
+    --background: 245 30% 10%; /* Deep Indigo */
+    --foreground: 245 10% 85%;
+    --card: 245 25% 14%; /* Slightly lighter indigo for cards */
+    --card-foreground: 245 10% 85%;
+    --popover: 245 30% 12%;
+    --popover-foreground: 245 10% 85%;
     --primary: 210 70% 75%; /* Brighter Sky Blue for contrast */
     --primary-foreground: 210 20% 10%;
-    --secondary: 260 25% 20%;
+    --secondary: 245 25% 20%;
     --secondary-foreground: 210 70% 75%;
-    --muted: 260 25% 20%;
-    --muted-foreground: 260 10% 60%;
-    --accent: 267 51% 47%; /* Lighter, vibrant magenta for accent */
-    --accent-foreground: 300 50% 10%;
+    --muted: 245 25% 20%;
+    --muted-foreground: 245 10% 60%;
+    --accent: 210 70% 75%; 
+    --accent-foreground: 210 20% 10%;
     --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 260 20% 18%;
-    --input: 260 20% 18%;
-    --ring: 300 70% 75%;
+    --border: 245 20% 18%;
+    --input: 245 20% 18%;
+    --ring: 210 70% 75%;
   }
 }
 
@@ -118,9 +118,9 @@
     background-image: linear-gradient(
       -45deg,
       hsl(var(--background)),
-      hsla(250, 60%, 80%, 0.5),
+      hsla(var(--primary), 0.5),
       hsl(var(--background)),
-      hsla(250, 60%, 80%, 0.5)
+      hsla(var(--accent), 0.5)
     );
   }
 

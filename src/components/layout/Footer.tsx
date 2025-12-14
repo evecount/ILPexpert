@@ -35,8 +35,8 @@ export default function Footer() {
               </div>
 
               <div className="text-lg flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1">
-                 <p className="font-calligraphy text-2xl text-accent">
-                    Fund Club
+                 <p className="font-serif text-2xl text-accent">
+                    ILP.expert
                   </p>
               </div>
             </div>
