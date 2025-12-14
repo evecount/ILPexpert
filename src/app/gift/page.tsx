@@ -66,7 +66,7 @@ export default function GiftPage() {
             animate={{ opacity: 1 }}
             className="w-full max-w-lg"
           >
-            <Card className="bg-card/70 p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card/70 p-4 md:p-8 shadow-xl border">
               <CardHeader className="text-center items-center">
                 <LoaderCircle className="w-12 h-12 text-primary animate-spin" />
                 <CardTitle className="font-headline text-4xl">Submitting your question...</CardTitle>
@@ -86,7 +86,7 @@ export default function GiftPage() {
             animate={{ opacity: 1, scale: 1 }}
             className="w-full max-w-lg"
           >
-            <Card className="bg-card/70 p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card/70 p-4 md:p-8 shadow-xl border">
                 <CardHeader className="text-center items-center">
                     <Send className="w-12 h-12 text-primary" />
                     <CardTitle className="font-headline text-4xl">Question Sent!</CardTitle>
@@ -113,7 +113,7 @@ export default function GiftPage() {
             exit={{ opacity: 0, y: -20 }}
             className="w-full max-w-lg"
           >
-            <Card className="bg-card/70 p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card/70 p-4 md:p-8 shadow-xl border">
               <CardHeader className="text-center items-center">
                 <ShieldQuestion className="w-12 h-12 text-primary" />
                 <CardTitle className="font-headline text-4xl">Ask a Financial Planner</CardTitle>

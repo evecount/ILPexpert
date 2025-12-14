@@ -185,7 +185,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                     </CardHeader>
                     <CardContent>
                         <div 
-                            className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 rounded-lg border-2 border-primary")}
+                            className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 border-2 border-primary")}
                         >
                             <p>{selectedPassage.fullText}</p>
                         </div>
@@ -318,7 +318,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                         {conversationHistory.map((turn, index) => (
                             <div key={index} className={cn("group flex items-start gap-2", turn.role === 'user' ? 'justify-end' : 'justify-start')}>
                                 {turn.role === 'model' && <GeminiIcon className="h-6 w-6 text-primary shrink-0 mt-1" />}
-                                <div className={cn("max-w-xl rounded-2xl p-4 text-lg", turn.role === 'user' ? 'bg-primary/90 text-primary-foreground rounded-br-none' : 'bg-muted rounded-bl-none')}>
+                                <div className={cn("max-w-xl p-4 text-lg", turn.role === 'user' ? 'bg-primary/90 text-primary-foreground' : 'bg-muted')}>
                                     {turn.content}
                                 </div>
                                 {turn.role === 'model' && (
@@ -331,7 +331,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                         {isLoading && (
                             <div className="flex justify-start gap-2">
                                 <GeminiIcon className="h-6 w-6 text-primary shrink-0 mt-1" />
-                                <div className="max-w-xl rounded-2xl p-4 text-lg bg-muted rounded-bl-none flex items-center">
+                                <div className="max-w-xl p-4 text-lg bg-muted flex items-center">
                                     <LoaderCircle className="animate-spin h-5 w-5 text-muted-foreground" />
                                 </div>
                             </div>
@@ -381,9 +381,3 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     </div>
   );
 }
-
-    
-
-    
-
-    

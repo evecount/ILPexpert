@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 const FeatureCard = ({ icon: Icon, title, children }: { icon: React.ElementType, title: string, children: React.ReactNode }) => (
     <Card className="bg-card/50 h-full">
         <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
-            <div className="p-3 rounded-full bg-primary/20 text-primary">
+            <div className="p-3 bg-primary/20 text-primary">
                 <Icon className="w-6 h-6" />
             </div>
             <CardTitle className="font-headline text-2xl">{title}</CardTitle>
@@ -36,7 +36,7 @@ export default function SponsorshipPage() {
                 </p>
             </section>
             
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                 <CardHeader>
                     <CardTitle className="font-headline text-4xl">The Challenge of Sharing</CardTitle>
                 </CardHeader>
@@ -58,7 +58,7 @@ export default function SponsorshipPage() {
                 </div>
             </div>
 
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                  <CardHeader>
                     <CardTitle className="font-headline text-4xl">Our Vision: A Digital Sanctuary</CardTitle>
                 </CardHeader>
@@ -69,7 +69,7 @@ export default function SponsorshipPage() {
                 </CardContent>
             </Card>
 
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border text-center">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border text-center">
                  <CardHeader>
                     <CardTitle className="font-headline text-4xl">Get in Touch</CardTitle>
                     <CardDescription className="text-xl font-serif">

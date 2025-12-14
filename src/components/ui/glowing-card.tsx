@@ -1,3 +1,4 @@
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card"
@@ -10,7 +11,7 @@ const GlowingCard = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("relative p-[1px] overflow-hidden rounded-lg", className)}
+    className={cn("relative p-[1px] overflow-hidden", className)}
     {...props}
   >
     <div className="absolute inset-[-200%] w-[400%] h-[400%] animate-[animated-border-glow_8s_linear_infinite]">
@@ -23,7 +24,7 @@ const GlowingCard = React.forwardRef<
         }}
       />
     </div>
-    <div className="relative z-10 w-full h-full bg-card/80 backdrop-blur-sm rounded-[calc(var(--radius)-1px)]">
+    <div className="relative z-10 w-full h-full bg-card/80 backdrop-blur-sm">
       {children}
     </div>
   </div>
@@ -31,5 +32,3 @@ const GlowingCard = React.forwardRef<
 GlowingCard.displayName = "GlowingCard"
 
 export { GlowingCard, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
-
-    

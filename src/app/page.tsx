@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <Header />
       <main className="container mx-auto px-4 flex flex-col items-center flex-grow py-4 md:py-8 space-y-8">
-        <div className="w-full max-w-3xl mx-auto bg-card/70 p-8 md:p-12 rounded-2xl shadow-xl border flex flex-col items-center text-center space-y-8 celestial-gradient">
+        <div className="w-full max-w-3xl mx-auto bg-card/70 p-8 md:p-12 shadow-xl border flex flex-col items-center text-center space-y-8 celestial-gradient">
             <LiveDateTime />
             <h2 className="font-serif text-6xl md:text-7xl text-primary">
               Your Daily Financial Brief

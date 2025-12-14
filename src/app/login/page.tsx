@@ -128,7 +128,7 @@ export default function LoginPage() {
         <>
             <Header />
             <main className="container mx-auto px-4 flex items-center justify-center flex-grow py-16">
-                <Card className="w-full max-w-md mx-auto bg-card/70 p-4 md:p-8 rounded-2xl shadow-xl border">
+                <Card className="w-full max-w-md mx-auto bg-card/70 p-4 md:p-8 shadow-xl border">
                     <CardHeader className="text-center">
                         <CardTitle className="font-headline text-4xl">Parish Access</CardTitle>
                         <CardDescription className="text-lg">

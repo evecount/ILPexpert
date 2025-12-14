@@ -32,7 +32,7 @@ export default function FamilyPage() {
     <>
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
-        <div className="max-w-4xl mx-auto bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+        <div className="max-w-4xl mx-auto bg-card p-4 md:p-8 shadow-xl border">
           <Card className="shadow-none border-0 bg-transparent">
             <CardHeader className="text-center">
               <CardTitle className="font-headline text-5xl text-primary">A Dedication of Names</CardTitle>
@@ -57,7 +57,7 @@ export default function FamilyPage() {
                   <h2 className="font-headline text-4xl text-center text-accent mb-8">{groupName}</h2>
                   <div className="space-y-8">
                     {passages.map((passage) => (
-                      <div key={passage.name} className="p-6 rounded-xl bg-primary/5 border-primary/20 border">
+                      <div key={passage.name} className="p-6 bg-primary/5 border-primary/20 border">
                           <h3 className="font-headline text-3xl text-primary">{passage.name}</h3>
                           <p className="font-serif text-lg text-accent italic mb-2">{passage.meaning}</p>
                           <blockquote className="font-serif text-2xl text-foreground/80 border-l-4 border-accent pl-4">

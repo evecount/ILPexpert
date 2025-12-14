@@ -9,7 +9,7 @@ import Link from 'next/link';
 const FeatureCard = ({ icon: Icon, title, children }: { icon: React.ElementType, title: string, children: React.ReactNode }) => (
     <Card className="bg-card/50">
         <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
-            <div className="p-3 rounded-full bg-primary/20 text-primary">
+            <div className="p-3 bg-primary/20 text-primary">
                 <Icon className="w-6 h-6" />
             </div>
             <CardTitle className="font-headline text-2xl">{title}</CardTitle>
@@ -34,7 +34,7 @@ export default function PitchDeckPage() {
                 </p>
             </section>
             
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                 <CardHeader>
                     <CardTitle className="font-headline text-4xl">The Modern Ministry Challenge</CardTitle>
                 </CardHeader>
@@ -44,7 +44,7 @@ export default function PitchDeckPage() {
                 </CardContent>
             </Card>
 
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                  <CardHeader>
                     <div className="flex items-center gap-3">
                         <MessageSquare className="w-8 h-8 text-primary" />
@@ -76,7 +76,7 @@ export default function PitchDeckPage() {
                 </div>
             </div>
 
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                  <CardHeader>
                     <div className="flex items-center gap-3">
                         <MessageSquare className="w-8 h-8 text-primary" />

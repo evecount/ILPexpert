@@ -23,7 +23,7 @@ export default function Footer() {
               <Link href="/dashboard" className="hover:underline">Property of Eve Count Pte Ltd</Link> - gwen@evecount.com
           </p>
         ) : (
-          <div className="bg-card/40 p-4 rounded-2xl max-w-2xl w-full">
+          <div className="bg-card/40 p-4 max-w-2xl w-full">
             <div className="space-y-4">
               <div className="mb-4">
                 <Button asChild variant="outline" size="lg" className="bg-background/70 text-lg">

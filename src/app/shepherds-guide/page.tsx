@@ -21,18 +21,18 @@ export default function ShepherdsGuidePage() {
                 </p>
             </section>
             
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                 <CardHeader>
                     <CardTitle className="font-headline text-4xl">The Problem: A Disconnected Digital Flock</CardTitle>
                 </CardHeader>
                 <CardContent className="prose dark:prose-invert max-w-none font-serif space-y-4 text-xl">
                     <p>In today's digital landscape, churches face two fundamental challenges:</p>
                     <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
-                        <div className="p-4 rounded-lg bg-background">
+                        <div className="p-4 bg-background">
                             <h3 className="font-sans font-bold text-primary text-2xl">Mid-Week Engagement</h3>
                             <p>How do you keep the congregation connected to the church's mission and to their own faith journey beyond the Sunday service? Social media and email newsletters are fleeting and struggle to create deep, personal engagement.</p>
                         </div>
-                        <div className="p-4 rounded-lg bg-background">
+                        <div className="p-4 bg-background">
                             <h3 className="font-sans font-bold text-primary text-2xl">The Stewardship Conversation</h3>
                              <p>How do you talk about tithing in a way that feels spiritually fulfilling, not like a corporate fundraiser? Traditional appeals can feel disconnected from an individual's personal faith walk.</p>
                         </div>
@@ -40,7 +40,7 @@ export default function ShepherdsGuidePage() {
                 </CardContent>
             </Card>
 
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                  <CardHeader>
                     <CardTitle className="font-headline text-4xl">The Solution: A Digital Tool for Daily Discipleship</CardTitle>
                 </CardHeader>
@@ -55,29 +55,29 @@ export default function ShepherdsGuidePage() {
                             <strong className="font-sans">Daily Engagement & Spiritual Nurturing:</strong> The app encourages a daily habit of opening scripture and having a private, compassionate dialogue with a "wise guide" AI. This consistent, positive interaction builds a deep sense of connection and trust.
                         </li>
                         <li>
-                            <strong className="font-sans">The Seamless Bridge to Stewardship:</strong> After a user completes a fulfilling reflection, the app can present a gentle, contextual message. For example: <br/><em className="block my-2 p-4 bg-muted/50 rounded-lg not-italic">"We're so glad this space could provide a moment of peace for you today... It's the faithful stewardship of our members that makes tools like this possible. If you feel moved to support our shared mission, you can give here."</em>
+                            <strong className="font-sans">The Seamless Bridge to Stewardship:</strong> After a user completes a fulfilling reflection, the app can present a gentle, contextual message. For example: <br/><em className="block my-2 p-4 bg-muted/50 not-italic">"We're so glad this space could provide a moment of peace for you today... It's the faithful stewardship of our members that makes tools like this possible. If you feel moved to support our shared mission, you can give here."</em>
                         </li>
                     </ol>
                     <p>The invitation to give becomes a natural extension of the spiritual value the user has just received, reframing tithing as an act of gratitude.</p>
                 </CardContent>
             </Card>
 
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                 <CardHeader>
                     <CardTitle className="font-headline text-4xl text-center">A Partnership in Ministry: The Business Model</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6 text-left">
-                        <div className="p-6 rounded-lg bg-background border">
+                        <div className="p-6 bg-background border">
                             <h3 className="font-headline text-2xl flex items-center gap-2"><Briefcase className="w-6 h-6 text-primary"/>SaaS Licensing Model</h3>
                             <p className="text-lg text-foreground/80 mt-2">A simple monthly or annual licensing fee based on congregation size. This is a straightforward way to provide the app as a free gift to all members.</p>
                         </div>
-                        <div className="p-6 rounded-lg bg-background border">
+                        <div className="p-6 bg-background border">
                              <h3 className="font-headline text-2xl flex items-center gap-2"><HeartHandshake className="w-6 h-6 text-primary"/>Stewardship Support</h3>
                              <p className="text-lg text-foreground/80 mt-2">The church offers the app for a small, optional recurring contribution, positioned as a modern form of supporting the digital ministry.</p>
                         </div>
                     </div>
-                     <div className="text-center p-4 rounded-lg bg-background border">
+                     <div className="text-center p-4 bg-background border">
                          <h3 className="font-headline text-2xl flex items-center gap-2 justify-center"><HeartHandshake className="w-6 h-6 text-primary"/>Partnership Inclusions</h3>
                          <div className="flex flex-wrap justify-center gap-4 mt-4">
                             <Badge variant="secondary" className="text-md">App Customization & Branding</Badge>
@@ -88,7 +88,7 @@ export default function ShepherdsGuidePage() {
                 </CardContent>
             </Card>
 
-            <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+            <Card className="bg-card p-4 md:p-8 shadow-xl border">
                  <CardHeader>
                     <CardTitle className="font-headline text-4xl">Future Enhancements: A Deeper Partnership</CardTitle>
                     <CardDescription className="text-xl font-serif">This platform is designed to evolve. We envision a future where the partnership deepens through powerful new integrations.</CardDescription>
@@ -112,7 +112,7 @@ export default function ShepherdsGuidePage() {
                 </CardContent>
             </Card>
 
-             <Card className="bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+             <Card className="bg-card p-4 md:p-8 shadow-xl border">
                  <CardHeader>
                     <CardTitle className="font-headline text-4xl text-center">Conclusion</CardTitle>
                 </CardHeader>

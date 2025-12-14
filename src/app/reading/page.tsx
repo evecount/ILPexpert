@@ -402,7 +402,7 @@ export default function ReadingPage() {
   };
 
   const renderSponsorForm = () => (
-    <Card className="max-w-2xl mx-auto bg-card/70 celestial-gradient rounded-2xl shadow-xl border">
+    <Card className="max-w-2xl mx-auto bg-card/70 celestial-gradient shadow-xl border">
         <CardHeader>
             <CardTitle className="font-headline text-3xl">Save Your Report & Explore Your Future</CardTitle>
             <CardDescription className="text-lg">Enter your email to receive a copy of this reading and get in touch with our sponsor.</CardDescription>
@@ -457,14 +457,14 @@ export default function ReadingPage() {
                   <FormLabel
                   htmlFor="consentToCall"
                   className={cn(
-                      "flex p-4 rounded-lg border-2 cursor-pointer transition-all items-start gap-4",
+                      "flex p-4 border-2 cursor-pointer transition-all items-start gap-4",
                       field.value
                       ? "border-primary bg-primary/10"
                       : "border-border bg-card/50 hover:bg-card/80 hover:border-accent"
                   )}
                   >
                   <div className={cn(
-                      "flex items-center justify-center h-6 w-6 rounded-md border mt-1 shrink-0",
+                      "flex items-center justify-center h-6 w-6 border mt-1 shrink-0",
                       field.value ? "bg-primary border-primary" : "bg-card border-border"
                   )}>
                   {field.value && <Check className="h-4 w-4 text-primary-foreground"/>}
@@ -480,7 +480,7 @@ export default function ReadingPage() {
               )} />
               
               {subForm.watch('consentToCall') && (
-                  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 rounded-lg space-y-4">
+                  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-muted/50 space-y-4">
                       <FormField control={subForm.control} name="phoneNumber" render={({ field }) => (
                           <FormItem>
                               <FormLabel className="text-lg">Phone Number</FormLabel>
@@ -508,7 +508,7 @@ export default function ReadingPage() {
     switch (view) {
       case 'loading':
         return (
-          <div className="w-full max-w-lg mx-auto bg-card p-8 md:p-12 rounded-2xl shadow-xl border">
+          <div className="w-full max-w-lg mx-auto bg-card p-8 md:p-12 shadow-xl border">
             <Card className="bg-transparent border-0 shadow-none">
               <CardContent className="flex flex-col items-center gap-6 p-12 text-center">
                 <ForesightIcon className="w-24 h-24" />
@@ -522,7 +522,7 @@ export default function ReadingPage() {
       case 'report':
         return (
           <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.5}} className="max-w-4xl mx-auto space-y-8">
-            <div className="bg-card p-8 rounded-2xl shadow-xl border">
+            <div className="bg-card p-8 shadow-xl border">
                 <div className="text-center pb-4">
                     <Sparkles className="w-12 h-12 mx-auto text-accent mb-4"/>
                     <h1 className="font-headline text-5xl text-foreground">Your Daily Reading</h1>
@@ -541,7 +541,7 @@ export default function ReadingPage() {
                 </div>
             </div>
 
-            <div className="max-w-3xl mx-auto bg-card p-8 rounded-2xl shadow-xl border">
+            <div className="max-w-3xl mx-auto bg-card p-8 shadow-xl border">
               <Card className="bg-transparent border-0 shadow-none">
                 <CardContent className="space-y-4">
                   <div className="flex items-center gap-4 justify-center">
@@ -569,7 +569,7 @@ export default function ReadingPage() {
       case 'form':
         if (steps.length === 0 || isUserLoading || !user) {
             return (
-                 <div className="flex flex-col items-center gap-6 p-12 text-center bg-card rounded-2xl shadow-xl border">
+                 <div className="flex flex-col items-center gap-6 p-12 text-center bg-card shadow-xl border">
                     <LoaderCircle className="w-16 h-16 animate-spin text-primary" />
                     <h2 className="font-headline text-3xl">Preparing your journey...</h2>
                  </div>
@@ -599,7 +599,7 @@ export default function ReadingPage() {
 
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
             <div className="w-full max-w-md mx-auto md:max-w-none flex flex-col items-center gap-4">
-                <div className="relative aspect-square w-full rounded-lg overflow-hidden shadow-lg border-2 border-primary/20">
+                <div className="relative aspect-square w-full overflow-hidden shadow-lg border-2 border-primary/20">
                     {palmImageUri && <Image src={palmImageUri} alt="Your palm" fill className="object-cover" />}
                      <AnimatePresence>
                         {(snippet || isSnippetLoading) && (
@@ -634,7 +634,7 @@ export default function ReadingPage() {
                 </div>
             </div>
 
-            <div className="relative md:min-h-[450px] flex items-center bg-card p-4 rounded-2xl shadow-xl border">
+            <div className="relative md:min-h-[450px] flex items-center bg-card p-4 shadow-xl border">
                  <AnimatePresence>
                     {error && (
                         <motion.div

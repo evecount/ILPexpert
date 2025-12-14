@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
     <>
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 md:py-16">
-        <div className="max-w-4xl mx-auto bg-card p-4 md:p-8 rounded-2xl shadow-xl border">
+        <div className="max-w-4xl mx-auto bg-card p-4 md:p-8 shadow-xl border">
           <Card className="shadow-none border-0 bg-transparent">
             <CardHeader>
               <CardTitle className="font-headline text-4xl text-primary">Privacy Policy for Psalm Reading Club</CardTitle>
