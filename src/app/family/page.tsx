@@ -30,18 +30,26 @@ const familyPassages = [
     { group: 'Family & Friends', name: "John", verse: "John 1:5", text: "The light shines in the darkness, and the darkness has not overcome it.", meaning: "From 'Graced by God'" },
     { group: 'Family & Friends', name: "John-David", verse: "Psalm 84:11", text: "For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.", meaning: "For one who is Beloved & Graced by God" },
     { group: 'Family & Friends', name: "Jonathan", verse: "1 Samuel 18:1", text: "The soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.", meaning: "For a loyal friend" },
+    { group: 'Family & Friends', name: "Julia", verse: "Romans 15:13", text: "May the God of hope fill you with all joy and peace as you trust in Him...", meaning: "For a youthful spirit" },
     { group: 'Family & Friends', name: "Kristel", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "From 'Crystal/Pure'" },
     { group: 'Family & Friends', name: "Lawrence", verse: "2 Timothy 4:7", text: "I have fought the good fight, I have finished the race, I have kept the faith.", meaning: "From 'Laurel/Victory'" },
-    { group: 'Family & Friends', name: "Lily", verse: "Psalm 51:10", text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", meaning: "For a pure heart & steadfast spirit" },
+    { group: 'Family & Friends', name: "Lily", verse: "Matthew 6:28-29", text: "See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these.", meaning: "From 'Lily/Flower'" },
     { group: 'Family & Friends', name: "Maggie", verse: "Matthew 13:45", text: "...the kingdom of heaven is like a merchant looking for fine pearls. When he found one of great value, he went away and sold everything he had and bought it.", meaning: "From 'Pearl'" },
     { group: 'Family & Friends', name: "Neil", verse: "Jude 1:20", text: "But you, dear friends, by building yourselves up in your most holy faith and praying in the Holy Spirit...", meaning: "From 'Champion'" },
     { group: 'Family & Friends', name: "Noel", verse: "Luke 2:10", text: 'I bring you good news that will cause great joy for all the people.', meaning: "From 'Christmas/Birth'" },
     { group: 'Family & Friends', name: "Oliver", verse: "Psalm 34:14", text: "Turn from evil and do good; seek peace and pursue it.", meaning: "For a peaceful heart" },
+    { group: 'Family & Friends', name: "Pamela", verse: "Proverbs 16:24", text: "Gracious words are a honeycomb, sweet to the soul and healing to the bones.", meaning: "From 'All Honey'" },
     { group: 'Family & Friends', name: "Patricia", verse: "Romans 12:10", text: "Be devoted to one another in love. Honor one another above yourselves.", meaning: "From 'Noble'" },
     { group: 'Family & Friends', name: "Peter", verse: "Matthew 16:18", text: "And I tell you that you are Peter, and on this rock I will build my church...", meaning: "From 'Rock'" },
-    { group: 'Family & Friends', name: "Sara", verse: "Genesis 17:16", text: "I will bless her so that she will be the mother of nations; kings of peoples will come from her.", meaning: "From 'Princess'" },
+    { group: 'Family & Friends', name: "Sara", verse: "Jeremiah 33:6", text: "Nevertheless, I will bring health and healing to it; I will heal my people and will let them enjoy abundant peace and security.", meaning: "From 'Princess'" },
+    { group: 'Family & Friends', name: "Sarah", verse: "Genesis 17:16", text: "I will bless her so that she will be the mother of nations; kings of peoples will come from her.", meaning: "From 'Princess'" },
+    { group: 'Family & Friends', name: "Stacey", verse: "1 Corinthians 15:58", text: "Therefore, my dear brothers and sisters, stand firm. Let nothing move you. Always give yourselves fully to the work of the Lord...", meaning: "For one who is steadfast" },
     { group: 'Family & Friends', name: "Susan", verse: "Psalm 91:4", text: "He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart.", meaning: "For a shield in the night & a faithful refuge" },
-];
+].sort((a, b) => {
+    if (a.group < b.group) return -1;
+    if (a.group > b.group) return 1;
+    return a.name.localeCompare(b.name);
+});
 
 // Helper to group passages by their group property
 const groupedPassages = familyPassages.reduce((acc, passage) => {
