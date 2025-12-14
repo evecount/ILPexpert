@@ -206,7 +206,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                             className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg"
                         >
                             <Feather className="mr-2 h-5 w-5" />
-                            Share your reflection
+                            What's in your heart today?
                         </Button>
                     </CardFooter>
                 </Card>
@@ -360,7 +360,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                         )}
                         <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
                             <p className="text-lg text-muted-foreground text-center sm:text-left">
-                              {user ? "Your conversation is saved automatically." : <span>This conversation is not saved. <Link href='/login' className='text-primary underline'>Sign in</Link> to save your history.</span> }
+                              {user ? "Your conversation is saved automatically." : <span className="text-xl">This conversation is not saved. <Link href='/login' className='text-primary underline'>Sign in</Link> to save your history.</span> }
                             </p>
                             <div className="flex gap-4">
                                 <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
