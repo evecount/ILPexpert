@@ -6,7 +6,7 @@ export const passages = [
         title: 'Money Market / Cash Funds',
         book: 'Cash & Short-Term Debt',
         verse: 'Low-risk, highly liquid assets like cash and short-term debt.',
-        fullText: 'These are the lowest-risk funds, primarily investing in highly liquid assets like cash, bank deposits, and short-term government debt. Their main goal is capital preservation and liquidity, offering modest returns.',
+        fullText: 'What is a Money Market fund, and how does it work? Are the returns guaranteed? How quickly can I access my money? How does this compare to a regular savings account?',
         name: '',
         meaning: ''
     },
@@ -17,7 +17,7 @@ export const passages = [
         title: 'Government Bond Funds',
         book: 'Fixed Income',
         verse: 'Invests in debt issued by governments.',
-        fullText: 'These funds invest in bonds issued by sovereign governments (e.g., Singapore Savings Bonds, US Treasuries). They are considered very safe, offering stable but generally low returns.',
+        fullText: 'What kind of governments issue these bonds? How do they compare to Singapore Savings Bonds (SSBs)? What happens to my investment if interest rates go up or down? Are these funds protected by SDIC?',
         name: '',
         meaning: ''
     },
@@ -26,7 +26,7 @@ export const passages = [
         title: 'Corporate Bond Funds',
         book: 'Fixed Income',
         verse: 'Invests in debt issued by companies.',
-        fullText: 'These funds lend money to corporations in exchange for regular interest payments. They offer higher potential returns than government bonds but come with slightly higher risk, depending on the credit quality of the companies.',
+        fullText: 'How is this different from owning shares in a company? What happens if a company I\'ve lent money to goes bankrupt? How can I know if the companies in the fund are financially stable? What are the fees involved compared to government bonds?',
         name: '',
         meaning: ''
     },
@@ -35,7 +35,7 @@ export const passages = [
         title: 'Emerging Market Bond Funds',
         book: 'Fixed Income',
         verse: 'Higher-yield bonds from developing economies.',
-        fullText: 'These funds invest in bonds from governments and corporations in developing countries. They offer the potential for higher yields but also carry higher risk due to economic and political volatility.',
+        fullText: 'Why do these bonds offer higher returns? What are the specific risks tied to developing countries (e.g., political, currency)? How much of my portfolio should I consider for this type of high-risk, high-return investment?',
         name: '',
         meaning: ''
     },
@@ -46,7 +46,7 @@ export const passages = [
         title: 'Singapore Equity Funds',
         book: 'Equity',
         verse: 'Invests in stocks of Singapore-listed companies.',
-        fullText: 'These funds focus on stocks listed on the Singapore Exchange (SGX), giving you a direct stake in the growth of the local economy. They are suitable for investors familiar with the Singapore market.',
+        fullText: 'How does this fund compare to just buying stocks on the SGX myself? What are the tax implications for dividends from Singapore companies? Can I use my CPF or SRS funds to invest in this?',
         name: '',
         meaning: ''
     },
@@ -55,7 +55,7 @@ export const passages = [
         title: 'US Equity Funds',
         book: 'Equity',
         verse: 'Invests in stocks of United States companies.',
-        fullText: 'Gain exposure to the world\'s largest economy by investing in funds that hold stocks of American companies, from blue-chip giants to innovative tech firms.',
+        fullText: 'How am I exposed to currency risk with the US dollar? What are the tax rules for gains and dividends from US stocks for a Singaporean investor? How do major US economic events affect this fund?',
         name: '',
         meaning: ''
     },
@@ -64,7 +64,7 @@ export const passages = [
         title: 'China Equity Funds',
         book: 'Equity',
         verse: 'Invests in stocks of Chinese companies.',
-        fullText: 'Tap into the growth potential of China by investing in funds focused on Chinese companies. These funds offer high growth prospects but also come with specific regional risks.',
+        fullText: 'What are the risks related to Chinese government regulations? How do I choose between funds focused on A-shares, H-shares, or US-listed Chinese companies? Is my investment protected from geopolitical tensions?',
         name: '',
         meaning: ''
     },
@@ -73,7 +73,7 @@ export const passages = [
         title: 'Global Technology Funds',
         book: 'Equity',
         verse: 'Focuses on technology companies around the world.',
-        fullText: 'Invest in the future of innovation with funds that hold stocks of leading technology companies globally. These funds are typically high-growth but can be volatile.',
+        fullText: 'Isn\'t this type of fund very volatile? How diversified is it, or is it just concentrated in a few big tech names? How does this fund stay current with fast-changing technology trends?',
         name: '',
         meaning: ''
     },
@@ -82,7 +82,7 @@ export const passages = [
         title: 'Global Healthcare Funds',
         book: 'Equity',
         verse: 'Focuses on healthcare and pharmaceutical companies.',
-        fullText: 'These funds invest in companies in the healthcare sector, including pharmaceuticals, biotechnology, and medical devices. They benefit from long-term demographic trends like an aging global population.',
+        fullText: 'What are the long-term trends that support this sector? How are these funds affected by patent expirations and new drug approvals? Is this a defensive investment during economic downturns?',
         name: '',
         meaning: ''
     },
@@ -93,7 +93,7 @@ export const passages = [
         title: 'Multi-Asset / Balanced Funds',
         book: 'Multi-Asset',
         verse: 'A diversified mix of stocks and bonds.',
-        fullText: 'These funds offer a "one-stop shop" solution by investing in a diversified portfolio of multiple asset classes, typically equities and bonds. They aim to provide balanced, risk-adjusted returns, suitable for investors who prefer a hands-off approach.',
+        fullText: 'How is the asset allocation (stocks vs. bonds) determined? Do I have to monitor and rebalance the fund myself? What are the total fees compared to buying two separate equity and bond funds? Is this a good option if I\'m a beginner?',
         name: '',
         meaning: ''
     }
