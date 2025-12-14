@@ -8,7 +8,8 @@ export const passages = [
         verse: 'What is a Money Market fund, and how does it work?',
         fullText: 'What is a Money Market fund, and how does it work? How are my premiums split between insurance and investment?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-money-market-q2',
@@ -17,7 +18,8 @@ export const passages = [
         verse: 'Are the returns guaranteed?',
         fullText: 'Are the returns guaranteed in a Money Market fund? What are the risks involved, even if they are low?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'fund-money-market-q3',
@@ -26,7 +28,8 @@ export const passages = [
         verse: 'How quickly can I access my money?',
         fullText: 'How quickly can I access my money in a Money Market fund? Are there any penalties for withdrawal?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'fund-money-market-q4',
@@ -35,7 +38,8 @@ export const passages = [
         verse: 'How does this compare to a regular savings account?',
         fullText: 'How does a Money Market fund compare to a regular savings account in terms of returns, risk, and liquidity?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
 
     // --- Fixed Income/Bond Funds ---
@@ -46,7 +50,8 @@ export const passages = [
         verse: 'What kind of governments issue these bonds?',
         fullText: 'What kind of governments issue these bonds, and what does that mean for the safety of my investment?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'fund-bond-gov-q2',
@@ -55,7 +60,8 @@ export const passages = [
         verse: 'How do these compare to Singapore Savings Bonds (SSBs)?',
         fullText: 'How do Government Bond Funds compare to Singapore Savings Bonds (SSBs) in terms of returns, risk, and how they are purchased?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: ['Singapore-specific']
     },
      {
         id: 'fund-bond-gov-q3',
@@ -64,7 +70,8 @@ export const passages = [
         verse: 'What happens to my investment if interest rates go up or down?',
         fullText: 'What happens to the value of my investment in a Government Bond Fund if interest rates in the market go up or down?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'fund-bond-gov-q4',
@@ -73,7 +80,8 @@ export const passages = [
         verse: 'Are these funds protected by SDIC?',
         fullText: 'Are Government Bond Funds protected under the Singapore Deposit Insurance Corporation (SDIC) scheme like a bank deposit?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: ['Singapore-specific']
     },
     {
         id: 'fund-bond-corp-q1',
@@ -82,7 +90,8 @@ export const passages = [
         verse: 'How is this different from owning shares in a company?',
         fullText: 'How is investing in a Corporate Bond Fund different from owning shares in the same company?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-bond-corp-q2',
@@ -91,7 +100,8 @@ export const passages = [
         verse: 'What happens if a company I\'ve lent money to goes bankrupt?',
         fullText: 'What happens if a company in the Corporate Bond Fund goes bankrupt? How much of my investment could I lose?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'fund-bond-corp-q3',
@@ -100,7 +110,8 @@ export const passages = [
         verse: 'How can I know if the companies in the fund are financially stable?',
         fullText: 'How can I assess the financial stability (credit risk) of the companies included in a Corporate Bond Fund?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-bond-emerging-q1',
@@ -109,7 +120,8 @@ export const passages = [
         verse: 'Why do these bonds offer higher returns?',
         fullText: 'Why do Emerging Market Bond Funds typically offer higher returns, and what are the trade-offs?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'fund-bond-emerging-q2',
@@ -118,7 +130,8 @@ export const passages = [
         verse: 'What are the specific risks tied to developing countries?',
         fullText: 'What are the specific risks tied to developing countries, such as political instability or currency fluctuations?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'fund-bond-emerging-q3',
@@ -127,7 +140,8 @@ export const passages = [
         verse: 'How much of my portfolio should I consider for this?',
         fullText: 'Given the higher risk, how much of my total investment portfolio should I consider allocating to Emerging Market Bond Funds?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
 
     // --- Equity Funds ---
@@ -138,7 +152,8 @@ export const passages = [
         verse: 'How does this compare to just buying stocks on the SGX myself?',
         fullText: 'How does investing in a Singapore Equity Fund compare to just buying individual stocks on the SGX myself?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: ['Singapore-specific']
     },
     {
         id: 'fund-equity-sg-q2',
@@ -147,7 +162,8 @@ export const passages = [
         verse: 'What are the tax implications for dividends?',
         fullText: 'What are the tax implications for dividends I receive from a Singapore Equity Fund?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: ['Singapore-specific']
     },
     {
         id: 'fund-equity-sg-q3',
@@ -156,7 +172,8 @@ export const passages = [
         verse: 'Can I use my CPF or SRS funds to invest in this?',
         fullText: 'Can I use my CPF or SRS funds to invest in Singapore Equity Funds, and what are the rules?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: ['Singapore-specific']
     },
     {
         id: 'fund-equity-us-q1',
@@ -165,7 +182,8 @@ export const passages = [
         verse: 'How am I exposed to currency risk with the US dollar?',
         fullText: 'When I invest in a US Equity Fund, how am I exposed to currency risk between the US dollar and the Singapore dollar?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-equity-us-q2',
@@ -174,7 +192,8 @@ export const passages = [
         verse: 'What are the tax rules for gains and dividends from US stocks?',
         fullText: 'As a Singaporean investor, what are the specific tax rules I need to know for capital gains and dividends from US stocks?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: ['Singapore-specific']
     },
     {
         id: 'fund-equity-china-q1',
@@ -183,7 +202,8 @@ export const passages = [
         verse: 'What are the risks related to Chinese government regulations?',
         fullText: 'What are the specific investment risks related to the Chinese government\'s regulatory changes and interventions?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-equity-china-q2',
@@ -192,7 +212,8 @@ export const passages = [
         verse: 'How do I choose between funds focused on A-shares, H-shares, or US-listed ADRs?',
         fullText: 'What is the difference between funds focused on A-shares, H-shares, or US-listed Chinese companies (ADRs), and how do I choose?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-equity-tech-q1',
@@ -201,7 +222,8 @@ export const passages = [
         verse: 'Isn\'t this type of fund very volatile?',
         fullText: 'Technology stocks are known for being volatile. How should I approach the risk when investing in a Global Technology Fund?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-equity-tech-q2',
@@ -210,7 +232,8 @@ export const passages = [
         verse: 'Is it diversified, or concentrated in a few big tech names?',
         fullText: 'How diversified is a typical Global Technology Fund, or is my investment just concentrated in a few big tech names like Apple and Google?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-equity-healthcare-q1',
@@ -219,7 +242,8 @@ export const passages = [
         verse: 'What are the long-term trends that support this sector?',
         fullText: 'What are the long-term demographic and economic trends that support investing in the global healthcare sector?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-equity-healthcare-q2',
@@ -228,7 +252,8 @@ export const passages = [
         verse: 'How are these funds affected by patent expirations and drug approvals?',
         fullText: 'How is the performance of Global Healthcare Funds affected by industry-specific events like patent expirations and new drug approvals?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
 
 
@@ -240,7 +265,8 @@ export const passages = [
         verse: 'How is the asset allocation (stocks vs. bonds) determined?',
         fullText: 'In a Multi-Asset or Balanced Fund, how is the allocation between stocks and bonds determined, and can it change over time?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'fund-multi-asset-q2',
@@ -249,7 +275,8 @@ export const passages = [
         verse: 'Do I have to monitor and rebalance the fund myself?',
         fullText: 'With a Multi-Asset fund, do I have to monitor and rebalance the mix of investments myself, or is it done for me?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'fund-multi-asset-q3',
@@ -258,7 +285,8 @@ export const passages = [
         verse: 'Is this a good option if I\'m a beginner?',
         fullText: 'Are Multi-Asset or Balanced Funds a good option for a beginner investor who wants a diversified portfolio without much hassle?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
 
     // --- ILP Specific ---
@@ -269,7 +297,8 @@ export const passages = [
         verse: 'What is an ILP, and how does it actually work?',
         fullText: 'Can you explain simply what an Investment-Linked Policy (ILP) is, and how my premium is split between insurance and investment?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'ilp-q2',
@@ -278,7 +307,8 @@ export const passages = [
         verse: 'Are ILPs suitable for me?',
         fullText: 'How can I determine if an ILP is suitable for my personal financial goals, my age, and my risk tolerance?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
      {
         id: 'ilp-q3',
@@ -287,7 +317,8 @@ export const passages = [
         verse: 'Is it better to buy a term plan and invest the rest separately?',
         fullText: 'What are the pros and cons of an ILP versus the "buy term and invest the difference" (BTID) strategy?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'ilp-q4',
@@ -296,7 +327,8 @@ export const passages = [
         verse: 'Can I pause my premium payments?',
         fullText: 'What is a "premium holiday" in an ILP, and what are the consequences if I need to pause my premium payments?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'ilp-q5',
@@ -305,7 +337,8 @@ export const passages = [
         verse: 'Can I make withdrawals, and what are the charges?',
         fullText: 'How can I access the cash value in my ILP? Are there penalties or charges for making partial withdrawals?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
     },
     {
         id: 'ilp-q6',
@@ -314,6 +347,47 @@ export const passages = [
         verse: 'What happens if I want to cancel or surrender my policy early?',
         fullText: 'What are the financial penalties if I decide to cancel or surrender my ILP in the first few years? Will I lose my premiums?',
         name: '',
-        meaning: ''
+        meaning: '',
+        tags: []
+    },
+    {
+        id: 'ilp-sg-q1',
+        title: 'CPF/SRS Use',
+        book: 'ILP Specifics',
+        verse: 'Can I use my CPF or SRS to pay for an ILP?',
+        fullText: 'Can I use my CPF or SRS funds to pay for an ILP, and what are the specific rules for doing so?',
+        name: '',
+        meaning: '',
+        tags: ['Singapore-specific']
+    },
+    {
+        id: 'ilp-sg-q2',
+        title: 'SDIC Protection',
+        book: 'ILP Specifics',
+        verse: 'Are ILPs protected by SDIC?',
+        fullText: 'Are ILPs protected under the Singapore Deposit Insurance Corporation (SDIC) scheme? What parts of it are or are not covered?',
+        name: '',
+        meaning: '',
+        tags: ['Singapore-specific']
+    },
+     {
+        id: 'ilp-sg-q3',
+        title: 'MAS Regulations',
+        book: 'ILP Specifics',
+        verse: 'What are the MAS regulations for ILPs?',
+        fullText: 'What are the MAS (Monetary Authority of Singapore) regulations for selling ILPs, especially regarding vulnerable customers?',
+        name: '',
+        meaning: '',
+        tags: ['Singapore-specific']
+    },
+    {
+        id: 'ilp-sg-q4',
+        title: 'Tax Implications',
+        book: 'ILP Specifics',
+        verse: 'What are the tax implications for ILPs in Singapore?',
+        fullText: 'Are my ILP premiums tax-deductible in Singapore? Are the payouts I receive from my ILP taxable?',
+        name: '',
+        meaning: '',
+        tags: ['Singapore-specific']
     }
 ];
