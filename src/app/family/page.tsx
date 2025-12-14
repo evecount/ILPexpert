@@ -71,8 +71,13 @@ export default function FamilyPage() {
           <Card className="shadow-none border-0 bg-transparent">
             <CardHeader className="text-center">
               <CardTitle className="font-headline text-5xl text-primary">A Dedication of Names</CardTitle>
-              <CardDescription className="text-xl font-serif">
-                Special passages chosen for the people who inspired this project. May you find your name, and with it, a little piece of joy.
+              <CardDescription className="text-xl font-serif space-y-4">
+                <p>
+                  This is a place of quiet reflection, created as a personal gift. Each name below holds a special verse, chosen as a heartfelt prayer for that person.
+                </p>
+                <p>
+                  The main page of this little site offers a space to choose a passage of scripture and share your thoughts. In return, you will receive a gentle, thoughtful response to help guide your reflection. May you find peace and comfort here.
+                </p>
               </CardDescription>
               <div className="pt-6">
                 <h3 className="font-headline text-3xl text-accent">A Mother's Wisdom</h3>
