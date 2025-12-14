@@ -4,7 +4,7 @@
 import { useState }from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { PiggyBank, LogOut } from 'lucide-react';
+import { Search, LogOut } from 'lucide-react';
 import { useUser, useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
@@ -76,7 +76,7 @@ export default function Header() {
             Fund
           </div>
           <Link href="/">
-            <PiggyBank className="h-10 w-10 text-primary" />
+            <Search className="h-10 w-10 text-primary" />
           </Link>
           <div onClick={handleSecretClick} className="cursor-pointer font-headline text-2xl font-bold tracking-wide">
             Club
