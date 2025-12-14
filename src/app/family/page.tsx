@@ -1,3 +1,4 @@
+
 "use client";
 
 import Header from '@/components/layout/Header';
@@ -36,12 +37,12 @@ export default function FamilyPage() {
             <CardHeader className="text-center">
               <CardTitle className="font-headline text-5xl text-primary">A Dedication of Names</CardTitle>
               <CardDescription className="text-xl font-serif space-y-4">
-                <p>
+                <div>
                   This is a place of quiet reflection, created as a personal gift. Each name below holds a special verse, chosen as a heartfelt prayer for that person.
-                </p>
-                <p>
+                </div>
+                <div>
                   The main page of this little site offers a space to choose a passage of scripture and share your thoughts. In return, you will receive a gentle, thoughtful response to help guide your reflection. May you find peace and comfort here.
-                </p>
+                </div>
               </CardDescription>
               <div className="pt-6">
                 <h3 className="font-headline text-3xl text-accent">A Mother's Wisdom</h3>
