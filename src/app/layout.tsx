@@ -95,7 +95,7 @@ export default function RootLayout({
         greatVibes.variable,
         literata.variable
       )}>
-          <div className="fixed inset-0 z-[-1] w-screen h-screen opacity-30">
+          <div className="fixed inset-0 z-[-1] w-screen h-screen">
             <Image
               src="/images/markets.jpg"
               alt="Stock market data on a screen."
@@ -105,6 +105,7 @@ export default function RootLayout({
               data-ai-hint="stock market"
               priority
             />
+            <div className="absolute inset-0 bg-black/70" />
           </div>
         <FirebaseClientProvider>
           <div className="flex flex-col min-h-[100svh]">
