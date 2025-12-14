@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { LoaderCircle, Gift, ArrowLeft } from 'lucide-react';
+import { LoaderCircle, BookHeart, ArrowLeft } from 'lucide-react';
 import { generateVerseForName } from '@/ai/flows/generate-verse-for-name';
 import { useToast } from '@/hooks/use-toast';
 
@@ -77,7 +77,7 @@ export default function GiftPage() {
             >
               <Card className="bg-card/70 p-4 md:p-8 rounded-2xl shadow-xl border">
                 <CardHeader className="text-center items-center">
-                  <Gift className="w-12 h-12 text-primary" />
+                  <BookHeart className="w-12 h-12 text-primary" />
                   <CardTitle className="font-headline text-4xl">Gift a Verse</CardTitle>
                   <CardDescription className="text-xl font-serif">
                     Enter a name to receive a personalized scripture, perfect for sharing with someone you care about.
