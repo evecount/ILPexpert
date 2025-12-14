@@ -1,23 +1,122 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model for a palm reading application.
+ * All user-generated data, such as palm images and their corresponding reading reports, is private and
+ * accessible only to the anonymous user who created it. The security model relies on Firebase
+ * Anonymous Authentication, where each user's unique ID is used to scope access.
+ *
+ * Data Structure: The data is organized hierarchically to reflect ownership. All data for a specific
+ * anonymous user is nested under their unique document in the `/anonymous_users/{anonymousUserId}`
+ * path. This structure ensures that queries for a user's data (e.g., their palm images) are
+ * inherently secure and efficient, as they only need to look within that user's specific data tree.
+ * - /anonymous_users/{anonymousUserId} - The root document for a user.
+ * - /anonymous_users/{anonymousUserId}/palm_images/{palmImageId} - A subcollection of uploaded images.
+ * - /anonymous_users/{anonymousUserId}/palm_images/{palmImageId}/reading_reports/{reportId} - A subcollection for reports associated with an image.
+ *
+ * Key Security Decisions:
+ * - Strict Ownership: All operations (read, write, delete) are restricted to the owner of the data,
+ *   identified by the `anonymousUserId` in the document path matching the requestor's auth UID.
+ * - No Public Access: There are no publicly readable collections. All data is considered private.
+ * - No User Listing: It is forbidden to list documents in the top-level `anonymous_users` collection
+ *   to protect user privacy and prevent enumeration attacks.
+ * - Relational Integrity: On creation, documents must contain an ID field that links them to their
+ *   parent document or owner (e.g., a PalmImage must contain the `anonymousUserId`). These relational
+ *   fields are enforced as immutable to prevent data from being re-parented after creation.
+ *
+ * Denormalization for Authorization: The rules heavily rely on path-based security. The `anonymousUserId`
+ * in the path is the sole source of truth for authorizing access to subcollections like `palm_images` and
+ * `reading_reports`. This avoids costly and complex `get()` calls to parent documents, resulting in
+ * faster and more reliable security enforcement.
+ *
+ * Structural Segregation: User data is completely segregated by nesting it under user-specific document
+ * paths. This is the most secure and performant way to manage private user data, ensuring that one
+ * user can never accidentally access another user's information through a list operation.
+ */
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Users can only read and write to their own user document.
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    // ----------------------------------------------------------------------
+    // Helper Functions
+    // ----------------------------------------------------------------------
 
-      // Users can only manage their own reflection documents.
-      match /reflections/{reflectionId} {
-        allow read, write: if request.auth != null && request.auth.uid == userId;
-      }
+    /**
+     * Verifies that a user is signed in (including anonymous users).
+     */
+    function isSignedIn() {
+      return request.auth != null;
     }
 
-    // The leads collection is write-only for clients.
-    // Anyone can create a lead, but no one can read, update, or delete them.
-    match /leads/{leadId} {
-      allow read, update, delete: if false;
-      allow create: if true;
+    /**
+     * Verifies that the currently signed-in user's UID matches the provided userId.
+     * This is the primary function for enforcing document ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Verifies ownership for an existing document. Used for update and delete operations
+     * to prevent acting on documents that do not exist.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    // ----------------------------------------------------------------------
+    // Collection Rules
+    // ----------------------------------------------------------------------
+
+    /**
+     * @description Governs access to an anonymous user's root document. This document can
+     *              be created by the user themselves, and then read, updated, or deleted
+     *              only by that same user. Listing all users is forbidden.
+     * @path        /anonymous_users/{anonymousUserId}
+     * @allow       (create) An anonymous user with UID 'anon-123' creating their own user document at /anonymous_users/anon-123.
+     * @deny        (list) Any user attempting to list all documents in the 'anonymous_users' collection.
+     * @deny        (get) User 'anon-456' attempting to read the document at /anonymous_users/anon-123.
+     * @principle   Enforces self-creation and strict ownership for a user's root document.
+     */
+    match /anonymous_users/{anonymousUserId} {
+      allow get: if isOwner(anonymousUserId);
+      allow list: if false;
+      allow create: if isOwner(anonymousUserId) && request.resource.data.id == anonymousUserId;
+      allow update: if isExistingOwner(anonymousUserId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(anonymousUserId);
+
+      /**
+       * @description Governs access to the palm images uploaded by an anonymous user.
+       *              Only the user who owns the parent user document can create, view,
+       *              list, update, or delete their own images.
+       * @path        /anonymous_users/{anonymousUserId}/palm_images/{palmImageId}
+       * @allow       (create) User 'anon-123' creating a new palm image document in their own subcollection.
+       * @allow       (list) User 'anon-123' listing all documents in /anonymous_users/anon-123/palm_images.
+       * @deny        (get) User 'anon-456' trying to read a palm image owned by 'anon-123'.
+       * @principle   Restricts access to a user's own data tree using path-based ownership.
+       */
+      match /palm_images/{palmImageId} {
+        allow get: if isOwner(anonymousUserId);
+        allow list: if isOwner(anonymousUserId);
+        allow create: if isOwner(anonymousUserId) && request.resource.data.anonymousUserId == anonymousUserId;
+        allow update: if isExistingOwner(anonymousUserId) && request.resource.data.anonymousUserId == resource.data.anonymousUserId;
+        allow delete: if isExistingOwner(anonymousUserId);
+
+        /**
+         * @description Governs access to the reading report generated for a specific palm image.
+         *              Access is inherited from the parent user path. The rules ensure that
+         *              reports can only be managed by the owner of the image.
+         * @path        /anonymous_users/{anonymousUserId}/palm_images/{palmImageId}/reading_reports/{reportId}
+         * @allow       (create) User 'anon-123' creating a report for one of their own palm images.
+         * @deny        (update) User 'anon-456' trying to modify a report belonging to 'anon-123'.
+         * @principle   Validates relational integrity by ensuring the report is linked to the correct parent image upon creation.
+         */
+        match /reading_reports/{reportId} {
+          allow get: if isOwner(anonymousUserId);
+          allow list: if isOwner(anonymousUserId);
+          allow create: if isOwner(anonymousUserId) && request.resource.data.palmImageId == palmImageId;
+          allow update: if isExistingOwner(anonymousUserId) && request.resource.data.palmImageId == resource.data.palmImageId;
+          allow delete: if isExistingOwner(anonymousUserId);
+        }
+      }
     }
   }
 }

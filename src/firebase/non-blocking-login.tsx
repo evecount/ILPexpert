@@ -1,58 +1,29 @@
-"use client";
+'use client';
 import {
-  Auth, 
+  Auth, // Import Auth type for type hinting
   signInAnonymously,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  type UserCredential,
+  // Assume getAuth and app are initialized elsewhere
 } from 'firebase/auth';
 
 /** Initiate anonymous sign-in (non-blocking). */
 export function initiateAnonymousSignIn(authInstance: Auth): void {
-  signInAnonymously(authInstance).catch((error) => {
-    // Provide a more descriptive error message if anonymous sign-in is disabled.
-    if (error.code === 'auth/operation-not-allowed') {
-      console.error(
-        'Firebase sign-in error: Anonymous sign-in is not enabled for this project. Please enable it in the Firebase console -> Authentication -> Sign-in method.'
-      );
-    } else {
-      console.error('Firebase anonymous sign-in error:', error);
-    }
-  });
+  // CRITICAL: Call signInAnonymously directly. Do NOT use 'await signInAnonymously(...)'.
+  signInAnonymously(authInstance);
+  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }
 
-/**
- * Creates a new user with email and password.
- * @param authInstance The Firebase Auth instance.
- * @param email The user's email.
- * @param password The user's password.
- * @returns A promise that resolves with the UserCredential.
- */
-export async function initiateEmailSignUp(authInstance: Auth, email: string, password: string): Promise<UserCredential> {
-    try {
-        const userCredential = await createUserWithEmailAndPassword(authInstance, email, password);
-        return userCredential;
-    } catch (error) {
-        console.error("Error during Email/Password sign-up:", error);
-        throw error;
-    }
+/** Initiate email/password sign-up (non-blocking). */
+export function initiateEmailSignUp(authInstance: Auth, email: string, password: string): void {
+  // CRITICAL: Call createUserWithEmailAndPassword directly. Do NOT use 'await createUserWithEmailAndPassword(...)'.
+  createUserWithEmailAndPassword(authInstance, email, password);
+  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }
 
-/**
- * Signs in a user with email and password.
- * @param authInstance The Firebase Auth instance.
- * @param email The user's email.
- * @param password The user's password.
- * @returns A promise that resolves with the UserCredential.
- */
-export async function initiateEmailSignIn(authInstance: Auth, email: string, password: string): Promise<UserCredential> {
-    try {
-        const userCredential = await signInWithEmailAndPassword(authInstance, email, password);
-        return userCredential;
-    } catch (error) {
-        console.error("Error during Email/Password sign-in:", error);
-        throw error;
-    }
+/** Initiate email/password sign-in (non-blocking). */
+export function initiateEmailSignIn(authInstance: Auth, email: string, password: string): void {
+  // CRITICAL: Call signInWithEmailAndPassword directly. Do NOT use 'await signInWithEmailAndPassword(...)'.
+  signInWithEmailAndPassword(authInstance, email, password);
+  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }
-
-    

@@ -1,96 +1,51 @@
-
 {
   "entities": {
-    "User": {
+    "AnonymousUser": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
+      "title": "AnonymousUser",
       "type": "object",
-      "description": "Represents a user of the Palm Reading Club application.",
+      "description": "Represents an anonymous user accessing the application.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the User entity."
+          "description": "Unique identifier for the anonymous user.",
+          "format": "uuid"
         },
-        "email": {
+        "creationTimestamp": {
           "type": "string",
-          "description": "Email address of the user.",
-          "format": "email"
+          "description": "Timestamp indicating when the anonymous user was created.",
+          "format": "date-time"
         },
-        "username": {
+        "lastActivityTimestamp": {
           "type": "string",
-          "description": "Username of the user."
-        },
-        "registrationDate": {
-          "type": "string",
-          "description": "Date and time the user registered.",
+          "description": "Timestamp indicating the last time the anonymous user interacted with the application.",
           "format": "date-time"
         }
       },
       "required": [
         "id",
-        "email",
-        "username",
-        "registrationDate"
+        "creationTimestamp",
+        "lastActivityTimestamp"
       ]
-    },
-    "UserProfile": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "UserProfile",
-      "type": "object",
-      "description": "Stores a user's rich profile information, including display name and answers to holistic, in-depth questions from their private dashboard.",
-      "properties": {
-        "userId": {
-          "type": "string",
-          "description": "The unique ID of the user this profile belongs to."
-        },
-        "displayName": {
-          "type": "string",
-          "description": "The user's chosen name or handle."
-        },
-        "astrologicalSign": {
-          "type": "string",
-          "description": "The user's astrological sign."
-        },
-        "birthYearSign": {
-          "type": "string",
-          "description": "The user's birth year and Chinese Zodiac sign."
-        },
-        "gender": {
-          "type": "string",
-          "description": "The user's gender."
-        },
-        "lifePhilosophy": {
-          "type": "string",
-          "description": "A brief description of the user's outlook on life."
-        },
-        "stressRelievers": {
-          "type": "string",
-          "description": "How the user manages stress (e.g., 'exercise', 'meditation', 'creative hobbies')."
-        },
-        "motivationSource": {
-          "type": "string",
-          "description": "What drives and motivates the user."
-        }
-      },
-      "required": ["userId", "displayName"]
     },
     "PalmImage": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "PalmImage",
       "type": "object",
-      "description": "Represents an uploaded palm image.",
+      "description": "Represents an uploaded palm image for analysis.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the PalmImage entity."
+          "description": "Unique identifier for the palm image.",
+          "format": "uuid"
         },
-        "userId": {
+        "anonymousUserId": {
           "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N PalmImage)"
+          "description": "Reference to AnonymousUser. (Relationship: AnonymousUser 1:N PalmImage)"
         },
-        "uploadDate": {
+        "uploadTimestamp": {
           "type": "string",
-          "description": "Date and time the image was uploaded.",
+          "description": "Timestamp indicating when the palm image was uploaded.",
           "format": "date-time"
         },
         "imageUrl": {
@@ -101,311 +56,114 @@
       },
       "required": [
         "id",
-        "userId",
-        "uploadDate",
+        "anonymousUserId",
+        "uploadTimestamp",
         "imageUrl"
       ]
     },
-    "PalmReading": {
+    "ReadingReport": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "PalmReading",
+      "title": "ReadingReport",
       "type": "object",
-      "description": "Represents a palm reading report.",
+      "description": "Represents a generated reading report for a palm image.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the PalmReading entity."
+          "description": "Unique identifier for the reading report.",
+          "format": "uuid"
         },
         "palmImageId": {
           "type": "string",
-          "description": "Reference to PalmImage. (Relationship: PalmImage 1:1 PalmReading)"
+          "description": "Reference to PalmImage. (Relationship: PalmImage 1:1 ReadingReport)"
         },
-        "report": {
+        "generationTimestamp": {
           "type": "string",
-          "description": "The full text of the palm reading report."
-        },
-        "readingDate": {
-          "type": "string",
-          "description": "Date and time the reading was generated.",
+          "description": "Timestamp indicating when the reading report was generated.",
           "format": "date-time"
+        },
+        "reportContent": {
+          "type": "string",
+          "description": "Content of the generated reading report."
         },
         "isFreePreview": {
           "type": "boolean",
-          "description": "Indicates whether this reading is a free preview or a full report."
+          "description": "Indicates whether the report is a free preview or a full report."
         }
       },
       "required": [
         "id",
         "palmImageId",
-        "report",
-        "readingDate",
+        "generationTimestamp",
+        "reportContent",
         "isFreePreview"
       ]
-    },
-    "Payment": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Payment",
-      "type": "object",
-      "description": "Represents a payment made by a user for a palm reading.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Payment entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Payment)"
-        },
-        "palmReadingId": {
-          "type": "string",
-          "description": "Reference to PalmReading. (Relationship: Payment 1:1 PalmReading)"
-        },
-        "paymentDate": {
-          "type": "string",
-          "description": "Date and time the payment was made.",
-          "format": "date-time"
-        },
-        "amount": {
-          "type": "number",
-          "description": "The amount paid for the reading."
-        },
-        "paymentMethod": {
-          "type": "string",
-          "description": "The method of payment used (e.g., credit card, PayPal)."
-        },
-        "transactionId": {
-          "type": "string",
-          "description": "The transaction ID from the payment gateway."
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "palmReadingId",
-        "paymentDate",
-        "amount",
-        "paymentMethod",
-        "transactionId"
-      ]
-    },
-    "ReadingSubmission": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ReadingSubmission",
-      "type": "object",
-      "description": "Represents a completed user submission for a palm reading, including all their answers and the final generated report. This is the complete record of a single reading event, saved to an authenticated user's profile.",
-      "properties": {
-        "userId": {
-          "type": "string",
-          "description": "The ID of the user who made the submission. This is the foreign key linking to the users collection."
-        },
-        "hand": {
-          "type": "string",
-          "description": "Which hand was submitted, 'Left' for potential or 'Right' for action."
-        },
-        "astrologicalSign": {
-          "type": "string",
-          "description": "The user's Western Zodiac sign."
-        },
-        "birthYearSign": {
-          "type": "string",
-          "description": "The user's birth year and Chinese Zodiac sign."
-        },
-        "gender": {
-          "type": "string",
-          "description": "The user's self-identified gender."
-        },
-        "dependents": {
-          "type": "string",
-          "description": "Context about the user's dependents (e.g., 'My children'). From the 'Right Hand' path."
-        },
-        "lifeStage": {
-          "type": "string",
-          "description": "The user's current life chapter (e.g., 'Building my career'). From the 'Left Hand' path."
-        },
-        "financialPath": {
-          "type": "string",
-          "description": "The user's current financial priority (e.g., 'Fortifying My Foundations'). From the 'Right Hand' path."
-        },
-        "financialStyle": {
-          "type": "string",
-          "description": "The user's financial risk archetype (e.g., 'The Daring Pioneer'). From the 'Right Hand' path."
-        },
-        "religion": {
-          "type": "string",
-          "description": "The user's spiritual beliefs. From the 'Left Hand' path."
-        },
-        "readingFocus": {
-          "type": "string",
-          "description": "The specific life area the user chose for their reading (e.g., 'My Career & Ambition')."
-        },
-        "submittedAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The server timestamp when the submission was saved."
-        },
-        "report": {
-          "type": "string",
-          "description": "The full, AI-generated report text for this reading."
-        }
-      },
-      "required": [
-        "userId",
-        "hand",
-        "astrologicalSign",
-        "birthYearSign",
-        "gender",
-        "readingFocus",
-        "submittedAt",
-        "report"
-      ]
-    },
-    "ReflectionSubmission": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ReflectionSubmission",
-      "type": "object",
-      "description": "Represents the submission of a user's reflection on a scripture passage, including the full conversation. This is saved to an authenticated user's profile to create a history of their spiritual journey.",
-      "properties": {
-        "userId": {
-          "type": "string",
-          "description": "The ID of the user who made the submission. This is the foreign key linking to the users collection."
-        },
-        "passageTitle": {
-          "type": "string",
-          "description": "The title of the scripture passage, e.g., 'Psalm 23'."
-        },
-        "passageText": {
-          "type": "string",
-          "description": "The full text of the scripture that was reflected upon."
-        },
-        "conversationHistory": {
-          "type": "array",
-          "description": "The entire conversation history between the user and the AI.",
-          "items": {
-            "type": "object",
-            "properties": {
-              "role": {
-                "type": "string",
-                "enum": ["user", "model"]
-              },
-              "content": {
-                "type": "string"
-              }
-            },
-            "required": ["role", "content"]
-          }
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The server timestamp when the reflection was saved."
-        }
-      },
-      "required": [
-        "userId",
-        "passageTitle",
-        "passageText",
-        "conversationHistory",
-        "createdAt"
-      ]
-    },
-    "LeadSubmission": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "LeadSubmission",
-      "type": "object",
-      "description": "Represents a lead capture from the sponsor form, submitted by an anonymous or authenticated user.",
-      "properties": {
-        "userId": {
-          "type": "string",
-          "description": "The ID of the user (anonymous or authenticated) who made the submission."
-        },
-        "email": {
-          "type": "string",
-          "format": "email",
-          "description": "The email address provided to receive the report."
-        },
-        "phoneNumber": {
-          "type": "string",
-          "description": "The user's phone number, provided only with explicit consent."
-        },
-        "consentToCall": {
-          "type": "boolean",
-          "description": "Explicit consent from the user to be contacted for a consultation."
-        },
-        "submittedAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The server timestamp when the submission was saved."
-        },
-        "report": {
-          "type": "string",
-          "description": "The full, AI-generated report text for this reading."
-        },
-        "hand": {"type": "string"}, "astrologicalSign": {"type": "string"}, "birthYearSign": {"type": "string"}, "gender": {"type": "string"}, "dependents": {"type": "string"}, "lifeStage": {"type": "string"}, "financialPath": {"type": "string"}, "financialStyle": {"type": "string"}, "religion": {"type": "string"}, "readingFocus": {"type": "string"}
-      },
-      "required": [ "userId", "email", "submittedAt", "report" ]
     }
   },
   "auth": {
     "providers": [
       "password",
-      "anonymous",
-      "google.com"
+      "anonymous"
     ]
   },
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}",
+        "path": "/anonymous_users/{anonymousUserId}",
         "definition": {
-          "entityName": "UserProfile",
+          "entityName": "AnonymousUser",
           "schema": {
-            "$ref": "#/entities/UserProfile"
+            "$ref": "#/backend/entities/AnonymousUser"
           },
-          "description": "Stores the rich, holistic profile data for a registered user, including their display name and answers to in-depth dashboard questions. This is the central document for a user's persistent identity.",
+          "description": "Stores data for anonymous users. Root level collection for anonymous user data.",
           "params": [
             {
-              "name": "userId",
-              "description": "The unique identifier for the user, from Firebase Auth."
+              "name": "anonymousUserId",
+              "description": "The unique identifier for the anonymous user."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/readings/{readingId}",
+        "path": "/anonymous_users/{anonymousUserId}/palm_images/{palmImageId}",
         "definition": {
-          "entityName": "ReadingSubmission",
+          "entityName": "PalmImage",
           "schema": {
-            "$ref": "#/entities/ReadingSubmission"
+            "$ref": "#/backend/entities/PalmImage"
           },
-          "description": "Stores each completed palm reading submission for a specific user. This ensures that each user's data is isolated and allows for a clear history of all their readings.",
+          "description": "Stores palm images uploaded by anonymous users. Includes 'anonymousUserId' to enforce ownership and authorization independence.",
           "params": [
             {
-              "name": "userId",
-              "description": "The unique identifier for the user, typically from Firebase Auth."
+              "name": "anonymousUserId",
+              "description": "The unique identifier for the anonymous user."
             },
             {
-              "name": "readingId",
-              "description": "The unique identifier for the specific reading submission."
+              "name": "palmImageId",
+              "description": "The unique identifier for the palm image."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/reflections/{reflectionId}",
+        "path": "/anonymous_users/{anonymousUserId}/palm_images/{palmImageId}/reading_report",
         "definition": {
-            "entityName": "ReflectionSubmission",
-            "schema": { "$ref": "#/entities/ReflectionSubmission" },
-            "description": "Stores the reflection submission for a user, including the full conversation history. This collection is for saving the first interaction of a reflection session to build a user's spiritual journey history."
+          "entityName": "ReadingReport",
+          "schema": {
+            "$ref": "#/backend/entities/ReadingReport"
+          },
+          "description": "Stores reading reports generated for palm images. Includes 'palmImageId' to reference the parent PalmImage.",
+          "params": [
+            {
+              "name": "anonymousUserId",
+              "description": "The unique identifier for the anonymous user."
+            },
+            {
+              "name": "palmImageId",
+              "description": "The unique identifier for the palm image."
+            }
+          ]
         }
-      },
-      {
-          "path": "/leads/{leadId}",
-          "definition": {
-              "entityName": "LeadSubmission",
-              "schema": { "$ref": "#/entities/LeadSubmission"},
-              "description": "Stores lead capture information submitted from the sponsor form at the end of a reading. This collection is write-only for clients."
-          }
       }
-    ]
+    ],
+    "reasoning": "This Firestore structure is designed to support the PalmReaderAI application, focusing on anonymous users initially, with a clear path to incorporating authenticated users later. The structure prioritizes authorization independence, clarity, and scalability.  It leverages path-based ownership for anonymous user data to ensure secure and efficient data access and retrieval.\n\n**Authorization Independence:**  Access control is based on the `anonymousUserId` field in `PalmImage` and `ReadingReport` documents.  This allows for authorization rules that do not rely on `get()` calls, ensuring atomic operations and simplifying security rules.\n\n**QAPs Support:**\n*   **List Operations:** The structure allows for secure listing of PalmImages and ReadingReports based on the `anonymousUserId` by querying against the `/anonymous_users/{anonymousUserId}/palm_images` and `/anonymous_users/{anonymousUserId}/palm_images/{palmImageId}/reading_report` collections.\n*   **Data Segregation:** Data belonging to different anonymous users is segregated into separate subcollections, ensuring that users can only access their own data.\n\n**Transition to Authentication:** When the application transitions to supporting authenticated users, a similar structure can be adopted under the `/users/{userId}` path.  The underlying authorization principles remain consistent, simplifying the transition.\n\n**Enforced invariants**: Data is modelled in a hierarchy that enables the integrity of ownership, timestamp and denormalized data."
   }
 }
