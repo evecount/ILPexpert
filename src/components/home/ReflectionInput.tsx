@@ -239,7 +239,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                                       {selectedPassage.fullText}
                                     </div>
                                 </DialogContent>
-                            </Dialog> in mind, share your thoughts. This is a private space.
+                            </Dialog> in mind, take a moment for quiet reflection. This is a private space for your thoughts alone.
                         </div>
                     </CardHeader>
                     <CardContent>
@@ -381,5 +381,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     </div>
   );
 }
+
+    
 
     
