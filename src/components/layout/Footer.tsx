@@ -54,7 +54,13 @@ export default function Footer() {
                   <p className="font-calligraphy text-2xl text-accent">
                     Special Thanks to <Link href="/family" className="hover:underline">Family</Link> &amp; Friends
                   </p>
-                  <p className="text-lg">St Hilda's Church &amp; St Peter's Church</p>
+                  <div className="text-lg flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1">
+                    <Link href="https://share.google/lR5coT376PBWoxNvi" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors underline">St Hilda's Church</Link>
+                    <span className="hidden sm:inline">&bull;</span>
+                    <Link href="https://share.google/w0LvqYapvYgCqytfW" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors underline">St Peter's Church</Link>
+                     <span className="hidden sm:inline">&bull;</span>
+                    <Link href="https://share.google/lMVhQq5KJ7FWRvGCU" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors underline">St. Michael’s Cathedral Basilica</Link>
+                  </div>
               </div>
             </div>
           </div>
