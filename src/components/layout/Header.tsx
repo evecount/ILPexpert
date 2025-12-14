@@ -4,7 +4,7 @@
 import { useState }from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, LogOut } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { useUser, useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
@@ -71,18 +71,9 @@ export default function Header() {
     <header className="py-4 px-4 md:px-6 sticky top-0 z-50 bg-background/30 backdrop-blur-md border-b border-white/10">
       <div className="container mx-auto flex items-center justify-between">
         <div className="w-24" /> 
-        <div className="flex items-center gap-3">
-          <div onClick={handleSecretClick} className="cursor-pointer font-headline text-2xl font-bold tracking-wide">
-            Fund
-          </div>
-          <Link href="/">
-            <Search className="h-10 w-10 text-primary" />
-          </Link>
-          <div onClick={handleSecretClick} className="cursor-pointer font-headline text-2xl font-bold tracking-wide">
-            Club
-          </div>
-        </div>
-
+        <Link href="/" className="flex items-center gap-2 font-headline text-3xl font-bold tracking-wide text-foreground hover:text-primary transition-colors" onClick={handleSecretClick}>
+          ILP.expert
+        </Link>
         <div className="w-24 flex justify-end">
           {user && (
              <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out">
