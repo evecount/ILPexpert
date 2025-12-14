@@ -26,33 +26,31 @@ const literata = Literata({
 });
 
 
-const AppName = "Psalm Reading Club";
-const AppDescription = "A private, personal space for spiritual reflection and contemplative prayer, powered by compassionate AI.";
-const AppURL = "https://www.psalmreading.club";
+const AppName = "ILP.expert";
+const AppDescription = "An intelligent question engine to help you understand Investment-Linked Policies (ILPs) and connect with a qualified financial advisor.";
+const AppURL = "https://ilp.expert";
 
 
 export const metadata: Metadata = {
   applicationName: AppName,
   title: {
-    default: `${AppName} - A Space for Reflection`,
+    default: `${AppName} - Your ILP Question Engine`,
     template: `%s | ${AppName}`,
   },
   description: AppDescription,
   keywords: [
-    "psalm reading",
-    "reflection",
-    "prayer",
-    "spirituality",
-    "AI",
-    "generative AI",
-    "meditation",
-    "journal",
-    "faith",
-    "Christianity"
+    "ILP",
+    "Investment-Linked Policy",
+    "financial advisor",
+    "insurance",
+    "investment",
+    "financial planning",
+    "Singapore finance",
+    "Hong Kong finance"
   ],
-  authors: [{ name: "A Loving Child" }],
-  creator: "A Loving Child",
-  publisher: "A Loving Child",
+  authors: [{ name: "Gwendalynn Lim Wan Ting" }],
+  creator: "Gwendalynn Lim Wan Ting",
+  publisher: "Gwendalynn Lim Wan Ting",
   metadataBase: new URL(AppURL),
   openGraph: {
     type: "website",

@@ -2,7 +2,7 @@
 import { MetadataRoute } from 'next'
  
 export default function sitemap(): MetadataRoute.Sitemap {
-  const AppURL = "https://www.psalmreading.club";
+  const AppURL = "https://ilp.expert";
 
   return [
     {
