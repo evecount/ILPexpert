@@ -39,7 +39,7 @@ const familyPassages = [
     { group: 'Family & Friends', name: "Oliver", verse: "Psalm 34:14", text: "Turn from evil and do good; seek peace and pursue it.", meaning: "For a peaceful heart" },
     { group: 'Family & Friends', name: "Patricia", verse: "Romans 12:10", text: "Be devoted to one another in love. Honor one another above yourselves.", meaning: "From 'Noble'" },
     { group: 'Family & Friends', name: "Peter", verse: "Matthew 16:18", text: "And I tell you that you are Peter, and on this rock I will build my church...", meaning: "From 'Rock'" },
-    { group: 'Family & Friends', name: "Sarah", verse: "Genesis 17:16", text: "I will bless her so that she will be the mother of nations; kings of peoples will come from her.", meaning: "From 'Princess'" },
+    { group: 'Family & Friends', name: "Sara", verse: "Genesis 17:16", text: "I will bless her so that she will be the mother of nations; kings of peoples will come from her.", meaning: "From 'Princess'" },
     { group: 'Family & Friends', name: "Susan", verse: "Psalm 91:4", text: "He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart.", meaning: "For a shield in the night & a faithful refuge" },
 ];
 
