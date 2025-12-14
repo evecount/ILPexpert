@@ -66,6 +66,12 @@ export default function FamilyPage() {
               <CardDescription className="text-xl font-serif">
                 Special passages chosen for the people who inspired this project. May you find your name, and with it, a little piece of joy.
               </CardDescription>
+              <div className="pt-6">
+                <h3 className="font-headline text-3xl text-accent">A Mother's Wisdom</h3>
+                <blockquote className="font-serif text-2xl text-foreground/80 mt-2">
+                    "I want to be blind and deaf to what my children do, but it's very hard not to hear and see."
+                </blockquote>
+              </div>
             </CardHeader>
             <CardContent className="mt-8 space-y-12">
               {Object.entries(groupedPassages).map(([groupName, passages]) => (
@@ -92,5 +98,3 @@ export default function FamilyPage() {
     </>
   );
 }
-
-    
