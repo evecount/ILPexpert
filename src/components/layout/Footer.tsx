@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '../ui/button';
-import { Gift } from 'lucide-react';
+import { Send } from 'lucide-react';
 
 export default function Footer() {
   const pathname = usePathname();
@@ -28,39 +28,16 @@ export default function Footer() {
               <div className="mb-4">
                 <Button asChild variant="outline" size="lg" className="bg-background/70 text-lg">
                   <Link href="/gift">
-                    <Gift className="mr-2 h-5 w-5" />
-                    Gift a Verse to a Friend
+                    <Send className="mr-2 h-5 w-5" />
+                    Send Question to a Planner
                   </Link>
                 </Button>
               </div>
 
-              <div>
-                <p className="text-xl">
-                  Lovingly Dedicated
-                </p>
-              </div>
-
-              <div className="space-y-1">
-                  <p className="font-calligraphy text-3xl text-accent">Su Sisters</p>
-                  <p className="text-lg">Patricia, Lily, Daisy, Gracie &amp; Susan</p>
-              </div>
-
-              <div className="space-y-1 pt-2">
-                  <p className="font-calligraphy text-3xl text-accent">Godparents</p>
-                  <p className="text-lg">James &amp; Maggie Kiong</p>
-              </div>
-              
-              <div className="space-y-1 pt-2">
-                  <p className="font-calligraphy text-2xl text-accent">
-                    Special Thanks to <Link href="/family" className="hover:underline">Family</Link> &amp; Friends
+              <div className="text-lg flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1">
+                 <p className="font-calligraphy text-2xl text-accent">
+                    Fund Club
                   </p>
-                  <div className="text-lg flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1">
-                    <Link href="https://share.google/lR5coT376PBWoxNvi" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors underline">St Hilda's Church</Link>
-                    <span className="hidden sm:inline">&bull;</span>
-                    <Link href="https://share.google/w0LvqYapvYgCqytfW" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors underline">St Peter's Church</Link>
-                     <span className="hidden sm:inline">&bull;</span>
-                    <Link href="https://share.google/lMVhQq5KJ7FWRvGCU" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors underline">St. Michael’s Cathedral Basilica</Link>
-                  </div>
               </div>
             </div>
           </div>
@@ -83,7 +60,7 @@ export default function Footer() {
         </p>
         {!isBusinessPage && (
             <p className="text-sm">
-                The reflections are generated to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.
+                The information provided is for educational purposes only and is not financial advice. Consult with a qualified professional before making investment decisions.
             </p>
         )}
       </div>

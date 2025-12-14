@@ -30,7 +30,7 @@ export default function PassageSelector() {
     const [tumblingIndex, setTumblingIndex] = useState(0);
     const [isTumbling, setIsTumbling] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
-    const [finalPassageName, setFinalPassageName] = useState('Hold to Find Passage');
+    const [finalPassageName, setFinalPassageName] = useState('Hold to Find Fund');
 
     // State for shuffled passages
     const [shuffledPassages, setShuffledPassages] = useState<Passage[]>([]);
@@ -81,7 +81,7 @@ export default function PassageSelector() {
 
     const handleReset = () => {
         setSelectedPassage(null);
-        setFinalPassageName('Hold to Find Passage');
+        setFinalPassageName('Hold to Find Fund');
     };
 
 
@@ -117,7 +117,7 @@ export default function PassageSelector() {
             >
                 <Card className="bg-transparent border-0 shadow-none text-center max-w-md w-full">
                     <CardHeader className="p-0">
-                        <CardTitle className="font-headline text-3xl">Find Your Passage for Today</CardTitle>
+                        <CardTitle className="font-headline text-3xl">Your Daily Highlight</CardTitle>
                     </CardHeader>
                 </Card>
                 
@@ -152,5 +152,3 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
-
-  
