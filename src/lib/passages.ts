@@ -1,99 +1,99 @@
 
 export const passages = [
-    // --- ILP Tenet 1: The Dual Nature ---
+    // --- Money Market/Cash Funds ---
     {
-        id: 'ilp-dual-nature',
-        title: 'The Two-in-One Advantage',
-        book: 'Dual Nature',
-        verse: 'Protection and Investment in a single plan.',
-        fullText: 'An Investment-Linked Policy (ILP) combines life insurance coverage (protection) with an investment component. A portion of your premium pays for insurance, while the rest is invested in funds of your choice, offering the potential for wealth accumulation alongside security.',
-        name: '',
-        meaning: ''
-    },
-    {
-        id: 'ilp-flex-premiums',
-        title: 'Flexible Premiums',
-        book: 'Dual Nature',
-        verse: 'Adjust your contributions over time.',
-        fullText: 'Many ILPs offer the flexibility to adjust your premium payments. You can make ad-hoc top-ups to boost your investment value or, in some cases, take a premium holiday if your financial situation changes, without lapsing your policy (subject to terms).',
+        id: 'fund-money-market',
+        title: 'Money Market / Cash Funds',
+        book: 'Cash & Short-Term Debt',
+        verse: 'Low-risk, highly liquid assets like cash and short-term debt.',
+        fullText: 'These are the lowest-risk funds, primarily investing in highly liquid assets like cash, bank deposits, and short-term government debt. Their main goal is capital preservation and liquidity, offering modest returns.',
         name: '',
         meaning: ''
     },
 
-    // --- ILP Tenet 2: Investment Component ---
+    // --- Fixed Income/Bond Funds ---
     {
-        id: 'ilp-fund-choice',
-        title: 'Your Choice of Funds',
-        book: 'Investment',
-        verse: 'You decide where your money is invested.',
-        fullText: 'ILPs provide a curated list of investment funds, known as sub-funds, with varying risk levels and asset classes (e.g., equity, bonds, balanced). This allows you to tailor your investment strategy to match your personal risk appetite and financial goals.',
+        id: 'fund-bond-gov',
+        title: 'Government Bond Funds',
+        book: 'Fixed Income',
+        verse: 'Invests in debt issued by governments.',
+        fullText: 'These funds invest in bonds issued by sovereign governments (e.g., Singapore Savings Bonds, US Treasuries). They are considered very safe, offering stable but generally low returns.',
         name: '',
         meaning: ''
     },
     {
-        id: 'ilp-market-risk',
-        title: 'Exposure to Market Risk',
-        book: 'Investment',
-        verse: 'Your investment value fluctuates with the market.',
-        fullText: 'Unlike traditional policies, the investment returns of an ILP are not guaranteed. The value of your units will rise and fall depending on the performance of the underlying funds you have chosen. This means you bear the investment risk, but also reap the potential rewards.',
-        name: '',
-        meaning: ''
-    },
-    {
-        id: 'ilp-fund-switching',
-        title: 'Fund Switching',
-        book: 'Investment',
-        verse: 'Adapt your strategy as your life changes.',
-        fullText: 'A key feature of ILPs is the ability to switch your investments between different sub-funds. This allows you to shift from higher-risk equity funds to more conservative bond funds as you approach retirement, or to react to changing market conditions.',
-        name: '',
-        meaning: ''
-    },
-
-    // --- ILP Tenet 3: Protection Component ---
-    {
-        id: 'ilp-insurance-coverage',
-        title: 'Core Insurance Coverage',
-        book: 'Protection',
-        verse: 'A safety net for you and your loved ones.',
-        fullText: 'The protection component of an ILP provides a lump sum payout (sum assured) in the event of death or total and permanent disability. This ensures that your dependents are financially secure even if the unexpected happens.',
-        name: '',
-        meaning: ''
-    },
-    {
-        id: 'ilp-cost-of-insurance',
-        title: 'Cost of Insurance',
-        book: 'Protection',
-        verse: 'Insurance charges are deducted from your units.',
-        fullText: 'The cost for your insurance coverage is not paid directly from your premium but is deducted by canceling units from your investment. These charges are typically lower when you are young and increase as you age.',
+        id: 'fund-bond-corp',
+        title: 'Corporate Bond Funds',
+        book: 'Fixed Income',
+        verse: 'Invests in debt issued by companies.',
+        fullText: 'These funds lend money to corporations in exchange for regular interest payments. They offer higher potential returns than government bonds but come with slightly higher risk, depending on the credit quality of the companies.',
         name: '',
         meaning: ''
     },
      {
-        id: 'ilp-riders',
-        title: 'Optional Riders',
-        book: 'Protection',
-        verse: 'Enhance your protection with add-ons.',
-        fullText: 'You can enhance your ILP with optional riders for added coverage, such as critical illness protection, hospital cash benefits, or premium waivers. These riders provide a more comprehensive safety net tailored to your specific health needs.',
+        id: 'fund-bond-emerging',
+        title: 'Emerging Market Bond Funds',
+        book: 'Fixed Income',
+        verse: 'Higher-yield bonds from developing economies.',
+        fullText: 'These funds invest in bonds from governments and corporations in developing countries. They offer the potential for higher yields but also carry higher risk due to economic and political volatility.',
         name: '',
         meaning: ''
     },
 
-    // --- ILP Tenet 4: Charges and Fees ---
+    // --- Equity Funds ---
     {
-        id: 'ilp-charges',
-        title: 'Understanding the Charges',
-        book: 'Charges & Fees',
-        verse: 'Be aware of the costs involved.',
-        fullText: 'ILPs come with various charges, which can include policy fees, administrative charges, and fund management fees. These charges are deducted from your policy value and can impact your overall investment returns, so it is crucial to understand them.',
+        id: 'fund-equity-sg',
+        title: 'Singapore Equity Funds',
+        book: 'Equity',
+        verse: 'Invests in stocks of Singapore-listed companies.',
+        fullText: 'These funds focus on stocks listed on the Singapore Exchange (SGX), giving you a direct stake in the growth of the local economy. They are suitable for investors familiar with the Singapore market.',
+        name: '',
+        meaning: ''
+    },
+     {
+        id: 'fund-equity-us',
+        title: 'US Equity Funds',
+        book: 'Equity',
+        verse: 'Invests in stocks of United States companies.',
+        fullText: 'Gain exposure to the world\'s largest economy by investing in funds that hold stocks of American companies, from blue-chip giants to innovative tech firms.',
         name: '',
         meaning: ''
     },
     {
-        id: 'ilp-long-term',
-        title: 'Designed for the Long Term',
-        book: 'Charges & Fees',
-        verse: 'ILPs are a marathon, not a sprint.',
-        fullText: 'Due to initial charges, the policy value in the early years may be lower than the total premiums paid. ILPs are designed as long-term financial instruments, where the potential for investment growth can outweigh the costs over a period of 10 years or more.',
+        id: 'fund-equity-china',
+        title: 'China Equity Funds',
+        book: 'Equity',
+        verse: 'Invests in stocks of Chinese companies.',
+        fullText: 'Tap into the growth potential of China by investing in funds focused on Chinese companies. These funds offer high growth prospects but also come with specific regional risks.',
+        name: '',
+        meaning: ''
+    },
+    {
+        id: 'fund-equity-tech',
+        title: 'Global Technology Funds',
+        book: 'Equity',
+        verse: 'Focuses on technology companies around the world.',
+        fullText: 'Invest in the future of innovation with funds that hold stocks of leading technology companies globally. These funds are typically high-growth but can be volatile.',
+        name: '',
+        meaning: ''
+    },
+    {
+        id: 'fund-equity-healthcare',
+        title: 'Global Healthcare Funds',
+        book: 'Equity',
+        verse: 'Focuses on healthcare and pharmaceutical companies.',
+        fullText: 'These funds invest in companies in the healthcare sector, including pharmaceuticals, biotechnology, and medical devices. They benefit from long-term demographic trends like an aging global population.',
+        name: '',
+        meaning: ''
+    },
+
+    // --- Multi-Asset Funds ---
+    {
+        id: 'fund-multi-asset',
+        title: 'Multi-Asset / Balanced Funds',
+        book: 'Multi-Asset',
+        verse: 'A diversified mix of stocks and bonds.',
+        fullText: 'These funds offer a "one-stop shop" solution by investing in a diversified portfolio of multiple asset classes, typically equities and bonds. They aim to provide balanced, risk-adjusted returns, suitable for investors who prefer a hands-off approach.',
         name: '',
         meaning: ''
     }
