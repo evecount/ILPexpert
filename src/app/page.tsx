@@ -6,8 +6,6 @@ import LiveDateTime from '@/components/home/LiveDateTime';
 import PassageSelector from '@/components/home/PassageSelector';
 import { useUser } from '@/firebase';
 import ReflectionHistory from '@/components/home/ReflectionHistory';
-import Link from 'next/link';
-import { Gift } from 'lucide-react';
 
 export default function Home() {
   const { user, isUserLoading } = useUser();
@@ -22,12 +20,6 @@ export default function Home() {
               Daily Reflection
             </h2>
             <PassageSelector />
-             <div className="pt-4">
-              <Link href="/gift" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                <Gift className="h-4 w-4" />
-                <span>Gift a Verse to a Friend</span>
-              </Link>
-            </div>
         </div>
 
         {isUserLoading ? (

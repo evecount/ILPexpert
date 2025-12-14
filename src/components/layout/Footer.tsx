@@ -3,6 +3,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Button } from '../ui/button';
+import { Gift } from 'lucide-react';
 
 export default function Footer() {
   const pathname = usePathname();
@@ -22,7 +24,16 @@ export default function Footer() {
           </p>
         ) : (
           <div className="bg-card/40 p-4 rounded-2xl max-w-2xl w-full">
-            <div className="space-y-2">
+            <div className="space-y-4">
+              <div className="mb-4">
+                <Button asChild variant="outline" size="lg" className="bg-background/70 text-lg">
+                  <Link href="/gift">
+                    <Gift className="mr-2 h-5 w-5" />
+                    Gift a Verse to a Friend
+                  </Link>
+                </Button>
+              </div>
+
               <div>
                 <p className="text-xl">
                   Lovingly Dedicated
