@@ -39,6 +39,22 @@ const prompt = ai.definePrompt({
   name: 'generateVerseForNamePrompt',
   input: { schema: GenerateVerseForNameInputSchema },
   output: { schema: GenerateVerseForNameOutputSchema },
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_HATE_SPEECH',
+        threshold: 'BLOCK_LOW_AND_ABOVE',
+      },
+      {
+        category: 'HARM_CATEGORY_HARASSMENT',
+        threshold: 'BLOCK_LOW_AND_ABOVE',
+      },
+      {
+        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+        threshold: 'BLOCK_LOW_AND_ABOVE',
+      },
+    ],
+  },
   prompt: `You are a wise and thoughtful biblical scholar. Your task is to select a single, beautiful, and uplifting Bible verse that resonates with the spirit or meaning of a given name.
 
 Consider the etymology or historical significance of the name if you know it, but prioritize finding a verse that offers encouragement, hope, or a promise of strength. The verse should feel like a personal blessing.
