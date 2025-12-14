@@ -15,28 +15,28 @@ const passages = [
         title: 'Psalm 23',
         book: 'Psalms',
         verse: 'The Lord is my shepherd; I shall not want.',
-        fullText: 'The Lord is my shepherd; I shall not want. He makes me to lie down in green pastures: He leads me beside the still waters. He restores my soul: He leads me in the paths of righteousness for His name\'s sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for You are with me; Your rod and Your staff they comfort me. You prepare a table before me in the presence of my enemies: You anoint my head with oil; my cup runs over. Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the Lord for ever.',
+        fullText: 'The Lord is my shepherd; I shall not want. He makes me to lie down in green pastures: He leads me beside the still waters. He restores my soul. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for You are with me; Your rod and Your staff they comfort me.',
     },
     {
         id: 'psalm-91',
         title: 'Psalm 91',
         book: 'Psalms',
         verse: 'Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty.',
-        fullText: 'Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty. I will say of the Lord, “He is my refuge and my fortress, my God, in whom I trust.” Surely He will save you from the fowler’s snare and from the deadly pestilence. He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart. You will not fear the terror of night, nor the arrow that flies by day, nor the pestilence that stalks in the darkness, nor the plague that destroys at midday. A thousand may fall at your side, ten thousand at your right hand, but it will not come near you. You will only observe with your eyes and see the punishment of the wicked. If you say, “The Lord is my refuge,” and you make the Most High your dwelling, no harm will overtake you, no disaster will come near your tent. For He will command His angels concerning you to guard you in all your ways; they will lift you up in their hands, so that you will not strike your foot against a stone. You will tread on the lion and the cobra; you will trample the great lion and the serpent. “Because He loves me,” says the Lord, “I will rescue him; I will protect him, for He acknowledges my name. He will call on me, and I will answer him; I will be with him in trouble, I will deliver him and honor him. With long life I will satisfy him and show him my salvation.”',
+        fullText: 'Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty. I will say of the Lord, “He is my refuge and my fortress, my God, in whom I trust.” He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart. You will not fear the terror of night, nor the arrow that flies by day.',
     },
     {
         id: 'psalm-46',
         title: 'Psalm 46',
         book: 'Psalms',
         verse: 'God is our refuge and strength, an ever-present help in trouble.',
-        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging. There is a river whose streams make glad the city of God, the holy place where the Most High dwells. God is within her, she will not fall; God will help her at break of day. Nations are in uproar, kingdoms fall; He lifts His voice, the earth melts. The Lord Almighty is with us; the God of Jacob is our fortress. Come and see what the Lord has done, the desolations He has brought on the earth. He makes wars cease to the ends of the earth. He breaks the bow and shatters the spear; He burns the shields with fire. He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.” The Lord Almighty is with us; the God of Jacob is our fortress.',
+        fullText: 'God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea. The Lord Almighty is with us; the God of Jacob is our fortress. He says, “Be still, and know that I am God.”',
     },
     {
         id: 'psalm-121',
         title: 'Psalm 121',
         book: 'Psalms',
         verse: 'I lift up my eyes to the mountains—where does my help come from? My help comes from the Lord, the Maker of heaven and earth.',
-        fullText: 'I lift up my eyes to the mountains— where does my help come from? My help comes from the Lord, the Maker of heaven and earth. He will not let your foot slip— He who watches over you will not slumber; indeed, He who watches over Israel will neither slumber nor sleep. The Lord watches over you— the Lord is your shade at your right hand; the sun will not harm you by day, nor the moon by night. The Lord will keep you from all harm— He will watch over your life; the Lord will watch over your coming and going both now and forevermore.',
+        fullText: 'I lift up my eyes to the mountains— where does my help come from? My help comes from the Lord, the Maker of heaven and earth. He will not let your foot slip— He who watches over you will not slumber. The Lord watches over you— the Lord is your shade at your right hand. The Lord will keep you from all harm— He will watch over your life.',
     },
      {
         id: 'psalm-139-14',
@@ -841,5 +841,3 @@ export default function PassageSelector() {
         </AnimatePresence>
     );
 }
-
-    
