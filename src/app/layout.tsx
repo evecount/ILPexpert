@@ -97,12 +97,12 @@ export default function RootLayout({
       )}>
           <div className="fixed inset-0 z-[-1] w-screen h-screen opacity-30">
             <Image
-              src="/images/clouds.jpg"
-              alt="Beautiful pastel clouds at sunset."
+              src="/images/markets.jpg"
+              alt="Stock market data on a screen."
               fill
               sizes="100vw"
               className={cn("object-cover")}
-              data-ai-hint="sunset clouds"
+              data-ai-hint="stock market"
               priority
             />
           </div>
