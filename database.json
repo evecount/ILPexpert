@@ -1,9 +1,1 @@
-
-{
-  "hosting": {
-    "database": {
-      "instance": "psalmreader1-76682763-44a86",
-      "type": "firebase_rules"
-    }
-  }
-}
+{}
