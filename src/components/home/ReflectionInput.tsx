@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { LoaderCircle, Send, AlertTriangle, Feather, Sparkles, MessageSquare, RefreshCcw, Copy, Check } from 'lucide-react';
+import { LoaderCircle, Send, AlertTriangle, Feather, Sparkles, MessageSquare, RefreshCcw, Copy, Check, HelpCircle } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -54,7 +54,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     navigator.clipboard.writeText(textToCopy);
     setCopiedMessageIndex(index);
     toast({
-        title: "Reflection Copied",
+        title: "Response Copied",
         description: "The AI's response has been copied to your clipboard.",
     });
     setTimeout(() => setCopiedMessageIndex(null), 2000);
@@ -62,7 +62,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
 
   const handleInitialSubmit = async () => {
     if (reflectionText.trim().length < 10) {
-      setError("Please share a little more from your heart.");
+      setError("Please ask a more detailed question.");
       return;
     }
 
@@ -103,7 +103,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
       setViewState('conversing');
 
     } catch (err) {
-      let errorMessage = 'An unexpected error occurred while seeking a reflection.';
+      let errorMessage = 'An unexpected error occurred while getting an answer.';
       if (err instanceof Error) {
         errorMessage = err.message;
       }
@@ -111,7 +111,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: 'Could not process your reflection. Please try again.',
+        description: 'Could not process your question. Please try again.',
       });
       setViewState('writing');
     } finally {
@@ -205,8 +205,8 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                             onClick={() => setViewState('writing')}
                             className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg"
                         >
-                            <Feather className="mr-2 h-5 w-5" />
-                            Reflect on This Fund
+                            <HelpCircle className="mr-2 h-5 w-5" />
+                            Ask a Question
                         </Button>
                     </CardFooter>
                 </Card>
@@ -223,9 +223,9 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
             >
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
                     <CardHeader className="text-center">
-                        <CardTitle className="font-headline text-3xl">What are your thoughts?</CardTitle>
+                        <CardTitle className="font-headline text-3xl">Ask ILP.expert</CardTitle>
                         <div className="text-muted-foreground text-xl">
-                            With <Dialog>
+                            You've selected the topic of <Dialog>
                                 <DialogTrigger asChild>
                                     <strong className="text-accent cursor-pointer underline decoration-dotted">
                                         {selectedPassage.title}
@@ -239,14 +239,14 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                                       {selectedPassage.fullText}
                                     </div>
                                 </DialogContent>
-                            </Dialog> in mind, take a moment for quiet reflection. This is a private space for your thoughts alone.
+                            </Dialog>. What would you like to know?
                         </div>
                     </CardHeader>
                     <CardContent>
                         <Textarea
                             value={reflectionText}
                             onChange={handleTextChange}
-                            placeholder="Type your reflection here..."
+                            placeholder="e.g., 'What are the main risks involved?' or 'How does this compare to other options?'"
                             className="w-full min-h-[150px] text-lg bg-background/50"
                             rows={5}
                             disabled={isLoading}
@@ -260,7 +260,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                     <CardFooter className="flex justify-end">
                         <Button size="lg" onClick={handleInitialSubmit} disabled={isLoading} className="text-lg bg-primary text-primary-foreground hover:bg-primary/90">
                                 <Send className="mr-2" />
-                                Send Reflection
+                                Ask Question
                         </Button>
                     </CardFooter>
                 </Card>
@@ -277,7 +277,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
              >
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl w-full max-w-md mx-auto">
                      <CardHeader className="text-center items-center">
-                        <CardTitle className="font-headline text-3xl">Seeking a Reflection...</CardTitle>
+                        <CardTitle className="font-headline text-3xl">Consulting the Expert...</CardTitle>
                     </CardHeader>
                     <CardContent className="flex justify-center items-center py-8">
                         <LoaderCircle className="animate-spin h-12 w-12 text-primary" />
@@ -297,7 +297,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl text-center">Your Conversation</CardTitle>
                          <div className="text-muted-foreground text-xl text-center">
-                            Continuing your reflection on <Dialog>
+                            Topic: <Dialog>
                                 <DialogTrigger asChild>
                                     <strong className="text-accent cursor-pointer underline decoration-dotted">
                                         {selectedPassage.title}
@@ -342,7 +342,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                          <Textarea
                             value={reflectionText}
                             onChange={handleTextChange}
-                            placeholder="Continue your thoughts here..."
+                            placeholder="Ask a follow-up question..."
                             className="w-full min-h-[100px] text-lg bg-background/50"
                             rows={3}
                             disabled={isLoading}
@@ -364,7 +364,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                             </p>
                             <div className="flex gap-4">
                                 <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
-                                    End &amp; Start New
+                                    End & Start New
                                 </Button>
                                 <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading || reflectionText.trim().length === 0} className="bg-primary text-primary-foreground hover:bg-primary/90">
                                     <Send className="mr-2 h-4 w-4" />

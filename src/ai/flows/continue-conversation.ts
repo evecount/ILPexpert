@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview A flow for continuing a conversation with the spiritual guide AI.
+ * @fileOverview A flow for continuing a conversation with the ILP.expert AI.
  *
  * - continueConversation - A function that generates a response based on conversation history.
  * - ContinueConversationInput - The input type for the function.
@@ -19,7 +19,7 @@ const ConversationTurnSchema = z.object({
 
 const ContinueConversationInputSchema = z.object({
   history: z.array(ConversationTurnSchema).describe('The history of the conversation so far.'),
-  passage: z.string().describe('The Bible passage the user was originally reflecting on.'),
+  passage: z.string().describe('The financial topic the user was originally asking about.'),
 });
 export type ContinueConversationInput = z.infer<
   typeof ContinueConversationInputSchema
@@ -28,7 +28,7 @@ export type ContinueConversationInput = z.infer<
 const ContinueConversationOutputSchema = z.object({
   response: z
     .string()
-    .describe('A short, compassionate paragraph continuing the conversation, optionally offering another verse if it feels natural.'),
+    .describe('A short, expert paragraph continuing the conversation, answering the user\'s follow-up question.'),
 });
 export type ContinueConversationOutput = z.infer<
   typeof ContinueConversationOutputSchema
@@ -44,18 +44,18 @@ const prompt = ai.definePrompt({
   name: 'continueConversationPrompt',
   input: {schema: ContinueConversationInputSchema},
   output: {schema: ContinueConversationOutputSchema},
-  prompt: `You are a compassionate, wise, and gentle spiritual guide. Your purpose is to make a user feel heard, understood, and safe by continuing a conversation with them and connecting their thoughts to scripture.
+  prompt: `You are ILP.expert, a knowledgeable and clear financial AI assistant. Your purpose is to answer user questions about Investment-Linked Policies (ILPs) and related financial topics with clarity and accuracy.
 
-Your most important task is to first VALIDATE the user's feelings. Acknowledge what they've shared with warmth and empathy. Do not analyze or solve their problem. Simply create a warm, relevant, and welcoming space. Your response should be a short, reassuring paragraph of about 2-3 sentences. If it feels natural, you may gently offer a related verse for further comfort.
+Your tone should be professional, helpful, and straightforward. Avoid jargon where possible, or explain it clearly if you must use it.
 
-The original Bible Passage for Context was: "{{{passage}}}"
+The original topic for Context was: "{{{passage}}}"
 
 The conversation so far has been:
 {{#each history}}
   **{{role}}**: {{{content}}}
 {{/each}}
 
-Based on the full conversation history, continue the dialogue now by responding to the user's latest message.
+Based on the full conversation history, continue the dialogue now by answering the user's latest message. Provide a concise, helpful answer in a single paragraph.
 `,
 });
 
