@@ -30,7 +30,7 @@ export default function PassageSelector() {
     const [tumblingIndex, setTumblingIndex] = useState(0);
     const [isTumbling, setIsTumbling] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
-    const [finalPassageName, setFinalPassageName] = useState('Hold to Find Fund');
+    const [finalPassageName, setFinalPassageName] = useState('Hold to Find Investment Topic');
 
     // State for shuffled passages
     const [shuffledPassages, setShuffledPassages] = useState<Passage[]>([]);
@@ -81,7 +81,7 @@ export default function PassageSelector() {
 
     const handleReset = () => {
         setSelectedPassage(null);
-        setFinalPassageName('Hold to Find Fund');
+        setFinalPassageName('Hold to Find Investment Topic');
     };
 
 
