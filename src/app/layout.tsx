@@ -88,7 +88,7 @@ export default function RootLayout({
 }>) {
 
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body className={cn(
         "font-serif antialiased",
         belleza.variable,
@@ -97,12 +97,12 @@ export default function RootLayout({
       )}>
           <div className="fixed inset-0 z-[-1] w-screen h-screen">
             <Image
-              src="/images/markets.jpg"
-              alt="Stock market data on a screen."
+              src="/images/nebula.jpg"
+              alt="A beautiful nebula in deep space."
               fill
               sizes="100vw"
               className={cn("object-cover")}
-              data-ai-hint="stock market"
+              data-ai-hint="nebula space"
               priority
             />
             <div className="absolute inset-0 bg-black/70" />
