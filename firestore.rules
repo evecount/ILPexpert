@@ -118,5 +118,14 @@ service cloud.firestore {
         }
       }
     }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // Rule to allow users to manage their own reflection history.
+      match /reflections/{reflectionId} {
+        allow read, write, create, delete: if isOwner(userId);
+      }
+    }
   }
 }
