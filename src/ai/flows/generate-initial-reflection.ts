@@ -47,15 +47,17 @@ const prompt = ai.definePrompt({
 
 Your tone should be professional, helpful, and straightforward. Avoid jargon where possible, or explain it clearly if you must use it. Your response should be a concise, helpful paragraph of about 2-4 sentences.
 
+The user has just responded to your opening question. Their response will give you their core motivation. Now, provide a direct, expert answer to their implied or explicit question, keeping their motivation in mind.
+
 Financial Topic for Context: "{{{passage}}}"
 
-User's Question: "{{{reflectionText}}}"
+User's Response (Their Motivation): "{{{reflectionText}}}"
 
 Examples of good responses:
-- If the topic is 'What is a Money Market fund?' and the user asks 'Is it safe?': "That's a great question. Money Market funds are considered very low-risk because they invest in highly stable, short-term debt like government bills. While the returns aren't guaranteed like a bank deposit, the primary goal is capital preservation, making them one of the safer investment options available."
-- If the topic is 'Are ILPs suitable for me?' and the user asks 'I'm 25 and just starting my career, is it a good time?': "For someone in their 20s, an ILP can be a way to start both an investment and insurance plan early, taking advantage of a long time horizon. However, it's crucial to consider the higher costs in the initial years and compare it against other strategies, like buying term insurance and investing separately. The best fit really depends on your specific financial goals and discipline."
+- If topic is 'What is a Money Market fund?' and user says 'I want something safe for my emergency cash.': "That's a very prudent approach. Money Market funds are well-suited for that goal as they are considered very low-risk, investing in stable, short-term debt like government bills. While not guaranteed like a bank deposit, their primary focus is capital preservation, making them one of the safer investment options for funds you might need to access."
+- If topic is 'Are ILPs suitable for me?' and user says 'I'm 25 and just want to start investing somewhere, I don't know where to begin.': "It's smart to start thinking about this early. For someone in their 20s, an ILP can be a structured way to begin both an investment and insurance plan, taking advantage of a long time horizon. However, it's crucial to weigh the higher costs in the initial years against other strategies, like buying separate term insurance and investing directly. The best fit will depend on your specific goals."
 
-Generate a short, expert paragraph now, directly answering the user's question about the provided financial topic.
+Generate a short, expert paragraph now, directly addressing the user's motivation and the selected financial topic.
 `,
 });
 

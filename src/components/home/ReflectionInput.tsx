@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { generateInitialReflection } from '@/ai/flows/generate-initial-reflection';
+import { generateOpeningQuestion } from '@/ai/flows/generate-opening-question';
 import { continueConversation, type ContinueConversationInput } from '@/ai/flows/continue-conversation';
 import GeminiIcon from '../ui/gemini-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '../ui/dialog';
@@ -30,14 +30,14 @@ interface ReflectionInputProps {
     onReset: () => void;
 }
 
-type ViewState = 'reading' | 'writing' | 'sending' | 'conversing';
+type ViewState = 'loading' | 'conversing';
 
 export default function ReflectionInput({ selectedPassage, onReset }: ReflectionInputProps) {
-  const [reflectionText, setReflectionText] = useState('');
+  const [userResponse, setUserResponse] = useState('');
   const [conversationHistory, setConversationHistory] = useState<ConversationTurn[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [viewState, setViewState] = useState<ViewState>('reading');
+  const [viewState, setViewState] = useState<ViewState>('loading');
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const [reflectionDocId, setReflectionDocId] = useState<string | null>(null);
   const { toast } = useToast();
@@ -46,7 +46,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
   const { user } = useUser();
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setReflectionText(e.target.value);
+    setUserResponse(e.target.value);
     if (error) setError(null);
   };
 
@@ -59,68 +59,45 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     });
     setTimeout(() => setCopiedMessageIndex(null), 2000);
   };
-
-  const handleInitialSubmit = async () => {
-    if (reflectionText.trim().length < 10) {
-      setError("Please ask a more detailed question.");
-      return;
-    }
-
-    setIsLoading(true);
-    setError(null);
-    setViewState('sending');
-
-    try {
-      const result = await generateInitialReflection({
-        passage: selectedPassage.fullText,
-        reflectionText: reflectionText,
-      });
-
-      const initialHistory: ConversationTurn[] = [
-          { role: 'user', content: reflectionText },
-          { role: 'model', content: result.acknowledgment }
-      ];
-      setConversationHistory(initialHistory);
-      
-      if (user && firestore) {
-        const reflectionData: Omit<ReflectionSubmission, 'id' | 'createdAt'> = {
-          userId: user.uid,
+  
+  useEffect(() => {
+    const startConversation = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const result = await generateOpeningQuestion({
           passageTitle: selectedPassage.title,
-          passageText: selectedPassage.fullText,
-          conversationHistory: initialHistory,
-        };
-        const reflectionsCollection = collection(firestore, `users/${user.uid}/reflections`);
-        const newDocRef = await addDocumentNonBlocking(reflectionsCollection, {
-            ...reflectionData,
-            createdAt: serverTimestamp()
         });
-        if (newDocRef) {
-          setReflectionDocId(newDocRef.id);
+
+        const initialHistory: ConversationTurn[] = [
+          { role: 'model', content: result.openingQuestion }
+        ];
+        setConversationHistory(initialHistory);
+        setViewState('conversing');
+
+      } catch (err) {
+        let errorMessage = 'An unexpected error occurred while starting the conversation.';
+        if (err instanceof Error) {
+            errorMessage = err.message;
         }
+        setError(errorMessage);
+        toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Could not start the conversation. Please try again.',
+        });
+        // Stay in loading, or provide a retry mechanism
+      } finally {
+        setIsLoading(false);
       }
+    };
+    
+    startConversation();
+  }, [selectedPassage, toast]);
 
-      setReflectionText('');
-      setViewState('conversing');
-
-    } catch (err) {
-      let errorMessage = 'An unexpected error occurred while getting an answer.';
-      if (err instanceof Error) {
-        errorMessage = err.message;
-      }
-      setError(errorMessage);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Could not process your question. Please try again.',
-      });
-      setViewState('writing');
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const handleFollowUpSubmit = async () => {
-    if (reflectionText.trim().length < 5) {
+    if (userResponse.trim().length < 5) {
         setError("Please write a bit more.");
         return;
     }
@@ -128,8 +105,10 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     setIsLoading(true);
     setError(null);
     
-    const currentTurn: ConversationTurn = { role: 'user', content: reflectionText };
+    const currentTurn: ConversationTurn = { role: 'user', content: userResponse };
     const tempHistory: ConversationTurn[] = [...conversationHistory, currentTurn];
+    setConversationHistory(tempHistory); // Optimistically update UI
+    setUserResponse('');
     
     try {
         const input: ContinueConversationInput = {
@@ -140,17 +119,38 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
         
         const newHistory = [...tempHistory, { role: 'model', content: result.response }];
         setConversationHistory(newHistory);
-        setReflectionText('');
-
-        if (user && firestore && reflectionDocId) {
+        
+        // Save logic
+        if (user && firestore) {
+          if (reflectionDocId) {
+            // Update existing document
             const docRef = doc(firestore, `users/${user.uid}/reflections/${reflectionDocId}`);
             updateDocumentNonBlocking(docRef, {
                 conversationHistory: newHistory
             });
+          } else {
+            // Create new document
+            const reflectionData: Omit<ReflectionSubmission, 'id' | 'createdAt'> = {
+              userId: user.uid,
+              passageTitle: selectedPassage.title,
+              passageText: selectedPassage.fullText,
+              conversationHistory: newHistory,
+            };
+            const reflectionsCollection = collection(firestore, `users/${user.uid}/reflections`);
+            const newDocRef = await addDocumentNonBlocking(reflectionsCollection, {
+                ...reflectionData,
+                createdAt: serverTimestamp()
+            });
+            if (newDocRef) {
+              setReflectionDocId(newDocRef.id);
+            }
+          }
         }
 
     } catch (err) {
         setError('There was an error continuing the conversation. Please try again.');
+        // Revert optimistic update on error if desired
+        setConversationHistory(tempHistory.slice(0, -1));
         toast({ variant: 'destructive', title: 'Error', description: 'Could not get a response.' });
     } finally {
         setIsLoading(false);
@@ -171,103 +171,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     <div className="w-full max-w-3xl mx-auto flex flex-col items-center space-y-8">
       
       <AnimatePresence mode="wait">
-        {viewState === 'reading' && (
-             <motion.div
-                key="psalm-reading"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, y: -50 }}
-                className="w-full relative"
-            >
-                <Card className="bg-transparent border-0 shadow-none">
-                    <CardHeader className="text-center">
-                        <CardTitle className="font-headline text-4xl text-primary">{selectedPassage.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div 
-                            className={cn("relative text-2xl text-foreground leading-relaxed p-6 bg-primary/5 border-2 border-primary")}
-                        >
-                            <p>{selectedPassage.fullText}</p>
-                        </div>
-                    </CardContent>
-                    <CardFooter className="flex flex-col sm:flex-row gap-4 justify-center mt-4">
-                        <Button 
-                            variant="outline"
-                            size="lg"
-                            onClick={onReset}
-                            className="shadow-xl text-lg"
-                        >
-                            <RefreshCcw className="mr-2 h-5 w-5" />
-                            Explore Another Fund
-                        </Button>
-                        <Button 
-                            size="lg"
-                            onClick={() => setViewState('writing')}
-                            className="shadow-xl bg-primary text-primary-foreground hover:bg-primary/90 text-lg"
-                        >
-                            <HelpCircle className="mr-2 h-5 w-5" />
-                            Ask a Question
-                        </Button>
-                    </CardFooter>
-                </Card>
-            </motion.div>
-        )}
-
-        {viewState === 'writing' && (
-            <motion.div
-                key="input-card"
-                className="w-full"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-            >
-                <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl">
-                    <CardHeader className="text-center">
-                        <CardTitle className="font-headline text-3xl">Ask ILP.expert</CardTitle>
-                        <div className="text-muted-foreground text-xl">
-                            You've selected the topic of <Dialog>
-                                <DialogTrigger asChild>
-                                    <strong className="text-accent cursor-pointer underline decoration-dotted">
-                                        {selectedPassage.title}
-                                    </strong>
-                                </DialogTrigger>
-                                <DialogContent className="max-w-xl">
-                                    <DialogHeader>
-                                        <DialogTitle className="font-headline text-3xl text-primary">{selectedPassage.title}</DialogTitle>
-                                    </DialogHeader>
-                                    <div className="text-lg max-h-[60vh] overflow-y-auto pr-4">
-                                      {selectedPassage.fullText}
-                                    </div>
-                                </DialogContent>
-                            </Dialog>. What would you like to know?
-                        </div>
-                    </CardHeader>
-                    <CardContent>
-                        <Textarea
-                            value={reflectionText}
-                            onChange={handleTextChange}
-                            placeholder="e.g., 'What are the main risks involved?' or 'How does this compare to other options?'"
-                            className="w-full min-h-[150px] text-lg bg-background/50"
-                            rows={5}
-                            disabled={isLoading}
-                        />
-                        {error && (
-                            <p className="text-destructive mt-2 flex items-center gap-2">
-                            <AlertTriangle className="h-4 w-4" /> {error}
-                            </p>
-                        )}
-                    </CardContent>
-                    <CardFooter className="flex justify-end">
-                        <Button size="lg" onClick={handleInitialSubmit} disabled={isLoading} className="text-lg bg-primary text-primary-foreground hover:bg-primary/90">
-                                <Send className="mr-2" />
-                                Ask Question
-                        </Button>
-                    </CardFooter>
-                </Card>
-            </motion.div>
-        )}
-
-        {viewState === 'sending' && (
+        {viewState === 'loading' && (
              <motion.div
                 key="sending-state"
                 initial={{ opacity: 0, y: 20}}
@@ -277,7 +181,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
              >
                 <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl w-full max-w-md mx-auto">
                      <CardHeader className="text-center items-center">
-                        <CardTitle className="font-headline text-3xl">Consulting the Expert...</CardTitle>
+                        <CardTitle className="font-headline text-3xl">Connecting to ILP.expert...</CardTitle>
                     </CardHeader>
                     <CardContent className="flex justify-center items-center py-8">
                         <LoaderCircle className="animate-spin h-12 w-12 text-primary" />
@@ -340,9 +244,9 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                     </CardContent>
                     <CardFooter className="pt-6 border-t flex-col items-stretch gap-4">
                          <Textarea
-                            value={reflectionText}
+                            value={userResponse}
                             onChange={handleTextChange}
-                            placeholder="Ask a follow-up question..."
+                            placeholder="Tell the expert your thoughts..."
                             className="w-full min-h-[100px] text-lg bg-background/50"
                             rows={3}
                             disabled={isLoading}
@@ -366,7 +270,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                                 <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
                                     End & Start New
                                 </Button>
-                                <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading || reflectionText.trim().length === 0} className="bg-primary text-primary-foreground hover:bg-primary/90">
+                                <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading || userResponse.trim().length === 0} className="bg-primary text-primary-foreground hover:bg-primary/90">
                                     <Send className="mr-2 h-4 w-4" />
                                     {isLoading ? <LoaderCircle className="animate-spin" /> : "Send"}
                                 </Button>
