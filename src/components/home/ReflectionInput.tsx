@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { generateOpeningQuestion } from '@/ai/flows/generate-opening-question';
+import { generateInitialReflection, type GenerateInitialReflectionInput } from '@/ai/flows/generate-initial-reflection';
 import { continueConversation, type ContinueConversationInput } from '@/ai/flows/continue-conversation';
 import GeminiIcon from '../ui/gemini-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '../ui/dialog';
@@ -96,7 +97,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
   }, [selectedPassage, toast]);
 
 
-  const handleFollowUpSubmit = async () => {
+  const handleSubmit = async () => {
     if (userResponse.trim().length < 5) {
         setError("Please write a bit more.");
         return;
@@ -111,14 +112,28 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     setUserResponse('');
     
     try {
+      let aiResponse: string;
+
+      // If this is the first user response, use the specialized initial reflection flow
+      if (conversationHistory.length === 1) {
+        const input: GenerateInitialReflectionInput = {
+            passage: selectedPassage.fullText,
+            reflectionText: userResponse
+        };
+        const result = await generateInitialReflection(input);
+        aiResponse = result.acknowledgment;
+      } else {
+        // For all subsequent responses, use the general conversation flow
         const input: ContinueConversationInput = {
             passage: selectedPassage.fullText,
             history: tempHistory
         };
         const result = await continueConversation(input);
+        aiResponse = result.response;
+      }
         
-        const newHistory = [...tempHistory, { role: 'model', content: result.response }];
-        setConversationHistory(newHistory);
+      const newHistory = [...tempHistory, { role: 'model', content: aiResponse }];
+      setConversationHistory(newHistory);
         
         // Save logic
         if (user && firestore) {
@@ -253,7 +268,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter' && !e.shiftKey) {
                                     e.preventDefault();
-                                    handleFollowUpSubmit();
+                                    handleSubmit();
                                 }
                             }}
                         />
@@ -270,7 +285,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
                                 <Button variant="outline" size="lg" onClick={handleEndAndRestart}>
                                     End & Start New
                                 </Button>
-                                <Button size="lg" onClick={handleFollowUpSubmit} disabled={isLoading || userResponse.trim().length === 0} className="bg-primary text-primary-foreground hover:bg-primary/90">
+                                <Button size="lg" onClick={handleSubmit} disabled={isLoading || userResponse.trim().length === 0} className="bg-primary text-primary-foreground hover:bg-primary/90">
                                     <Send className="mr-2 h-4 w-4" />
                                     {isLoading ? <LoaderCircle className="animate-spin" /> : "Send"}
                                 </Button>
