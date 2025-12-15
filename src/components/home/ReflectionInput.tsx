@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { LoaderCircle, Send, AlertTriangle, Feather, Sparkles, MessageSquare, RefreshCcw, Copy, Check, HelpCircle } from 'lucide-react';
+import { LoaderCircle, Send, AlertTriangle, MessageSquare, RefreshCcw, Copy, Check, Sparkles } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -31,14 +31,14 @@ interface ReflectionInputProps {
     onReset: () => void;
 }
 
-type ViewState = 'loading' | 'conversing';
+type ViewState = 'presenting' | 'loading' | 'conversing';
 
 export default function ReflectionInput({ selectedPassage, onReset }: ReflectionInputProps) {
   const [userResponse, setUserResponse] = useState('');
   const [conversationHistory, setConversationHistory] = useState<ConversationTurn[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [viewState, setViewState] = useState<ViewState>('loading');
+  const [viewState, setViewState] = useState<ViewState>('presenting');
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const [reflectionDocId, setReflectionDocId] = useState<string | null>(null);
   const { toast } = useToast();
@@ -60,9 +60,9 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     });
     setTimeout(() => setCopiedMessageIndex(null), 2000);
   };
-  
-  useEffect(() => {
-    const startConversation = async () => {
+
+  const startConversation = async () => {
+      setViewState('loading');
       setIsLoading(true);
       setError(null);
       try {
@@ -87,14 +87,11 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
             title: 'Error',
             description: 'Could not start the conversation. Please try again.',
         });
-        // Stay in loading, or provide a retry mechanism
+        setViewState('presenting'); // Go back to the presentation card on error
       } finally {
         setIsLoading(false);
       }
     };
-    
-    startConversation();
-  }, [selectedPassage, toast]);
 
 
   const handleSubmit = async () => {
@@ -173,7 +170,7 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
   };
 
   const handleEndAndRestart = () => {
-    window.location.assign('/');
+    onReset();
   };
 
   useEffect(() => {
@@ -186,6 +183,39 @@ export default function ReflectionInput({ selectedPassage, onReset }: Reflection
     <div className="w-full max-w-3xl mx-auto flex flex-col items-center space-y-8">
       
       <AnimatePresence mode="wait">
+        {viewState === 'presenting' && (
+            <motion.div
+                key="presenting-state"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="w-full"
+            >
+                <Card className="bg-card/80 backdrop-blur-sm border-border shadow-xl w-full max-w-2xl mx-auto">
+                    <CardHeader className="text-center items-center">
+                        <Sparkles className="w-12 h-12 text-primary" />
+                        <CardTitle className="font-headline text-3xl">Your Investment Topic</CardTitle>
+                        <CardDescription className="text-xl">Take a moment to consider the question you've discovered.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-center space-y-4 p-8">
+                        <p className="font-bold text-2xl text-accent">{selectedPassage.title}</p>
+                        <blockquote className="text-2xl font-serif border-l-4 border-accent pl-4 text-left">
+                          {selectedPassage.fullText}
+                        </blockquote>
+                    </CardContent>
+                    <CardFooter className="flex-col gap-4">
+                        <Button size="lg" onClick={startConversation} className="text-lg">
+                            <MessageSquare className="mr-2 h-5 w-5" />
+                            Discuss with ILP.expert
+                        </Button>
+                         <Button variant="ghost" onClick={handleEndAndRestart}>
+                            Or, spin again
+                        </Button>
+                    </CardFooter>
+                </Card>
+            </motion.div>
+        )}
+        
         {viewState === 'loading' && (
              <motion.div
                 key="sending-state"
